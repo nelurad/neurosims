@@ -18,7 +18,8 @@
   html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
   .wrap{margin:0 auto;padding:20px 16px 32px;max-width:1180px}
   a{color:var(--accent)}
-  .back{position:absolute;left:18px;top:14px;z-index:20;font-size:13.5px;color:var(--muted);text-decoration:none}
+  .back{position:absolute;left:16px;top:14px;z-index:20;font:600 16px/1 var(--sans);color:#333;text-decoration:none;background:#fff;border:1px solid #dfe4ea;border-radius:999px;padding:9px 15px;box-shadow:0 2px 8px rgba(20,35,60,.07)}
+  .back:hover{border-color:#333}
   .back:hover{text-decoration:underline}
   .head{position:relative;text-align:center;margin:0 auto 4px}
   h1{display:block;margin:0 auto;width:min(1120px,100%);cursor:help;outline:none;line-height:0}
@@ -64,6 +65,10 @@
   .item{cursor:pointer;outline:none}
   .item .hit{fill:transparent}
   .item .sc{transform-box:fill-box;transform-origin:50% 40%;transition:transform .35s cubic-bezier(.2,.9,.25,1.25),filter .35s}
+  .item .thumb{filter:drop-shadow(0 8px 10px rgba(20,35,60,.13))}
+  .item .float{animation:drift 5.5s ease-in-out infinite;transform-box:fill-box}
+  @keyframes drift{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-5px) rotate(.6deg)}}
+  @media (prefers-reduced-motion:reduce){ .item .float{animation:none} }
   .item:hover .sc,.item:focus-visible .sc{transform:scale(1.15);filter:drop-shadow(0 0 16px var(--c)) drop-shadow(0 0 3px #fff)}
   .item.focus .sc{filter:drop-shadow(0 0 10px var(--c))}
   .item .ring-halo{fill:var(--c);opacity:0;transition:opacity .4s}
@@ -177,7 +182,7 @@
 <section class="ringsec" id="wheel">
   <div class="ringstage" id="ringstage">
     <svg id="ringsvg" viewBox="0 0 1500 1000" role="group" aria-label="The eight levels of analysis arranged in a wheel">
-      <g id="ringArrows" fill="none" stroke="url(#arrowG)" stroke-width="11" stroke-linecap="round" marker-end="url(#ah)"></g>
+      <g id="ringArrowDefs"></g><g id="ringArrows" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>
       <g id="ringItems"></g>
     </svg>
     <div class="spot" id="spot" aria-hidden="true"></div>
@@ -822,10 +827,11 @@ function regionIcon(){
     <path d="M140 146 L132 196" stroke="#d99a00" stroke-width="1.6"/><text x="132" y="212" text-anchor="middle" style="font:800 15px system-ui,sans-serif" fill="#d99a00">auditory</text>
     <path d="M222 92 L244 70" stroke="#6a48f0" stroke-width="1.6"/><text x="248" y="64" text-anchor="end" style="font:800 15px system-ui,sans-serif" fill="#6a48f0">visual</text>`;
 }
+const ROUND = { circuit:[870, 332, 186, 211], synaptic:[401.5, 567.5, 177, 187], molecular:[151.5, 577.5, 197, 162] };
 const artFor = id => id === 'region' ? regionIcon() : id === 'systems' ? systemsIcon() : LEVELS.find(l => l.id === id).art();
 const DESC = { synaptic:['Where two neurons meet'], molecular:['Membrane receptors'],
   organ:['Brain, spinal cord,', 'nerves, and eyes'], systems:['Central (CNS) and', 'peripheral (PNS)'], region:['Motor, auditory,', 'and visual cortex'], social:['Individuals in', 'social interaction'] };
-const CXr = 750, CYr = 500, RX = 655, RY = 410, AW = 280, AH = 212;
+const CXr = 750, CYr = 505, RX = 600, RY = 418, AW = 264, AH = 200;
 const items = $('ringItems');
 ORDER.forEach((id, k) => {
   const L = LEVELS[k], d = DESC[id] || L.desc;
@@ -835,7 +841,8 @@ ORDER.forEach((id, k) => {
   g.innerHTML = `<g class="sc">
     <ellipse class="ring-halo" cx="0" cy="22" rx="170" ry="164"/>
     <rect class="hit" x="-150" y="-${AH / 2 + 8}" width="300" height="${AH + 100}"/>
-    <svg x="${-AW / 2}" y="${-AH / 2}" width="${AW}" height="${AH}" viewBox="${ART_BOX[id]}" preserveAspectRatio="xMidYMid meet" overflow="hidden">${artFor(id)}</svg>
+    <g class="float" style="animation-delay:${-k * .8}s"><svg class="thumb" x="${-AW / 2}" y="${-AH / 2}" width="${AW}" height="${AH}" viewBox="${ART_BOX[id]}" preserveAspectRatio="xMidYMid meet" overflow="hidden">
+      ${ROUND[id] ? `<defs><clipPath id="rc-${id}"><rect x="${ROUND[id][0]}" y="${ROUND[id][1]}" width="${ROUND[id][2]}" height="${ROUND[id][3]}" rx="18"/></clipPath></defs><g clip-path="url(#rc-${id})">${artFor(id)}</g>` : artFor(id)}</svg></g>
     <text class="nm" x="0" y="${AH / 2 + 27}">${L.name}</text>
     ${d.map((t, i) => `<text class="ds" x="0" y="${AH / 2 + 50 + i * 21}">${t}</text>`).join('')}
   </g>`;
@@ -851,17 +858,44 @@ function draw(){
     const c = (1 - Math.cos(th + Math.PI / 2)) / 2, close = 1 - c, s = .82 + .34 * Math.pow(close, 3);
     g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(3)})`);
   });
-  // arrows along the ring from each level to the next (clockwise = zooming in)
-  const gap = .33; let out = '';
-  for (let k = 0; k < N - 1; k++){
-    const a0 = phi + k * STEP + gap, a1 = phi + (k + 1) * STEP - gap; let d = '';
-    for (let j = 0; j <= 10; j++){ const [x, y] = pos(a0 + (a1 - a0) * j / 10); d += (j ? ' L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); }
-    out += `<path d="${d}"/>`;
+  // cute arrows from each level to the next (clockwise = zooming in). Each one starts and stops
+  // outside the levels' pictures and labels, wiggles a little, and blends between the two colors.
+  const COLS = ORDER.map(id => LEARN[id].c);
+  const boxOf = k => { const th = phi + k * STEP, [x, y] = pos(th), c = (1 - Math.cos(th + Math.PI / 2)) / 2, s = .82 + .34 * Math.pow(1 - c, 3);
+    return { x0: x - 132 * s - 8, x1: x + 132 * s + 8, y0: y - (AH / 2 + 4) * s - 6, y1: y + (AH / 2 + 82) * s + 4 }; };
+  const inBox = ([x, y], b) => x > b.x0 && x < b.x1 && y > b.y0 && y < b.y1;
+  let out = '', defs = '';
+  for (let k = 0; k < N; k++){
+    const k2 = (k + 1) % N, A = boxOf(k), B = boxOf(k2), t0 = phi + k * STEP, t1 = phi + (k + 1) * STEP;
+    // try the ring itself first; if the two levels crowd each other, swing a bit outside or inside it
+    let a0, a1, off = 0, ok = false;
+    for (const o of [0, 70, -70, 120, -120]){
+      const P = t => { const [x, y] = pos(t); return [x + Math.cos(t) * o, y + Math.sin(t) * o]; };
+      a0 = t0; a1 = t1;
+      while (a0 < t1 && inBox(P(a0), A)) a0 += .004;
+      while (a1 > a0 && inBox(P(a1), B)) a1 -= .004;
+      let clear = a1 - a0 > .07;
+      for (let j = 0; clear && j <= 12; j++){ const q = P(a0 + (a1 - a0) * j / 12); if (inBox(q, A) || inBox(q, B)) clear = false; }
+      if (clear){ off = o; ok = true; break; }
+    }
+    if (!ok) continue;
+    const M = 14, pts = [];
+    for (let j = 0; j <= M; j++){ const t = a0 + (a1 - a0) * j / M, [x0, y0] = pos(t), x = x0 + Math.cos(t) * off, y = y0 + Math.sin(t) * off;
+      // gentle hand-drawn wobble, pinned at both ends
+      const nx = Math.cos(t) * RY, ny = Math.sin(t) * RX, nl = Math.hypot(nx, ny), w = Math.sin(j / M * Math.PI * 2) * Math.sin(j / M * Math.PI) * 7;
+      pts.push([x + nx / nl * w, y + ny / nl * w]); }
+    let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+    for (let j = 1; j < pts.length - 1; j++){ const mx = (pts[j][0] + pts[j + 1][0]) / 2, my = (pts[j][1] + pts[j + 1][1]) / 2; d += ` Q${pts[j][0].toFixed(1)} ${pts[j][1].toFixed(1)} ${mx.toFixed(1)} ${my.toFixed(1)}`; }
+    const [ex, ey] = pts[M], [px, py] = pts[M - 1], ang = Math.atan2(ey - py, ex - px);
+    d += ` L${ex.toFixed(1)} ${ey.toFixed(1)}`;
+    const back = k === N - 1;
+    defs += `<linearGradient id="ag${k}" gradientUnits="userSpaceOnUse" x1="${pts[0][0].toFixed(1)}" y1="${pts[0][1].toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}"><stop offset="0" stop-color="${COLS[k]}" stop-opacity=".55"/><stop offset="1" stop-color="${COLS[k2]}" stop-opacity=".9"/></linearGradient>`;
+    const head = [-.62, .62].map(s => `M${ex.toFixed(1)} ${ey.toFixed(1)} l${(Math.cos(ang + Math.PI + s) * 17).toFixed(1)} ${(Math.sin(ang + Math.PI + s) * 17).toFixed(1)}`).join(' ');
+    out += back
+      ? `<path d="${d}" stroke="url(#ag${k})" stroke-width="6" stroke-dasharray="1 13"/><path d="${head}" stroke="${COLS[k2]}" stroke-opacity=".85" stroke-width="6"/>`
+      : `<path d="${d}" stroke="#fff" stroke-width="12" opacity=".8"/><path d="${d}" stroke="url(#ag${k})" stroke-width="6.5"/><path d="${head}" stroke="${COLS[k2]}" stroke-opacity=".9" stroke-width="6.5"/>`;
   }
-  // molecular back to social: dashed, "and back out again"
-  { const a0 = phi + (N - 1) * STEP + gap, a1 = phi + N * STEP - gap; let d = '';
-    for (let j = 0; j <= 10; j++){ const [x, y] = pos(a0 + (a1 - a0) * j / 10); d += (j ? ' L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); }
-    out += `<path d="${d}" stroke-dasharray="2 16" stroke-width="8"/>`; }
+  $('ringArrowDefs').innerHTML = `<defs>${defs}</defs>`;
   $('ringArrows').innerHTML = out;
 }
 function animate(){
