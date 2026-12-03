@@ -113,9 +113,9 @@
     <defs id="defs">
       <linearGradient id="arrowG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d5dbe1"/><stop offset="1" stop-color="#8d99a6"/></linearGradient>
       <marker id="ah" viewBox="0 0 10 10" refX="3" refY="5" markerWidth="2.3" markerHeight="2.6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#8d99a6"/></marker>
-      <radialGradient id="brainG" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#fbe0dc"/><stop offset=".55" stop-color="#f1b9b4"/><stop offset="1" stop-color="#d48d8c"/></radialGradient>
-      <radialGradient id="cerebG" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#f6cfca"/><stop offset="1" stop-color="#c98584"/></radialGradient>
-      <linearGradient id="stemG" x1="0" x2="1"><stop offset="0" stop-color="#e9b1ad"/><stop offset="1" stop-color="#c07f7e"/></linearGradient>
+      <radialGradient id="brainG" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#ffc2d4"/><stop offset=".5" stop-color="#f592b2"/><stop offset="1" stop-color="#d4648c"/></radialGradient>
+      <radialGradient id="cerebG" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#f3a3bd"/><stop offset="1" stop-color="#c25a82"/></radialGradient>
+      <linearGradient id="stemG" x1="0" x2="1"><stop offset="0" stop-color="#e796b0"/><stop offset="1" stop-color="#b95479"/></linearGradient>
       <radialGradient id="eyeG" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#f1ede8"/><stop offset="1" stop-color="#c9c1b8"/></radialGradient>
       <radialGradient id="irisG" cx=".45" cy=".45" r=".6"><stop offset="0" stop-color="#7fa9c9"/><stop offset="1" stop-color="#2f5c80"/></radialGradient>
       <radialGradient id="v1G" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#b79ad6"/><stop offset="1" stop-color="#7b5aa6"/></radialGradient>
@@ -132,7 +132,7 @@
       <linearGradient id="waterG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef7fb"/><stop offset="1" stop-color="#d7ebf4"/></linearGradient>
       <linearGradient id="mitoG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6b1a6"/><stop offset="1" stop-color="#d1675c"/></linearGradient>
       <clipPath id="brainClip"><path d="M10 33 C8 22 17 12 30 10.5 C41 9.5 52 14 56 23 C58.5 29 57.5 35 53 38.5 C50 40.8 46 41 43 41.5 C40 45 33 47.5 26 46.5 C21 45.8 17 43.5 16.5 40.2 C15.6 38.8 14.2 37.8 12.6 37.2 C11.2 36.2 10.3 34.8 10 33 Z"/></clipPath>
-      <radialGradient id="brainShade" cx=".45" cy=".4" r=".62"><stop offset=".7" stop-color="#7d3f45" stop-opacity="0"/><stop offset="1" stop-color="#7d3f45" stop-opacity=".28"/></radialGradient>
+      <radialGradient id="brainShade" cx=".42" cy=".36" r=".62"><stop offset=".72" stop-color="#8f2d55" stop-opacity="0"/><stop offset="1" stop-color="#8f2d55" stop-opacity=".3"/></radialGradient>
       <clipPath id="tissueClip"><rect x="0" y="0" width="190" height="215"/></clipPath>
       <clipPath id="synClip"><rect x="0" y="0" width="180" height="190"/></clipPath>
       <clipPath id="molClip"><rect x="0" y="0" width="200" height="165"/></clipPath>
@@ -242,39 +242,63 @@ function socialArt(){
 }
 
 /* ---------- Brain drawn in a 64 x 64 box (front faces left) ---------- */
+// Puffy, emoji-style folds: meandering grooves that pack the cerebrum without crossing,
+// grown once with a seeded random walk inside the brain outline and reused everywhere.
+let BRAIN_FOLDS = null;
+function brainFolds(){
+  if (BRAIN_FOLDS) return BRAIN_FOLDS;
+  const OUT = 'M10 33 C8 22 17 12 30 10.5 C41 9.5 52 14 56 23 C58.5 29 57.5 35 53 38.5 C50 40.8 46 41 43 41.5 C40 45 33 47.5 26 46.5 C21 45.8 17 43.5 16.5 40.2 C15.6 38.8 14.2 37.8 12.6 37.2 C11.2 36.2 10.3 34.8 10 33 Z', FISSURE = 'M15.6 37.6 C20 35 27 33.6 34 33.2 C37 33 39.6 32 41.6 30.2';
+  const ctx = document.createElement('canvas').getContext('2d'), shape = new Path2D(OUT);
+  const inside = (x, y) => ctx.isPointInPath(shape, x, y);
+  const G = .5, occ = new Map(), key = (x, y) => `${Math.round(x / G)},${Math.round(y / G)}`;
+  const mark = (x, y, id, r = .6) => { for (let dx = -r; dx <= r; dx += G) for (let dy = -r; dy <= r; dy += G) occ.set(key(x + dx, y + dy), id); };
+  const free = (x, y, id, r) => { for (let dx = -r; dx <= r; dx += G) for (let dy = -r; dy <= r; dy += G) { const o = occ.get(key(x + dx, y + dy)); if (o !== undefined && o !== id) return false; } return true; };
+  // keep the folds off the lateral fissure and away from the rim
+  const fp = document.createElementNS(NS, 'path'); fp.setAttribute('d', FISSURE);
+  const fl = fp.getTotalLength ? fp.getTotalLength() : 0;
+  for (let s = 0; s <= fl; s += .3) { const q = fp.getPointAtLength(s); mark(q.x, q.y, -1, .9); }
+  const r = rng(1234), worms = [];
+  for (let n = 0; n < 1600 && worms.length < 120; n++){
+    const sx = 9 + r() * 49, sy = 10 + r() * 37;
+    if (!inside(sx, sy) || !free(sx, sy, n, 1.2)) continue;
+    const pts = [[sx, sy]]; let a0 = r() * 6.283;
+    for (const dirSign of [1, -1]){
+      let x = sx, y = sy, a = a0 + (dirSign < 0 ? Math.PI : 0), bend = (r() - .5) * .5, line = [];
+      for (let k = 0; k < 40; k++){
+        bend += (r() - .5) * .35; bend *= .85; a += bend;
+        const nx = x + Math.cos(a) * .7, ny = y + Math.sin(a) * .7;
+        const inner = inside(nx + Math.cos(a) * 1.3, ny + Math.sin(a) * 1.3) && inside(nx, ny);
+        if (!inner || !free(nx, ny, n, 1.15)) break;
+        x = nx; y = ny; line.push([x, y]);
+      }
+      if (dirSign > 0) pts.push(...line); else pts.unshift(...line.reverse());
+    }
+    if (pts.length < 6) continue;
+    pts.forEach(([x, y]) => mark(x, y, n, .5));
+    worms.push(pts);
+  }
+  const smooth = pts => { let d = `M${pts[0][0].toFixed(2)} ${pts[0][1].toFixed(2)}`;
+    for (let i = 1; i < pts.length - 1; i++){ const mx = (pts[i][0] + pts[i + 1][0]) / 2, my = (pts[i][1] + pts[i + 1][1]) / 2; d += ` Q${pts[i][0].toFixed(2)} ${pts[i][1].toFixed(2)} ${mx.toFixed(2)} ${my.toFixed(2)}`; }
+    const L = pts[pts.length - 1]; return d + ` L${L[0].toFixed(2)} ${L[1].toFixed(2)}`; };
+  BRAIN_FOLDS = { d: worms.map(smooth).join(' '), OUT, FISSURE };
+  return BRAIN_FOLDS;
+}
 function brainParts(){
-  const OUT = 'M10 33 C8 22 17 12 30 10.5 C41 9.5 52 14 56 23 C58.5 29 57.5 35 53 38.5 C50 40.8 46 41 43 41.5 C40 45 33 47.5 26 46.5 C21 45.8 17 43.5 16.5 40.2 C15.6 38.8 14.2 37.8 12.6 37.2 C11.2 36.2 10.3 34.8 10 33 Z';
-  // major sulci of the lateral surface
-  const major = 'M15.6 37.6 C20 35 27 33.6 34 33.2 C37 33 39.6 32 41.6 30.2 '            // lateral (Sylvian) fissure
-    + 'M35.6 10.7 C34.2 14 35.6 16.5 34 19.5 C32.8 22 33.8 24.5 32.2 27 C31.6 28.6 32 30.5 31.2 32.6 ' // central sulcus
-    + 'M29.6 11.5 C28.6 14.5 30 17 28.4 20 C27.2 22.6 28 25 26.8 28.4 '                       // precentral
-    + 'M40.2 11.8 C39.2 14.6 40.6 17.6 39 20.6 C38 23 38.8 25.6 37.8 28.4 '                  // postcentral
-    + 'M27.4 15.2 C23.4 15.6 19.6 17.2 15.6 20.8 '                                            // superior frontal
-    + 'M27.6 22.6 C23 23.6 18.6 25.2 13.8 28.6 '                                              // inferior frontal
-    + 'M39.6 20.2 C43 19.6 46.6 21.2 49.6 24.6 C51 26 52.6 27 54.2 27.6 '                     // intraparietal
-    + 'M19.2 40.6 C25 38.3 32 37.7 38 37.1 C41 36.7 43.6 35.6 45.6 33.8 '                    // superior temporal
-    + 'M21.6 44 C27 42.7 33 42.3 39.2 41.5';                                                  // inferior temporal
-  // smaller folds within the gyri
-  const minor = 'M22.2 12.4 C21.8 14 23.2 15 22 16.4 M17.2 23.6 C18.4 24.8 17.6 26.4 18.8 27.6 M21.6 29.4 C23.2 30 23.8 31.6 25.6 31.9 '
-    + 'M24.2 18.6 C25.2 19.6 24.6 21 25.8 21.8 M12.6 31.4 C14.2 31 15.4 31.8 16.8 31.2 M45.2 13.6 C45.8 15.6 44.6 16.8 45.6 18.6 '
-    + 'M44.2 26.2 C45.6 28 45 29.6 46.6 31 M51.2 16.6 C52.2 19 51.6 21 53 23 M53.2 31 C54.6 32.6 55.6 33 56.8 32.6 '
-    + 'M48.4 32.8 C49.6 34.4 51.2 34.6 52.4 36 M30.4 35.4 C31.6 36 33 35.8 34.2 36.2 M26.4 40.2 C27.6 40.8 29 40.6 30.2 41.2 '
-    + 'M42.6 38.2 C44 38.6 45 38 46.4 38.6 M36.6 13.2 C37.4 14.6 36.8 16 37.6 17 M31.8 13.4 C32.4 15 31.6 16.4 32.4 17.6';
-  const folia = Array.from({length: 6}, (_, i) => { const y = 42.6 + i * 1.05; return `M${42.6 + i * .25} ${y} C${46.5} ${y - .6} ${51} ${y - .5} ${54.6 - i * .5} ${y + .2}`; }).join(' ');
+  const { d, OUT, FISSURE } = brainFolds();
+  const folia = Array.from({length: 7}, (_, i) => { const y = 42.4 + i * .95; return `M${42.4 + i * .2} ${y} C46.5 ${y - .7} 51 ${y - .6} ${54.8 - i * .45} ${y + .2}`; }).join(' ');
   return `
-    <path d="M37.6 42 C38.9 44 39.1 46.5 38.5 49 C38.1 51.5 37.3 53.5 36.7 56 L40.7 56 C40.9 53.6 41.5 51 42.1 48.5 C42.7 46 43.1 44 42.7 42.2 Z" fill="url(#stemG)" stroke="#9e5f60" stroke-width=".45"/>
-    <path d="M38.4 44.6 C39.8 44.2 41.6 44.6 42.4 45.6" fill="none" stroke="#9e5f60" stroke-width=".35" opacity=".7"/>
-    <path d="M41.5 41.8 C45 40 51.5 39.4 54.5 41.8 C56.5 43.8 55.3 47.6 51 48.6 C47 49.5 43 48.4 41.6 46.2 C40.8 44.8 40.8 43 41.5 41.8 Z" fill="url(#cerebG)" stroke="#9e5f60" stroke-width=".5"/>
-    <path d="${folia}" fill="none" stroke="#a9666a" stroke-width=".3"/>
-    <path d="${OUT}" fill="url(#brainG)" stroke="#9e5f60" stroke-width=".6"/>
-    <path d="${OUT}" fill="url(#brainShade)"/>
-    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-      <path d="${major}" stroke="#fff" stroke-opacity=".6" stroke-width=".5" transform="translate(.32 .4)"/>
-      <path d="${major}" stroke="#9a5258" stroke-width=".62"/>
-      <path d="M15.6 37.6 C20 35 27 33.6 34 33.2 C37 33 39.6 32 41.6 30.2" stroke="#7d3f45" stroke-width=".95"/>
-      <path d="${minor}" stroke="#fff" stroke-opacity=".5" stroke-width=".35" transform="translate(.25 .3)"/>
-      <path d="${minor}" stroke="#b06a70" stroke-width=".4"/>
-    </g>`;
+    <path d="M37.6 42 C38.9 44 39.1 46.5 38.5 49 C38.1 51.5 37.3 53.5 36.7 56 L40.7 56 C40.9 53.6 41.5 51 42.1 48.5 C42.7 46 43.1 44 42.7 42.2 Z" fill="url(#stemG)" stroke="#a24a68" stroke-width=".4"/>
+    <path d="M41.5 41.8 C45 40 51.5 39.4 54.5 41.8 C56.5 43.8 55.3 47.6 51 48.6 C47 49.5 43 48.4 41.6 46.2 C40.8 44.8 40.8 43 41.5 41.8 Z" fill="url(#cerebG)" stroke="#a24a68" stroke-width=".45"/>
+    <path d="${folia}" fill="none" stroke="#a8486c" stroke-width=".32" opacity=".8"/>
+    <path d="${OUT}" fill="url(#brainG)" stroke="#a8486c" stroke-width=".55"/>
+    <g clip-path="url(#brainClip)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="${d}" stroke="#c4527c" stroke-width="1.45" opacity=".35"/>
+      <path d="${d}" stroke="#ffd6e3" stroke-width=".75" opacity=".65" transform="translate(-.5 -.55)"/>
+      <path d="${d}" stroke="#a63a63" stroke-width=".55"/>
+      <path d="${FISSURE}" stroke="#ffd6e3" stroke-width=".8" opacity=".6" transform="translate(-.5 -.6)"/>
+      <path d="${FISSURE}" stroke="#8f2d55" stroke-width="1.05"/>
+    </g>
+    <path d="${OUT}" fill="url(#brainShade)"/>`;
 }
 
 /* ---------- Organ level: the same woman from behind, nervous system visible ---------- */
@@ -657,25 +681,13 @@ const SCENES = {
       return { d: `M${x1} ${y1} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x2} ${y2}`, sx, sy }; };
     const r = rng(17); const twigs = S.map(([x, y]) => Array.from({length: 3}, () => { const a = r() * 6.3, L = 12 + r() * 10; return `M${x} ${y} l${(Math.cos(a) * L).toFixed(1)} ${(Math.sin(a) * L).toFixed(1)}`; }).join(' ')).join(' ');
     const synapse = (x, y) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.2" fill="url(#ballG)" stroke="#fff" stroke-width="1.2"/>`;
-    const spine = (x, up, t) => `<g transform="translate(${x} ${up ? 202 : 216}) rotate(${up ? 0 : 180})"><g>
-        ${t == null ? '' : `<animateTransform attributeName="transform" type="scale" values="0;0;1;1;0" keyTimes="0;${t.toFixed(3)};${(t + .07).toFixed(3)};.95;1" dur="${D}s" repeatCount="indefinite"/>`}
-        <path d="M-2.4 0 L-2 -13 L2 -13 L2.4 0Z" fill="#f0c656" stroke="#9a6a10" stroke-width="1"/><ellipse cx="0" cy="-17" rx="6" ry="5" fill="url(#somaG)" stroke="#9a6a10" stroke-width="1"/></g>
-        ${t == null ? '' : `<g opacity="0">${AN('opacity', '0;0;1;1;0', `0;${(t + .07).toFixed(3)};${(t + .09).toFixed(3)};.95;1`, D)}<circle cx="0" cy="-16" r="9" fill="none" stroke="#ff9500" stroke-width="1.8"><animate attributeName="r" values="7;12;7" dur="1.5s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values="1;.2;1" dur="1.5s" repeatCount="indefinite"/></circle></g>`}</g>`;
-    const OLD = [[22, 1], [58, 0], [96, 1], [132, 0], [166, 1]];
-    const NEW = [[40, 1], [78, 1], [112, 0], [146, 1], [36, 0], [88, 0], [150, 0], [8, 0], [122, 1], [184, 0]];
-    const dend = (x0, after) => `<g transform="translate(${x0} 0)">
-        ${OLD.map(([x, u]) => spine(x, u, null)).join('')}
-        ${after ? NEW.map(([x, u], k) => spine(x, u, .14 + k * .055)).join('') : ''}
-        <path d="M-4 210 Q90 203 184 210" fill="none" stroke="#9a6a10" stroke-width="15" stroke-linecap="round"/>
-        <path d="M-4 210 Q90 203 184 210" fill="none" stroke="#f0c656" stroke-width="12" stroke-linecap="round"/>
-        <path d="M-4 207 Q90 200 184 207" fill="none" stroke="#fbe3a2" stroke-width="3" stroke-linecap="round" opacity=".8"/></g>`;
     const panel = (cx, after) => {
       const edges = base.map((e, k) => { const c = curve(e, k); return `<path d="${c.d}" stroke="#d7a531" stroke-width="2.6" fill="none"/>${synapse(c.sx, c.sy)}`; }).join('');
       const grow = !after ? '' : extra.map((e, k) => { const c = curve(e, k + 1), t0 = .12 + k * .055, t1 = t0 + .07;
         return `<path d="${c.d}" pathLength="100" stroke="#e7b43a" stroke-width="2.6" fill="none" stroke-dasharray="100" stroke-dashoffset="100">${AN('stroke-dashoffset', '100;100;0;0;100', `0;${t0.toFixed(3)};${t1.toFixed(3)};.95;1`, D)}</path>
           <g opacity="0">${AN('opacity', '0;0;1;1;0', `0;${t1.toFixed(3)};${(t1 + .02).toFixed(3)};.95;1`, D)}${synapse(c.sx, c.sy)}
             <circle cx="${c.sx.toFixed(1)}" cy="${c.sy.toFixed(1)}" r="7" fill="none" stroke="#ff9500" stroke-width="2"><animate attributeName="r" values="5;11;5" dur="1.5s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values="1;.2;1" dur="1.5s" repeatCount="indefinite"/></circle></g>`; }).join('');
-      return `<g transform="translate(${cx} 104) scale(.7)">
+      return `<g transform="translate(${cx} 146)">
         <circle r="100" fill="#fff" stroke="#c9d3df" stroke-width="2"/>
         <g clip-path="url(#synDisc)">
           <path d="${twigs}" stroke="#e9c46a" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".8"/>
@@ -686,13 +698,11 @@ const SCENES = {
     return `<rect x="-300" y="-300" width="1080" height="900" fill="#f5f9fb"/>
     <defs><clipPath id="synDisc"><circle r="98"/></clipPath></defs>
     ${panel(118, false)}${panel(362, true)}
-    ${dend(28, false)}${dend(272, true)}
-    <path d="M222 104 L250 104" stroke="#9aa6b2" stroke-width="5" stroke-linecap="round" marker-end="url(#ah)"/><path d="M222 210 L250 210" stroke="#9aa6b2" stroke-width="5" stroke-linecap="round" marker-end="url(#ah)"/>
-    ${lbl(118, 22, 'before learning', 16, '#555')}${lbl(362, 22, 'after learning', 16, '#2f7a3a')}
-    ${lbl(240, 70, 'synapses', 12, '#777')}${lbl(240, 178, 'spines', 12, '#777')}
-    ${[['synapse density', 260], ['spine density', 280]].map(([t, y], i) => `<g transform="translate(196 ${y})">${lbl(-6, 9, t, 12, '#666', 'end')}
-      <rect width="150" height="10" rx="5" fill="#e3e9ef"/>
-      <rect width="40" height="10" rx="5" fill="${i ? '#c9921f' : '#2f8a3c'}">${AN('width', '40;40;150;150;40', `0;${i ? .14 : .12};${i ? .74 : .78};.95;1`, D)}</rect></g>`).join('')}`;
+    <path d="M226 146 L248 146" stroke="#9aa6b2" stroke-width="5" stroke-linecap="round" marker-end="url(#ah)"/>
+    ${lbl(118, 266, 'before learning', 16, '#555')}${lbl(362, 266, 'after learning', 16, '#2f7a3a')}
+    <g transform="translate(178 284)">${lbl(-6, 9, 'synaptic density', 12, '#666', 'end')}
+      <rect x="0" y="0" width="150" height="11" rx="5.5" fill="#e3e9ef"/>
+      <rect x="0" y="0" width="40" height="11" rx="5.5" fill="#2f8a3c">${AN('width', '40;40;150;150;40', '0;.12;.78;.95;1', D)}</rect></g>`;
   },
 
   molecular(){ const D = 8;
@@ -729,7 +739,7 @@ const SNAP = {
   region:   ['The hippocampus stores new facts', 'Each new fact you learn gets bound into memory here.'],
   circuit:  ['Fire together, wire together', 'Every time the signal runs this hippocampal loop, the connections get stronger.'],
   cellular: ['Neurons grow new spines', 'Learning sprouts new dendritic spines, ready for new synapses.'],
-  synaptic: ['More synapses, more spines', 'Learning strengthens synapses (LTP) and builds new ones: synapse density and dendritic spine density both go up.'],
+  synaptic: ['Synaptic density goes up', 'Learning strengthens synapses (LTP) and builds new ones, so the same neurons end up with many more connections.'],
   molecular:['NMDA + AMPA: the molecular switch', 'Glutamate plus depolarization pops the Mg²⁺ cork, Ca²⁺ rushes in, and more AMPA receptors are added.'],
 };
 
