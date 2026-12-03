@@ -65,9 +65,9 @@
   .item:hover .ring-halo{opacity:.06}
   .item.focus:hover .ring-halo{opacity:.12}
   .item:focus-visible .ring-halo{opacity:.12;stroke:var(--c);stroke-width:2;stroke-dasharray:5 5}
-  .item .nm{font-weight:bold;font-size:17px;fill:#1e1e1e;text-anchor:middle}
+  .item .nm{font-weight:bold;font-size:23px;fill:#1e1e1e;text-anchor:middle}
   .item.focus .nm{fill:var(--c)}
-  .item .ds{font-size:14px;fill:#444;text-anchor:middle}
+  .item .ds{font-size:17.5px;fill:#444;text-anchor:middle}
   .hub{position:absolute;left:50%;top:57%;transform:translate(-50%,-50%);width:33%;display:flex;flex-direction:column;align-items:center;text-align:center}
   .hub .badge{font:700 clamp(10px,.9vw,12.5px)/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--c);padding:6px 11px;border-radius:999px;transition:background .4s}
   .hub h3{font-family:"Patrick Hand","Segoe Print",cursive;font-weight:400;font-size:clamp(26px,3vw,46px);line-height:1.02;margin:6px 0 8px;color:#151515;letter-spacing:.01em;width:170%;max-width:94vw}
@@ -187,24 +187,35 @@ function person(x, foot, s, o){
     short: `<path d="M-23 -182 Q-26 -208 0 -209 Q26 -208 23 -182 Q20 -197 6 -196 Q-2 -201 -10 -195 Q-19 -194 -23 -182Z" fill="${o.hair}"/>`,
     curly: `<g fill="${o.hair}"><circle cx="-17" cy="-194" r="9"/><circle cx="-5" cy="-202" r="10"/><circle cx="9" cy="-201" r="10"/><circle cx="19" cy="-191" r="8"/><circle cx="-22" cy="-182" r="6"/><circle cx="23" cy="-180" r="6"/></g>`,
     long:  `<path d="M-24 -178 Q-27 -209 0 -209 Q27 -209 24 -178 L26 -150 Q20 -144 15 -152 L16 -180 Q8 -196 -6 -192 Q-14 -190 -16 -180 L-15 -152 Q-20 -144 -26 -150Z" fill="${o.hair}"/>`,
+    flow:  `<path d="M-24 -174 Q-28 -209 2 -209 Q28 -207 24 -174 Q21 -193 6 -197 Q-4 -200 -12 -193 Q-19 -187 -24 -174Z" fill="${o.hair}"/>
+            <path d="M-24 -180 Q-31 -150 -26 -128 Q-23 -116 -30 -104 Q-18 -108 -16 -122 Q-13 -150 -17 -174Z M24 -180 Q31 -150 26 -128 Q23 -116 30 -104 Q18 -108 16 -122 Q13 -150 17 -174Z" fill="${o.hair}"/>`,
     bun:   `<circle cx="0" cy="-212" r="10" fill="${o.hair}"/><path d="M-23 -180 Q-25 -207 0 -207 Q25 -207 23 -180 Q19 -195 0 -195 Q-19 -195 -23 -180Z" fill="${o.hair}"/>`
   }[o.style];
   const face = `<g stroke="none">
       <ellipse cx="-8" cy="-176" rx="2.4" ry="2.9" fill="#2a2420"/><ellipse cx="8" cy="-176" rx="2.4" ry="2.9" fill="#2a2420"/>
       <circle cx="-7.2" cy="-177.2" r=".8" fill="#fff"/><circle cx="8.8" cy="-177.2" r=".8" fill="#fff"/>
       <ellipse cx="-14" cy="-168" rx="4" ry="2.4" fill="#f08f8f" opacity=".45"/><ellipse cx="14" cy="-168" rx="4" ry="2.4" fill="#f08f8f" opacity=".45"/></g>
-    <path d="${o.talk ? 'M-4 -166 Q0 -161 4 -166 Q0 -164 -4 -166Z' : 'M-4.5 -167 Q0 -163 4.5 -167'}" fill="${o.talk ? '#8a3b3b' : 'none'}" stroke="#2a2420" stroke-width="${1.3/s}" stroke-linecap="round"/>`;
+    <path d="${o.talk ? 'M-4 -166 Q0 -161 4 -166 Q0 -164 -4 -166Z' : 'M-4.5 -167 Q0 -163 4.5 -167'}" fill="${o.talk ? (o.lips || '#8a3b3b') : 'none'}" stroke="#2a2420" stroke-width="${1.3/s}" stroke-linecap="round"/>`;
+  const backHair = o.style === 'flow' ? `<path d="M-27 -184 Q-36 -146 -33 -116 Q-30 -100 -38 -86 Q-14 -80 0 -84 Q14 -80 38 -86 Q30 -100 33 -116 Q36 -146 27 -184 Q0 -216 -27 -184Z" fill="${o.hair}"/>` : '';
+  const specs = o.glasses ? `<g fill="#fff" fill-opacity=".18" stroke="#161616" stroke-width="${2.3 / s * .6}">
+      <rect x="-16.5" y="-184" width="14" height="12" rx="4"/><rect x="2.5" y="-184" width="14" height="12" rx="4"/>
+      <path d="M-2.5 -179 Q0 -181.5 2.5 -179" fill="none"/><path d="M-16.5 -180 L-22 -182 M16.5 -180 L22 -182" fill="none"/></g>` : '';
+  const brows = o.brows ? `<path d="M-15 -188 Q-9.5 -191.5 -4 -189 M4 -189 Q9.5 -191.5 15 -188" fill="none" stroke="${o.hair}" stroke-width="${2.2 / s * .6}"/>` : '';
+  const blouse = o.blouse ? `<path d="M-10 -158 L0 -134 L10 -158 Z" fill="#f7f4ee" stroke-width="${sw * .8}"/><path d="M-10 -158 L-4 -128 M10 -158 L4 -128" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="${sw * .8}"/>
+      <path d="M-6 -157 Q0 -149 6 -157" fill="none" stroke="#d4a63a" stroke-width="${sw * .7}"/>` : '';
   return `<g transform="translate(${x} ${foot}) scale(${s})" stroke="${st}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round">
+    ${backHair}
     <rect x="${-18*w}" y="-98" width="15" height="92" rx="7.5" fill="${grad(o.pants)}"/><rect x="${3*w}" y="-98" width="15" height="92" rx="7.5" fill="${grad(o.pants)}"/>
     <ellipse cx="${-11*w}" cy="-5" rx="10.5" ry="5.5" fill="${o.shoes||'#3b3b3f'}"/><ellipse cx="${11*w}" cy="-5" rx="10.5" ry="5.5" fill="${o.shoes||'#3b3b3f'}"/>
     <g transform="rotate(${o.wave ? 150 : 8} ${-30*w} -146)"><rect x="${-36*w}" y="-150" width="13" height="56" rx="6.5" fill="${grad(o.sleeve||o.shirt)}"/><circle cx="${-29.5*w}" cy="-92" r="6.5" fill="${o.skin}"/></g>
     <g transform="rotate(-8 ${30*w} -146)"><rect x="${23*w}" y="-150" width="13" height="56" rx="6.5" fill="${grad(o.sleeve||o.shirt)}"/><circle cx="${29.5*w}" cy="-92" r="6.5" fill="${o.skin}"/></g>
     <path d="M${-28*w} -146 Q${-28*w} -158 ${-14*w} -158 L${14*w} -158 Q${28*w} -158 ${28*w} -146 L${28*w} -102 Q${28*w} -90 ${16*w} -90 L${-16*w} -90 Q${-28*w} -90 ${-28*w} -102Z" fill="${grad(o.shirt)}"/>
     ${o.collar ? `<path d="M-7 -158 L0 -149 L7 -158" fill="none" stroke-width="${sw*.9}"/>` : ''}
+    ${blouse}
     <g transform="rotate(${tilt} 0 -158)">
       <circle cx="0" cy="-178" r="24" fill="${grad(o.skin)}"/>
       ${hair}
-      ${face}
+      ${face}${brows}${specs}
     </g>
   </g>`;
 }
@@ -487,7 +498,7 @@ const SCENES = {
     <text x="128" y="62" style="font:700 21px Caveat,cursive" fill="#f3f1e6">fire together,</text>
     <text x="128" y="90" style="font:700 21px Caveat,cursive" fill="#f3f1e6">wire together!</text>
     <text x="40" y="130" style="font:700 15px Caveat,cursive" fill="#bfe3c9">NMDA → Ca²⁺ → LTP</text>
-    ${person(300, 252, .6, {shirt:'#7a5ca8', pants:'#3b4a5e', skin:'#c48a65', hair:'#24170f', style:'bun', female:1, talk:1})}
+    ${person(300, 254, .66, {shirt:'#23242b', sleeve:'#23242b', pants:'#2a2d36', skin:'#ebc4a5', hair:'#120d0b', style:'flow', female:1, talk:1, lips:'#c26a76', glasses:1, brows:1, blouse:1})}
     <g opacity="0" transform="translate(-18 4)">${AN('opacity', '0;0;1;1;0', '0;.05;.1;.9;1', D)}
       <path d="M332 44 h132 a8 8 0 0 1 8 8 v26 a8 8 0 0 1 -8 8 h-110 l-16 14 l2 -14 h-8 a8 8 0 0 1 -8 -8 v-26 a8 8 0 0 1 8 -8z" fill="#fff" stroke="#333" stroke-width="1.4"/>
       <text x="398" y="70" text-anchor="middle" style="font:600 13px system-ui,sans-serif" fill="#222">Who remembers LTP?</text></g>
@@ -688,11 +699,11 @@ ORDER.forEach((id, k) => {
   g.setAttribute('class', 'item'); g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button');
   g.setAttribute('aria-label', `${L.name}: ${d.join(' ')}`); g.dataset.k = k; g.style.setProperty('--c', LEARN[id].c);
   g.innerHTML = `<g class="sc">
-    <ellipse class="ring-halo" cx="0" cy="6" rx="118" ry="112"/>
-    <rect class="hit" x="-110" y="-${AH / 2 + 8}" width="220" height="${AH + 70}"/>
+    <ellipse class="ring-halo" cx="0" cy="14" rx="126" ry="124"/>
+    <rect class="hit" x="-120" y="-${AH / 2 + 8}" width="240" height="${AH + 100}"/>
     <svg x="${-AW / 2}" y="${-AH / 2}" width="${AW}" height="${AH}" viewBox="${ART_BOX[id]}" preserveAspectRatio="xMidYMid meet" overflow="hidden">${artFor(id)}</svg>
-    <text class="nm" x="0" y="${AH / 2 + 22}">${L.name}</text>
-    ${d.map((t, i) => `<text class="ds" x="0" y="${AH / 2 + 41 + i * 17}">${t}</text>`).join('')}
+    <text class="nm" x="0" y="${AH / 2 + 27}">${L.name}</text>
+    ${d.map((t, i) => `<text class="ds" x="0" y="${AH / 2 + 50 + i * 21}">${t}</text>`).join('')}
   </g>`;
   items.appendChild(g);
 });
