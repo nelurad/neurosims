@@ -47,7 +47,7 @@
 
   .stage{position:relative;overflow-x:clip;overflow-y:visible}
   /* ---------- The wheel ---------- */
-  .wheelsec{padding:34px 0 16px;background:linear-gradient(#fff,#f3f6fa 40%,#fff);border-top:1px solid var(--line);scroll-margin-top:0}
+  .wheelsec{padding:10px 0 16px;background:linear-gradient(#fff,#f3f6fa 45%,#fff);scroll-margin-top:0}
   .wheel-h{font-family:"Caveat",cursive;font-weight:700;font-size:clamp(34px,3.6vw,50px);text-align:center;margin:0 0 4px;line-height:1}
   .wheel-sub{text-align:center;font-family:var(--serif);font-style:italic;color:var(--muted);margin:0 0 14px}
   .steps{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 auto 6px;max-width:1100px;padding:0 12px}
@@ -66,7 +66,17 @@
   .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;background:#fff;overflow:hidden;
     box-shadow:0 30px 60px -24px rgba(20,35,60,.35),0 4px 14px rgba(20,35,60,.08);display:flex;flex-direction:column}
   .face.back{transform:rotateY(180deg);padding:22px 26px;overflow:auto}
-  .face .top{display:flex;align-items:center;gap:12px;padding:14px 20px 8px}
+  .face .body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr)}
+  .wheel.narrow .face .body{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+  .lvlside{display:flex;flex-direction:column;padding:18px 18px 14px 22px;border-right:1px solid #eef0f3;background:linear-gradient(#fff,#fafbfc);min-height:0}
+  .wheel.narrow .lvlside{border-right:0;border-bottom:1px solid #eef0f3;flex-direction:row;align-items:center;gap:12px;padding:12px 16px}
+  .lvlside .badge{align-self:flex-start}
+  .lvlside .bk{font-family:var(--serif);font-size:clamp(15px,1.35vw,19px);line-height:1.3;margin:10px 0 8px;color:#333}
+  .lvlside .bk b{color:#1e1e1e}
+  .lvlside .art{flex:1;min-height:0;width:100%}
+  .wheel.narrow .lvlside .art{width:90px;height:80px;flex:none}
+  .learnside{display:flex;flex-direction:column;min-height:0}
+  .learnside h3{padding:14px 20px 6px}
   .face .badge{flex:none;font:700 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--c);padding:6px 10px;border-radius:999px}
   .face h3{font-family:"Caveat",cursive;font-weight:700;font-size:clamp(24px,2.3vw,34px);line-height:1;margin:0}
   .face .scene{flex:1;min-height:0;width:100%;display:block}
@@ -83,7 +93,7 @@
   .wcard:not(.front) .face{pointer-events:none}
   .wcard.side{cursor:pointer}.wcard.side .face{pointer-events:none}
   .wctl{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:4px}
-  .wctl button{width:46px;height:46px;border-radius:50%;border:1px solid #cfd5dd;background:#fff;font-size:24px;line-height:1;cursor:pointer;color:#333;box-shadow:0 4px 12px rgba(20,35,60,.1)}
+  .wctl button{height:46px;padding:0 18px;border-radius:999px;font-size:16px !important;border:1px solid #cfd5dd;background:#fff;font-size:24px;line-height:1;cursor:pointer;color:#333;box-shadow:0 4px 12px rgba(20,35,60,.1)}
   .wctl button:hover{border-color:#333}
   .wctl span{font:600 14px var(--sans);color:#666;min-width:90px;text-align:center}
   @media (prefers-reduced-motion:reduce){ .ring,.wcard .inner{transition:none} }
@@ -101,11 +111,10 @@
   <a class="back" href="../">← All NeuroSims</a>
   <h1 id="title" aria-label="Levels of Analysis">Levels of Analysis</h1>
   <p class="intro">Behavioral neuroscientists study behavior at several levels of analysis, from people interacting with one another down to the molecules in a cell membrane. Each level looks inside the one before it.</p>
-  <p class="hintline">We will follow one example, <b>learning</b>, through every level: from you learning neuroscience in this class down to the receptors that make it possible. Click any level in the figure, or spin the wheel below, to see learning happen at that level.</p>
+  <p class="hintline">We will follow one example, <b>learning</b>, through every level: from you learning neuroscience in this class down to the receptors that make it possible. Spin the wheel to zoom in, level by level.</p>
 
 </div>
-<div class="stage">
-  <svg id="fig" viewBox="0 0 1100 800" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Levels of analysis, from the social level down to the molecular level">
+<svg id="fig" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs id="defs">
       <linearGradient id="arrowG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d5dbe1"/><stop offset="1" stop-color="#8d99a6"/></linearGradient>
       <marker id="ah" viewBox="0 0 10 10" refX="3" refY="5" markerWidth="2.3" markerHeight="2.6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#8d99a6"/></marker>
@@ -132,19 +141,11 @@
       <clipPath id="synClip"><rect x="0" y="0" width="180" height="190"/></clipPath>
       <clipPath id="molClip"><rect x="0" y="0" width="200" height="165"/></clipPath>
     </defs>
-
-    <!-- Arrows (drawn first, under the art) -->
-    <g id="arrows" fill="none" stroke="url(#arrowG)" stroke-width="13" stroke-linecap="round" marker-end="url(#ah)"></g>
-
-    <g id="levels"></g>
-  </svg>
-</div>
+</svg>
 <section class="wheelsec" id="wheel">
-  <h2 class="wheel-h">Zoom in on learning</h2>
-  <p class="wheel-sub">Spin through the levels, from the classroom down to single receptors.</p>
   <div class="steps" id="steps"></div>
   <div class="wheel" id="wheelBox"><div class="ring" id="ring"></div></div>
-  <div class="wctl"><button id="wPrev" type="button" aria-label="Zoom out one level">‹</button><span id="wCount">1 of 8</span><button id="wNext" type="button" aria-label="Zoom in one level">›</button></div>
+  <div class="wctl"><button id="wPrev" type="button" aria-label="Zoom out one level">‹ zoom out</button><span id="wCount">1 of 8</span><button id="wNext" type="button" aria-label="Zoom in one level">zoom in ›</button></div>
 </section>
 <div class="wrap">
   <div class="foot">
@@ -402,48 +403,7 @@ const LEVELS = [
   { id:'molecular', name:'Molecular level',      desc:[], lx:150, ly:562, art:molecularArt, halo:[140, 540, 220, 212] },
 ];
 
-const host = $('levels');
-LEVELS.forEach((L, i) => {
-  const [hx, hy, hw, hh] = L.halo;
-  const g = document.createElementNS(NS, 'g');
-  g.setAttribute('class', 'lvl'); g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button');
-  g.setAttribute('aria-label', `${L.name}: ${L.desc.join(' ')}`); g.setAttribute('aria-pressed', 'false');
-  g.dataset.id = L.id; g.style.setProperty('--i', L.id === 'region' ? 2 : i);
-  g.innerHTML = `<g class="shift"><rect class="halo" x="${hx}" y="${hy}" width="${hw}" height="${hh}" rx="18"/>
-    <g class="bob">${L.art()}${label(L.lx, L.ly, L.name + (L.desc.length ? ':' : ''), L.desc)}</g></g>`;
-  host.appendChild(g);
-});
 
-
-/* ---------- Fluid layout: spread the levels across wide screens ---------- */
-const BASE_W = 1100, BASE_H = 800;
-const CX = { social:130, organ:400, systems:700, region:700, circuit:963, cellular:700, synaptic:490, molecular:250 };
-// arrows: [from, to, path points in base coordinates]; control points move with the average of both ends
-const ARROWS = [
-  ['social','organ',     [[200,196],[250,150],[296,162]]],
-  ['organ','systems',    [[428,40],[560,-6],[664,106]]],
-  ['region','circuit',   [[842,268],[860,316],[868,348]]],
-  ['circuit','cellular', [[884,552],[872,584],[846,590]]],
-  ['cellular','synaptic',[[664,668],[628,690],[594,676]]],
-  ['synaptic','molecular',[[396,664],[376,642],[356,662]]],
-  ['molecular','social', [[128,640],[58,580],[44,440],[92,350]]],
-];
-function layout(){
-  const fig = $('fig'), w = fig.clientWidth, narrow = w / window.innerHeight < BASE_W / BASE_H;
-  fig.style.height = narrow ? (w * BASE_H / BASE_W) + 'px' : '';
-  const aspect = fig.clientWidth / fig.clientHeight;
-  const W = Math.max(BASE_W, Math.min(BASE_H * aspect, BASE_W * 1.75)), k = W / BASE_W;
-  fig.setAttribute('viewBox', `0 0 ${W.toFixed(0)} ${BASE_H}`);
-  const dx = id => CX[id] * (k - 1);
-  host.querySelectorAll('.lvl').forEach(g => g.querySelector('.shift').setAttribute('transform', `translate(${dx(g.dataset.id).toFixed(1)} 0)`));
-  $('arrows').innerHTML = ARROWS.map(([a, b, pts]) => {
-    const n = pts.length - 1;
-    const P = pts.map(([x, y], i) => [x + (i === 0 ? dx(a) : i === n ? dx(b) : n === 3 ? (i === 1 ? dx(a) : dx(b)) : (dx(a) + dx(b)) / 2), y]);
-    const f = ([x, y]) => `${x.toFixed(1)} ${y}`;
-    return `<path d="M${f(P[0])} ${n === 3 ? 'C' : 'Q'}${P.slice(1).map(f).join(' ')}"/>`;
-  }).join('');
-}
-layout(); addEventListener('resize', layout);
 
 /* ---------- Learning, level by level ---------- */
 const LEARN = {
@@ -678,6 +638,10 @@ const ORDER = LEVELS.map(l => l.id), N = ORDER.length, STEP = 360 / N;
 const ring = $('ring'), wbox = $('wheelBox');
 let cur = 0; // can grow past N so the wheel keeps turning the short way
 const mod = (a, n) => ((a % n) + n) % n;
+// crop of the textbook-style drawing for each level (figure coordinates)
+const ART_BOX = { social:'0 52 262 296', organ:'296 36 182 292', systems:'556 118 262 204', region:'556 118 262 204',
+  circuit:'862 324 202 227', cellular:'648 418 180 244', synaptic:'394 560 192 202', molecular:'144 570 212 177' };
+const artFor = id => id === 'region' ? systemsArt() + regionArt() : LEVELS.find(l => l.id === id).art();
 ORDER.forEach((id, k) => {
   const L = LEVELS[k], C = LEARN[id], [st, cap] = SNAP[id], scene = SCENES[id]();
   const bg = (scene.match(/fill="(#[0-9a-fA-F]{3,6})"/) || [, '#fff'])[1];
@@ -685,9 +649,18 @@ ORDER.forEach((id, k) => {
   card.className = 'wcard'; card.dataset.k = k; card.style.setProperty('--c', C.c);
   card.innerHTML = `<div class="inner">
     <div class="face front-face">
-      <div class="top"><span class="badge">${k + 1} · ${L.name}</span><h3>${st}</h3></div>
-      <svg class="scene" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet" style="background:${bg}" role="img" aria-label="${cap.replace(/"/g, '')}">${scene}</svg>
-      <div class="bottom"><p class="cap">${cap}</p><button type="button" class="flip">Details</button></div>
+      <div class="body">
+        <div class="lvlside">
+          <span class="badge">${k + 1} of 8</span>
+          <p class="bk"><b>${L.name}:</b><br>${L.desc.join(' ') || (id === 'synaptic' ? 'Where two neurons meet' : 'Membrane receptors')}</p>
+          <svg class="art" viewBox="${ART_BOX[id]}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${artFor(id)}</svg>
+        </div>
+        <div class="learnside">
+          <h3>${st}</h3>
+          <svg class="scene" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet" style="background:${bg}" role="img" aria-label="${cap.replace(/"/g, '')}">${scene}</svg>
+          <div class="bottom"><p class="cap">${cap}</p><button type="button" class="flip">Details</button></div>
+        </div>
+      </div>
     </div>
     <div class="face back">
       <h3>${C.title}</h3><p class="ex">${C.ex}</p>
@@ -702,7 +675,8 @@ $('steps').innerHTML = ORDER.map((id, k) => `<button type="button" data-k="${k}"
 
 let R = 700;
 function size(){
-  const w = wbox.clientWidth, cw = Math.min(680, w * (w < 700 ? .86 : .56)), ch = cw * .8;
+  const w = wbox.clientWidth, narrow = w < 760, cw = Math.min(1020, w * (narrow ? .9 : .66)), ch = narrow ? Math.min(cw * 1.25, innerHeight - 150) : Math.max(380, Math.min(cw * .56, innerHeight - 150));
+  wbox.classList.toggle('narrow', narrow);
   R = cw / 2 / Math.tan(Math.PI / N) + 60;
   wbox.style.setProperty('--cw', cw + 'px'); wbox.style.setProperty('--ch', ch + 'px'); wbox.style.setProperty('--wh', (ch + 70) + 'px');
   cards.forEach((c, k) => c.style.transform = `rotateY(${k * STEP}deg) translateZ(${R}px)`);
@@ -730,7 +704,6 @@ function play(){ // restart the front scene, pause the rest
 }
 function goTo(k){ // turn the short way round
   let d = mod(k - cur, N); if (d > N / 2) d -= N; cur += d; render(0); play();
-  host.querySelectorAll('.lvl').forEach(g => g.classList.toggle('on', g.dataset.id === ORDER[mod(cur, N)]));
 }
 const step = s => goTo(mod(cur + s, N));
 $('wPrev').onclick = () => step(-1); $('wNext').onclick = () => step(1);
@@ -757,10 +730,9 @@ addEventListener('pointermove', e => { if (dragX === null) return; moved = e.cli
 addEventListener('pointerup', () => { if (dragX === null) return; wbox.classList.remove('drag'); dragX = null;
   if (Math.abs(moved) > 40) step(moved < 0 ? 1 : -1); else render(0); });
 // clicking a level in the figure spins the wheel to it
-host.addEventListener('click', e => { const g = e.target.closest('.lvl'); if (!g) return; goTo(ORDER.indexOf(g.dataset.id)); $('wheel').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-host.addEventListener('keydown', e => { const g = e.target.closest('.lvl'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); g.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
 addEventListener('resize', size);
 size(); play();
+if (!location.hash) requestAnimationFrame(() => { const r = $('wheel').getBoundingClientRect(); if (r.bottom > innerHeight + 40) $('steps').scrollIntoView({ block: 'start' }); });
 // deep link: …/levels-of-analysis/#molecular spins to that level
 function fromHash(){ const id = location.hash.slice(1); const k = ORDER.indexOf(id); if (k >= 0) { goTo(k); $('wheel').scrollIntoView({ block: 'start' }); } }
 addEventListener('hashchange', fromHash); fromHash();
