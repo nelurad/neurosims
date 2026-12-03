@@ -46,31 +46,48 @@
   @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 
   .stage{position:relative;overflow-x:clip;overflow-y:visible}
-  #fig{transition:transform .55s cubic-bezier(.2,.8,.2,1)}
-  #fig.zoomed .lvl:not(.on) .art,#fig.zoomed .lvl:not(.on) text{opacity:.28;transition:opacity .3s}
-  #fig.zoomed #arrows{opacity:.35;transition:opacity .3s}
-  .lens{position:absolute;top:50%;width:min(470px,46%);max-height:calc(100% - 40px);overflow:auto;background:#fff;border:1px solid #d9d9d9;border-top:6px solid var(--c,#1f4e8c);
-    border-radius:10px;box-shadow:0 24px 60px -20px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.08);padding:18px 22px 16px;
-    opacity:0;transform:translateY(-50%) scale(.25);pointer-events:none;transition:opacity .3s ease,transform .45s cubic-bezier(.2,.9,.25,1.05);z-index:5}
-  .lens.open{opacity:1;transform:translateY(-50%) scale(1);pointer-events:auto}
-  .lens.left{left:28px}.lens.right{right:28px}
-  .lens .crumb{font:600 12px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--c,#1f4e8c);margin:0 0 6px}
-  .lens h2{font-family:var(--serif);font-weight:normal;font-size:clamp(22px,2vw,28px);line-height:1.2;margin:0 0 10px}
-  .lens .ex{font-family:var(--serif);font-size:16.5px;line-height:1.55;margin:0 0 12px;color:#222}
-  .lens dl{margin:0;display:grid;gap:10px}
-  .lens dt{font:600 12.5px/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#6b6f76;margin:0 0 3px}
-  .lens dd{margin:0;font-size:15px;line-height:1.5;color:#2a2a2a}
-  .lens .more{margin:12px 0 0;font-size:14.5px}
-  .lens .nav{display:none;gap:8px;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid #eee}
-  .lens.pinned .nav{display:flex}
-  .lens .nav button,.lens .x{font:inherit;font-size:14px;background:#fff;border:1px solid #c9c9c9;border-radius:6px;padding:6px 12px;cursor:pointer;color:#222}
-  .lens .nav button:hover,.lens .x:hover{border-color:#222}
-  .lens .nav button:disabled{opacity:.35;cursor:default}
-  .lens .x{position:absolute;top:10px;right:10px;padding:2px 9px;font-size:18px;line-height:1.2;display:none}
-  .lens.pinned .x{display:block}
+  /* ---------- The wheel ---------- */
+  .wheelsec{padding:34px 0 16px;background:linear-gradient(#fff,#f3f6fa 40%,#fff);border-top:1px solid var(--line);scroll-margin-top:0}
+  .wheel-h{font-family:"Caveat",cursive;font-weight:700;font-size:clamp(34px,3.6vw,50px);text-align:center;margin:0 0 4px;line-height:1}
+  .wheel-sub{text-align:center;font-family:var(--serif);font-style:italic;color:var(--muted);margin:0 0 14px}
+  .steps{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 auto 6px;max-width:1100px;padding:0 12px}
+  .steps button{font:500 13.5px/1 var(--sans);border:1px solid #d5dae2;background:#fff;color:#444;border-radius:999px;padding:7px 12px;cursor:pointer;transition:all .25s}
+  .steps button b{font-weight:700;margin-right:5px;opacity:.6}
+  .steps button:hover{border-color:#888}
+  .steps button.on{background:var(--c);border-color:var(--c);color:#fff}
+  .steps button.on b{opacity:.85}
+  .wheel{position:relative;height:var(--wh,560px);perspective:1900px;perspective-origin:50% 45%;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+  .wheel.drag{cursor:grabbing}
+  .ring{position:absolute;left:50%;top:50%;width:var(--cw);height:var(--ch);margin:calc(var(--ch) / -2) 0 0 calc(var(--cw) / -2);transform-style:preserve-3d;transition:transform .85s cubic-bezier(.2,.8,.2,1)}
+  .wheel.drag .ring{transition:none}
+  .wcard{position:absolute;inset:0;transform-style:preserve-3d;transition:opacity .7s ease,filter .7s ease}
+  .wcard .inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.2,.8,.2,1)}
+  .wcard.flipped .inner{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;background:#fff;overflow:hidden;
+    box-shadow:0 30px 60px -24px rgba(20,35,60,.35),0 4px 14px rgba(20,35,60,.08);display:flex;flex-direction:column}
+  .face.back{transform:rotateY(180deg);padding:22px 26px;overflow:auto}
+  .face .top{display:flex;align-items:center;gap:12px;padding:14px 20px 8px}
+  .face .badge{flex:none;font:700 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--c);padding:6px 10px;border-radius:999px}
+  .face h3{font-family:"Caveat",cursive;font-weight:700;font-size:clamp(24px,2.3vw,34px);line-height:1;margin:0}
+  .face .scene{flex:1;min-height:0;width:100%;display:block}
+  .face .bottom{display:flex;align-items:center;gap:14px;padding:10px 20px 14px}
+  .face .cap{flex:1;font-family:var(--serif);font-size:clamp(14px,1.2vw,17px);line-height:1.38;margin:0;color:#333}
+  .face button{flex:none;font:600 13px/1 var(--sans);background:#fff;border:1px solid #cfd5dd;border-radius:999px;padding:8px 13px;cursor:pointer;color:#333}
+  .face button:hover{border-color:#333}
+  .face.back h3{margin-bottom:10px}
+  .face .ex{font-family:var(--serif);font-size:16px;line-height:1.55;margin:0 0 12px;color:#222}
+  .face dl{margin:0 0 12px;display:grid;gap:10px}
+  .face dt{font:600 12px/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#6b6f76;margin:0 0 3px}
+  .face dd{margin:0;font-size:14.5px;line-height:1.5;color:#2a2a2a}
+  .face .more{font-size:14px;margin:0 0 12px}
+  .wcard:not(.front) .face{pointer-events:none}
+  .wcard.side{cursor:pointer}.wcard.side .face{pointer-events:none}
+  .wctl{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:4px}
+  .wctl button{width:46px;height:46px;border-radius:50%;border:1px solid #cfd5dd;background:#fff;font-size:24px;line-height:1;cursor:pointer;color:#333;box-shadow:0 4px 12px rgba(20,35,60,.1)}
+  .wctl button:hover{border-color:#333}
+  .wctl span{font:600 14px var(--sans);color:#666;min-width:90px;text-align:center}
+  @media (prefers-reduced-motion:reduce){ .ring,.wcard .inner{transition:none} }
   .hintline{font-family:var(--serif);font-style:italic;color:var(--muted);margin:0 0 4px;font-size:15px}
-  @media (max-width:760px){ .lens{left:12px!important;right:12px!important;width:auto;top:auto;bottom:12px;transform:scale(.25)} .lens.open{transform:none} }
-  @media (prefers-reduced-motion:reduce){ #fig,.lens{transition:opacity .2s} }
   .foot{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
   .foot p{margin:0 0 8px}
   .embed{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
@@ -84,7 +101,7 @@
   <a class="back" href="../">← All NeuroSims</a>
   <h1 id="title" aria-label="Levels of Analysis">Levels of Analysis</h1>
   <p class="intro">Behavioral neuroscientists study behavior at several levels of analysis, from people interacting with one another down to the molecules in a cell membrane. Each level looks inside the one before it.</p>
-  <p class="hintline">We will follow one example, <b>learning</b>, through every level: from you learning neuroscience in this class down to the receptors that make it possible. Hover over a level to zoom in; click to stay there and step through the levels.</p>
+  <p class="hintline">We will follow one example, <b>learning</b>, through every level: from you learning neuroscience in this class down to the receptors that make it possible. Click any level in the figure, or spin the wheel below, to see learning happen at that level.</p>
 
 </div>
 <div class="stage">
@@ -121,12 +138,14 @@
 
     <g id="levels"></g>
   </svg>
-  <div class="lens" id="lens" role="region" aria-live="polite" aria-label="Learning at this level">
-    <button class="x" id="lensX" type="button" aria-label="Close">×</button>
-    <div id="lensBody"></div>
-    <div class="nav"><button id="lensPrev" type="button">← Zoom out</button><button id="lensNext" type="button">Zoom in →</button></div>
-  </div>
 </div>
+<section class="wheelsec" id="wheel">
+  <h2 class="wheel-h">Zoom in on learning</h2>
+  <p class="wheel-sub">Spin through the levels, from the classroom down to single receptors.</p>
+  <div class="steps" id="steps"></div>
+  <div class="wheel" id="wheelBox"><div class="ring" id="ring"></div></div>
+  <div class="wctl"><button id="wPrev" type="button" aria-label="Zoom out one level">‹</button><span id="wCount">1 of 8</span><button id="wNext" type="button" aria-label="Zoom in one level">›</button></div>
+</section>
 <div class="wrap">
   <div class="foot">
     <p class="embed"><span>Embed:</span>
@@ -470,59 +489,280 @@ const LEARN = {
     t:'Drugs that block receptors, genetic knockouts, molecular imaging.', more:['ltp/','The Spine That Learned'] },
 };
 
-const lens = $('lens'), fig = $('fig'), stage = fig.parentElement;
-let current = null, pinned = false, closeT = null;
-const ORDER = LEVELS.map(l => l.id);
-function show(id, pin){
-  clearTimeout(closeT);
-  const L = LEVELS.find(l => l.id === id), C = LEARN[id], i = ORDER.indexOf(id);
-  current = id; if (pin !== undefined) pinned = pin;
-  host.querySelectorAll('.lvl').forEach(g => { const on = g.dataset.id === id; g.classList.toggle('on', on); g.setAttribute('aria-pressed', on); });
-  fig.classList.add('zoomed', 'picked');
-  // zoom the figure toward this level, and grow the card out of it
-  const r = host.querySelector(`.lvl[data-id="${id}"] .halo`).getBoundingClientRect(), s = stage.getBoundingClientRect();
-  const ox = r.left + r.width / 2 - s.left, oy = r.top + r.height / 2 - s.top;
-  fig.style.transformOrigin = `${ox}px ${oy}px`; fig.style.transform = 'scale(1.08)';
-  const onLeft = ox > s.width / 2;
-  lens.classList.toggle('left', onLeft); lens.classList.toggle('right', !onLeft);
-  lens.style.setProperty('--c', C.c);
-  lens.style.transformOrigin = onLeft ? `${ox - 28}px ${oy - s.height / 2}px` : `${ox - (s.width - 28 - lens.offsetWidth)}px ${oy - s.height / 2}px`;
-  $('lensBody').innerHTML = `<p class="crumb">Level ${i + 1} of 8 · ${L.name}</p><h2>${C.title}</h2><p class="ex">${C.ex}</p>
-    <dl><div><dt>A question at this level</dt><dd>${C.q}</dd></div><div><dt>What we know</dt><dd>${C.k}</dd></div><div><dt>How it is studied</dt><dd>${C.t}</dd></div></dl>
-    ${C.more ? `<p class="more">Explore more: <a href="../${C.more[0]}">${C.more[1]}</a></p>` : ''}`;
-  $('lensPrev').disabled = i === 0; $('lensNext').disabled = i === ORDER.length - 1;
-  lens.classList.add('open'); lens.classList.toggle('pinned', pinned);
-}
-function hide(){
-  if (pinned) return;
-  lens.classList.remove('open'); fig.style.transform = ''; fig.classList.remove('zoomed', 'picked');
-  host.querySelectorAll('.lvl').forEach(g => { g.classList.remove('on'); g.setAttribute('aria-pressed', 'false'); });
-  current = null;
-}
-function hideSoon(){ clearTimeout(closeT); closeT = setTimeout(hide, 280); }
-function unpin(){ pinned = false; hide(); }
+/* ---------- Animated snapshots: learning happening at each level ---------- */
+// SMIL helpers. Every scene loops; times are fractions of the scene's cycle.
+const AN = (attr, values, kt, dur, extra = '') => `<animate attributeName="${attr}" values="${values}" keyTimes="${kt}" dur="${dur}s" repeatCount="indefinite" ${extra}/>`;
+const MO = (path, kp, kt, dur) => `<animateMotion path="${path}" keyPoints="${kp}" keyTimes="${kt}" calcMode="linear" dur="${dur}s" repeatCount="indefinite"/>`;
+const flash = (t, dur, w = .05, hold = .25) => { // opacity 0 → 1 at t, hold, back to 0
+  const a = Math.max(0, t - w), b = t, c = Math.min(.98, t + hold), d = Math.min(.99, c + w);
+  return AN('opacity', '0;0;1;1;0;0', `0;${a.toFixed(3)};${b.toFixed(3)};${c.toFixed(3)};${d.toFixed(3)};1`, dur);
+};
+const lbl = (x, y, t, size = 14, color = '#333', anchor = 'middle', extra = '') =>
+  `<text x="${x}" y="${y}" text-anchor="${anchor}" style="font:600 ${size}px system-ui,-apple-system,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round" fill="${color}" ${extra}>${t}</text>`;
 
-const finePointer = matchMedia('(hover: hover)').matches;
-host.addEventListener('pointerover', e => { if (!finePointer || pinned) return; const g = e.target.closest('.lvl'); if (g && g.dataset.id !== current) show(g.dataset.id); else clearTimeout(closeT); });
-host.addEventListener('pointerout', e => { if (!finePointer || pinned) return; if (!e.relatedTarget || !e.relatedTarget.closest || !e.relatedTarget.closest('.lvl')) hideSoon(); });
-lens.addEventListener('pointerenter', () => clearTimeout(closeT));
-lens.addEventListener('pointerleave', () => { if (!pinned) hideSoon(); });
-function bringIntoView(){ const s = stage.getBoundingClientRect(); if (s.top < -4 || s.bottom > innerHeight + 4) stage.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-host.addEventListener('click', e => { const g = e.target.closest('.lvl'); if (g) { show(g.dataset.id, true); bringIntoView(); } });
-host.addEventListener('keydown', e => { const g = e.target.closest('.lvl'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); show(g.dataset.id, true); } });
-host.addEventListener('focusin', e => { const g = e.target.closest('.lvl'); if (g && !pinned) show(g.dataset.id); });
-$('lensX').onclick = unpin;
-$('lensPrev').onclick = () => show(ORDER[ORDER.indexOf(current) - 1], true);
-$('lensNext').onclick = () => show(ORDER[ORDER.indexOf(current) + 1], true);
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') unpin();
-  if (pinned && e.key === 'ArrowRight' && !$('lensNext').disabled) $('lensNext').click();
-  if (pinned && e.key === 'ArrowLeft' && !$('lensPrev').disabled) $('lensPrev').click();
+const SCENES = {
+  social(){ const D = 6;
+    const students = [[110, '#5cc6a8', '#f0c4a0', '#5a3a26', 'short', .35], [240, '#f28bab', '#8d5b3d', '#1d1410', 'curly', .5], [370, '#f2c14a', '#f6d6bc', '#d9ae55', 'long', .65]];
+    return `<rect x="-300" y="-300" width="1080" height="900" fill="#f7f3ec"/><rect x="-300" y="250" width="1080" height="350" fill="#e9dfcf"/>
+    <rect x="20" y="18" width="220" height="124" rx="6" fill="#2f4a3a" stroke="#7a6444" stroke-width="5"/>
+    <g fill="none" stroke="#f3f1e6" stroke-width="2.2" stroke-linecap="round">
+      <path d="M58 32 v18 q-16 6 -12 24 q5 14 26 14 q21 0 26 -14 q4 -18 -12 -24 v-18"/><path d="M40 108 q32 -10 64 0"/></g>
+    <g fill="#f3f1e6"><circle cx="64" cy="96" r="2.2"/><circle cx="72" cy="99" r="2.2"/><circle cx="80" cy="96" r="2.2"/></g>
+    <text x="128" y="62" style="font:700 21px Caveat,cursive" fill="#f3f1e6">fire together,</text>
+    <text x="128" y="90" style="font:700 21px Caveat,cursive" fill="#f3f1e6">wire together!</text>
+    <text x="40" y="130" style="font:700 15px Caveat,cursive" fill="#bfe3c9">NMDA → Ca²⁺ → LTP</text>
+    ${person(300, 252, .6, {shirt:'#7a5ca8', pants:'#3b4a5e', skin:'#c48a65', hair:'#24170f', style:'bun', female:1, talk:1})}
+    <g opacity="0" transform="translate(-18 4)">${AN('opacity', '0;0;1;1;0', '0;.05;.1;.9;1', D)}
+      <path d="M332 44 h132 a8 8 0 0 1 8 8 v26 a8 8 0 0 1 -8 8 h-110 l-16 14 l2 -14 h-8 a8 8 0 0 1 -8 -8 v-26 a8 8 0 0 1 8 -8z" fill="#fff" stroke="#333" stroke-width="1.4"/>
+      <text x="398" y="70" text-anchor="middle" style="font:600 13px system-ui,sans-serif" fill="#222">Who remembers LTP?</text></g>
+    ${students.map(([x, sh, sk, hr, st, t]) => `
+      <path d="M300 128 Q${(300 + x) / 2} 60 ${x} 176" fill="none" stroke="#f2c14a" stroke-width="2" stroke-dasharray="3 6" opacity="0">${flash(t - .06, D, .03, .08)}</path>
+      <circle r="5" fill="#ffd84a" stroke="#a8740e" stroke-width="1" opacity="0">${MO(`M300 128 Q${(300 + x) / 2} 60 ${x} 176`, '0;0;1;1', `0;${(t - .14).toFixed(2)};${t};1`, D)}${flash(t - .07, D, .02, .06)}</circle>
+      ${person(x, 314, .5, {shirt:sh, pants:'#475a7a', skin:sk, hair:hr, style:st})}
+      <rect x="${x - 46}" y="262" width="92" height="40" rx="4" fill="#b98a5a" stroke="#7a5532" stroke-width="1.4"/>
+      <circle cx="${x}" cy="186" r="20" fill="#ffd84a" opacity="0">${AN('opacity', '0;0;.45;.45;0', `0;${t};${(t + .04).toFixed(2)};.92;1`, D)}</circle>
+      <g stroke="#555" stroke-width="1.3"><circle cx="${x}" cy="184" r="9" fill="#ece7da">${AN('fill', '#ece7da;#ece7da;#ffd84a;#ffd84a;#ece7da', `0;${t};${(t + .03).toFixed(2)};.92;1`, D)}</circle>
+        <rect x="${x - 4}" y="193" width="8" height="6" rx="1.5" fill="#9aa3ab"/></g>`).join('')}`;
+  },
+
+  organ(){ const D = 5;
+    return `<rect x="-300" y="-300" width="1080" height="900" fill="#f7f5f0"/>
+    <rect x="318" y="26" width="140" height="92" rx="4" fill="#fff" stroke="#444" stroke-width="1.6"/><path d="M388 118 v26 M366 144 h44" stroke="#444" stroke-width="2"/>
+    <g fill="none" stroke="#3d6fa8" stroke-width="2" stroke-linecap="round"><path d="M360 40 v12 q-12 4 -9 18 q4 10 20 10 q16 0 20 -10 q3 -14 -9 -18 v-12"/><path d="M346 98 q26 -8 52 0"/></g>
+    <g fill="#5cbf6a"><circle cx="366" cy="88" r="2.4"/><circle cx="374" cy="91" r="2.4"/></g>
+    ${lbl(388, 140, 'the slide', 12, '#666')}
+    <path d="M318 70 L178 150" stroke="#f2c14a" stroke-width="4" stroke-dasharray="8 8" fill="none" opacity="0">${AN('stroke-dashoffset', '32;0', '0;1', .6)}${flash(.05, D, .05, .3)}</path>
+    <g fill="none" stroke="#7b5aa6" stroke-width="3" stroke-linecap="round">${[0, 1, 2].map(k => `<path d="M${214 + k * 16} ${150 - k * 6} q8 12 0 24" opacity="0">${flash(.1 + k * .06, D, .03, .2)}</path>`).join('')}</g>
+    ${lbl(250, 200, 'eyes see · ears hear', 12, '#666')}
+    <circle cx="150" cy="150" r="46" fill="#ffd84a" opacity="0">${AN('opacity', '0;0;.5;.5;0;0', '0;.35;.42;.6;.68;1', D)}</circle>
+    ${person(150, 296, .82, {shirt:'#5cc6a8', pants:'#475a7a', skin:'#f0c4a0', hair:'#5a3a26', style:'short'})}
+    ${lbl(150, 96, 'the brain changes', 13, '#a8740e')}
+    <path d="M150 168 L150 200 Q152 222 176 228" fill="none" stroke="#f2c14a" stroke-width="3.4" stroke-linecap="round" opacity=".9"/>
+    <circle r="5" fill="#fff6c8" stroke="#a8740e"><animateMotion path="M150 168 L150 200 Q152 222 176 228" keyPoints="0;0;1;1" keyTimes="0;.6;.75;1" calcMode="linear" dur="${D}s" repeatCount="indefinite"/>${flash(.6, D, .02, .15)}</circle>
+    <rect x="182" y="230" width="70" height="50" rx="3" fill="#fff" stroke="#555" stroke-width="1.4" transform="rotate(-6 217 255)"/>
+    <g stroke="#3d6fa8" stroke-width="1.6" stroke-linecap="round"><path d="M192 244 h0" >${AN('d', 'M192 244 h0;M192 244 h0;M192 244 h46;M192 244 h46', '0;.75;.9;1', D)}</path><path d="M192 256 h0">${AN('d', 'M192 256 h0;M192 256 h0;M192 256 h38;M192 256 h38', '0;.85;.98;1', D)}</path></g>
+    ${lbl(262, 292, 'nerves move your hand', 12, '#666', 'start')}`;
+  },
+
+  systems(){ const D = 6, T = 'translate(48 -18) scale(6)';
+    const glow = (cx, cy, r, c, t) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${c}" opacity="0">${AN('opacity', '0;0;.75;.75;0;0', `0;${t};${t + .05};${t + .2};${t + .26};1`, D)}</circle>`;
+    return `<rect x="-300" y="-300" width="1080" height="900" fill="#fbf8f4"/>
+    <g transform="${T}">${brainParts()}
+      ${glow(51, 27, 6.5, '#8a6bc0', 0)}${glow(17, 24, 7, '#3d8fd1', .38)}<g>${glow(35, 37.5, 4.5, '#2f9a4c', .7)}</g>
+      <ellipse cx="35" cy="37.5" rx="4.5" ry="2.2" fill="none" stroke="#2f7a3a" stroke-width=".5" stroke-dasharray="1 .8"/>
+      <circle r="1.3" fill="#fff" stroke="#333" stroke-width=".3">${MO('M51 27 Q34 13 17 24', '0;0;1;1', '0;.2;.38;1', D)}${flash(.2, D, .01, .17)}</circle>
+      <circle r="1.3" fill="#fff" stroke="#333" stroke-width=".3">${MO('M17 24 Q22 40 35 37.5', '0;0;1;1', '0;.56;.7;1', D)}${flash(.56, D, .01, .13)}</circle>
+    </g>
+    <g opacity="0">${flash(0, D, .02, .3)}${lbl(372, 112, '1 · see the slide', 15, '#6a4ba6')}<text x="372" y="128" text-anchor="middle" style="font:12px system-ui" fill="#666">visual cortex</text></g>
+    <g opacity="0">${flash(.38, D, .02, .3)}${lbl(140, 92, '2 · pay attention', 15, '#2f6fa8')}<text x="140" y="108" text-anchor="middle" style="font:12px system-ui" fill="#666">prefrontal cortex</text></g>
+    <g opacity="0">${flash(.7, D, .02, .26)}${lbl(258, 270, '3 · store it', 15, '#2f7a3a')}<text x="258" y="286" text-anchor="middle" style="font:12px system-ui" fill="#666">hippocampus</text></g>`;
+  },
+
+  region(){ const D = 6;
+    const chips = [['Na⁺ in', 40, 50, .3], ['Mg²⁺ cork', 30, 130, .5], ['LTP!', 50, 210, .7]];
+    const hippo = 'M318 140 C262 112 206 150 214 196 C222 238 274 252 304 230';
+    return `<rect x="-300" y="-300" width="1080" height="900" fill="#fbf8f4"/>
+    <g opacity=".22" transform="translate(48 -18) scale(6)">${brainParts()}</g>
+    <g transform="translate(262 190)"><g>
+      <animateTransform attributeName="transform" type="scale" values="1;1;1.09;1;1;1.09;1;1;1.09;1;1" keyTimes="0;.3;.34;.4;.5;.54;.6;.7;.74;.8;1" dur="${D}s" repeatCount="indefinite"/>
+      <g transform="translate(-262 -190)">
+        <circle cx="262" cy="190" r="70" fill="#ffd84a" opacity="0">${AN('opacity', '0;0;.35;0;0;.35;0;0;.35;0;0', '0;.3;.34;.42;.5;.54;.62;.7;.74;.82;1', D)}</circle>
+        <path d="${hippo}" fill="none" stroke="#6e54a8" stroke-width="34" stroke-linecap="round"/>
+        <path d="${hippo}" fill="none" stroke="#a98be0" stroke-width="30" stroke-linecap="round"/>
+        <path d="${hippo}" fill="none" stroke="#d6c8f3" stroke-width="10" stroke-linecap="round" opacity=".8" transform="translate(-3 -3)"/>
+        <g fill="none" stroke="#6e54a8" stroke-width="1.6" stroke-linecap="round" opacity=".7"><path d="M300 126 q4 14 -2 30 M262 128 q8 12 4 28 M228 150 q14 6 18 22 M220 196 q16 -2 26 10 M236 232 q10 -10 26 -8 M276 242 q0 -12 12 -20"/></g>
+      </g></g></g>
+    ${lbl(262, 286, 'hippocampus', 16, '#5b3f8f')}
+    ${chips.map(([t, x, y, a]) => `<g>${MO(`M0 0 L${262 - x - 40} ${190 - y - 14}`, '0;0;1;1', `0;${(a - .2).toFixed(2)};${a};1`, D)}${AN('opacity', '1;1;0;0;1', `0;${(a - .02).toFixed(2)};${a};.97;1`, D)}
+      <rect x="${x}" y="${y}" width="80" height="28" rx="6" fill="#fff" stroke="#6e54a8" stroke-width="1.6"/>${lbl(x + 40, y + 19, t, 13, '#5b3f8f')}</g>`).join('')}
+    ${lbl(70, 28, 'new facts', 13, '#888')}`;
+  },
+
+  circuit(){ const D = 3, DW = 9;
+    const N = { EC:[70, 214, 'entorhinal cortex', .0], DG:[150, 90, 'dentate gyrus', .23], CA3:[300, 78, 'CA3', .47], CA1:[404, 196, 'CA1', .7] };
+    const path = 'M70 214 Q86 126 150 90 Q222 46 300 78 Q384 116 404 196';
+    const edge = d => `<path d="${d}" fill="none" stroke="#7c5f9f" stroke-linecap="round" stroke-width="2">${AN('stroke-width', '2;2;5;5;9;9;2', '0;.3;.36;.63;.69;.96;1', DW)}</path>`;
+    return `<rect x="-300" y="-300" width="1080" height="900" fill="#f6f2fa"/>
+    ${edge('M70 214 Q86 126 150 90')}${edge('M150 90 Q222 46 300 78')}${edge('M300 78 Q384 116 404 196')}
+    <path d="M404 196 Q240 290 70 214" fill="none" stroke="#b9a8d4" stroke-width="2.4" stroke-dasharray="5 6"/>
+    ${Object.values(N).map(([x, y, name, t]) => `<circle cx="${x}" cy="${y}" r="26" fill="#ffd84a" opacity="0">${flash(t, D, .02, .08)}</circle>
+      <circle cx="${x}" cy="${y}" r="15" fill="url(#somaG)" stroke="#9a6a10" stroke-width="1.6"/>${lbl(x, y + (y > 150 ? 40 : -26), name, 13, '#4d3a63')}`).join('')}
+    <circle r="7" fill="#fff" stroke="#e0a21e" stroke-width="3">${MO(path, '0;1;1', '0;.7;1', D)}</circle>
+    <g transform="translate(176 250)">${lbl(64, 0, 'connection strength', 12, '#666')}
+      <rect x="4" y="8" width="120" height="10" rx="5" fill="#e4dcef"/>
+      <rect x="4" y="8" width="20" height="10" rx="5" fill="#7c5f9f">${AN('width', '20;20;60;60;120;120;20', '0;.3;.36;.63;.69;.96;1', DW)}</rect></g>`;
+  },
+
+  cellular(){ const D = 7;
+    const dend = 'M-150 182 C-60 170 0 180 -10 176 C120 150 250 196 490 160 C540 154 580 160 640 152';
+    const spine = (x, y, up, t) => `<g transform="translate(${x} ${y}) rotate(${up ? 0 : 180})"><g>
+      ${t === null ? '' : `<animateTransform attributeName="transform" type="scale" values="0;0;1;1;0" keyTimes="0;${t};${(t + .1).toFixed(2)};.94;1" dur="${D}s" repeatCount="indefinite"/>`}
+      <path d="M-3.5 0 L-3 -24 L3 -24 L3.5 0Z" fill="#f0c656" stroke="#9a6a10" stroke-width="1.3"/><ellipse cx="0" cy="-30" rx="10" ry="8" fill="url(#somaG)" stroke="#9a6a10" stroke-width="1.3"/></g>
+      ${t === null ? '' : `<path d="M0 -52 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" fill="#ffd84a" stroke="#c9921f" stroke-width=".8" opacity="0">${flash(t + .06, D, .02, .08)}</path>`}</g>`;
+    const old = [[70, 157, 1], [205, 166, 1], [335, 165, 1], [140, 177, 0], [400, 180, 0]];
+    const grow = [[112, 155, 1, .12], [262, 168, 1, .28], [372, 162, 1, .44], [300, 186, 0, .6]];
+    return `<rect x="-300" y="-300" width="1080" height="900" fill="#fbf8f2"/>
+    ${old.map(([x, y, u]) => spine(x, y, u, null)).join('')}${grow.map(([x, y, u, t]) => spine(x, y, u, t)).join('')}
+    <path d="${dend}" fill="none" stroke="#9a6a10" stroke-width="22" stroke-linecap="round"/>
+    <path d="${dend}" fill="none" stroke="#f0c656" stroke-width="18" stroke-linecap="round"/>
+    <path d="${dend}" fill="none" stroke="#fbe3a2" stroke-width="5" stroke-linecap="round" transform="translate(0 -4)" opacity=".8"/>
+    ${lbl(240, 40, 'a dendrite while you learn', 15, '#7a5410')}
+    ${lbl(240, 268, 'new spines sprout = new places for synapses', 13, '#666')}`;
+  },
+
+  synaptic(){ const D = 8;
+    const rel = (t, n, seed) => { const r = rng(seed); return Array.from({length:n}, () => { const x = 70 + r() * 60, tt = t + r() * .04;
+      return `<circle r="3" fill="url(#ballG)" opacity="0">${MO(`M${x.toFixed(0)} 118 L${(x + (r() - .5) * 20).toFixed(0)} 150`, '0;0;1;1', `0;${tt.toFixed(3)};${(tt + .05).toFixed(3)};1`, D)}${flash(tt, D, .005, .07)}</circle>`; }).join(''); };
+    return `<rect x="-300" y="-300" width="1080" height="900" fill="#f5f9fb"/>
+    <path d="M58 -2 L58 30 C30 44 30 104 58 116 L142 116 C170 104 170 44 142 30 L142 -2 Z" fill="url(#preG)" stroke="#9a6a10" stroke-width="1.6"/>
+    <g fill="url(#vesG)" stroke="#b08a2a" stroke-width="1">${[[78, 54], [104, 44], [124, 66], [88, 84], [114, 92]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="10"/>`).join('')}</g>
+    ${rel(.08, 5, 1)}${[.34, .37, .40, .43, .46].map((t, i) => rel(t, 4, 10 + i)).join('')}${rel(.8, 5, 2)}
+    <path d="M20 160 Q100 148 180 160 L180 230 L20 230 Z" fill="url(#postG)" stroke="#3d6f8e" stroke-width="1.6"/>
+    <g fill="url(#protG)" stroke="#5d4a92" stroke-width="1">
+      <rect x="72" y="148" width="11" height="17" rx="3"/><rect x="114" y="148" width="11" height="17" rx="3"/>
+      <rect x="52" y="152" width="11" height="17" rx="3" opacity="0">${AN('opacity', '0;0;1;1;0', '0;.5;.56;.96;1', D)}</rect>
+      <rect x="93" y="147" width="11" height="17" rx="3" opacity="0">${AN('opacity', '0;0;1;1;0', '0;.54;.6;.96;1', D)}</rect>
+      <rect x="136" y="152" width="11" height="17" rx="3" opacity="0">${AN('opacity', '0;0;1;1;0', '0;.58;.64;.96;1', D)}</rect></g>
+    ${lbl(100, 252, 'more AMPA receptors added', 12, '#5d4a92')}
+    <g transform="translate(206 40)">
+      <path d="M0 0 V200 H262" fill="none" stroke="#999" stroke-width="1.4"/>
+      <text x="-8" y="100" transform="rotate(-90 -8 100)" text-anchor="middle" style="font:12px system-ui" fill="#666">response size</text>
+      <path pathLength="100" d="M6 170 H34 Q44 130 54 170 H86" fill="none" stroke="#3d6f8e" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="100" stroke-dashoffset="100">${AN('stroke-dashoffset', '100;100;0;0;100', '0;0.04;0.2;.97;1', D)}</path>
+      <path pathLength="100" d="M86 170 l3 -80 3 80 3 -80 3 80 3 -80 3 80 3 -80 3 80 3 -80 3 80 H170" fill="none" stroke="#3d6f8e" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="100" stroke-dashoffset="100">${AN('stroke-dashoffset', '100;100;0;0;100', '0;0.34;0.5;.97;1', D)}</path>
+      <path pathLength="100" d="M170 170 H196 Q210 40 224 170 H258" fill="none" stroke="#3d6f8e" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="100" stroke-dashoffset="100">${AN('stroke-dashoffset', '100;100;0;0;100', '0;0.76;0.9;.97;1', D)}</path>
+      <g opacity="0">${AN('opacity', '0;0;1;1;0', '0;.12;.15;.95;1', D)}${lbl(44, 192, 'before', 12, '#555')}</g>
+      <g opacity="0">${AN('opacity', '0;0;1;1;0', '0;.4;.43;.95;1', D)}${lbl(106, 192, 'burst', 12, '#c0392b')}</g>
+      <g opacity="0">${AN('opacity', '0;0;1;1;0', '0;.82;.86;.95;1', D)}${lbl(210, 192, 'after: LTP!', 12, '#2f7a3a')}</g>
+    </g>`;
+  },
+
+  molecular(){ const D = 8;
+    const heads = Array.from({length:72}, (_, i) => { const x = -116 + i * 10; if ((x > 118 && x < 182) || (x > 288 && x < 352)) return '';
+      return `<circle cx="${x}" cy="128" r="4.6" fill="url(#headG)" stroke="#a87a34" stroke-width=".5"/><circle cx="${x}" cy="182" r="4.6" fill="url(#headG)" stroke="#a87a34" stroke-width=".5"/><path d="M${x - 1.5} 133 v16 M${x + 1.5} 133 v16 M${x - 1.5} 177 v-16 M${x + 1.5} 177 v-16" stroke="#d1a35a" stroke-width="1"/>`; }).join('');
+    const half = (x, dir, openAt) => `<g>${openAt == null ? '' : `<animateTransform attributeName="transform" type="translate" values="0 0;0 0;${dir * 10} 0;${dir * 10} 0;0 0" keyTimes="0;${openAt};${(openAt + .04).toFixed(2)};.9;1" dur="${D}s" repeatCount="indefinite"/>`}
+      <path d="M${x + dir * 11 - 9} 110 Q${x + dir * 11 - 9 - dir * 3} 155 ${x + dir * 11 - 9} 200 L${x + dir * 11 + 9} 200 Q${x + dir * 11 + 9 - dir * 3} 155 ${x + dir * 11 + 9} 110 Z" fill="url(#protG)" stroke="#5d4a92" stroke-width="1.3"/></g>`;
+    const ion = (x, c, txt, t, y0 = 70, y1 = 260) => `<g opacity="0">${MO(`M${x} ${y0} L${x} ${y1}`, '0;0;1;1', `0;${t.toFixed(3)};${(t + .14).toFixed(3)};1`, D)}${flash(t, D, .005, .13)}
+      <circle r="7" fill="${c}" stroke="#333" stroke-width=".8"/><text y="4" text-anchor="middle" style="font:700 10px system-ui" fill="#fff">${txt}</text></g>`;
+    const glu = (x, t) => `<circle r="7" fill="url(#ballG)" stroke="#2f7a3a" stroke-width=".8">${MO(`M${x} 20 L${x} 100`, '0;0;1;1', `0;${t};${(t + .07).toFixed(2)};1`, D)}${AN('opacity', '0;0;1;1;0;0', `0;${t};${(t + .01).toFixed(2)};.9;.92;1`, D)}</circle>`;
+    return `<rect x="-300" y="-300" width="1080" height="900" fill="#eef7fb"/><rect x="-300" y="155" width="1080" height="445" fill="#fdf3e6"/>
+    <rect x="-300" y="188" width="1080" height="412" fill="#ffd84a" opacity="0">${AN('opacity', '0;0;.28;.28;0;0', '0;.22;.32;.88;.96;1', D)}</rect>
+    ${heads}
+    ${half(150, -1, .14)}${half(150, 1, .14)}${half(320, -1, .42)}${half(320, 1, .42)}
+    <g opacity="0">${AN('opacity', '0;0;1;1;0', '0;.76;.84;.95;1', D)}${half(235, -1, null)}${half(235, 1, null)}</g>
+    <g>${MO('M235 290 L235 160', '0;0;1;1', '0;.7;.8;1', D)}${AN('opacity', '0;0;1;1;0;0', '0;.68;.7;.79;.82;1', D)}<circle r="22" fill="#fff" stroke="#8f7cc0" stroke-width="1.6"/><rect x="-6" y="-12" width="12" height="24" rx="3" fill="url(#protG)" stroke="#5d4a92"/></g>
+    ${glu(150, .02)}${glu(320, .02)}
+    <g>${MO('M320 155 L320 40', '0;0;1;1', '0;.4;.48;1', D)}${AN('opacity', '1;1;0;0;1', '0;.5;.53;.97;1', D)}<circle r="11" fill="#b8bec6" stroke="#555" stroke-width="1"/><text y="4" text-anchor="middle" style="font:700 9px system-ui" fill="#222">Mg²⁺</text></g>
+    ${[.18, .23, .28, .33].map(t => ion(150, '#3d6fa8', 'Na⁺', t)).join('')}
+    ${[.52, .57, .62, .67].map(t => ion(320, '#e07b28', 'Ca²⁺', t)).join('')}
+    ${lbl(150, 226, 'AMPA', 15, '#5d4a92')}${lbl(320, 226, 'NMDA', 15, '#5d4a92')}
+    <g opacity="0">${AN('opacity', '0;0;1;1;0;0', '0;.02;.05;.18;.2;1', D)}${lbl(236, 40, 'glutamate binds', 14, '#2f7a3a')}</g>
+    <g opacity="0">${AN('opacity', '0;0;1;1;0;0', '0;.2;.23;.41;.43;1', D)}${lbl(236, 40, 'AMPA opens: Na⁺ in, cell depolarizes', 14, '#2f5c80')}</g>
+    <g opacity="0">${AN('opacity', '0;0;1;1;0;0', '0;.44;.47;.71;.73;1', D)}${lbl(236, 40, 'Mg²⁺ cork pops out: Ca²⁺ rushes in', 14, '#b85c12')}</g>
+    <g opacity="0">${AN('opacity', '0;0;1;1;0;0', '0;.75;.78;.95;.97;1', D)}${lbl(236, 40, 'a new AMPA receptor is added: LTP', 14, '#5d4a92')}</g>
+    ${lbl(470, 292, 'inside the cell', 12, '#a08560', 'end')}`;
+  },
+};
+const SNAP = {
+  social:   ['Learning in the classroom', 'I explain, you ask, and the idea spreads from person to person.'],
+  organ:    ['The whole nervous system takes it in', 'Eyes and ears bring the lecture in, the brain changes, nerves move your hand.'],
+  systems:  ['Brain systems team up', 'Visual cortex sees it, prefrontal cortex focuses on it, the hippocampus stores it.'],
+  region:   ['The hippocampus stores new facts', 'Each new fact you learn gets bound into memory here.'],
+  circuit:  ['Fire together, wire together', 'Every time the signal runs this hippocampal loop, the connections get stronger.'],
+  cellular: ['Neurons grow new spines', 'Learning sprouts new dendritic spines, ready for new synapses.'],
+  synaptic: ['LTP: the synapse gets stronger', 'After a burst of activity, the same signal gives a bigger response.'],
+  molecular:['NMDA + AMPA: the molecular switch', 'Glutamate plus depolarization pops the Mg²⁺ cork, Ca²⁺ rushes in, and more AMPA receptors are added.'],
+};
+
+/* ---------- The wheel: a rotating deck of the eight levels ---------- */
+const ORDER = LEVELS.map(l => l.id), N = ORDER.length, STEP = 360 / N;
+const ring = $('ring'), wbox = $('wheelBox');
+let cur = 0; // can grow past N so the wheel keeps turning the short way
+const mod = (a, n) => ((a % n) + n) % n;
+ORDER.forEach((id, k) => {
+  const L = LEVELS[k], C = LEARN[id], [st, cap] = SNAP[id], scene = SCENES[id]();
+  const bg = (scene.match(/fill="(#[0-9a-fA-F]{3,6})"/) || [, '#fff'])[1];
+  const card = document.createElement('div');
+  card.className = 'wcard'; card.dataset.k = k; card.style.setProperty('--c', C.c);
+  card.innerHTML = `<div class="inner">
+    <div class="face front-face">
+      <div class="top"><span class="badge">${k + 1} · ${L.name}</span><h3>${st}</h3></div>
+      <svg class="scene" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet" style="background:${bg}" role="img" aria-label="${cap.replace(/"/g, '')}">${scene}</svg>
+      <div class="bottom"><p class="cap">${cap}</p><button type="button" class="flip">Details</button></div>
+    </div>
+    <div class="face back">
+      <h3>${C.title}</h3><p class="ex">${C.ex}</p>
+      <dl><div><dt>A question at this level</dt><dd>${C.q}</dd></div><div><dt>What we know</dt><dd>${C.k}</dd></div><div><dt>How it is studied</dt><dd>${C.t}</dd></div></dl>
+      ${C.more ? `<p class="more">Explore more: <a href="../${C.more[0]}">${C.more[1]}</a></p>` : ''}
+      <button type="button" class="flip">← Back to the picture</button>
+    </div></div>`;
+  ring.appendChild(card);
 });
-stage.addEventListener('click', e => { if (pinned && !e.target.closest('.lvl') && !e.target.closest('.lens')) unpin(); });
-addEventListener('resize', () => { if (current) show(current); });
-// deep link: …/levels-of-analysis/#molecular opens that level
-function fromHash(){ const id = location.hash.slice(1); if (LEARN[id]) requestAnimationFrame(() => show(id, true)); }
+const cards = [...ring.children];
+$('steps').innerHTML = ORDER.map((id, k) => `<button type="button" data-k="${k}" style="--c:${LEARN[id].c}"><b>${k + 1}</b>${LEVELS[k].name.replace(' level', '')}</button>`).join('');
+
+let R = 700;
+function size(){
+  const w = wbox.clientWidth, cw = Math.min(680, w * (w < 700 ? .86 : .56)), ch = cw * .8;
+  R = cw / 2 / Math.tan(Math.PI / N) + 60;
+  wbox.style.setProperty('--cw', cw + 'px'); wbox.style.setProperty('--ch', ch + 'px'); wbox.style.setProperty('--wh', (ch + 70) + 'px');
+  cards.forEach((c, k) => c.style.transform = `rotateY(${k * STEP}deg) translateZ(${R}px)`);
+  render(0);
+}
+function render(dragDeg){
+  ring.style.transform = `translateZ(${-R}px) rotateY(${-cur * STEP + dragDeg}deg)`;
+  const idx = mod(cur, N);
+  cards.forEach((c, k) => {
+    let d = mod(k - cur, N); if (d > N / 2) d -= N; const a = Math.abs(d);
+    c.style.opacity = a === 0 ? 1 : a === 1 ? .5 : a === 2 ? .14 : 0;
+    c.style.filter = a === 0 ? 'none' : `saturate(.7) blur(${a === 1 ? 1 : 2}px)`;
+    c.classList.toggle('front', a === 0); c.classList.toggle('side', a === 1);
+    c.style.pointerEvents = a <= 1 ? 'auto' : 'none';
+    if (a !== 0) c.classList.remove('flipped');
+  });
+  $('wCount').textContent = `${idx + 1} of ${N}`;
+  [...$('steps').children].forEach((b, k) => b.classList.toggle('on', k === idx));
+  $('wPrev').disabled = false; $('wNext').disabled = false;
+}
+function play(){ // restart the front scene, pause the rest
+  const idx = mod(cur, N);
+  cards.forEach((c, k) => { const s = c.querySelector('.scene'); if (!s.pauseAnimations) return;
+    if (k === idx) { s.setCurrentTime(0); s.unpauseAnimations(); } else s.pauseAnimations(); });
+}
+function goTo(k){ // turn the short way round
+  let d = mod(k - cur, N); if (d > N / 2) d -= N; cur += d; render(0); play();
+  host.querySelectorAll('.lvl').forEach(g => g.classList.toggle('on', g.dataset.id === ORDER[mod(cur, N)]));
+}
+const step = s => goTo(mod(cur + s, N));
+$('wPrev').onclick = () => step(-1); $('wNext').onclick = () => step(1);
+$('steps').addEventListener('click', e => { const b = e.target.closest('button'); if (b) goTo(+b.dataset.k); });
+ring.addEventListener('click', e => {
+  const c = e.target.closest('.wcard'); if (!c) return;
+  if (e.target.closest('.flip')) { c.classList.toggle('flipped'); return; }
+  if (c.classList.contains('side')) goTo(+c.dataset.k);
+});
+// keyboard (when the wheel is on screen), trackpad side-scroll, and swipe/drag
+document.addEventListener('keydown', e => {
+  const r = wbox.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+});
+let wheelAcc = 0, wheelLock = 0;
+wbox.addEventListener('wheel', e => {
+  if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault();
+  if (Date.now() < wheelLock) return; wheelAcc += e.deltaX;
+  if (Math.abs(wheelAcc) > 40) { step(wheelAcc > 0 ? 1 : -1); wheelAcc = 0; wheelLock = Date.now() + 550; }
+}, { passive: false });
+let dragX = null, moved = 0;
+wbox.addEventListener('pointerdown', e => { if (e.target.closest('button,a')) return; dragX = e.clientX; moved = 0; wbox.classList.add('drag'); });
+addEventListener('pointermove', e => { if (dragX === null) return; moved = e.clientX - dragX; render(moved / parseFloat(getComputedStyle(wbox).getPropertyValue('--cw')) * STEP * 1.2); });
+addEventListener('pointerup', () => { if (dragX === null) return; wbox.classList.remove('drag'); dragX = null;
+  if (Math.abs(moved) > 40) step(moved < 0 ? 1 : -1); else render(0); });
+// clicking a level in the figure spins the wheel to it
+host.addEventListener('click', e => { const g = e.target.closest('.lvl'); if (!g) return; goTo(ORDER.indexOf(g.dataset.id)); $('wheel').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+host.addEventListener('keydown', e => { const g = e.target.closest('.lvl'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); g.dispatchEvent(new MouseEvent('click', { bubbles: true })); } });
+addEventListener('resize', size);
+size(); play();
+// deep link: …/levels-of-analysis/#molecular spins to that level
+function fromHash(){ const id = location.hash.slice(1); const k = ORDER.indexOf(id); if (k >= 0) { goTo(k); $('wheel').scrollIntoView({ block: 'start' }); } }
 addEventListener('hashchange', fromHash); fromHash();
 
 $('copyBtn').addEventListener('click', () => {
