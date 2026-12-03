@@ -182,7 +182,7 @@ const label = (x, y, head, lines) => `<text x="${x}" y="${y}"><tspan class="lbl-
 
 /* ---------- People (social level): rounded, friendly figures ---------- */
 function person(x, foot, s, o){
-  const st = '#3a3a3a', sw = 1.2 / s, w = o.female ? .92 : 1, tilt = o.tilt || 0;
+  const st = '#3a3a3a', sw = 1.2 / s, w = (o.female ? .92 : 1) * (o.slim || 1), tilt = o.tilt || 0;
   const hair = {
     short: `<path d="M-23 -182 Q-26 -208 0 -209 Q26 -208 23 -182 Q20 -197 6 -196 Q-2 -201 -10 -195 Q-19 -194 -23 -182Z" fill="${o.hair}"/>`,
     curly: `<g fill="${o.hair}"><circle cx="-17" cy="-194" r="9"/><circle cx="-5" cy="-202" r="10"/><circle cx="9" cy="-201" r="10"/><circle cx="19" cy="-191" r="8"/><circle cx="-22" cy="-182" r="6"/><circle cx="23" cy="-180" r="6"/></g>`,
@@ -211,17 +211,17 @@ function person(x, foot, s, o){
     ${backHair}${pony}
     <rect x="${-18*w}" y="-98" width="15" height="92" rx="7.5" fill="${grad(o.pants)}"/><rect x="${3*w}" y="-98" width="15" height="92" rx="7.5" fill="${grad(o.pants)}"/>
     <ellipse cx="${-11*w}" cy="-5" rx="10.5" ry="5.5" fill="${o.shoes||'#3b3b3f'}"/><ellipse cx="${11*w}" cy="-5" rx="10.5" ry="5.5" fill="${o.shoes||'#3b3b3f'}"/>
-    ${o.skirt ? `<path d="M-24 -102 L24 -102 L36 -16 Q0 -9 -36 -16 Z" fill="${grad(o.skirt)}"/><path d="M-8 -96 L-12 -18 M8 -96 L12 -18" fill="none" stroke="#000" stroke-opacity=".22"/>` : ''}
+    ${o.skirt ? `<path d="M${-24*w} -102 L${24*w} -102 L${36*w} -16 Q0 -9 ${-36*w} -16 Z" fill="${grad(o.skirt)}"/><path d="M${-8*w} -96 L${-12*w} -18 M${8*w} -96 L${12*w} -18" fill="none" stroke="#000" stroke-opacity=".22"/>` : ''}
     <g transform="rotate(${o.wave ? 150 : 8} ${-30*w} -146)"><rect x="${-36*w}" y="-150" width="13" height="56" rx="6.5" fill="${grad(o.sleeve||o.shirt)}"/>${o.sweater ? `<rect x="${-36*w}" y="-104" width="13" height="8" rx="3" fill="${shade(o.shirt, -.18)}"/>` : ''}<circle cx="${-29.5*w}" cy="-92" r="6.5" fill="${o.skin}"/></g>
     <g transform="rotate(-8 ${30*w} -146)"><rect x="${23*w}" y="-150" width="13" height="56" rx="6.5" fill="${grad(o.sleeve||o.shirt)}"/>${o.sweater ? `<rect x="${23*w}" y="-104" width="13" height="8" rx="3" fill="${shade(o.shirt, -.18)}"/>` : ''}<circle cx="${29.5*w}" cy="-92" r="6.5" fill="${o.skin}"/></g>
     <path d="M${-28*w} -146 Q${-28*w} -158 ${-14*w} -158 L${14*w} -158 Q${28*w} -158 ${28*w} -146 L${28*w} -102 Q${28*w} -90 ${16*w} -90 L${-16*w} -90 Q${-28*w} -90 ${-28*w} -102Z" fill="${grad(o.shirt)}"/>
     ${o.collar ? `<path d="M-7 -158 L0 -149 L7 -158" fill="none" stroke-width="${sw*.9}"/>` : ''}
     ${blouse}
     ${o.sweater ? `<g fill="none" stroke="${shade(o.shirt, -.3)}" stroke-width="${sw * .9}">
-      <path d="M-12 -150 q3 6 0 12 q-3 6 0 12 q3 6 0 12 q-3 6 0 12 M0 -150 q3 6 0 12 q-3 6 0 12 q3 6 0 12 q-3 6 0 12 M12 -150 q3 6 0 12 q-3 6 0 12 q3 6 0 12 q-3 6 0 12" opacity=".55"/>
+      <path d="M${-11*w} -150 q3 6 0 12 q-3 6 0 12 q3 6 0 12 q-3 6 0 12 M0 -150 q3 6 0 12 q-3 6 0 12 q3 6 0 12 q-3 6 0 12 M${11*w} -150 q3 6 0 12 q-3 6 0 12 q3 6 0 12 q-3 6 0 12" opacity=".55"/>
       <path d="M-9 -158 Q0 -150 9 -158" stroke-width="${sw * 2.4}"/></g>
-      <rect x="-28" y="-99" width="56" height="9" rx="4" fill="${shade(o.shirt, -.18)}" stroke-width="${sw * .8}"/>
-      <path d="M-22 -99 v9 M-14 -99 v9 M-6 -99 v9 M2 -99 v9 M10 -99 v9 M18 -99 v9" stroke="${shade(o.shirt, -.35)}" stroke-width="${sw * .6}" opacity=".6"/>` : ''}
+      <rect x="${-28*w}" y="-99" width="${56*w}" height="9" rx="4" fill="${shade(o.shirt, -.18)}" stroke-width="${sw * .8}"/>
+      <path d="M${-18*w} -99 v9 M${-9*w} -99 v9 M0 -99 v9 M${9*w} -99 v9 M${18*w} -99 v9" stroke="${shade(o.shirt, -.35)}" stroke-width="${sw * .6}" opacity=".6"/>` : ''}
     <g transform="rotate(${tilt} 0 -158)">
       <circle cx="0" cy="-178" r="24" fill="${grad(o.skin)}"/>
       ${hair}
@@ -508,7 +508,7 @@ const SCENES = {
     <text x="128" y="62" style="font:700 21px Caveat,cursive" fill="#f3f1e6">fire together,</text>
     <text x="128" y="90" style="font:700 21px Caveat,cursive" fill="#f3f1e6">wire together!</text>
     <text x="40" y="130" style="font:700 15px Caveat,cursive" fill="#bfe3c9">NMDA → Ca²⁺ → LTP</text>
-    ${person(300, 254, .66, {shirt:'#dc96a6', pants:'#2a2d36', skin:'#ebc4a5', hair:'#120d0b', style:'pony', female:1, talk:1, lips:'#c26a76', glasses:1, brows:1, sweater:1, skirt:'#3e4560', shoes:'#2b2424'})}
+    ${person(300, 254, .66, {shirt:'#7fb08d', slim:.8, pants:'#2a2d36', skin:'#ebc4a5', hair:'#120d0b', style:'pony', female:1, talk:1, lips:'#c26a76', glasses:1, brows:1, sweater:1, skirt:'#3e4560', shoes:'#2b2424'})}
     <g opacity="0" transform="translate(-18 4)">${AN('opacity', '0;0;1;1;0', '0;.05;.1;.9;1', D)}
       <path d="M332 44 h132 a8 8 0 0 1 8 8 v26 a8 8 0 0 1 -8 8 h-110 l-16 14 l2 -14 h-8 a8 8 0 0 1 -8 -8 v-26 a8 8 0 0 1 8 -8z" fill="#fff" stroke="#333" stroke-width="1.4"/>
       <text x="398" y="70" text-anchor="middle" style="font:600 13px system-ui,sans-serif" fill="#222">Who remembers LTP?</text></g>
