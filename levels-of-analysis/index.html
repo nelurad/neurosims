@@ -22,9 +22,9 @@
   .back:hover{border-color:#333}
   .back:hover{text-decoration:underline}
   .head{position:relative;text-align:center;margin:0 auto 4px}
-  h1{display:block;margin:0 auto;width:min(1120px,100%);cursor:help;outline:none;line-height:0}
+  h1{display:block;margin:-6px auto 0;width:min(1440px,100%);cursor:help;outline:none;line-height:0}
   h1 svg{display:block;width:100%;height:auto;overflow:visible}
-  h1 text{font-family:"Caveat","Bradley Hand","Segoe Print",cursive;font-weight:500;font-size:118px;letter-spacing:4px}
+  h1 text{font-family:"Caveat","Bradley Hand","Segoe Print",cursive;font-weight:500;font-size:144px;letter-spacing:15px}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   h1:focus-visible{text-decoration:underline dotted 3px}
   .bubble{position:absolute;left:50%;top:calc(100% + 14px);transform:translate(-50%,-6px) scale(.96);width:min(640px,92vw);z-index:10;
@@ -96,8 +96,11 @@
   @keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
   .hub.idle > :not(.hint){display:none}
   .hub:not(.idle) .hint{display:none}
-  .hub .hint{font-family:"Patrick Hand","Segoe Print",cursive;font-size:clamp(20px,2vw,30px);color:#6b6f76;margin:0;animation:hintPulse 2.8s ease-in-out infinite}
-  @keyframes hintPulse{0%,100%{opacity:.55}50%{opacity:1}}
+  .hub .hint{display:flex;flex-direction:column;align-items:center;margin-top:-4%}
+  .hub .buddy{width:min(100%,330px);height:auto;overflow:visible}
+  .hub .hint-t{font-family:"Patrick Hand","Segoe Print",cursive;font-size:clamp(24px,2.4vw,38px);line-height:1.05;color:#2a2f38;margin:2px 0 4px;width:150%;max-width:94vw}
+  .hub .hint-s{font-family:var(--serif);font-size:clamp(13px,1.1vw,16px);line-height:1.35;color:#5d636c;margin:0;max-width:110%}
+  .hub .hint-s b{color:#3d6fa8}
   .hub .cap{font-family:var(--serif);font-size:clamp(12.5px,1.05vw,15.5px);line-height:1.3;margin:7px 0 0;color:#333;max-width:100%}
   .hub .hubbtns{display:flex;gap:8px;margin-top:7px}
   .hub button,.ringctl button{font:600 13px/1 var(--sans);background:#fff;border:1px solid #cfd5dd;border-radius:999px;padding:8px 14px;cursor:pointer;color:#333;box-shadow:0 2px 6px rgba(20,35,60,.06)}
@@ -125,14 +128,14 @@
   <a class="back" href="../">← All NeuroSims</a>
   <div class="head" id="head">
   <h1 id="title" tabindex="0" aria-describedby="about"><span class="sr">Levels of Analysis</span>
-    <svg viewBox="0 0 1200 230" aria-hidden="true">
+    <svg viewBox="0 0 1500 225" aria-hidden="true">
       <defs>
         <linearGradient id="titleInk" x1="0" x2="1">
           <stop offset="0" stop-color="#3d6fa8"/><stop offset=".22" stop-color="#b8860b"/><stop offset=".45" stop-color="#b0596a"/>
           <stop offset=".62" stop-color="#7b5aa6"/><stop offset=".8" stop-color="#3d6f8e"/><stop offset="1" stop-color="#2f8a3c"/></linearGradient>
-        <path id="titleArc" d="M70 205 Q600 20 1130 205">
-          <animate attributeName="d" dur="7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"
-            values="M70 205 Q600 20 1130 205;M70 196 Q600 36 1130 214;M70 205 Q600 20 1130 205"/></path>
+        <path id="titleArc" d="M30 200 C260 60 520 190 760 124 S1230 40 1470 190">
+          <animate attributeName="d" dur="8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"
+            values="M30 200 C260 60 520 190 760 124 S1230 40 1470 190;M30 188 C270 88 520 160 760 128 S1220 64 1470 204;M30 200 C260 60 520 190 760 124 S1230 40 1470 190"/></path>
       </defs>
       <text fill="url(#titleInk)" opacity=".92"><textPath href="#titleArc" startOffset="50%" text-anchor="middle">Levels of Analysis</textPath></text>
     </svg></h1>
@@ -191,7 +194,36 @@
     </svg>
     <div class="spot" id="spot" aria-hidden="true"></div>
     <div class="hub idle" id="hub" aria-live="polite">
-      <p class="hint" id="hubHint">Click a level to see it in action</p>
+      <div class="hint" id="hubHint">
+        <svg class="buddy" viewBox="0 0 300 250" aria-hidden="true">
+          <ellipse cx="150" cy="128" rx="128" ry="64" fill="none" stroke="#cfd6df" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>
+          <ellipse cx="150" cy="226" rx="62" ry="9" fill="#1e2a3a" opacity=".08"><animate attributeName="rx" values="62;54;62" dur="2.6s" repeatCount="indefinite"/></ellipse>
+          <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -9;0 0" dur="2.6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"/>
+            <!-- arms -->
+            <path d="M92 150 Q68 150 62 128" stroke="#e48f9a" stroke-width="9" stroke-linecap="round" fill="none"><animateTransform attributeName="transform" type="rotate" values="0 92 150;-14 92 150;0 92 150" dur="1.3s" repeatCount="indefinite"/></path>
+            <path d="M208 150 Q230 158 236 176" stroke="#e48f9a" stroke-width="9" stroke-linecap="round" fill="none"/>
+            <!-- magnifying glass -->
+            <g transform="rotate(-25 248 186)"><rect x="244" y="190" width="9" height="34" rx="4" fill="#8a6a4a"/><circle cx="248" cy="178" r="20" fill="#e9f4ff" fill-opacity=".75" stroke="#5b6b80" stroke-width="6"/><path d="M238 170 q5 -6 12 -5" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/></g>
+            <!-- brain body -->
+            <path d="M150 74 C120 62 88 76 86 104 C64 114 66 146 86 156 C88 182 118 196 150 186 C182 196 212 182 214 156 C234 146 236 114 214 104 C212 76 180 62 150 74Z" fill="#f5b3bb" stroke="#e48f9a" stroke-width="4"/>
+            <path d="M150 76 Q144 130 150 184" stroke="#e48f9a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <g stroke="#ea9ea8" stroke-width="3.5" fill="none" stroke-linecap="round">
+              <path d="M104 96 q12 -8 22 2 q8 8 18 0"/><path d="M92 124 q10 6 18 -2"/><path d="M106 170 q10 -10 22 -2 q8 6 16 -2"/>
+              <path d="M196 96 q-12 -8 -22 2 q-8 8 -18 0"/><path d="M208 124 q-10 6 -18 -2"/><path d="M194 170 q-10 -10 -22 -2 q-8 6 -16 -2"/></g>
+            <!-- face -->
+            <g transform="translate(150 134)"><ellipse cx="-22" cy="0" rx="10" ry="12" fill="#2b2b2b"/><ellipse cx="22" cy="0" rx="10" ry="12" fill="#2b2b2b"/>
+              <circle cx="-19" cy="-4" r="3.6" fill="#fff"/><circle cx="25" cy="-4" r="3.6" fill="#fff"/>
+              <animateTransform attributeName="transform" type="scale" additive="sum" values="1 1;1 1;1 .1;1 1" keyTimes="0;.92;.96;1" dur="4s" repeatCount="indefinite"/></g>
+            <ellipse cx="112" cy="152" rx="9" ry="5" fill="#ff8a9a" opacity=".55"/><ellipse cx="188" cy="152" rx="9" ry="5" fill="#ff8a9a" opacity=".55"/>
+            <path d="M140 152 Q150 162 160 152" stroke="#2b2b2b" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          </g>
+          <circle r="7" fill="#3d6fa8"><animateMotion dur="14s" repeatCount="indefinite" begin="0.00s" path="M150 128 m-128 0 a128 64 0 1 0 256 0 a128 64 0 1 0 -256 0"/></circle><circle r="7" fill="#c98d12"><animateMotion dur="14s" repeatCount="indefinite" begin="-1.75s" path="M150 128 m-128 0 a128 64 0 1 0 256 0 a128 64 0 1 0 -256 0"/></circle><circle r="7" fill="#c0706f"><animateMotion dur="14s" repeatCount="indefinite" begin="-3.50s" path="M150 128 m-128 0 a128 64 0 1 0 256 0 a128 64 0 1 0 -256 0"/></circle><circle r="7" fill="#7b5aa6"><animateMotion dur="14s" repeatCount="indefinite" begin="-5.25s" path="M150 128 m-128 0 a128 64 0 1 0 256 0 a128 64 0 1 0 -256 0"/></circle><circle r="7" fill="#7c5f9f"><animateMotion dur="14s" repeatCount="indefinite" begin="-7.00s" path="M150 128 m-128 0 a128 64 0 1 0 256 0 a128 64 0 1 0 -256 0"/></circle><circle r="7" fill="#c9921f"><animateMotion dur="14s" repeatCount="indefinite" begin="-8.75s" path="M150 128 m-128 0 a128 64 0 1 0 256 0 a128 64 0 1 0 -256 0"/></circle><circle r="7" fill="#3d6f8e"><animateMotion dur="14s" repeatCount="indefinite" begin="-10.50s" path="M150 128 m-128 0 a128 64 0 1 0 256 0 a128 64 0 1 0 -256 0"/></circle><circle r="7" fill="#2f8a3c"><animateMotion dur="14s" repeatCount="indefinite" begin="-12.25s" path="M150 128 m-128 0 a128 64 0 1 0 256 0 a128 64 0 1 0 -256 0"/></circle>
+          <g fill="#e8b84a"><path d="M40 52 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"><animate attributeName="opacity" values="0;1;0" dur="2.2s" repeatCount="indefinite"/></path>
+            <path d="M262 40 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"><animate attributeName="opacity" values="0;1;0" dur="2.2s" begin="1.1s" repeatCount="indefinite"/></path></g>
+        </svg>
+        <p class="hint-t">Hi! Pick a level and let's zoom in</p>
+        <p class="hint-s">Start at the top with the <b>Social level</b>, or click any picture on the ring</p>
+      </div>
       <span class="badge" id="hubBadge"></span>
       <h3 id="hubTitle"></h3>
       <div class="scenewrap" id="hubScene"></div>
