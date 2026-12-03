@@ -657,13 +657,25 @@ const SCENES = {
       return { d: `M${x1} ${y1} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x2} ${y2}`, sx, sy }; };
     const r = rng(17); const twigs = S.map(([x, y]) => Array.from({length: 3}, () => { const a = r() * 6.3, L = 12 + r() * 10; return `M${x} ${y} l${(Math.cos(a) * L).toFixed(1)} ${(Math.sin(a) * L).toFixed(1)}`; }).join(' ')).join(' ');
     const synapse = (x, y) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.2" fill="url(#ballG)" stroke="#fff" stroke-width="1.2"/>`;
+    const spine = (x, up, t) => `<g transform="translate(${x} ${up ? 202 : 216}) rotate(${up ? 0 : 180})"><g>
+        ${t == null ? '' : `<animateTransform attributeName="transform" type="scale" values="0;0;1;1;0" keyTimes="0;${t.toFixed(3)};${(t + .07).toFixed(3)};.95;1" dur="${D}s" repeatCount="indefinite"/>`}
+        <path d="M-2.4 0 L-2 -13 L2 -13 L2.4 0Z" fill="#f0c656" stroke="#9a6a10" stroke-width="1"/><ellipse cx="0" cy="-17" rx="6" ry="5" fill="url(#somaG)" stroke="#9a6a10" stroke-width="1"/></g>
+        ${t == null ? '' : `<g opacity="0">${AN('opacity', '0;0;1;1;0', `0;${(t + .07).toFixed(3)};${(t + .09).toFixed(3)};.95;1`, D)}<circle cx="0" cy="-16" r="9" fill="none" stroke="#ff9500" stroke-width="1.8"><animate attributeName="r" values="7;12;7" dur="1.5s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values="1;.2;1" dur="1.5s" repeatCount="indefinite"/></circle></g>`}</g>`;
+    const OLD = [[22, 1], [58, 0], [96, 1], [132, 0], [166, 1]];
+    const NEW = [[40, 1], [78, 1], [112, 0], [146, 1], [36, 0], [88, 0], [150, 0], [8, 0], [122, 1], [184, 0]];
+    const dend = (x0, after) => `<g transform="translate(${x0} 0)">
+        ${OLD.map(([x, u]) => spine(x, u, null)).join('')}
+        ${after ? NEW.map(([x, u], k) => spine(x, u, .14 + k * .055)).join('') : ''}
+        <path d="M-4 210 Q90 203 184 210" fill="none" stroke="#9a6a10" stroke-width="15" stroke-linecap="round"/>
+        <path d="M-4 210 Q90 203 184 210" fill="none" stroke="#f0c656" stroke-width="12" stroke-linecap="round"/>
+        <path d="M-4 207 Q90 200 184 207" fill="none" stroke="#fbe3a2" stroke-width="3" stroke-linecap="round" opacity=".8"/></g>`;
     const panel = (cx, after) => {
       const edges = base.map((e, k) => { const c = curve(e, k); return `<path d="${c.d}" stroke="#d7a531" stroke-width="2.6" fill="none"/>${synapse(c.sx, c.sy)}`; }).join('');
       const grow = !after ? '' : extra.map((e, k) => { const c = curve(e, k + 1), t0 = .12 + k * .055, t1 = t0 + .07;
         return `<path d="${c.d}" pathLength="100" stroke="#e7b43a" stroke-width="2.6" fill="none" stroke-dasharray="100" stroke-dashoffset="100">${AN('stroke-dashoffset', '100;100;0;0;100', `0;${t0.toFixed(3)};${t1.toFixed(3)};.95;1`, D)}</path>
           <g opacity="0">${AN('opacity', '0;0;1;1;0', `0;${t1.toFixed(3)};${(t1 + .02).toFixed(3)};.95;1`, D)}${synapse(c.sx, c.sy)}
             <circle cx="${c.sx.toFixed(1)}" cy="${c.sy.toFixed(1)}" r="7" fill="none" stroke="#ff9500" stroke-width="2"><animate attributeName="r" values="5;11;5" dur="1.5s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values="1;.2;1" dur="1.5s" repeatCount="indefinite"/></circle></g>`; }).join('');
-      return `<g transform="translate(${cx} 146)">
+      return `<g transform="translate(${cx} 104) scale(.7)">
         <circle r="100" fill="#fff" stroke="#c9d3df" stroke-width="2"/>
         <g clip-path="url(#synDisc)">
           <path d="${twigs}" stroke="#e9c46a" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".8"/>
@@ -674,11 +686,13 @@ const SCENES = {
     return `<rect x="-300" y="-300" width="1080" height="900" fill="#f5f9fb"/>
     <defs><clipPath id="synDisc"><circle r="98"/></clipPath></defs>
     ${panel(118, false)}${panel(362, true)}
-    <path d="M226 146 L248 146" stroke="#9aa6b2" stroke-width="5" stroke-linecap="round" marker-end="url(#ah)"/>
-    ${lbl(118, 266, 'before learning', 16, '#555')}${lbl(362, 266, 'after learning', 16, '#2f7a3a')}
-    <g transform="translate(178 284)">${lbl(-6, 9, 'synaptic density', 12, '#666', 'end')}
-      <rect x="0" y="0" width="150" height="11" rx="5.5" fill="#e3e9ef"/>
-      <rect x="0" y="0" width="40" height="11" rx="5.5" fill="#2f8a3c">${AN('width', '40;40;150;150;40', '0;.12;.78;.95;1', D)}</rect></g>`;
+    ${dend(28, false)}${dend(272, true)}
+    <path d="M222 104 L250 104" stroke="#9aa6b2" stroke-width="5" stroke-linecap="round" marker-end="url(#ah)"/><path d="M222 210 L250 210" stroke="#9aa6b2" stroke-width="5" stroke-linecap="round" marker-end="url(#ah)"/>
+    ${lbl(118, 22, 'before learning', 16, '#555')}${lbl(362, 22, 'after learning', 16, '#2f7a3a')}
+    ${lbl(240, 70, 'synapses', 12, '#777')}${lbl(240, 178, 'spines', 12, '#777')}
+    ${[['synapse density', 260], ['spine density', 280]].map(([t, y], i) => `<g transform="translate(196 ${y})">${lbl(-6, 9, t, 12, '#666', 'end')}
+      <rect width="150" height="10" rx="5" fill="#e3e9ef"/>
+      <rect width="40" height="10" rx="5" fill="${i ? '#c9921f' : '#2f8a3c'}">${AN('width', '40;40;150;150;40', `0;${i ? .14 : .12};${i ? .74 : .78};.95;1`, D)}</rect></g>`).join('')}`;
   },
 
   molecular(){ const D = 8;
@@ -715,7 +729,7 @@ const SNAP = {
   region:   ['The hippocampus stores new facts', 'Each new fact you learn gets bound into memory here.'],
   circuit:  ['Fire together, wire together', 'Every time the signal runs this hippocampal loop, the connections get stronger.'],
   cellular: ['Neurons grow new spines', 'Learning sprouts new dendritic spines, ready for new synapses.'],
-  synaptic: ['Synaptic density goes up', 'Learning strengthens synapses (LTP) and builds new ones, so the same neurons end up with many more connections.'],
+  synaptic: ['More synapses, more spines', 'Learning strengthens synapses (LTP) and builds new ones: synapse density and dendritic spine density both go up.'],
   molecular:['NMDA + AMPA: the molecular switch', 'Glutamate plus depolarization pops the Mg²⁺ cork, Ca²⁺ rushes in, and more AMPA receptors are added.'],
 };
 
