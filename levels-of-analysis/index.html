@@ -94,6 +94,10 @@
   .hub .scene{position:absolute;inset:0;width:100%;height:100%;display:block}
   .hub .scenewrap.swap{animation:pop .5s cubic-bezier(.2,.9,.25,1.1)}
   @keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+  .hub.idle > :not(.hint){display:none}
+  .hub:not(.idle) .hint{display:none}
+  .hub .hint{font-family:"Patrick Hand","Segoe Print",cursive;font-size:clamp(20px,2vw,30px);color:#6b6f76;margin:0;animation:hintPulse 2.8s ease-in-out infinite}
+  @keyframes hintPulse{0%,100%{opacity:.55}50%{opacity:1}}
   .hub .cap{font-family:var(--serif);font-size:clamp(12.5px,1.05vw,15.5px);line-height:1.3;margin:7px 0 0;color:#333;max-width:100%}
   .hub .hubbtns{display:flex;gap:8px;margin-top:7px}
   .hub button,.ringctl button{font:600 13px/1 var(--sans);background:#fff;border:1px solid #cfd5dd;border-radius:999px;padding:8px 14px;cursor:pointer;color:#333;box-shadow:0 2px 6px rgba(20,35,60,.06)}
@@ -186,7 +190,8 @@
       <g id="ringItems"></g>
     </svg>
     <div class="spot" id="spot" aria-hidden="true"></div>
-    <div class="hub" id="hub" aria-live="polite">
+    <div class="hub idle" id="hub" aria-live="polite">
+      <p class="hint" id="hubHint">Click a level to see it in action</p>
       <span class="badge" id="hubBadge"></span>
       <h3 id="hubTitle"></h3>
       <div class="scenewrap" id="hubScene"></div>
@@ -923,6 +928,7 @@ function showHub(k){
   $('hub').style.setProperty('--c', C.c);
   $('hubBadge').textContent = L.name;
   $('hubTitle').textContent = st; $('hubCap').innerHTML = cap;
+  $('hub').classList.remove('idle');
   const wrap = $('hubScene');
   wrap.innerHTML = `<svg class="scene" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" style="background:${bg}" role="img" aria-label="${cap.replace(/"/g, '')}">${scene}</svg>
     <div class="deep" id="hubDeep"><p class="ex">${C.ex}</p><dl><div><dt>A question at this level</dt><dd>${C.q}</dd></div><div><dt>What we know</dt><dd>${C.k}</dd></div><div><dt>How it is studied</dt><dd>${C.t}</dd></div></dl>
@@ -953,7 +959,7 @@ addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clien
 let acc = 0, lock = 0;
 rs.addEventListener('wheel', e => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); if (Date.now() < lock) return;
   acc += e.deltaX; if (Math.abs(acc) > 40) { step(acc > 0 ? 1 : -1); acc = 0; lock = Date.now() + 600; } }, { passive: false });
-draw(); showHub(0);
+draw();
 // deep link: …/levels-of-analysis/#molecular turns the wheel to that level
 function fromHash(){ const k = ORDER.indexOf(location.hash.slice(1)); if (k >= 0) goTo(k); }
 addEventListener('hashchange', fromHash); fromHash();
