@@ -189,6 +189,8 @@ function person(x, foot, s, o){
     long:  `<path d="M-24 -178 Q-27 -209 0 -209 Q27 -209 24 -178 L26 -150 Q20 -144 15 -152 L16 -180 Q8 -196 -6 -192 Q-14 -190 -16 -180 L-15 -152 Q-20 -144 -26 -150Z" fill="${o.hair}"/>`,
     flow:  `<path d="M-24 -174 Q-28 -209 2 -209 Q28 -207 24 -174 Q21 -193 6 -197 Q-4 -200 -12 -193 Q-19 -187 -24 -174Z" fill="${o.hair}"/>
             <path d="M-24 -180 Q-31 -150 -26 -128 Q-23 -116 -30 -104 Q-18 -108 -16 -122 Q-13 -150 -17 -174Z M24 -180 Q31 -150 26 -128 Q23 -116 30 -104 Q18 -108 16 -122 Q13 -150 17 -174Z" fill="${o.hair}"/>`,
+    pony:  `<path d="M-24 -175 Q-27 -209 1 -209 Q27 -208 24 -175 Q22 -195 5 -199 Q-9 -201 -17 -192 Q-22 -186 -24 -175Z" fill="${o.hair}"/>
+            <path d="M-6 -205 Q4 -199 16 -201" fill="none" stroke="#000" stroke-opacity=".25"/>`,
     bun:   `<circle cx="0" cy="-212" r="10" fill="${o.hair}"/><path d="M-23 -180 Q-25 -207 0 -207 Q25 -207 23 -180 Q19 -195 0 -195 Q-19 -195 -23 -180Z" fill="${o.hair}"/>`
   }[o.style];
   const face = `<g stroke="none">
@@ -196,6 +198,8 @@ function person(x, foot, s, o){
       <circle cx="-7.2" cy="-177.2" r=".8" fill="#fff"/><circle cx="8.8" cy="-177.2" r=".8" fill="#fff"/>
       <ellipse cx="-14" cy="-168" rx="4" ry="2.4" fill="#f08f8f" opacity=".45"/><ellipse cx="14" cy="-168" rx="4" ry="2.4" fill="#f08f8f" opacity=".45"/></g>
     <path d="${o.talk ? 'M-4 -166 Q0 -161 4 -166 Q0 -164 -4 -166Z' : 'M-4.5 -167 Q0 -163 4.5 -167'}" fill="${o.talk ? (o.lips || '#8a3b3b') : 'none'}" stroke="#2a2420" stroke-width="${1.3/s}" stroke-linecap="round"/>`;
+  const pony = o.style === 'pony' ? `<path d="M10 -206 Q30 -210 36 -188 Q42 -160 35 -132 Q31 -118 39 -104 Q22 -108 22 -128 Q21 -158 22 -182 Q20 -197 8 -200Z" fill="${o.hair}"/>
+      <path d="M28 -186 Q33 -160 29 -128" fill="none" stroke="#000" stroke-opacity=".25"/><circle cx="21" cy="-203" r="3.6" fill="${o.shirt}"/>` : '';
   const backHair = o.style === 'flow' ? `<path d="M-27 -184 Q-36 -146 -33 -116 Q-30 -100 -38 -86 Q-14 -80 0 -84 Q14 -80 38 -86 Q30 -100 33 -116 Q36 -146 27 -184 Q0 -216 -27 -184Z" fill="${o.hair}"/>` : '';
   const specs = o.glasses ? `<g fill="#fff" fill-opacity=".18" stroke="#161616" stroke-width="${2.3 / s * .6}">
       <rect x="-16.5" y="-184" width="14" height="12" rx="4"/><rect x="2.5" y="-184" width="14" height="12" rx="4"/>
@@ -204,14 +208,20 @@ function person(x, foot, s, o){
   const blouse = o.blouse ? `<path d="M-10 -158 L0 -134 L10 -158 Z" fill="#f7f4ee" stroke-width="${sw * .8}"/><path d="M-10 -158 L-4 -128 M10 -158 L4 -128" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="${sw * .8}"/>
       <path d="M-6 -157 Q0 -149 6 -157" fill="none" stroke="#d4a63a" stroke-width="${sw * .7}"/>` : '';
   return `<g transform="translate(${x} ${foot}) scale(${s})" stroke="${st}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round">
-    ${backHair}
+    ${backHair}${pony}
     <rect x="${-18*w}" y="-98" width="15" height="92" rx="7.5" fill="${grad(o.pants)}"/><rect x="${3*w}" y="-98" width="15" height="92" rx="7.5" fill="${grad(o.pants)}"/>
     <ellipse cx="${-11*w}" cy="-5" rx="10.5" ry="5.5" fill="${o.shoes||'#3b3b3f'}"/><ellipse cx="${11*w}" cy="-5" rx="10.5" ry="5.5" fill="${o.shoes||'#3b3b3f'}"/>
-    <g transform="rotate(${o.wave ? 150 : 8} ${-30*w} -146)"><rect x="${-36*w}" y="-150" width="13" height="56" rx="6.5" fill="${grad(o.sleeve||o.shirt)}"/><circle cx="${-29.5*w}" cy="-92" r="6.5" fill="${o.skin}"/></g>
-    <g transform="rotate(-8 ${30*w} -146)"><rect x="${23*w}" y="-150" width="13" height="56" rx="6.5" fill="${grad(o.sleeve||o.shirt)}"/><circle cx="${29.5*w}" cy="-92" r="6.5" fill="${o.skin}"/></g>
+    ${o.skirt ? `<path d="M-24 -102 L24 -102 L36 -16 Q0 -9 -36 -16 Z" fill="${grad(o.skirt)}"/><path d="M-8 -96 L-12 -18 M8 -96 L12 -18" fill="none" stroke="#000" stroke-opacity=".22"/>` : ''}
+    <g transform="rotate(${o.wave ? 150 : 8} ${-30*w} -146)"><rect x="${-36*w}" y="-150" width="13" height="56" rx="6.5" fill="${grad(o.sleeve||o.shirt)}"/>${o.sweater ? `<rect x="${-36*w}" y="-104" width="13" height="8" rx="3" fill="${shade(o.shirt, -.18)}"/>` : ''}<circle cx="${-29.5*w}" cy="-92" r="6.5" fill="${o.skin}"/></g>
+    <g transform="rotate(-8 ${30*w} -146)"><rect x="${23*w}" y="-150" width="13" height="56" rx="6.5" fill="${grad(o.sleeve||o.shirt)}"/>${o.sweater ? `<rect x="${23*w}" y="-104" width="13" height="8" rx="3" fill="${shade(o.shirt, -.18)}"/>` : ''}<circle cx="${29.5*w}" cy="-92" r="6.5" fill="${o.skin}"/></g>
     <path d="M${-28*w} -146 Q${-28*w} -158 ${-14*w} -158 L${14*w} -158 Q${28*w} -158 ${28*w} -146 L${28*w} -102 Q${28*w} -90 ${16*w} -90 L${-16*w} -90 Q${-28*w} -90 ${-28*w} -102Z" fill="${grad(o.shirt)}"/>
     ${o.collar ? `<path d="M-7 -158 L0 -149 L7 -158" fill="none" stroke-width="${sw*.9}"/>` : ''}
     ${blouse}
+    ${o.sweater ? `<g fill="none" stroke="${shade(o.shirt, -.3)}" stroke-width="${sw * .9}">
+      <path d="M-12 -150 q3 6 0 12 q-3 6 0 12 q3 6 0 12 q-3 6 0 12 M0 -150 q3 6 0 12 q-3 6 0 12 q3 6 0 12 q-3 6 0 12 M12 -150 q3 6 0 12 q-3 6 0 12 q3 6 0 12 q-3 6 0 12" opacity=".55"/>
+      <path d="M-9 -158 Q0 -150 9 -158" stroke-width="${sw * 2.4}"/></g>
+      <rect x="-28" y="-99" width="56" height="9" rx="4" fill="${shade(o.shirt, -.18)}" stroke-width="${sw * .8}"/>
+      <path d="M-22 -99 v9 M-14 -99 v9 M-6 -99 v9 M2 -99 v9 M10 -99 v9 M18 -99 v9" stroke="${shade(o.shirt, -.35)}" stroke-width="${sw * .6}" opacity=".6"/>` : ''}
     <g transform="rotate(${tilt} 0 -158)">
       <circle cx="0" cy="-178" r="24" fill="${grad(o.skin)}"/>
       ${hair}
@@ -498,7 +508,7 @@ const SCENES = {
     <text x="128" y="62" style="font:700 21px Caveat,cursive" fill="#f3f1e6">fire together,</text>
     <text x="128" y="90" style="font:700 21px Caveat,cursive" fill="#f3f1e6">wire together!</text>
     <text x="40" y="130" style="font:700 15px Caveat,cursive" fill="#bfe3c9">NMDA → Ca²⁺ → LTP</text>
-    ${person(300, 254, .66, {shirt:'#23242b', sleeve:'#23242b', pants:'#2a2d36', skin:'#ebc4a5', hair:'#120d0b', style:'flow', female:1, talk:1, lips:'#c26a76', glasses:1, brows:1, blouse:1})}
+    ${person(300, 254, .66, {shirt:'#dc96a6', pants:'#2a2d36', skin:'#ebc4a5', hair:'#120d0b', style:'pony', female:1, talk:1, lips:'#c26a76', glasses:1, brows:1, sweater:1, skirt:'#3e4560', shoes:'#2b2424'})}
     <g opacity="0" transform="translate(-18 4)">${AN('opacity', '0;0;1;1;0', '0;.05;.1;.9;1', D)}
       <path d="M332 44 h132 a8 8 0 0 1 8 8 v26 a8 8 0 0 1 -8 8 h-110 l-16 14 l2 -14 h-8 a8 8 0 0 1 -8 -8 v-26 a8 8 0 0 1 8 -8z" fill="#fff" stroke="#333" stroke-width="1.4"/>
       <text x="398" y="70" text-anchor="middle" style="font:600 13px system-ui,sans-serif" fill="#222">Who remembers LTP?</text></g>
