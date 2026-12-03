@@ -20,12 +20,19 @@
   a{color:var(--accent)}
   .back{font-size:13.5px;color:var(--muted);text-decoration:none}
   .back:hover{text-decoration:underline}
-  h1{font-family:"Caveat","Bradley Hand","Segoe Print",cursive;font-weight:700;font-size:clamp(40px,4.4vw,58px);line-height:1.1;margin:6px 0 6px;color:#1e1e1e}
+  .head{position:relative;text-align:center;margin:0 auto 4px}
+  h1{display:inline-block;font-family:"Caveat","Bradley Hand","Segoe Print",cursive;font-weight:700;font-size:clamp(54px,8.2vw,124px);line-height:1;letter-spacing:.02em;margin:0;color:#1e1e1e;cursor:help;outline:none}
+  h1:focus-visible{text-decoration:underline dotted 3px}
+  .bubble{position:absolute;left:50%;top:calc(100% + 14px);transform:translate(-50%,-6px) scale(.96);width:min(640px,92vw);z-index:10;
+    background:#fff;border:1px solid #dde2e8;border-radius:18px;box-shadow:0 22px 50px -18px rgba(20,35,60,.35),0 3px 10px rgba(20,35,60,.08);
+    padding:16px 20px;text-align:left;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .3s cubic-bezier(.2,.9,.25,1.1)}
+  .bubble::before{content:"";position:absolute;left:50%;top:-9px;width:16px;height:16px;background:#fff;border-left:1px solid #dde2e8;border-top:1px solid #dde2e8;transform:translateX(-50%) rotate(45deg)}
+  .head:hover .bubble,.head.open .bubble,h1:focus + .bubble{opacity:1;transform:translate(-50%,0) scale(1);pointer-events:auto}
   h1 .w{display:inline-block;white-space:nowrap}
   h1 .w span{display:inline-block;animation:wave 3s ease-in-out infinite;animation-delay:calc(var(--i) * -.16s)}
   @keyframes wave{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
   @media (prefers-reduced-motion:reduce){ h1 .w span{animation:none} }
-  .intro{font-family:var(--serif);margin:0 0 6px;max-width:58em;font-size:clamp(15px,1.25vw,17px);color:#333}
+  .intro{font-family:var(--serif);margin:0 0 8px;font-size:16.5px;line-height:1.5;color:#222}
 
   .stage{width:100%;padding:0 12px}
   #fig{display:block;width:100%;height:calc(100vh - 24px);min-height:480px;user-select:none;-webkit-user-select:none}
@@ -81,7 +88,7 @@
   .hub .more{font-size:13.5px;margin:0}
   .ringctl{display:flex;justify-content:center;gap:14px;margin-top:2px}
   @media (max-width:760px){ .ringstage{aspect-ratio:auto;width:100%;min-width:0} #ringsvg{position:relative;height:auto;aspect-ratio:1300/900} .hub{position:relative;left:auto;top:auto;transform:none;width:92%;margin:8px auto 0} }
-  .hintline{font-family:var(--serif);font-style:italic;color:var(--muted);margin:0 0 4px;font-size:15px}
+  .hintline{font-family:var(--serif);font-style:italic;color:var(--muted);margin:0;font-size:15px;line-height:1.5}
   .foot{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
   .foot p{margin:0 0 8px}
   .embed{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
@@ -93,9 +100,13 @@
 <body>
 <div class="wrap">
   <a class="back" href="../">← All NeuroSims</a>
-  <h1 id="title" aria-label="Levels of Analysis">Levels of Analysis</h1>
+  <div class="head" id="head">
+  <h1 id="title" tabindex="0" aria-label="Levels of Analysis" aria-describedby="about">LEVELS OF ANALYSIS</h1>
+  <div class="bubble" id="about" role="tooltip">
   <p class="intro">Behavioral neuroscientists study behavior at several levels of analysis, from people interacting with one another down to the molecules in a cell membrane. Each level looks inside the one before it.</p>
   <p class="hintline">We will follow one example, <b>learning</b>, through every level: from you learning neuroscience in this class down to the receptors that make it possible. Click a level, or use “zoom in” and “zoom out”, to turn the wheel and watch learning happen at that level.</p>
+  </div>
+  </div>
 
 </div>
 <svg id="fig" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -152,6 +163,7 @@
 
 <script>
 const $ = id => document.getElementById(id);
+document.addEventListener('click', e => { const hd = $('head'); if (!hd) return; if (e.target.closest('#title')) hd.classList.toggle('open'); else if (!e.target.closest('#about')) hd.classList.remove('open'); });
 // wavy handwritten title: wrap each letter so it can bob on its own
 (() => { const t = $('title'); let i = 0;
   t.innerHTML = t.textContent.split(' ').map(w => `<span class="w" aria-hidden="true">${[...w].map(c => `<span style="--i:${i++}">${c}</span>`).join('')}</span>`).join(' '); })();
