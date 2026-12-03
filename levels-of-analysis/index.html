@@ -60,6 +60,9 @@
   #ringsvg text{font-family:var(--serif)}
   .item{cursor:pointer;outline:none}
   .item .hit{fill:transparent}
+  .item .sc{transform-box:fill-box;transform-origin:50% 40%;transition:transform .35s cubic-bezier(.2,.9,.25,1.25),filter .35s}
+  .item:hover .sc,.item:focus-visible .sc{transform:scale(1.15);filter:drop-shadow(0 0 16px var(--c)) drop-shadow(0 0 3px #fff)}
+  .item.focus .sc{filter:drop-shadow(0 0 10px var(--c))}
   .item .ring-halo{fill:var(--c);opacity:0;transition:opacity .4s}
   .item.focus .ring-halo{opacity:.1}
   .item:hover .ring-halo{opacity:.06}
@@ -68,6 +71,14 @@
   .item .nm{font-weight:bold;font-size:23px;fill:#1e1e1e;text-anchor:middle}
   .item.focus .nm{fill:var(--c)}
   .item .ds{font-size:17.5px;fill:#444;text-anchor:middle}
+  .ringstage::before{content:"";position:absolute;inset:-2% -4%;pointer-events:none;background:radial-gradient(ellipse 58% 58% at 50% 55%,rgba(20,30,50,0) 40%,rgba(20,30,50,.06) 78%,rgba(20,30,50,0) 100%)}
+  .spot{position:absolute;left:50%;top:56%;width:48%;height:78%;transform:translate(-50%,-50%);pointer-events:none;
+    background:radial-gradient(ellipse 48% 44% at 50% 56%,rgba(255,246,218,.98) 0%,rgba(255,238,196,.6) 42%,rgba(255,238,196,0) 74%)}
+  .spot::before{content:"";position:absolute;left:50%;top:-34%;width:76%;height:92%;transform:translateX(-50%);
+    background:linear-gradient(rgba(255,243,206,0),rgba(255,243,206,.62) 70%,rgba(255,243,206,.3));clip-path:polygon(43% 0,57% 0,100% 100%,0 100%);filter:blur(7px)}
+  .spot::after{content:"";position:absolute;left:18%;right:18%;bottom:4%;height:12%;border-radius:50%;background:radial-gradient(ellipse,rgba(255,214,120,.5),rgba(255,214,120,0) 70%)}
+  .spot.flash{animation:spoton .8s ease}
+  @keyframes spoton{0%{opacity:.15}35%{opacity:1}50%{opacity:.55}65%{opacity:1}100%{opacity:1}}
   .hub{position:absolute;left:50%;top:57%;transform:translate(-50%,-50%);width:30%;display:flex;flex-direction:column;align-items:center;text-align:center}
   .hub .badge{font:700 clamp(10px,.9vw,12.5px)/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--c);padding:6px 11px;border-radius:999px;transition:background .4s}
   .hub h3{font-family:"Patrick Hand","Segoe Print",cursive;font-weight:400;font-size:clamp(26px,3vw,46px);line-height:1.02;margin:6px 0 8px;color:#151515;letter-spacing:.01em;width:170%;max-width:94vw}
@@ -141,6 +152,7 @@
         <feGaussianBlur in="SourceGraphic" stdDeviation=".5" result="b"/><feColorMatrix in="b" type="luminanceToAlpha" result="h"/>
         <feSpecularLighting in="h" surfaceScale="1.7" specularConstant=".4" specularExponent="20" lighting-color="#fff" result="s"><feDistantLight azimuth="235" elevation="48"/></feSpecularLighting>
         <feComposite in="s" in2="SourceAlpha" operator="in"/></filter>
+      <filter id="zoneGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceGraphic" stdDeviation=".7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
       <clipPath id="brainClip"><path d="M10 33 C8 22 17 12 30 10.5 C41 9.5 52 14 56 23 C58.5 29 57.5 35 53 38.5 C50 40.8 46 41 43 41.5 C40 45 33 47.5 26 46.5 C21 45.8 17 43.5 16.5 40.2 C15.6 38.8 14.2 37.8 12.6 37.2 C11.2 36.2 10.3 34.8 10 33 Z"/></clipPath>
       <radialGradient id="brainShade" cx=".42" cy=".36" r=".64"><stop offset=".68" stop-color="#2b1a1a" stop-opacity="0"/><stop offset="1" stop-color="#2b1a1a" stop-opacity=".35"/></radialGradient>
       <clipPath id="tissueClip"><rect x="0" y="0" width="190" height="215"/></clipPath>
@@ -154,6 +166,7 @@
       <g id="ringArrows" fill="none" stroke="url(#arrowG)" stroke-width="11" stroke-linecap="round" marker-end="url(#ah)"></g>
       <g id="ringItems"></g>
     </svg>
+    <div class="spot" id="spot" aria-hidden="true"></div>
     <div class="hub" id="hub" aria-live="polite">
       <span class="badge" id="hubBadge"></span>
       <h3 id="hubTitle"></h3>
@@ -293,7 +306,7 @@ function brainFolds(){
   BRAIN_FOLDS = { d: worms.map(smooth).join(' '), OUT, FISSURE };
   return BRAIN_FOLDS;
 }
-function brainParts(){
+function brainParts(mono = false){
   const { d, OUT, FISSURE } = brainFolds();
   const MAJOR = FISSURE + ' M35.6 10.7 C34.2 14 35.6 16.5 34 19.5 C32.8 22 33.8 24.5 32.2 27 C31.6 28.6 32 30.5 31.2 32.6'
     + ' M46.6 12.2 C47.3 19 47.9 26 48.4 33.4' + ' M19.2 40.6 C25 38.3 32 37.7 38 37.1 C41 36.7 43.6 35.6 45.6 33.8';
@@ -303,7 +316,7 @@ function brainParts(){
     parietal: `M35.6 -5 L50 -5 L46.6 12.2 C47.3 19 47.9 26 48.4 33.4 C48.4 34 48.4 34.6 48.5 35 C46 32.5 44 31 41.6 30.2 C39.6 32 37 33 34 33.2 L31.2 32.6 C32 30.5 31.6 28.6 32.2 27 C33.8 24.5 32.8 22 34 19.5 C35.6 16.5 34.2 14 35.6 10.7 Z`,
     occipital:`M46.6 -5 L70 -5 L70 60 L49 52 L48.5 35 C48.4 34.6 48.4 34 48.4 33.4 C47.9 26 47.3 19 46.6 12.2 Z`,
     temporal: `M-5 40 L15.6 37.6 C20 35 27 33.6 34 33.2 C37 33 39.6 32 41.6 30.2 C44 31 46 32.5 48.5 35 L49 52 L-5 60 Z` };
-  const LC = { frontal:'#dc8580', parietal:'#a9c78f', occipital:'#eea152', temporal:'#89adca' };
+  const LC = mono ? { frontal:'#f4dcd6', parietal:'#f4dcd6', occipital:'#f4dcd6', temporal:'#f4dcd6' } : { frontal:'#dc8580', parietal:'#a9c78f', occipital:'#eea152', temporal:'#89adca' };
   const folia = Array.from({length: 8}, (_, i) => { const y = 42.2 + i * .85; return `M${42.3 + i * .2} ${y} C46.5 ${y - .7} 51 ${y - .6} ${54.9 - i * .42} ${y + .2}`; }).join(' ');
   return `
     <path d="M37.6 42 C38.9 44 39.1 46.5 38.5 49 C38.1 51.5 37.3 53.5 36.7 56 L40.7 56 C40.9 53.6 41.5 51 42.1 48.5 C42.7 46 43.1 44 42.7 42.2 Z" fill="url(#stemG)" stroke="#8a744a" stroke-width=".35"/>
@@ -765,12 +778,43 @@ const SNAP = {
 const ORDER = LEVELS.map(l => l.id), N = ORDER.length, STEP = 2 * Math.PI / N;
 const mod = (a, n) => ((a % n) + n) % n;
 // crop of the textbook-style drawing for each level (figure coordinates)
-const ART_BOX = { social:'0 52 262 296', organ:'296 36 182 292', systems:'556 118 262 204', region:'556 118 262 204',
+const ART_BOX = { social:'0 52 262 296', organ:'296 36 182 292', systems:'0 0 250 200', region:'10 6 254 228',
   circuit:'862 324 202 227', cellular:'648 418 180 244', synaptic:'394 560 192 202', molecular:'144 570 212 177' };
-const artFor = id => id === 'region' ? systemsArt() + regionArt() : LEVELS.find(l => l.id === id).art();
+function systemsIcon(){
+  const CNS = '#3f6fe0', PNS = '#e9a000';
+  const nerves = 'M125 52 Q108 52 98 62 L88 110 L84 120 M125 52 Q142 52 152 62 L162 110 L166 120 M125 66 Q112 68 104 74 M125 66 Q138 68 146 74 M125 78 Q112 80 104 86 M125 78 Q138 80 146 86 M125 90 Q113 93 106 99 M125 90 Q137 93 144 99 M125 112 Q112 120 108 150 L106 188 M125 112 Q138 120 142 150 L144 188 M108 150 L100 160 M142 150 L150 160 M92 92 L84 98 M158 92 L166 98';
+  return `<g stroke="#bcc6d3" stroke-width="1.4" fill="#eef2f7" stroke-linejoin="round">
+      <path d="M103 44 Q125 38 147 44 L152 60 L150 114 Q125 122 100 114 L98 60 Z"/>
+      <path d="M103 46 Q88 50 86 66 L79 118 L88 119 L95 70 Q97 58 103 56 Z M147 46 Q162 50 164 66 L171 118 L162 119 L155 70 Q153 58 147 56 Z"/>
+      <path d="M102 112 L100 190 L114 190 L122 120 Z M148 112 L150 190 L136 190 L128 120 Z"/>
+      <rect x="119" y="34" width="12" height="11"/><circle cx="125" cy="22" r="16"/></g>
+    <path d="${nerves}" fill="none" stroke="${PNS}" stroke-width="5" stroke-linecap="round" opacity=".28"/>
+    <path d="${nerves}" fill="none" stroke="${PNS}" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M125 32 L125 114" stroke="${CNS}" stroke-width="9" stroke-linecap="round" opacity=".28"/>
+    <path d="M125 32 L125 114" stroke="${CNS}" stroke-width="4.4" stroke-linecap="round"/>
+    <ellipse cx="125" cy="20" rx="13" ry="10.5" fill="${CNS}" opacity=".3"/><ellipse cx="125" cy="20" rx="10.5" ry="8.5" fill="${CNS}"/>
+    <path d="M118 16 q4 -3 7 0 q3 -3 7 0 M117 22 q4 2 8 0 q4 2 8 0" fill="none" stroke="#c9d8ff" stroke-width="1.1" stroke-linecap="round"/>
+    <path d="M110 22 L66 30" stroke="${CNS}" stroke-width="1.3"/><path d="M146 140 L190 150" stroke="${PNS}" stroke-width="1.3"/>
+    <text x="62" y="30" text-anchor="end" style="font:800 21px system-ui,sans-serif" fill="${CNS}">CNS</text>
+    <text x="62" y="45" text-anchor="end" style="font:600 10.5px system-ui,sans-serif" fill="#55627a">brain +</text><text x="62" y="57" text-anchor="end" style="font:600 10.5px system-ui,sans-serif" fill="#55627a">spinal cord</text>
+    <text x="194" y="152" style="font:800 21px system-ui,sans-serif" fill="#c98a00">PNS</text>
+    <text x="194" y="166" style="font:600 10.5px system-ui,sans-serif" fill="#55627a">nerves to</text><text x="194" y="178" style="font:600 10.5px system-ui,sans-serif" fill="#55627a">the body</text>`;
+}
+function regionIcon(){
+  const zone = (d, c) => `<path d="${d}" fill="${c}" opacity=".88"/><path d="${d}" fill="none" stroke="#fff" stroke-width=".5" opacity=".9"/>`;
+  const motor = 'M29.4 11.2 C28.6 14.5 30 17 28.4 20 C27.2 22.6 28 25 26.8 28.6 L31.2 32.6 C32 30.5 31.6 28.6 32.2 27 C33.8 24.5 32.8 22 34 19.5 C35.6 16.5 34.2 14 35.6 10.7 Z';
+  const audit = 'M24.6 37.4 C28.6 35.6 33.6 34.6 37.8 34.3 C40.2 34 42 33.4 43.6 32.4 C44.4 33.4 44.2 34.6 43 35.4 C40.6 36.6 37.6 37 34 37.4 C30.6 37.8 27.4 38.6 25 39.4 Z';
+  const visual = 'M48.6 13 C53 16 57.4 22 57.4 29.4 C57.4 35.4 54 38 49.4 38.4 C48.6 30 48.2 21 48.6 13 Z';
+  return `<g transform="translate(0 0) scale(4)">${brainParts(true)}
+      <g clip-path="url(#brainClip)" filter="url(#zoneGlow)">${zone(motor, '#ff5a4f')}${zone(audit, '#ffbf1f')}${zone(visual, '#7d5cff')}</g></g>
+    <path d="M124 52 L112 30" stroke="#e8463c" stroke-width="1.6"/><text x="110" y="27" text-anchor="end" style="font:800 15px system-ui,sans-serif" fill="#e8463c">motor</text>
+    <path d="M140 146 L132 196" stroke="#d99a00" stroke-width="1.6"/><text x="132" y="212" text-anchor="middle" style="font:800 15px system-ui,sans-serif" fill="#d99a00">auditory</text>
+    <path d="M222 92 L244 70" stroke="#6a48f0" stroke-width="1.6"/><text x="248" y="64" text-anchor="end" style="font:800 15px system-ui,sans-serif" fill="#6a48f0">visual</text>`;
+}
+const artFor = id => id === 'region' ? regionIcon() : id === 'systems' ? systemsIcon() : LEVELS.find(l => l.id === id).art();
 const DESC = { synaptic:['Where two neurons meet'], molecular:['Membrane receptors'],
-  organ:['Brain, spinal cord,', 'nerves, and eyes'], systems:['Eyes and visual', 'brain regions'], social:['Individuals in', 'social interaction'] };
-const CXr = 750, CYr = 500, RX = 650, RY = 405, AW = 244, AH = 186;
+  organ:['Brain, spinal cord,', 'nerves, and eyes'], systems:['Central (CNS) and', 'peripheral (PNS)'], region:['Motor, auditory,', 'and visual cortex'], social:['Individuals in', 'social interaction'] };
+const CXr = 750, CYr = 500, RX = 655, RY = 410, AW = 280, AH = 212;
 const items = $('ringItems');
 ORDER.forEach((id, k) => {
   const L = LEVELS[k], d = DESC[id] || L.desc;
@@ -778,8 +822,8 @@ ORDER.forEach((id, k) => {
   g.setAttribute('class', 'item'); g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button');
   g.setAttribute('aria-label', `${L.name}: ${d.join(' ')}`); g.dataset.k = k; g.style.setProperty('--c', LEARN[id].c);
   g.innerHTML = `<g class="sc">
-    <ellipse class="ring-halo" cx="0" cy="20" rx="156" ry="150"/>
-    <rect class="hit" x="-140" y="-${AH / 2 + 8}" width="280" height="${AH + 100}"/>
+    <ellipse class="ring-halo" cx="0" cy="22" rx="170" ry="164"/>
+    <rect class="hit" x="-150" y="-${AH / 2 + 8}" width="300" height="${AH + 100}"/>
     <svg x="${-AW / 2}" y="${-AH / 2}" width="${AW}" height="${AH}" viewBox="${ART_BOX[id]}" preserveAspectRatio="xMidYMid meet" overflow="hidden">${artFor(id)}</svg>
     <text class="nm" x="0" y="${AH / 2 + 27}">${L.name}</text>
     ${d.map((t, i) => `<text class="ds" x="0" y="${AH / 2 + 50 + i * 21}">${t}</text>`).join('')}
@@ -827,6 +871,7 @@ function showHub(k){
     <div class="deep" id="hubDeep"><p class="ex">${C.ex}</p><dl><div><dt>A question at this level</dt><dd>${C.q}</dd></div><div><dt>What we know</dt><dd>${C.k}</dd></div><div><dt>How it is studied</dt><dd>${C.t}</dd></div></dl>
     ${C.more ? `<p class="more">Explore more: <a href="../${C.more[0]}">${C.more[1]}</a></p>` : ''}</div>`;
   wrap.classList.remove('swap'); void wrap.offsetWidth; wrap.classList.add('swap');
+  const sp = $('spot'); sp.classList.remove('flash'); void sp.offsetWidth; sp.classList.add('flash');
   $('hubMore').textContent = 'Details';
   itemEls.forEach((g, i) => { g.classList.toggle('focus', i === k); g.setAttribute('aria-pressed', i === k); });
 }
