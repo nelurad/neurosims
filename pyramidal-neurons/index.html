@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pyramidal Neurons</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="The main excitatory neurons of the cerebral cortex and hippocampus: a triangle-shaped cell body, a long apical dendrite, and an axon that reaches far away.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+  :root{ --bg:#fffdf8; --paper:#fff; --ink:#2a2a2a; --muted:#6b6f76; --line:#e2ddd2; --acc:#b5622a;
+    --hand:"Patrick Hand","Segoe Print","Chalkboard SE","Comic Sans MS",cursive;
+    --serif:Georgia,"Times New Roman",serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace; }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+  .wrap{margin:0 auto;padding:20px 16px 32px;max-width:1180px}
+  a{color:#3d6fa8}
+  .back{font-size:14px;color:var(--muted);text-decoration:none}
+  .back:hover{text-decoration:underline}
+  .kicker{font-family:var(--hand);font-size:19px;color:var(--acc);margin:14px 0 0}
+  h1{font-family:var(--serif);font-weight:normal;font-size:clamp(30px,3.4vw,46px);margin:0 0 6px;letter-spacing:-.01em;line-height:1.1}
+  .intro{margin:0 0 6px;max-width:46em;font-family:var(--serif);font-size:clamp(16.5px,1.35vw,19px);line-height:1.55}
+  h2{font-family:var(--hand);font-weight:normal;font-size:clamp(28px,2.7vw,36px);margin:0 0 4px;line-height:1.1}
+  h2 .n{display:inline-block;width:1.25em;height:1.25em;line-height:1.3em;text-align:center;border:2px solid var(--ink);border-radius:50%;font-size:.7em;margin-right:8px;vertical-align:.18em}
+  .sub{margin:0 0 10px;color:var(--muted);max-width:52em}
+  section{margin:34px 0 0;padding-top:24px;border-top:1.5px dashed var(--line)}
+  .stage{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(250px,1fr);gap:26px;align-items:start}
+  svg.fig{display:block;width:100%;height:auto;background:var(--paper);border:1.5px solid var(--line);border-radius:14px}
+  .part{cursor:pointer}
+  .part:hover .ink,.part.on .ink{filter:drop-shadow(0 0 5px var(--acc))}
+  .lbl{font-family:var(--hand);font-size:23px;fill:var(--ink);cursor:pointer;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+  .lbl.on{fill:var(--acc)}
+  .lead{stroke:#8a8579;stroke-width:1.6;fill:none}
+  .panel h3{font-family:var(--hand);font-weight:normal;font-size:clamp(26px,2.4vw,32px);margin:0 0 4px;line-height:1.15;color:var(--acc)}
+  .panel p{margin:0 0 8px;font-size:16.5px;line-height:1.55}
+  .panel .hint{color:var(--muted);font-size:14.5px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+  .chip{font:inherit;font-size:14px;background:#fff;border:1.5px solid #cfc9bd;border-radius:999px;padding:4px 12px;cursor:pointer;color:var(--ink)}
+  .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .steps{list-style:none;margin:0;padding:0;counter-reset:s}
+  .steps li{counter-increment:s;position:relative;padding:8px 0 8px 38px;color:#9a958a;font-size:16.5px;line-height:1.45;transition:color .3s}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:7px;width:26px;height:26px;border:1.8px solid currentColor;border-radius:50%;text-align:center;font:15px/23px var(--hand)}
+  .steps li.on{color:var(--ink)}
+  .steps li.on::before{background:var(--acc);border-color:var(--acc);color:#fff}
+  .ctl{display:flex;gap:8px;margin-top:10px}
+  .btn{font:inherit;font-size:14.5px;background:#fff;border:1.5px solid #bdb7aa;border-radius:6px;padding:5px 14px;cursor:pointer;color:var(--ink)}
+  .btn:hover{border-color:var(--ink)}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:4px 0 12px}
+  .pair figure{margin:0}
+  .pair figcaption{font-family:var(--hand);font-size:21px;text-align:center;margin-top:4px}
+  .wrongtxt{max-width:50em;font-family:var(--serif);font-size:17.5px;line-height:1.6}
+  .q{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 12px;max-width:52em}
+  .q p{margin:0 0 8px;font-weight:600}
+  .q .opts{display:flex;flex-wrap:wrap;gap:8px}
+  .q button{font:inherit;font-size:15px;background:#fff;border:1.5px solid #cfc9bd;border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--ink);text-align:left}
+  .q button.right{border-color:#2a9d55;background:#eaf6ee}
+  .q button.wrong{border-color:#c4473a;background:#fbecea}
+  .q .fb{margin:8px 0 0;font-size:15px;min-height:1.4em}
+  .related{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .related a{font-family:var(--hand);font-size:19px;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid #cfc9bd;border-radius:999px;padding:4px 14px}
+  .related a:hover{border-color:var(--ink)}
+  table.cmp{border-collapse:collapse;font-size:15.5px;margin:6px 0 0;max-width:100%}
+  table.cmp th,table.cmp td{border-bottom:1.5px solid var(--line);padding:7px 14px 7px 0;text-align:left;vertical-align:top}
+  table.cmp th{font-family:var(--hand);font-weight:normal;font-size:20px}
+  .foot{margin-top:40px;padding-top:14px;border-top:1px dashed #c9c3b6;font-size:12.5px;color:var(--muted)}
+  .foot p{margin:0 0 8px}
+  .embed{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
+  .embed code{flex:1;min-width:0;font-family:var(--mono);font-size:11.5px;background:#fff;border:1px solid var(--line);padding:5px 8px;overflow-wrap:anywhere}
+  .embed button{font:inherit;font-size:12px;padding:4px 10px;background:#fff;border:1px solid #bdb7aa;border-radius:4px;cursor:pointer}
+  :focus-visible{outline:2px solid #3d6fa8;outline-offset:2px}
+  @media (max-width:860px){ .stage{grid-template-columns:minmax(0,1fr)} }
+  @media (max-width:560px){ .pair{grid-template-columns:1fr} }
+  @media (prefers-reduced-motion:reduce){ .steps li{transition:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">← All NeuroSims</a>
+  <p class="kicker">Cells of the Nervous System</p>
+  <h1>Pyramidal Neurons</h1>
+  <p class="intro">Pyramidal neurons are the <b>main excitatory neurons of the cerebral cortex</b> and hippocampus. They are named for their <b>pyramid-shaped cell body</b>. Their long axons carry the cortex’s output to other brain areas and down the spinal cord, and they use the neurotransmitter <b>glutamate</b>.</p>
+
+  <section id="meet">
+    <h2><span class="n">1</span>Meet the cell</h2>
+    <p class="sub">Click any part of the drawing, or a name below, to learn what it does.</p>
+    <div class="stage">
+      <div>
+        <div class="chips" id="chips" role="group" aria-label="Parts"></div>
+        <svg class="fig" id="meetSvg" viewBox="0 0 900 540" role="img" aria-label="Pyramidal Neurons drawing with labeled parts">
+          <defs>
+  <filter id="rough" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b6f76"/></marker>
+</defs>
+          
+<rect x="0" y="30" width="900" height="50" fill="#f6efe2"/><text x="868" y="62.0" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="22" fill="#a89a80">I</text><rect x="0" y="80" width="900" height="50" fill="#fbf6ee"/><text x="868" y="112.0" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="22" fill="#a89a80">II</text><rect x="0" y="130" width="900" height="100" fill="#f6efe2"/><text x="868" y="187.0" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="22" fill="#a89a80">III</text><rect x="0" y="230" width="900" height="60" fill="#fbf6ee"/><text x="868" y="267.0" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="22" fill="#a89a80">IV</text><rect x="0" y="290" width="900" height="110" fill="#f6efe2"/><text x="868" y="352.0" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="22" fill="#a89a80">V</text><rect x="0" y="400" width="900" height="70" fill="#fbf6ee"/><text x="868" y="442.0" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="22" fill="#a89a80">VI</text><rect x="0" y="470" width="900" height="80" fill="#eef0f3"/><text x="868" y="512" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="18" fill="#8d96a3">white</text><rect x="0" y="0" width="900" height="30" fill="#e7eef7"/><text x="20" y="22" font-family="Patrick Hand, cursive" font-size="18" fill="#7d8fa8">brain surface</text>
+<g class="part" data-p="apical"><g class="ink" filter="url(#rough)"><path d="M450 312 L456 220 L446 120 L452 60" stroke="#b5622a" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<g class="part" data-p="tuft"><g class="ink" filter="url(#rough)"><path d="M452 60 q-36.0 -10 -90 -14" stroke="#b5622a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M452 60 q-16.0 -10 -40 -26" stroke="#b5622a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M452 60 q20.0 -10 50 -24" stroke="#b5622a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M452 60 q40.0 -10 100 -10" stroke="#b5622a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M452 60 q-52.0 -10 -130 10" stroke="#b5622a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M452 60 q56.0 -10 140 12" stroke="#b5622a" stroke-width="5" fill="none" stroke-linecap="round"/></g></g>
+<g class="part" data-p="basal"><g class="ink" filter="url(#rough)"><path d="M432 354 q-75.0 6.0 -150 30" stroke="#b5622a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M327 372 l-45 24" stroke="#b5622a" stroke-width="3.5" stroke-linecap="round"/><path d="M436 354 q-55.0 14.0 -110 70" stroke="#b5622a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M359 396 l-33 40" stroke="#b5622a" stroke-width="3.5" stroke-linecap="round"/><path d="M468 354 q75.0 6.0 150 30" stroke="#b5622a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M573 372 l45 24" stroke="#b5622a" stroke-width="3.5" stroke-linecap="round"/><path d="M464 354 q55.0 15.0 110 75" stroke="#b5622a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M541 399 l33 42" stroke="#b5622a" stroke-width="3.5" stroke-linecap="round"/><path d="M444 354 q-30.0 19.0 -60 95" stroke="#b5622a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M402 411 l-18 50" stroke="#b5622a" stroke-width="3.5" stroke-linecap="round"/></g></g>
+<g class="part" data-p="spines"><g class="ink"><path d="M450 305 l-9 -3" stroke="#b5622a" stroke-width="2.5"/><circle cx="439" cy="301" r="3.2" fill="#b5622a"/><path d="M451 292 l9 -3" stroke="#b5622a" stroke-width="2.5"/><circle cx="462" cy="288" r="3.2" fill="#b5622a"/><path d="M452 279 l-9 -3" stroke="#b5622a" stroke-width="2.5"/><circle cx="441" cy="275" r="3.2" fill="#b5622a"/><path d="M453 266 l9 -3" stroke="#b5622a" stroke-width="2.5"/><circle cx="464" cy="262" r="3.2" fill="#b5622a"/><path d="M454 253 l-9 -3" stroke="#b5622a" stroke-width="2.5"/><circle cx="443" cy="249" r="3.2" fill="#b5622a"/><path d="M455 240 l9 -3" stroke="#b5622a" stroke-width="2.5"/><circle cx="466" cy="236" r="3.2" fill="#b5622a"/><path d="M456 227 l-9 -3" stroke="#b5622a" stroke-width="2.5"/><circle cx="445" cy="223" r="3.2" fill="#b5622a"/><path d="M455 213 l-9 -3" stroke="#b5622a" stroke-width="2.5"/><circle cx="444" cy="209" r="3.2" fill="#b5622a"/><path d="M454 199 l9 -3" stroke="#b5622a" stroke-width="2.5"/><circle cx="465" cy="195" r="3.2" fill="#b5622a"/><path d="M452 184 l-9 -3" stroke="#b5622a" stroke-width="2.5"/><circle cx="441" cy="180" r="3.2" fill="#b5622a"/><path d="M451 170 l9 -3" stroke="#b5622a" stroke-width="2.5"/><circle cx="462" cy="166" r="3.2" fill="#b5622a"/><path d="M450 156 l-9 -3" stroke="#b5622a" stroke-width="2.5"/><circle cx="439" cy="152" r="3.2" fill="#b5622a"/><path d="M448 141 l9 -3" stroke="#b5622a" stroke-width="2.5"/><circle cx="459" cy="137" r="3.2" fill="#b5622a"/><path d="M447 127 l-9 -3" stroke="#b5622a" stroke-width="2.5"/><circle cx="436" cy="123" r="3.2" fill="#b5622a"/></g></g>
+<g class="part" data-p="axon"><g class="ink" filter="url(#rough)"><path d="M450 366 C454 420 444 470 454 550" stroke="#8a5a2a" stroke-width="5" fill="none"/><path d="M451 420 q40 10 70 40" stroke="#8a5a2a" stroke-width="3" fill="none"/></g></g>
+<g class="part" data-p="soma"><g class="ink" filter="url(#rough)"><path d="M420 360 L450 306 L480 360 Q450 370 420 360 Z" fill="#f0a86a" stroke="#b5622a" stroke-width="4.5" stroke-linejoin="round"/><circle cx="450" cy="342" r="10" fill="#d98a4f"/></g></g>
+<g class="part" data-p="soma"><path class="lead" d="M482 340 L570 310"/><text class="lbl" x="574" y="308">triangle-shaped cell body</text></g>
+<g class="part" data-p="apical"><path class="lead" d="M460 180 L540 170"/><text class="lbl" x="544" y="176">apical dendrite</text></g>
+<g class="part" data-p="tuft"><path class="lead" d="M570 50 L620 64"/><text class="lbl" x="624" y="72">tuft</text></g>
+<g class="part" data-p="spines"><path class="lead" d="M436 250 L330 240"/><text class="lbl" x="210" y="246">dendritic spines</text></g>
+<g class="part" data-p="basal"><path class="lead" d="M300 388 L220 420"/><text class="lbl" x="70" y="440">basal dendrites</text></g>
+<g class="part" data-p="axon"><path class="lead" d="M458 500 L540 515"/><text class="lbl" x="544" y="522">axon (to far-away targets)</text></g>
+
+        </svg>
+      </div>
+      <div class="panel" aria-live="polite"><h3 id="pName"></h3><p id="pText"></p><p class="hint" id="pHint">Tip: try every part.</p></div>
+    </div>
+  </section>
+
+  <section id="does">
+    <h2><span class="n">2</span>Adding up inputs, then firing</h2>
+    <p class="sub">Watch it work. Click a step to jump to it.</p>
+    <div class="stage">
+      <svg class="fig" id="doesSvg" viewBox="0 0 900 520" role="img" aria-label="Animation: Adding up inputs, then firing"><defs>
+  <filter id="rough" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b6f76"/></marker>
+</defs>
+<rect x="0" y="30" width="900" height="50" fill="#f6efe2"/><text x="868" y="62.0" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="22" fill="#a89a80">I</text><rect x="0" y="80" width="900" height="50" fill="#fbf6ee"/><text x="868" y="112.0" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="22" fill="#a89a80">II</text><rect x="0" y="130" width="900" height="100" fill="#f6efe2"/><text x="868" y="187.0" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="22" fill="#a89a80">III</text><rect x="0" y="230" width="900" height="60" fill="#fbf6ee"/><text x="868" y="267.0" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="22" fill="#a89a80">IV</text><rect x="0" y="290" width="900" height="110" fill="#f6efe2"/><text x="868" y="352.0" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="22" fill="#a89a80">V</text><rect x="0" y="400" width="900" height="70" fill="#fbf6ee"/><text x="868" y="442.0" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="22" fill="#a89a80">VI</text><rect x="0" y="470" width="900" height="80" fill="#eef0f3"/><text x="868" y="512" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="18" fill="#8d96a3">white</text><rect x="0" y="0" width="900" height="30" fill="#e7eef7"/><text x="20" y="22" font-family="Patrick Hand, cursive" font-size="18" fill="#7d8fa8">brain surface</text>
+<g filter="url(#rough)"><path d="M450 312 L456 220 L446 120 L452 60" stroke="#b5622a" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M452 60 q-36.0 -10 -90 -14" stroke="#b5622a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M452 60 q-16.0 -10 -40 -26" stroke="#b5622a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M452 60 q20.0 -10 50 -24" stroke="#b5622a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M452 60 q40.0 -10 100 -10" stroke="#b5622a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M452 60 q-52.0 -10 -130 10" stroke="#b5622a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M452 60 q56.0 -10 140 12" stroke="#b5622a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M432 354 q-75.0 6.0 -150 30" stroke="#b5622a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M327 372 l-45 24" stroke="#b5622a" stroke-width="3.5" stroke-linecap="round"/><path d="M436 354 q-55.0 14.0 -110 70" stroke="#b5622a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M359 396 l-33 40" stroke="#b5622a" stroke-width="3.5" stroke-linecap="round"/><path d="M468 354 q75.0 6.0 150 30" stroke="#b5622a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M573 372 l45 24" stroke="#b5622a" stroke-width="3.5" stroke-linecap="round"/><path d="M464 354 q55.0 15.0 110 75" stroke="#b5622a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M541 399 l33 42" stroke="#b5622a" stroke-width="3.5" stroke-linecap="round"/><path d="M444 354 q-30.0 19.0 -60 95" stroke="#b5622a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M402 411 l-18 50" stroke="#b5622a" stroke-width="3.5" stroke-linecap="round"/><path d="M450 366 C454 420 444 470 454 550" stroke="#8a5a2a" stroke-width="5" fill="none"/><path d="M451 420 q40 10 70 40" stroke="#8a5a2a" stroke-width="3" fill="none"/><path d="M420 360 L450 306 L480 360 Q450 370 420 360 Z" fill="#f0a86a" stroke="#b5622a" stroke-width="4.5" stroke-linejoin="round"/><circle cx="450" cy="342" r="10" fill="#d98a4f"/></g>
+<circle cx="442" cy="120" r="16" fill="#ffd34d" opacity="0" stroke="#e4572e" stroke-width="2"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0.0000;0.0300;0.0450;0.1200;1.0000" values="0;0;1;0;0"/></circle><circle r="7" fill="#f2b705" opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0.0000;0.0500;0.0600;0.4100;0.4300;1.0000" values="0;0;1;1;0;0"/><animateMotion dur="10s" repeatCount="indefinite" keyTimes="0.0000;0.0500;0.4200;1.0000" keyPoints="0;0;1;1" path="M442 120 L450 340"/></circle><circle cx="460" cy="190" r="16" fill="#ffd34d" opacity="0" stroke="#e4572e" stroke-width="2"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0.0000;0.0800;0.0950;0.1700;1.0000" values="0;0;1;0;0"/></circle><circle r="7" fill="#f2b705" opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0.0000;0.1000;0.1100;0.4100;0.4300;1.0000" values="0;0;1;1;0;0"/><animateMotion dur="10s" repeatCount="indefinite" keyTimes="0.0000;0.1000;0.4200;1.0000" keyPoints="0;0;1;1" path="M460 190 L450 340"/></circle><circle cx="330" cy="380" r="16" fill="#ffd34d" opacity="0" stroke="#e4572e" stroke-width="2"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0.0000;0.1200;0.1350;0.2100;1.0000" values="0;0;1;0;0"/></circle><circle r="7" fill="#f2b705" opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0.0000;0.1400;0.1500;0.4100;0.4300;1.0000" values="0;0;1;1;0;0"/><animateMotion dur="10s" repeatCount="indefinite" keyTimes="0.0000;0.1400;0.4200;1.0000" keyPoints="0;0;1;1" path="M330 380 L450 340"/></circle><circle cx="570" cy="380" r="16" fill="#ffd34d" opacity="0" stroke="#e4572e" stroke-width="2"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0.0000;0.1600;0.1750;0.2500;1.0000" values="0;0;1;0;0"/></circle><circle r="7" fill="#f2b705" opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0.0000;0.1800;0.1900;0.4100;0.4300;1.0000" values="0;0;1;1;0;0"/><animateMotion dur="10s" repeatCount="indefinite" keyTimes="0.0000;0.1800;0.4200;1.0000" keyPoints="0;0;1;1" path="M570 380 L450 340"/></circle><circle cx="380" cy="60" r="16" fill="#ffd34d" opacity="0" stroke="#e4572e" stroke-width="2"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0.0000;0.2000;0.2150;0.2900;1.0000" values="0;0;1;0;0"/></circle><circle r="7" fill="#f2b705" opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0.0000;0.2200;0.2300;0.4100;0.4300;1.0000" values="0;0;1;1;0;0"/><animateMotion dur="10s" repeatCount="indefinite" keyTimes="0.0000;0.2200;0.4200;1.0000" keyPoints="0;0;1;1" path="M380 60 L450 340"/></circle><circle cx="454" cy="250" r="16" fill="#ffd34d" opacity="0" stroke="#e4572e" stroke-width="2"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0.0000;0.2300;0.2450;0.3200;1.0000" values="0;0;1;0;0"/></circle><circle r="7" fill="#f2b705" opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0.0000;0.2500;0.2600;0.4100;0.4300;1.0000" values="0;0;1;1;0;0"/><animateMotion dur="10s" repeatCount="indefinite" keyTimes="0.0000;0.2500;0.4200;1.0000" keyPoints="0;0;1;1" path="M454 250 L450 340"/></circle>
+<circle cx="450" cy="340" r="40" fill="none" stroke="#e4572e" stroke-width="6" opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0.0000;0.4400;0.4600;0.5400;1.0000" values="0;0;1;0;0"/><animate attributeName="r" dur="10s" repeatCount="indefinite" keyTimes="0.0000;0.4400;0.4600;0.5400;1.0000" values="30;30;40;80;30"/></circle>
+<circle r="12" fill="#e4572e" opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0.0000;0.4600;0.4700;0.8000;0.8300;1.0000" values="0;0;1;1;0;0"/>
+  <animateMotion dur="10s" repeatCount="indefinite" keyTimes="0;0.4700;0.8000;1" keyPoints="0;0;1;1" path="M450 366 C454 420 444 470 454 550"/></circle>
+<g font-family="Patrick Hand, cursive" font-size="19" fill="#555"><circle cx="40" cy="60" r="8" fill="#ffd34d" stroke="#e4572e" stroke-width="2"/><text x="56" y="66">input at a synapse</text>
+  <circle cx="40" cy="90" r="8" fill="#e4572e"/><text x="56" y="96">action potential</text></g>
+</svg>
+      <div><ol class="steps" id="steps"><li>Inputs arrive at <b>synapses on the spines</b>, on both the apical and basal dendrites.</li><li>Each input makes a small electrical change that flows toward the <b>cell body</b>, where they add up.</li><li>If the total reaches threshold, the neuron <b>fires an action potential</b>.</li><li>The action potential races down the <b>axon</b> to targets far away, releasing glutamate.</li></ol>
+        <div class="ctl"><button class="btn" id="pp" type="button">❚❚ Pause</button><button class="btn" id="rs" type="button">↺ Restart</button></div></div>
+    </div>
+  </section>
+
+  <section id="wrong">
+    <h2><span class="n">3</span>When it goes wrong: ALS</h2>
+    <div class="pair">
+      <figure><svg class="fig" viewBox="0 0 440 300" role="img" aria-label="Healthy motor cortex neuron"><defs>
+  <filter id="rough" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b6f76"/></marker>
+</defs><g filter="url(#rough)"><path d="M220 200 L220 40" stroke="#b5622a" stroke-width="7"  stroke-linecap="round"/><path d="M220 50 l-50 -16" stroke="#b5622a" stroke-width="4" stroke-linecap="round"/><path d="M220 50 l50 -16" stroke="#b5622a" stroke-width="4" stroke-linecap="round"/><path d="M220 50 l-30 -30" stroke="#b5622a" stroke-width="4" stroke-linecap="round"/><path d="M220 50 l30 -30" stroke="#b5622a" stroke-width="4" stroke-linecap="round"/><path d="M220 222 l-80 20" stroke="#b5622a" stroke-width="5" stroke-linecap="round"/><path d="M220 222 l80 20" stroke="#b5622a" stroke-width="5" stroke-linecap="round"/><path d="M220 222 l-50 45" stroke="#b5622a" stroke-width="5" stroke-linecap="round"/><path d="M220 222 l50 45" stroke="#b5622a" stroke-width="5" stroke-linecap="round"/><path d="M194 226 L220 176 L246 226 Z" fill="#f0a86a" stroke="#b5622a" stroke-width="4"/><path d="M220 232 V300" stroke="#8a5a2a" stroke-width="5"/><text x="300" y="290" font-family="Patrick Hand, cursive" font-size="20" fill="#555">to spinal cord</text></g></svg><figcaption>Healthy motor cortex neuron</figcaption></figure>
+      <figure><svg class="fig" viewBox="0 0 440 300" role="img" aria-label="ALS"><defs>
+  <filter id="rough" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b6f76"/></marker>
+</defs><g filter="url(#rough)"><path d="M220 200 L220 40" stroke="#a07a5a" stroke-width="7" stroke-dasharray="10 9" stroke-linecap="round"/><path d="M220 50 l-50 -16" stroke="#a07a5a" stroke-width="4" stroke-linecap="round"/><path d="M220 50 l50 -16" stroke="#a07a5a" stroke-width="4" stroke-linecap="round"/><path d="M220 50 l-30 -30" stroke="#a07a5a" stroke-width="4" stroke-linecap="round"/><path d="M220 50 l30 -30" stroke="#a07a5a" stroke-width="4" stroke-linecap="round"/><path d="M220 222 l-80 20" stroke="#a07a5a" stroke-width="5" stroke-linecap="round"/><path d="M220 222 l80 20" stroke="#a07a5a" stroke-width="5" stroke-linecap="round"/><path d="M220 222 l-50 45" stroke="#a07a5a" stroke-width="5" stroke-linecap="round"/><path d="M220 222 l50 45" stroke="#a07a5a" stroke-width="5" stroke-linecap="round"/><path d="M201.8 226 L220 189.8 L238.2 226 Z" fill="#e9c9a8" stroke="#a07a5a" stroke-width="4"/><path d="M220 232 v20 m0 12 v14 m0 12 v10" stroke="#a07a5a" stroke-width="5" stroke-linecap="round"/><text x="330" y="120" font-family="Patrick Hand, cursive" font-size="20" fill="#a33a2e" text-anchor="middle">shrinking,</text><text x="330" y="144" font-family="Patrick Hand, cursive" font-size="20" fill="#a33a2e" text-anchor="middle">losing its axon</text></g></svg><figcaption>ALS</figcaption></figure>
+    </div>
+    <p class="wrongtxt">In <b>amyotrophic lateral sclerosis (ALS)</b>, motor neurons die. That includes the large pyramidal neurons in the motor cortex (upper motor neurons) whose axons run down the spinal cord, as well as the motor neurons in the spinal cord that connect to muscles. As these cells are lost, the brain’s commands can no longer reach the muscles, leading to weakness and paralysis.</p>
+  </section>
+
+  
+
+  <section id="check">
+    <h2><span class="n">4</span>Quick check</h2>
+    <div id="quiz"></div>
+    <p class="sub" style="margin-top:18px">Meet more cells:</p><div class="related"><a href="../neuron-types/">Types of neurons</a><a href="../glial-cells/">All glial cells</a><a href="../ltp/">LTP sim</a></div>
+  </section>
+
+  <div class="foot">
+    <p class="embed"><span>Embed:</span>
+      <code id="embedCode">&lt;iframe src="https://nelurad.github.io/neurosims/pyramidal-neurons/" width="100%" height="1400" style="border:0" title="Pyramidal Neurons"&gt;&lt;/iframe&gt;</code>
+      <button id="copyBtn" type="button">Copy</button></p>
+    
+    <p>Part of <a href="../">NeuroSims</a>, made by <a href="https://nelurad.github.io/">Nelu Radpour</a> (Florida State University). Content licensed CC BY 4.0; code licensed MIT. Free to use and adapt with credit.</p>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const PARTS = [{"k": "soma", "name": "Cell body", "text": "Shaped like a triangle or pyramid, with the point facing the brain surface. The biggest ones, called Betz cells, live in layer V of the motor cortex."}, {"k": "apical", "name": "Apical dendrite", "text": "One thick dendrite climbs straight up toward the brain surface, crossing several cortical layers and collecting input along the way."}, {"k": "tuft", "name": "Tuft", "text": "At the top, the apical dendrite branches into a tuft in layer I, where it gets input from other cortical areas."}, {"k": "basal", "name": "Basal dendrites", "text": "Several shorter dendrites spread sideways from the base of the cell body, gathering input from nearby neurons."}, {"k": "spines", "name": "Dendritic spines", "text": "Thousands of tiny bumps cover the dendrites. Each spine usually hosts one excitatory synapse. Spines grow and shrink with learning (see the <a href=\"../ltp/\">LTP sim</a>)."}, {"k": "axon", "name": "Axon", "text": "Leaves from the base of the cell and heads down into the white matter. It can travel to the other hemisphere, deep brain areas, or all the way down the spinal cord."}], STEPS = [{"t": 0, "text": "Inputs arrive at <b>synapses on the spines</b>, on both the apical and basal dendrites."}, {"t": 2.4, "text": "Each input makes a small electrical change that flows toward the <b>cell body</b>, where they add up."}, {"t": 4.5, "text": "If the total reaches threshold, the neuron <b>fires an action potential</b>."}, {"t": 5.4, "text": "The action potential races down the <b>axon</b> to targets far away, releasing glutamate."}], QUIZ = [{"q": "Which part of a pyramidal neuron climbs up toward the surface of the brain?", "opts": ["The axon", "The apical dendrite", "The myelin", "The basal dendrites"], "a": 1, "why": "The apical dendrite rises toward the surface and ends in a tuft in layer I."}, {"q": "Which neurotransmitter do pyramidal neurons release?", "opts": ["GABA", "Glutamate", "Dopamine", "Acetylcholine"], "a": 1, "why": "Pyramidal neurons are excitatory and release glutamate."}], DUR = 10;
+// ---- meet: clickable parts
+const meet = $('meetSvg'), chips = $('chips');
+function pick(k){
+  const p = PARTS.find(x => x.k === k); if (!p) return;
+  $('pName').textContent = p.name; $('pText').innerHTML = p.text;
+  meet.querySelectorAll('[data-p]').forEach(g => g.classList.toggle('on', g.dataset.p === k));
+  chips.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === k));
+  seen.add(k); $('pHint').textContent = seen.size < PARTS.length ? `${seen.size} of ${PARTS.length} parts explored.` : 'You explored every part!';
+}
+const seen = new Set();
+PARTS.forEach(p => { const b = document.createElement('button'); b.className = 'chip'; b.type = 'button'; b.dataset.p = p.k; b.textContent = p.name; b.onclick = () => pick(p.k); chips.appendChild(b); });
+meet.addEventListener('click', e => { const g = e.target.closest('[data-p]'); if (g) pick(g.dataset.p); });
+pick(PARTS[0].k);
+// ---- does: captions follow the SMIL clock
+const does = $('doesSvg');
+if (does && STEPS.length){
+  const lis = [...document.querySelectorAll('#steps li')];
+  let paused = false;
+  const tick = () => { const t = (does.getCurrentTime() % DUR + DUR) % DUR; let k = 0; STEPS.forEach((s, i) => { if (t >= s.t) k = i; }); lis.forEach((li, i) => li.classList.toggle('on', i === k)); requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+  $('pp').onclick = () => { paused = !paused; paused ? does.pauseAnimations() : does.unpauseAnimations(); $('pp').textContent = paused ? '▶ Play' : '❚❚ Pause'; };
+  $('rs').onclick = () => { does.setCurrentTime(0); };
+  lis.forEach((li, i) => { li.style.cursor = 'pointer'; li.onclick = () => does.setCurrentTime(STEPS[i].t + .05); });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches){ does.pauseAnimations(); paused = true; $('pp').textContent = '▶ Play'; }
+}
+// ---- quiz
+QUIZ.forEach((q, qi) => {
+  const d = document.createElement('div'); d.className = 'q';
+  d.innerHTML = `<p>${qi + 1}. ${q.q}</p><div class="opts"></div><p class="fb" aria-live="polite"></p>`;
+  q.opts.forEach((o, oi) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = o;
+    b.onclick = () => { const ok = oi === q.a; b.classList.add(ok ? 'right' : 'wrong'); d.querySelector('.fb').innerHTML = (ok ? '✓ ' : '✗ ') + (ok ? q.why : (q.hint || 'Not quite. Try another answer.')); };
+    d.querySelector('.opts').appendChild(b); });
+  $('quiz').appendChild(d);
+});
+$('copyBtn').addEventListener('click', () => { navigator.clipboard.writeText($('embedCode').textContent).then(() => { $('copyBtn').textContent = 'Copied'; setTimeout(() => $('copyBtn').textContent = 'Copy', 1500); }); });
+</script>
+</body>
+</html>

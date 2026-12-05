@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oligodendrocytes</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Glial cells that wrap myelin around axons in the brain and spinal cord. See how one cell insulates many axons and why myelin makes signals jump.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+  :root{ --bg:#fffdf8; --paper:#fff; --ink:#2a2a2a; --muted:#6b6f76; --line:#e2ddd2; --acc:#6d58a3;
+    --hand:"Patrick Hand","Segoe Print","Chalkboard SE","Comic Sans MS",cursive;
+    --serif:Georgia,"Times New Roman",serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace; }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+  .wrap{margin:0 auto;padding:20px 16px 32px;max-width:1180px}
+  a{color:#3d6fa8}
+  .back{font-size:14px;color:var(--muted);text-decoration:none}
+  .back:hover{text-decoration:underline}
+  .kicker{font-family:var(--hand);font-size:19px;color:var(--acc);margin:14px 0 0}
+  h1{font-family:var(--serif);font-weight:normal;font-size:clamp(30px,3.4vw,46px);margin:0 0 6px;letter-spacing:-.01em;line-height:1.1}
+  .intro{margin:0 0 6px;max-width:46em;font-family:var(--serif);font-size:clamp(16.5px,1.35vw,19px);line-height:1.55}
+  h2{font-family:var(--hand);font-weight:normal;font-size:clamp(28px,2.7vw,36px);margin:0 0 4px;line-height:1.1}
+  h2 .n{display:inline-block;width:1.25em;height:1.25em;line-height:1.3em;text-align:center;border:2px solid var(--ink);border-radius:50%;font-size:.7em;margin-right:8px;vertical-align:.18em}
+  .sub{margin:0 0 10px;color:var(--muted);max-width:52em}
+  section{margin:34px 0 0;padding-top:24px;border-top:1.5px dashed var(--line)}
+  .stage{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(250px,1fr);gap:26px;align-items:start}
+  svg.fig{display:block;width:100%;height:auto;background:var(--paper);border:1.5px solid var(--line);border-radius:14px}
+  .part{cursor:pointer}
+  .part:hover .ink,.part.on .ink{filter:drop-shadow(0 0 5px var(--acc))}
+  .lbl{font-family:var(--hand);font-size:23px;fill:var(--ink);cursor:pointer;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+  .lbl.on{fill:var(--acc)}
+  .lead{stroke:#8a8579;stroke-width:1.6;fill:none}
+  .panel h3{font-family:var(--hand);font-weight:normal;font-size:clamp(26px,2.4vw,32px);margin:0 0 4px;line-height:1.15;color:var(--acc)}
+  .panel p{margin:0 0 8px;font-size:16.5px;line-height:1.55}
+  .panel .hint{color:var(--muted);font-size:14.5px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+  .chip{font:inherit;font-size:14px;background:#fff;border:1.5px solid #cfc9bd;border-radius:999px;padding:4px 12px;cursor:pointer;color:var(--ink)}
+  .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .steps{list-style:none;margin:0;padding:0;counter-reset:s}
+  .steps li{counter-increment:s;position:relative;padding:8px 0 8px 38px;color:#9a958a;font-size:16.5px;line-height:1.45;transition:color .3s}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:7px;width:26px;height:26px;border:1.8px solid currentColor;border-radius:50%;text-align:center;font:15px/23px var(--hand)}
+  .steps li.on{color:var(--ink)}
+  .steps li.on::before{background:var(--acc);border-color:var(--acc);color:#fff}
+  .ctl{display:flex;gap:8px;margin-top:10px}
+  .btn{font:inherit;font-size:14.5px;background:#fff;border:1.5px solid #bdb7aa;border-radius:6px;padding:5px 14px;cursor:pointer;color:var(--ink)}
+  .btn:hover{border-color:var(--ink)}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:4px 0 12px}
+  .pair figure{margin:0}
+  .pair figcaption{font-family:var(--hand);font-size:21px;text-align:center;margin-top:4px}
+  .wrongtxt{max-width:50em;font-family:var(--serif);font-size:17.5px;line-height:1.6}
+  .q{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 12px;max-width:52em}
+  .q p{margin:0 0 8px;font-weight:600}
+  .q .opts{display:flex;flex-wrap:wrap;gap:8px}
+  .q button{font:inherit;font-size:15px;background:#fff;border:1.5px solid #cfc9bd;border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--ink);text-align:left}
+  .q button.right{border-color:#2a9d55;background:#eaf6ee}
+  .q button.wrong{border-color:#c4473a;background:#fbecea}
+  .q .fb{margin:8px 0 0;font-size:15px;min-height:1.4em}
+  .related{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .related a{font-family:var(--hand);font-size:19px;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid #cfc9bd;border-radius:999px;padding:4px 14px}
+  .related a:hover{border-color:var(--ink)}
+  table.cmp{border-collapse:collapse;font-size:15.5px;margin:6px 0 0;max-width:100%}
+  table.cmp th,table.cmp td{border-bottom:1.5px solid var(--line);padding:7px 14px 7px 0;text-align:left;vertical-align:top}
+  table.cmp th{font-family:var(--hand);font-weight:normal;font-size:20px}
+  .foot{margin-top:40px;padding-top:14px;border-top:1px dashed #c9c3b6;font-size:12.5px;color:var(--muted)}
+  .foot p{margin:0 0 8px}
+  .embed{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
+  .embed code{flex:1;min-width:0;font-family:var(--mono);font-size:11.5px;background:#fff;border:1px solid var(--line);padding:5px 8px;overflow-wrap:anywhere}
+  .embed button{font:inherit;font-size:12px;padding:4px 10px;background:#fff;border:1px solid #bdb7aa;border-radius:4px;cursor:pointer}
+  :focus-visible{outline:2px solid #3d6fa8;outline-offset:2px}
+  @media (max-width:860px){ .stage{grid-template-columns:minmax(0,1fr)} }
+  @media (max-width:560px){ .pair{grid-template-columns:1fr} }
+  @media (prefers-reduced-motion:reduce){ .steps li{transition:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">← All NeuroSims</a>
+  <p class="kicker">Cells of the Nervous System</p>
+  <h1>Oligodendrocytes</h1>
+  <p class="intro">Oligodendrocytes are the <b>glial cells that make myelin</b> in the brain and spinal cord (the central nervous system). Each one reaches out several arms and wraps a fatty sheath around pieces of <b>many different axons</b>, which lets signals travel much faster.</p>
+
+  <section id="meet">
+    <h2><span class="n">1</span>Meet the cell</h2>
+    <p class="sub">Click any part of the drawing, or a name below, to learn what it does.</p>
+    <div class="stage">
+      <div>
+        <div class="chips" id="chips" role="group" aria-label="Parts"></div>
+        <svg class="fig" id="meetSvg" viewBox="0 0 900 540" role="img" aria-label="Oligodendrocytes drawing with labeled parts">
+          <defs>
+  <filter id="rough" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b6f76"/></marker>
+</defs>
+          
+<g class="part" data-p="axon"><g class="ink" filter="url(#rough)"><rect x="-10" y="291" width="920" height="18" rx="9" fill="#f3d58a" stroke="#b9892b" stroke-width="3"/><rect x="-10" y="361" width="920" height="18" rx="9" fill="#f3d58a" stroke="#b9892b" stroke-width="3"/><rect x="-10" y="431" width="920" height="18" rx="9" fill="#f3d58a" stroke="#b9892b" stroke-width="3"/><rect x="-10" y="496" width="920" height="18" rx="9" fill="#f3d58a" stroke="#b9892b" stroke-width="3"/></g></g>
+<g class="part" data-p="myelin"><g class="ink" filter="url(#rough)"><rect x="-40" y="280" width="150" height="40" rx="20" fill="#f6f3fb" stroke="#c9bfe0" stroke-width="3"/><path d="M-26 290 H96" stroke="#d6cbee" stroke-width="2"/><path d="M-26 300 H96" stroke="#d6cbee" stroke-width="2"/><path d="M-26 310 H96" stroke="#d6cbee" stroke-width="2"/><rect x="124" y="280" width="150" height="40" rx="20" fill="#f6f3fb" stroke="#c9bfe0" stroke-width="3"/><path d="M138 290 H260" stroke="#d6cbee" stroke-width="2"/><path d="M138 300 H260" stroke="#d6cbee" stroke-width="2"/><path d="M138 310 H260" stroke="#d6cbee" stroke-width="2"/><rect x="288" y="280" width="150" height="40" rx="20" fill="#efe9fb" stroke="#6d58a3" stroke-width="4"/><path d="M302 290 H424" stroke="#d6cbee" stroke-width="2"/><path d="M302 300 H424" stroke="#d6cbee" stroke-width="2"/><path d="M302 310 H424" stroke="#d6cbee" stroke-width="2"/><rect x="452" y="280" width="150" height="40" rx="20" fill="#f6f3fb" stroke="#c9bfe0" stroke-width="3"/><path d="M466 290 H588" stroke="#d6cbee" stroke-width="2"/><path d="M466 300 H588" stroke="#d6cbee" stroke-width="2"/><path d="M466 310 H588" stroke="#d6cbee" stroke-width="2"/><rect x="616" y="280" width="150" height="40" rx="20" fill="#f6f3fb" stroke="#c9bfe0" stroke-width="3"/><path d="M630 290 H752" stroke="#d6cbee" stroke-width="2"/><path d="M630 300 H752" stroke="#d6cbee" stroke-width="2"/><path d="M630 310 H752" stroke="#d6cbee" stroke-width="2"/><rect x="780" y="280" width="150" height="40" rx="20" fill="#f6f3fb" stroke="#c9bfe0" stroke-width="3"/><path d="M794 290 H916" stroke="#d6cbee" stroke-width="2"/><path d="M794 300 H916" stroke="#d6cbee" stroke-width="2"/><path d="M794 310 H916" stroke="#d6cbee" stroke-width="2"/><rect x="944" y="280" width="150" height="40" rx="20" fill="#f6f3fb" stroke="#c9bfe0" stroke-width="3"/><path d="M958 290 H1080" stroke="#d6cbee" stroke-width="2"/><path d="M958 300 H1080" stroke="#d6cbee" stroke-width="2"/><path d="M958 310 H1080" stroke="#d6cbee" stroke-width="2"/><rect x="30" y="350" width="150" height="40" rx="20" fill="#f6f3fb" stroke="#c9bfe0" stroke-width="3"/><path d="M44 360 H166" stroke="#d6cbee" stroke-width="2"/><path d="M44 370 H166" stroke="#d6cbee" stroke-width="2"/><path d="M44 380 H166" stroke="#d6cbee" stroke-width="2"/><rect x="194" y="350" width="150" height="40" rx="20" fill="#efe9fb" stroke="#6d58a3" stroke-width="4"/><path d="M208 360 H330" stroke="#d6cbee" stroke-width="2"/><path d="M208 370 H330" stroke="#d6cbee" stroke-width="2"/><path d="M208 380 H330" stroke="#d6cbee" stroke-width="2"/><rect x="358" y="350" width="150" height="40" rx="20" fill="#f6f3fb" stroke="#c9bfe0" stroke-width="3"/><path d="M372 360 H494" stroke="#d6cbee" stroke-width="2"/><path d="M372 370 H494" stroke="#d6cbee" stroke-width="2"/><path d="M372 380 H494" stroke="#d6cbee" stroke-width="2"/><rect x="522" y="350" width="150" height="40" rx="20" fill="#efe9fb" stroke="#6d58a3" stroke-width="4"/><path d="M536 360 H658" stroke="#d6cbee" stroke-width="2"/><path d="M536 370 H658" stroke="#d6cbee" stroke-width="2"/><path d="M536 380 H658" stroke="#d6cbee" stroke-width="2"/><rect x="686" y="350" width="150" height="40" rx="20" fill="#f6f3fb" stroke="#c9bfe0" stroke-width="3"/><path d="M700 360 H822" stroke="#d6cbee" stroke-width="2"/><path d="M700 370 H822" stroke="#d6cbee" stroke-width="2"/><path d="M700 380 H822" stroke="#d6cbee" stroke-width="2"/><rect x="850" y="350" width="150" height="40" rx="20" fill="#f6f3fb" stroke="#c9bfe0" stroke-width="3"/><path d="M864 360 H986" stroke="#d6cbee" stroke-width="2"/><path d="M864 370 H986" stroke="#d6cbee" stroke-width="2"/><path d="M864 380 H986" stroke="#d6cbee" stroke-width="2"/><rect x="1014" y="350" width="150" height="40" rx="20" fill="#f6f3fb" stroke="#c9bfe0" stroke-width="3"/><path d="M1028 360 H1150" stroke="#d6cbee" stroke-width="2"/><path d="M1028 370 H1150" stroke="#d6cbee" stroke-width="2"/><path d="M1028 380 H1150" stroke="#d6cbee" stroke-width="2"/><rect x="-100" y="420" width="150" height="40" rx="20" fill="#f6f3fb" stroke="#c9bfe0" stroke-width="3"/><path d="M-86 430 H36" stroke="#d6cbee" stroke-width="2"/><path d="M-86 440 H36" stroke="#d6cbee" stroke-width="2"/><path d="M-86 450 H36" stroke="#d6cbee" stroke-width="2"/><rect x="64" y="420" width="150" height="40" rx="20" fill="#f6f3fb" stroke="#c9bfe0" stroke-width="3"/><path d="M78 430 H200" stroke="#d6cbee" stroke-width="2"/><path d="M78 440 H200" stroke="#d6cbee" stroke-width="2"/><path d="M78 450 H200" stroke="#d6cbee" stroke-width="2"/><rect x="228" y="420" width="150" height="40" rx="20" fill="#f6f3fb" stroke="#c9bfe0" stroke-width="3"/><path d="M242 430 H364" stroke="#d6cbee" stroke-width="2"/><path d="M242 440 H364" stroke="#d6cbee" stroke-width="2"/><path d="M242 450 H364" stroke="#d6cbee" stroke-width="2"/><rect x="392" y="420" width="150" height="40" rx="20" fill="#efe9fb" stroke="#6d58a3" stroke-width="4"/><path d="M406 430 H528" stroke="#d6cbee" stroke-width="2"/><path d="M406 440 H528" stroke="#d6cbee" stroke-width="2"/><path d="M406 450 H528" stroke="#d6cbee" stroke-width="2"/><rect x="556" y="420" width="150" height="40" rx="20" fill="#f6f3fb" stroke="#c9bfe0" stroke-width="3"/><path d="M570 430 H692" stroke="#d6cbee" stroke-width="2"/><path d="M570 440 H692" stroke="#d6cbee" stroke-width="2"/><path d="M570 450 H692" stroke="#d6cbee" stroke-width="2"/><rect x="720" y="420" width="150" height="40" rx="20" fill="#efe9fb" stroke="#6d58a3" stroke-width="4"/><path d="M734 430 H856" stroke="#d6cbee" stroke-width="2"/><path d="M734 440 H856" stroke="#d6cbee" stroke-width="2"/><path d="M734 450 H856" stroke="#d6cbee" stroke-width="2"/><rect x="884" y="420" width="150" height="40" rx="20" fill="#f6f3fb" stroke="#c9bfe0" stroke-width="3"/><path d="M898 430 H1020" stroke="#d6cbee" stroke-width="2"/><path d="M898 440 H1020" stroke="#d6cbee" stroke-width="2"/><path d="M898 450 H1020" stroke="#d6cbee" stroke-width="2"/><rect x="-10" y="485" width="150" height="40" rx="20" fill="#f6f3fb" stroke="#c9bfe0" stroke-width="3"/><path d="M4 495 H126" stroke="#d6cbee" stroke-width="2"/><path d="M4 505 H126" stroke="#d6cbee" stroke-width="2"/><path d="M4 515 H126" stroke="#d6cbee" stroke-width="2"/><rect x="154" y="485" width="150" height="40" rx="20" fill="#f6f3fb" stroke="#c9bfe0" stroke-width="3"/><path d="M168 495 H290" stroke="#d6cbee" stroke-width="2"/><path d="M168 505 H290" stroke="#d6cbee" stroke-width="2"/><path d="M168 515 H290" stroke="#d6cbee" stroke-width="2"/><rect x="318" y="485" width="150" height="40" rx="20" fill="#efe9fb" stroke="#6d58a3" stroke-width="4"/><path d="M332 495 H454" stroke="#d6cbee" stroke-width="2"/><path d="M332 505 H454" stroke="#d6cbee" stroke-width="2"/><path d="M332 515 H454" stroke="#d6cbee" stroke-width="2"/><rect x="482" y="485" width="150" height="40" rx="20" fill="#f6f3fb" stroke="#c9bfe0" stroke-width="3"/><path d="M496 495 H618" stroke="#d6cbee" stroke-width="2"/><path d="M496 505 H618" stroke="#d6cbee" stroke-width="2"/><path d="M496 515 H618" stroke="#d6cbee" stroke-width="2"/><rect x="646" y="485" width="150" height="40" rx="20" fill="#f6f3fb" stroke="#c9bfe0" stroke-width="3"/><path d="M660 495 H782" stroke="#d6cbee" stroke-width="2"/><path d="M660 505 H782" stroke="#d6cbee" stroke-width="2"/><path d="M660 515 H782" stroke="#d6cbee" stroke-width="2"/><rect x="810" y="485" width="150" height="40" rx="20" fill="#f6f3fb" stroke="#c9bfe0" stroke-width="3"/><path d="M824 495 H946" stroke="#d6cbee" stroke-width="2"/><path d="M824 505 H946" stroke="#d6cbee" stroke-width="2"/><path d="M824 515 H946" stroke="#d6cbee" stroke-width="2"/><rect x="974" y="485" width="150" height="40" rx="20" fill="#f6f3fb" stroke="#c9bfe0" stroke-width="3"/><path d="M988 495 H1110" stroke="#d6cbee" stroke-width="2"/><path d="M988 505 H1110" stroke="#d6cbee" stroke-width="2"/><path d="M988 515 H1110" stroke="#d6cbee" stroke-width="2"/></g></g>
+<g class="part" data-p="process"><g class="ink" filter="url(#rough)">
+  <path d="M450 120 Q390 180 363 280" stroke="#6d58a3" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M450 120 Q390 180 363 280" stroke="#b9a6dc" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M450 120 Q334 215 269 350" stroke="#6d58a3" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M450 120 Q334 215 269 350" stroke="#b9a6dc" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M450 120 Q531 215 597 350" stroke="#6d58a3" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M450 120 Q531 215 597 350" stroke="#b9a6dc" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M450 120 Q453 250 467 420" stroke="#6d58a3" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M450 120 Q453 250 467 420" stroke="#b9a6dc" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M450 120 Q650 250 795 420" stroke="#6d58a3" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M450 120 Q650 250 795 420" stroke="#b9a6dc" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M450 120 Q408 282 393 485" stroke="#6d58a3" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M450 120 Q408 282 393 485" stroke="#b9a6dc" stroke-width="5" fill="none" stroke-linecap="round"/>
+</g></g>
+<g class="part" data-p="soma"><g class="ink" filter="url(#rough)">
+  <circle cx="450" cy="120" r="40" fill="#b9a6dc" stroke="#6d58a3" stroke-width="5"/><ellipse cx="453" cy="122" rx="18" ry="15" fill="#9a85c9" stroke="#6d58a3" stroke-width="3"/>
+</g></g>
+<g class="part" data-p="node"><g class="ink">
+  <circle cx="351" cy="370" r="20" fill="none" stroke="#e4572e" stroke-width="3" stroke-dasharray="5 5"/>
+</g></g>
+<g class="part" data-p="soma"><path class="lead" d="M495 105 L560 70"/><text class="lbl" x="565" y="66">cell body</text></g>
+<g class="part" data-p="process"><path class="lead" d="M330 200 L250 160"/><text class="lbl" x="150" y="155">processes</text></g>
+<g class="part" data-p="myelin"><path class="lead" d="M428 486 L468 472"/><text class="lbl" x="472" y="477">myelin sheath</text></g>
+<g class="part" data-p="node"><path class="lead" d="M351 352 L150 342"/><text class="lbl" x="20" y="343">node of Ranvier</text></g>
+<g class="part" data-p="axon"><path class="lead" d="M880 505 L860 532"/><text class="lbl" x="800" y="535">axons</text></g>
+
+        </svg>
+      </div>
+      <div class="panel" aria-live="polite"><h3 id="pName"></h3><p id="pText"></p><p class="hint" id="pHint">Tip: try every part.</p></div>
+    </div>
+  </section>
+
+  <section id="does">
+    <h2><span class="n">2</span>Myelin makes signals jump</h2>
+    <p class="sub">Watch it work. Click a step to jump to it.</p>
+    <div class="stage">
+      <svg class="fig" id="doesSvg" viewBox="0 0 900 520" role="img" aria-label="Animation: Myelin makes signals jump"><defs>
+  <filter id="rough" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b6f76"/></marker>
+</defs>
+<text class="lbl" x="40" y="40">myelinated axon (with oligodendrocyte myelin)</text>
+<text class="lbl" x="40" y="320">unmyelinated axon</text>
+<g filter="url(#rough)">
+  <rect x="20" y="141" width="860" height="18" rx="9" fill="#f3d58a" stroke="#b9892b" stroke-width="3"/>
+  <rect x="82" y="130" width="136" height="40" rx="20" fill="#efe9fb" stroke="#6d58a3" stroke-width="4"/><path d="M96 140 H204" stroke="#d6cbee" stroke-width="2"/><path d="M96 150 H204" stroke="#d6cbee" stroke-width="2"/><path d="M96 160 H204" stroke="#d6cbee" stroke-width="2"/><rect x="262" y="130" width="136" height="40" rx="20" fill="#efe9fb" stroke="#6d58a3" stroke-width="4"/><path d="M276 140 H384" stroke="#d6cbee" stroke-width="2"/><path d="M276 150 H384" stroke="#d6cbee" stroke-width="2"/><path d="M276 160 H384" stroke="#d6cbee" stroke-width="2"/><rect x="442" y="130" width="136" height="40" rx="20" fill="#efe9fb" stroke="#6d58a3" stroke-width="4"/><path d="M456 140 H564" stroke="#d6cbee" stroke-width="2"/><path d="M456 150 H564" stroke="#d6cbee" stroke-width="2"/><path d="M456 160 H564" stroke="#d6cbee" stroke-width="2"/><rect x="622" y="130" width="136" height="40" rx="20" fill="#efe9fb" stroke="#6d58a3" stroke-width="4"/><path d="M636 140 H744" stroke="#d6cbee" stroke-width="2"/><path d="M636 150 H744" stroke="#d6cbee" stroke-width="2"/><path d="M636 160 H744" stroke="#d6cbee" stroke-width="2"/>
+  <rect x="20" y="401" width="860" height="18" rx="9" fill="#f3d58a" stroke="#b9892b" stroke-width="3"/>
+</g>
+<circle cx="60" cy="150" r="7" fill="#e4572e" opacity=".5"/><circle cx="240" cy="150" r="7" fill="#e4572e" opacity=".5"/><circle cx="420" cy="150" r="7" fill="#e4572e" opacity=".5"/><circle cx="600" cy="150" r="7" fill="#e4572e" opacity=".5"/><circle cx="780" cy="150" r="7" fill="#e4572e" opacity=".5"/>
+<g>
+  <circle cy="150" r="16" fill="#ffcf3f" stroke="#e4572e" stroke-width="3">
+    <animate attributeName="cx" dur="8s" repeatCount="indefinite" calcMode="discrete" keyTimes="0.000;0.100;0.200;0.300;0.400;1.000" values="60;240;420;600;780;780"/></circle>
+  <circle cy="150" r="16" fill="none" stroke="#ffcf3f" stroke-width="4">
+    <animate attributeName="cx" dur="8s" repeatCount="indefinite" calcMode="discrete" keyTimes="0.000;0.100;0.200;0.300;0.400;1.000" values="60;240;420;600;780;780"/>
+    <animate attributeName="r" dur=".8s" repeatCount="indefinite" values="16;34"/><animate attributeName="opacity" dur=".8s" repeatCount="indefinite" values="1;0"/></circle>
+</g>
+<path d="M60 118 Q150 88 240 118" stroke="#e4572e" stroke-width="3" fill="none" stroke-dasharray="6 6" marker-end="url(#arr)"/>
+<text class="lbl" x="150" y="90" text-anchor="middle" font-size="20">jump!</text>
+<g>
+  <rect x="20" y="398" height="24" rx="12" fill="#ffcf3f" opacity=".75"><animate attributeName="width" dur="8s" repeatCount="indefinite" keyTimes="0;1" values="0;380"/></rect>
+  <circle cy="410" r="14" fill="#ffcf3f" stroke="#e4572e" stroke-width="3"><animate attributeName="cx" dur="8s" repeatCount="indefinite" keyTimes="0;1" values="30;400"/></circle>
+</g>
+<text class="lbl" x="450" y="250" text-anchor="middle" font-size="22" fill="#6b6f76">fast: up to about 120 meters per second</text>
+<text class="lbl" x="450" y="490" text-anchor="middle" font-size="22" fill="#6b6f76">slow: often 1 to 2 meters per second</text>
+</svg>
+      <div><ol class="steps" id="steps"><li>Both axons fire an action potential at the same moment.</li><li>On the myelinated axon, the signal is regenerated only at the <b>nodes of Ranvier</b>, so it <b>jumps</b> from node to node. This is called <b>saltatory conduction</b>.</li><li>The myelinated signal reaches the end while the unmyelinated one has crawled less than halfway. Myelin can make signals up to about 100 times faster.</li></ol>
+        <div class="ctl"><button class="btn" id="pp" type="button">❚❚ Pause</button><button class="btn" id="rs" type="button">↺ Restart</button></div></div>
+    </div>
+  </section>
+
+  <section id="wrong">
+    <h2><span class="n">3</span>When it goes wrong: multiple sclerosis</h2>
+    <div class="pair">
+      <figure><svg class="fig" viewBox="0 0 440 300" role="img" aria-label="Healthy myelin"><defs>
+  <filter id="rough" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b6f76"/></marker>
+</defs><g filter="url(#rough)"><rect x="10" y="141" width="420" height="18" rx="9" fill="#f3d58a" stroke="#b9892b" stroke-width="3"/><rect x="30" y="130" width="100" height="40" rx="20" fill="#efe9fb" stroke="#6d58a3" stroke-width="4"/><path d="M44 140 H116" stroke="#d6cbee" stroke-width="2"/><path d="M44 150 H116" stroke="#d6cbee" stroke-width="2"/><path d="M44 160 H116" stroke="#d6cbee" stroke-width="2"/><rect x="175" y="130" width="100" height="40" rx="20" fill="#efe9fb" stroke="#6d58a3" stroke-width="4"/><path d="M189 140 H261" stroke="#d6cbee" stroke-width="2"/><path d="M189 150 H261" stroke="#d6cbee" stroke-width="2"/><path d="M189 160 H261" stroke="#d6cbee" stroke-width="2"/><rect x="320" y="130" width="100" height="40" rx="20" fill="#efe9fb" stroke="#6d58a3" stroke-width="4"/><path d="M334 140 H406" stroke="#d6cbee" stroke-width="2"/><path d="M334 150 H406" stroke="#d6cbee" stroke-width="2"/><path d="M334 160 H406" stroke="#d6cbee" stroke-width="2"/><circle cx="40" cy="150" r="12" fill="#ffcf3f" stroke="#e4572e" stroke-width="3"/><path d="M60 105 Q160 70 265 105" stroke="#e4572e" stroke-width="3" fill="none" stroke-dasharray="6 6" marker-end="url(#arr)"/></g></svg><figcaption>Healthy myelin</figcaption></figure>
+      <figure><svg class="fig" viewBox="0 0 440 300" role="img" aria-label="Multiple sclerosis"><defs>
+  <filter id="rough" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b6f76"/></marker>
+</defs><g filter="url(#rough)"><rect x="10" y="141" width="420" height="18" rx="9" fill="#f3d58a" stroke="#b9892b" stroke-width="3"/><rect x="30" y="130" width="100" height="40" rx="20" fill="#efe9fb" stroke="#6d58a3" stroke-width="4"/><path d="M44 140 H116" stroke="#d6cbee" stroke-width="2"/><path d="M44 150 H116" stroke="#d6cbee" stroke-width="2"/><path d="M44 160 H116" stroke="#d6cbee" stroke-width="2"/><rect x="175" y="130" width="100" height="40" rx="20" fill="#f5d6d0" stroke="#c4473a" stroke-width="3" stroke-dasharray="7 6"/><text x="225" y="210" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="22" fill="#a33a2e">myelin damaged</text><rect x="320" y="130" width="100" height="40" rx="20" fill="#efe9fb" stroke="#6d58a3" stroke-width="4"/><path d="M334 140 H406" stroke="#d6cbee" stroke-width="2"/><path d="M334 150 H406" stroke="#d6cbee" stroke-width="2"/><path d="M334 160 H406" stroke="#d6cbee" stroke-width="2"/><circle cx="40" cy="150" r="12" fill="#ffcf3f" stroke="#e4572e" stroke-width="3"/><path d="M150 90 l20 20 m0 -20 l-20 20" stroke="#c4473a" stroke-width="5" stroke-linecap="round"/><text x="160" y="80" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="20" fill="#a33a2e">signal stalls</text></g></svg><figcaption>Multiple sclerosis</figcaption></figure>
+    </div>
+    <p class="wrongtxt">In <b>multiple sclerosis (MS)</b>, the immune system attacks myelin in the brain and spinal cord and damages the oligodendrocytes that make it. Signals slow down or stall where myelin is lost. Depending on which axons are hit, people can have vision problems, numbness, weakness, or trouble with balance. MS affects only central myelin, so the nerves in the arms and legs (wrapped by Schwann cells) are spared.</p>
+  </section>
+
+  
+
+  <section id="check">
+    <h2><span class="n">4</span>Quick check</h2>
+    <div id="quiz"></div>
+    <p class="sub" style="margin-top:18px">Meet more cells:</p><div class="related"><a href="../glial-cells/">All glial cells</a><a href="../schwann-cells/">Schwann cells</a><a href="../astrocytes/">Astrocytes</a><a href="../saltatory-conduction/">Saltatory conduction sim</a></div>
+  </section>
+
+  <div class="foot">
+    <p class="embed"><span>Embed:</span>
+      <code id="embedCode">&lt;iframe src="https://nelurad.github.io/neurosims/oligodendrocytes/" width="100%" height="1400" style="border:0" title="Oligodendrocytes"&gt;&lt;/iframe&gt;</code>
+      <button id="copyBtn" type="button">Copy</button></p>
+    
+    <p>Part of <a href="../">NeuroSims</a>, made by <a href="https://nelurad.github.io/">Nelu Radpour</a> (Florida State University). Content licensed CC BY 4.0; code licensed MIT. Free to use and adapt with credit.</p>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const PARTS = [{"k": "soma", "name": "Cell body", "text": "Small and round, with only a few branches. <i>Oligo</i> means few, and <i>dendro</i> means tree: a \"few-branched\" cell."}, {"k": "process", "name": "Processes", "text": "Each arm travels to a different axon. (The paler sheaths in the drawing belong to other oligodendrocytes.) One oligodendrocyte can wrap segments of dozens of axons at once (up to about 50)."}, {"k": "myelin", "name": "Myelin sheath", "text": "The end of each arm flattens and wraps around the axon many times, like tape around a pencil. These fatty layers insulate the axon. Myelin is what makes <b>white matter</b> look white."}, {"k": "node", "name": "Node of Ranvier", "text": "Small bare gaps between sheaths. Sodium channels cluster here, so the action potential is regenerated at each node and seems to jump from gap to gap."}, {"k": "axon", "name": "Axons", "text": "The long output wires of neurons. In the brain and spinal cord, oligodendrocytes insulate them. In the rest of the body, <a href=\"../schwann-cells/\">Schwann cells</a> do the same job."}], STEPS = [{"t": 0, "text": "Both axons fire an action potential at the same moment."}, {"t": 1.6, "text": "On the myelinated axon, the signal is regenerated only at the <b>nodes of Ranvier</b>, so it <b>jumps</b> from node to node. This is called <b>saltatory conduction</b>."}, {"t": 3.4, "text": "The myelinated signal reaches the end while the unmyelinated one has crawled less than halfway. Myelin can make signals up to about 100 times faster."}], QUIZ = [{"q": "How many axons can a single oligodendrocyte wrap with myelin?", "opts": ["Only one", "Many, up to about 50", "None, it only feeds axons", "Exactly two"], "a": 1, "why": "Each of its arms wraps a segment of a different axon. (A Schwann cell, by contrast, wraps just one.)"}, {"q": "Why does a signal travel faster on a myelinated axon?", "opts": ["Myelin adds more sodium", "The signal jumps between nodes of Ranvier", "Myelin makes the axon shorter", "Myelin releases neurotransmitter"], "a": 1, "why": "Myelin insulates the axon, so the action potential only needs to be regenerated at the nodes (saltatory conduction)."}], DUR = 8;
+// ---- meet: clickable parts
+const meet = $('meetSvg'), chips = $('chips');
+function pick(k){
+  const p = PARTS.find(x => x.k === k); if (!p) return;
+  $('pName').textContent = p.name; $('pText').innerHTML = p.text;
+  meet.querySelectorAll('[data-p]').forEach(g => g.classList.toggle('on', g.dataset.p === k));
+  chips.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === k));
+  seen.add(k); $('pHint').textContent = seen.size < PARTS.length ? `${seen.size} of ${PARTS.length} parts explored.` : 'You explored every part!';
+}
+const seen = new Set();
+PARTS.forEach(p => { const b = document.createElement('button'); b.className = 'chip'; b.type = 'button'; b.dataset.p = p.k; b.textContent = p.name; b.onclick = () => pick(p.k); chips.appendChild(b); });
+meet.addEventListener('click', e => { const g = e.target.closest('[data-p]'); if (g) pick(g.dataset.p); });
+pick(PARTS[0].k);
+// ---- does: captions follow the SMIL clock
+const does = $('doesSvg');
+if (does && STEPS.length){
+  const lis = [...document.querySelectorAll('#steps li')];
+  let paused = false;
+  const tick = () => { const t = (does.getCurrentTime() % DUR + DUR) % DUR; let k = 0; STEPS.forEach((s, i) => { if (t >= s.t) k = i; }); lis.forEach((li, i) => li.classList.toggle('on', i === k)); requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+  $('pp').onclick = () => { paused = !paused; paused ? does.pauseAnimations() : does.unpauseAnimations(); $('pp').textContent = paused ? '▶ Play' : '❚❚ Pause'; };
+  $('rs').onclick = () => { does.setCurrentTime(0); };
+  lis.forEach((li, i) => { li.style.cursor = 'pointer'; li.onclick = () => does.setCurrentTime(STEPS[i].t + .05); });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches){ does.pauseAnimations(); paused = true; $('pp').textContent = '▶ Play'; }
+}
+// ---- quiz
+QUIZ.forEach((q, qi) => {
+  const d = document.createElement('div'); d.className = 'q';
+  d.innerHTML = `<p>${qi + 1}. ${q.q}</p><div class="opts"></div><p class="fb" aria-live="polite"></p>`;
+  q.opts.forEach((o, oi) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = o;
+    b.onclick = () => { const ok = oi === q.a; b.classList.add(ok ? 'right' : 'wrong'); d.querySelector('.fb').innerHTML = (ok ? '✓ ' : '✗ ') + (ok ? q.why : (q.hint || 'Not quite. Try another answer.')); };
+    d.querySelector('.opts').appendChild(b); });
+  $('quiz').appendChild(d);
+});
+$('copyBtn').addEventListener('click', () => { navigator.clipboard.writeText($('embedCode').textContent).then(() => { $('copyBtn').textContent = 'Copied'; setTimeout(() => $('copyBtn').textContent = 'Copy', 1500); }); });
+</script>
+</body>
+</html>

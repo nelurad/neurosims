@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schwann Cells</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="The glial cells that wrap myelin around nerves in the body, one axon segment at a time, and help cut nerves grow back.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+  :root{ --bg:#fffdf8; --paper:#fff; --ink:#2a2a2a; --muted:#6b6f76; --line:#e2ddd2; --acc:#b8683d;
+    --hand:"Patrick Hand","Segoe Print","Chalkboard SE","Comic Sans MS",cursive;
+    --serif:Georgia,"Times New Roman",serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace; }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+  .wrap{margin:0 auto;padding:20px 16px 32px;max-width:1180px}
+  a{color:#3d6fa8}
+  .back{font-size:14px;color:var(--muted);text-decoration:none}
+  .back:hover{text-decoration:underline}
+  .kicker{font-family:var(--hand);font-size:19px;color:var(--acc);margin:14px 0 0}
+  h1{font-family:var(--serif);font-weight:normal;font-size:clamp(30px,3.4vw,46px);margin:0 0 6px;letter-spacing:-.01em;line-height:1.1}
+  .intro{margin:0 0 6px;max-width:46em;font-family:var(--serif);font-size:clamp(16.5px,1.35vw,19px);line-height:1.55}
+  h2{font-family:var(--hand);font-weight:normal;font-size:clamp(28px,2.7vw,36px);margin:0 0 4px;line-height:1.1}
+  h2 .n{display:inline-block;width:1.25em;height:1.25em;line-height:1.3em;text-align:center;border:2px solid var(--ink);border-radius:50%;font-size:.7em;margin-right:8px;vertical-align:.18em}
+  .sub{margin:0 0 10px;color:var(--muted);max-width:52em}
+  section{margin:34px 0 0;padding-top:24px;border-top:1.5px dashed var(--line)}
+  .stage{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(250px,1fr);gap:26px;align-items:start}
+  svg.fig{display:block;width:100%;height:auto;background:var(--paper);border:1.5px solid var(--line);border-radius:14px}
+  .part{cursor:pointer}
+  .part:hover .ink,.part.on .ink{filter:drop-shadow(0 0 5px var(--acc))}
+  .lbl{font-family:var(--hand);font-size:23px;fill:var(--ink);cursor:pointer;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+  .lbl.on{fill:var(--acc)}
+  .lead{stroke:#8a8579;stroke-width:1.6;fill:none}
+  .panel h3{font-family:var(--hand);font-weight:normal;font-size:clamp(26px,2.4vw,32px);margin:0 0 4px;line-height:1.15;color:var(--acc)}
+  .panel p{margin:0 0 8px;font-size:16.5px;line-height:1.55}
+  .panel .hint{color:var(--muted);font-size:14.5px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+  .chip{font:inherit;font-size:14px;background:#fff;border:1.5px solid #cfc9bd;border-radius:999px;padding:4px 12px;cursor:pointer;color:var(--ink)}
+  .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .steps{list-style:none;margin:0;padding:0;counter-reset:s}
+  .steps li{counter-increment:s;position:relative;padding:8px 0 8px 38px;color:#9a958a;font-size:16.5px;line-height:1.45;transition:color .3s}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:7px;width:26px;height:26px;border:1.8px solid currentColor;border-radius:50%;text-align:center;font:15px/23px var(--hand)}
+  .steps li.on{color:var(--ink)}
+  .steps li.on::before{background:var(--acc);border-color:var(--acc);color:#fff}
+  .ctl{display:flex;gap:8px;margin-top:10px}
+  .btn{font:inherit;font-size:14.5px;background:#fff;border:1.5px solid #bdb7aa;border-radius:6px;padding:5px 14px;cursor:pointer;color:var(--ink)}
+  .btn:hover{border-color:var(--ink)}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:4px 0 12px}
+  .pair figure{margin:0}
+  .pair figcaption{font-family:var(--hand);font-size:21px;text-align:center;margin-top:4px}
+  .wrongtxt{max-width:50em;font-family:var(--serif);font-size:17.5px;line-height:1.6}
+  .q{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 12px;max-width:52em}
+  .q p{margin:0 0 8px;font-weight:600}
+  .q .opts{display:flex;flex-wrap:wrap;gap:8px}
+  .q button{font:inherit;font-size:15px;background:#fff;border:1.5px solid #cfc9bd;border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--ink);text-align:left}
+  .q button.right{border-color:#2a9d55;background:#eaf6ee}
+  .q button.wrong{border-color:#c4473a;background:#fbecea}
+  .q .fb{margin:8px 0 0;font-size:15px;min-height:1.4em}
+  .related{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .related a{font-family:var(--hand);font-size:19px;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid #cfc9bd;border-radius:999px;padding:4px 14px}
+  .related a:hover{border-color:var(--ink)}
+  table.cmp{border-collapse:collapse;font-size:15.5px;margin:6px 0 0;max-width:100%}
+  table.cmp th,table.cmp td{border-bottom:1.5px solid var(--line);padding:7px 14px 7px 0;text-align:left;vertical-align:top}
+  table.cmp th{font-family:var(--hand);font-weight:normal;font-size:20px}
+  .foot{margin-top:40px;padding-top:14px;border-top:1px dashed #c9c3b6;font-size:12.5px;color:var(--muted)}
+  .foot p{margin:0 0 8px}
+  .embed{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
+  .embed code{flex:1;min-width:0;font-family:var(--mono);font-size:11.5px;background:#fff;border:1px solid var(--line);padding:5px 8px;overflow-wrap:anywhere}
+  .embed button{font:inherit;font-size:12px;padding:4px 10px;background:#fff;border:1px solid #bdb7aa;border-radius:4px;cursor:pointer}
+  :focus-visible{outline:2px solid #3d6fa8;outline-offset:2px}
+  @media (max-width:860px){ .stage{grid-template-columns:minmax(0,1fr)} }
+  @media (max-width:560px){ .pair{grid-template-columns:1fr} }
+  @media (prefers-reduced-motion:reduce){ .steps li{transition:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">← All NeuroSims</a>
+  <p class="kicker">Cells of the Nervous System</p>
+  <h1>Schwann Cells</h1>
+  <p class="intro">Schwann cells are the <b>myelin-making glial cells of the peripheral nervous system</b>: the nerves in your arms, legs, and organs. Unlike <a href="../oligodendrocytes/">oligodendrocytes</a>, each Schwann cell wraps <b>just one segment of one axon</b>. They have another superpower: they help cut nerves grow back.</p>
+
+  <section id="meet">
+    <h2><span class="n">1</span>Meet the cell</h2>
+    <p class="sub">Click any part of the drawing, or a name below, to learn what it does.</p>
+    <div class="stage">
+      <div>
+        <div class="chips" id="chips" role="group" aria-label="Parts"></div>
+        <svg class="fig" id="meetSvg" viewBox="0 0 900 540" role="img" aria-label="Schwann Cells drawing with labeled parts">
+          <defs>
+  <filter id="rough" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b6f76"/></marker>
+</defs>
+          
+<g class="part" data-p="axon"><g class="ink" filter="url(#rough)"><rect x="-10" y="288" width="920" height="24" rx="12" fill="#f3d58a" stroke="#b9892b" stroke-width="3"/></g></g>
+<g class="part" data-p="cell"><g class="ink" filter="url(#rough)"><rect x="40" y="254" width="190" height="92" rx="46" fill="#fdf0e6" stroke="#b8683d" stroke-width="4"/><path d="M70 269 H200" stroke="#f1d2bd" stroke-width="2"/><path d="M70 284 H200" stroke="#f1d2bd" stroke-width="2"/><path d="M70 299 H200" stroke="#f1d2bd" stroke-width="2"/><path d="M70 314 H200" stroke="#f1d2bd" stroke-width="2"/><path d="M70 329 H200" stroke="#f1d2bd" stroke-width="2"/><ellipse cx="135.0" cy="250" rx="34" ry="16" fill="#f2b48c" stroke="#b8683d" stroke-width="3"/><rect x="250" y="254" width="190" height="92" rx="46" fill="#fdf0e6" stroke="#b8683d" stroke-width="4"/><path d="M280 269 H410" stroke="#f1d2bd" stroke-width="2"/><path d="M280 284 H410" stroke="#f1d2bd" stroke-width="2"/><path d="M280 299 H410" stroke="#f1d2bd" stroke-width="2"/><path d="M280 314 H410" stroke="#f1d2bd" stroke-width="2"/><path d="M280 329 H410" stroke="#f1d2bd" stroke-width="2"/><ellipse cx="345.0" cy="250" rx="34" ry="16" fill="#f2b48c" stroke="#b8683d" stroke-width="3"/><rect x="460" y="254" width="190" height="92" rx="46" fill="#fdf0e6" stroke="#b8683d" stroke-width="4"/><path d="M490 269 H620" stroke="#f1d2bd" stroke-width="2"/><path d="M490 284 H620" stroke="#f1d2bd" stroke-width="2"/><path d="M490 299 H620" stroke="#f1d2bd" stroke-width="2"/><path d="M490 314 H620" stroke="#f1d2bd" stroke-width="2"/><path d="M490 329 H620" stroke="#f1d2bd" stroke-width="2"/><ellipse cx="555.0" cy="250" rx="34" ry="16" fill="#f2b48c" stroke="#b8683d" stroke-width="3"/><rect x="670" y="254" width="190" height="92" rx="46" fill="#fdf0e6" stroke="#b8683d" stroke-width="4"/><path d="M700 269 H830" stroke="#f1d2bd" stroke-width="2"/><path d="M700 284 H830" stroke="#f1d2bd" stroke-width="2"/><path d="M700 299 H830" stroke="#f1d2bd" stroke-width="2"/><path d="M700 314 H830" stroke="#f1d2bd" stroke-width="2"/><path d="M700 329 H830" stroke="#f1d2bd" stroke-width="2"/><ellipse cx="765.0" cy="250" rx="34" ry="16" fill="#f2b48c" stroke="#b8683d" stroke-width="3"/></g></g>
+<g class="part" data-p="nucleus"><g class="ink" filter="url(#rough)"><ellipse cx="135" cy="250" rx="20" ry="9" fill="#d98a5e"/><ellipse cx="345" cy="250" rx="20" ry="9" fill="#d98a5e"/><ellipse cx="555" cy="250" rx="20" ry="9" fill="#d98a5e"/><ellipse cx="765" cy="250" rx="20" ry="9" fill="#d98a5e"/></g></g>
+<g class="part" data-p="node"><g class="ink"><circle cx="240" cy="300" r="20" fill="none" stroke="#e4572e" stroke-width="3" stroke-dasharray="5 5"/><circle cx="450" cy="300" r="20" fill="none" stroke="#e4572e" stroke-width="3" stroke-dasharray="5 5"/><circle cx="660" cy="300" r="20" fill="none" stroke="#e4572e" stroke-width="3" stroke-dasharray="5 5"/></g></g>
+<g class="part" data-p="spiral"><g class="ink" filter="url(#rough)">
+  <circle cx="720" cy="110" r="78" fill="#fff" stroke="#b8683d" stroke-width="3"/>
+  <path d="M720 110 m0 -12 a12 12 0 1 1 -1 0 m1 -6 a20 20 0 1 1 -2 0 m2 -8 a30 30 0 1 1 -3 0 m3 -8 a40 40 0 1 1 -4 0 m4 -8 a50 50 0 1 1 -5 0" fill="none" stroke="#b8683d" stroke-width="3"/>
+  <circle cx="720" cy="110" r="11" fill="#f3d58a" stroke="#b9892b" stroke-width="2"/>
+  <ellipse cx="770" cy="64" rx="22" ry="12" fill="#f2b48c" stroke="#b8683d" stroke-width="2" transform="rotate(35 770 64)"/>
+  <path d="M640 140 L470 250" stroke="#bbb" stroke-width="2" stroke-dasharray="6 6"/>
+</g></g>
+<g class="part" data-p="cell"><path class="lead" d="M150 352 L120 420"/><text class="lbl" x="40" y="440">one Schwann cell</text></g>
+<g class="part" data-p="nucleus"><path class="lead" d="M345 236 L320 180"/><text class="lbl" x="230" y="170">nucleus</text></g>
+<g class="part" data-p="node"><path class="lead" d="M450 322 L480 420"/><text class="lbl" x="430" y="442">node of Ranvier</text></g>
+<g class="part" data-p="axon"><path class="lead" d="M880 312 L870 400"/><text class="lbl" x="830" y="420">axon</text></g>
+<g class="part" data-p="spiral"><text class="lbl" x="720" y="220" text-anchor="middle">cut across: layers of wrap</text></g>
+
+        </svg>
+      </div>
+      <div class="panel" aria-live="polite"><h3 id="pName"></h3><p id="pText"></p><p class="hint" id="pHint">Tip: try every part.</p></div>
+    </div>
+  </section>
+
+  <section id="does">
+    <h2><span class="n">2</span>Helping a cut nerve grow back</h2>
+    <p class="sub">Watch it work. Click a step to jump to it.</p>
+    <div class="stage">
+      <svg class="fig" id="doesSvg" viewBox="0 0 900 520" role="img" aria-label="Animation: Helping a cut nerve grow back"><defs>
+  <filter id="rough" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b6f76"/></marker>
+</defs>
+<g filter="url(#rough)">
+  <ellipse cx="80" cy="280" rx="60" ry="50" fill="#f0c45a" stroke="#b9892b" stroke-width="4"/>
+  <rect x="130" y="268" width="290" height="24" rx="12" fill="#f3d58a" stroke="#b9892b" stroke-width="3"/>
+  <rect x="160" y="234" width="120" height="92" rx="46" fill="#fdf0e6" stroke="#b8683d" stroke-width="4"/><path d="M190 249 H250" stroke="#f1d2bd" stroke-width="2"/><path d="M190 264 H250" stroke="#f1d2bd" stroke-width="2"/><path d="M190 279 H250" stroke="#f1d2bd" stroke-width="2"/><path d="M190 294 H250" stroke="#f1d2bd" stroke-width="2"/><path d="M190 309 H250" stroke="#f1d2bd" stroke-width="2"/><ellipse cx="220.0" cy="230" rx="34" ry="16" fill="#f2b48c" stroke="#b8683d" stroke-width="3"/><rect x="300" y="234" width="120" height="92" rx="46" fill="#fdf0e6" stroke="#b8683d" stroke-width="4"/><path d="M330 249 H390" stroke="#f1d2bd" stroke-width="2"/><path d="M330 264 H390" stroke="#f1d2bd" stroke-width="2"/><path d="M330 279 H390" stroke="#f1d2bd" stroke-width="2"/><path d="M330 294 H390" stroke="#f1d2bd" stroke-width="2"/><path d="M330 309 H390" stroke="#f1d2bd" stroke-width="2"/><ellipse cx="360.0" cy="230" rx="34" ry="16" fill="#f2b48c" stroke="#b8683d" stroke-width="3"/>
+  <g><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0.0000;0.2143;0.4286;0.9714;1.0000" values="1;1;0.15;0.15;1"/>
+    <rect x="440" y="268" width="440" height="24" rx="12" fill="#f3d58a" stroke="#b9892b" stroke-width="3"/>
+    <rect x="460" y="234" width="120" height="92" rx="46" fill="#fdf0e6" stroke="#b8683d" stroke-width="4"/><path d="M490 249 H550" stroke="#f1d2bd" stroke-width="2"/><path d="M490 264 H550" stroke="#f1d2bd" stroke-width="2"/><path d="M490 279 H550" stroke="#f1d2bd" stroke-width="2"/><path d="M490 294 H550" stroke="#f1d2bd" stroke-width="2"/><path d="M490 309 H550" stroke="#f1d2bd" stroke-width="2"/><ellipse cx="520.0" cy="230" rx="34" ry="16" fill="#f2b48c" stroke="#b8683d" stroke-width="3"/><rect x="600" y="234" width="120" height="92" rx="46" fill="#fdf0e6" stroke="#b8683d" stroke-width="4"/><path d="M630 249 H690" stroke="#f1d2bd" stroke-width="2"/><path d="M630 264 H690" stroke="#f1d2bd" stroke-width="2"/><path d="M630 279 H690" stroke="#f1d2bd" stroke-width="2"/><path d="M630 294 H690" stroke="#f1d2bd" stroke-width="2"/><path d="M630 309 H690" stroke="#f1d2bd" stroke-width="2"/><ellipse cx="660.0" cy="230" rx="34" ry="16" fill="#f2b48c" stroke="#b8683d" stroke-width="3"/><rect x="740" y="234" width="120" height="92" rx="46" fill="#fdf0e6" stroke="#b8683d" stroke-width="4"/><path d="M770 249 H830" stroke="#f1d2bd" stroke-width="2"/><path d="M770 264 H830" stroke="#f1d2bd" stroke-width="2"/><path d="M770 279 H830" stroke="#f1d2bd" stroke-width="2"/><path d="M770 294 H830" stroke="#f1d2bd" stroke-width="2"/><path d="M770 309 H830" stroke="#f1d2bd" stroke-width="2"/><ellipse cx="800.0" cy="230" rx="34" ry="16" fill="#f2b48c" stroke="#b8683d" stroke-width="3"/>
+  </g>
+  <g opacity="0"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0.0000;0.3929;0.5000;0.9714;1.0000" values="0;0;1;1;0"/>
+    <rect x="460" y="250" width="120" height="60" rx="30" fill="#f2b48c" stroke="#b8683d" stroke-width="4"/><ellipse cx="520" cy="280" rx="18" ry="9" fill="#d98a5e"/><rect x="600" y="250" width="120" height="60" rx="30" fill="#f2b48c" stroke="#b8683d" stroke-width="4"/><ellipse cx="660" cy="280" rx="18" ry="9" fill="#d98a5e"/><rect x="740" y="250" width="120" height="60" rx="30" fill="#f2b48c" stroke="#b8683d" stroke-width="4"/><ellipse cx="800" cy="280" rx="18" ry="9" fill="#d98a5e"/>
+    <path d="M440 246 H880 M440 314 H880" stroke="#b8683d" stroke-width="3" stroke-dasharray="10 8"/>
+  </g>
+  <rect x="420" y="271" height="18" rx="9" fill="#e9b949" stroke="#b9892b" stroke-width="3" width="0">
+    <animate attributeName="width" dur="14s" repeatCount="indefinite" keyTimes="0.0000;0.5714;0.9286;0.9714;1.0000" values="0;0;470;470;0"/></rect>
+</g>
+<g opacity="0"><animate attributeName="opacity" dur="14s" repeatCount="indefinite" keyTimes="0.0000;0.1429;0.1643;0.9714;1.0000" values="0;0;1;1;0"/>
+  <path d="M420 210 L445 350" stroke="#c4473a" stroke-width="6" stroke-linecap="round"/>
+  <text class="lbl" x="430" y="198" text-anchor="middle" fill="#a33a2e">cut</text></g>
+<text class="lbl" x="80" y="365" text-anchor="middle">cell body</text>
+<text class="lbl" x="660" y="380" text-anchor="middle" font-size="21" fill="#6b6f76">Schwann cells line up into a guide tube</text>
+<text class="lbl" x="450" y="80" text-anchor="middle" font-size="24">A nerve in your arm or leg</text>
+</svg>
+      <div><ol class="steps" id="steps"><li>A healthy nerve fiber, wrapped by Schwann cells.</li><li>The nerve is <b>cut</b>. The part of the axon cut off from its cell body breaks down.</li><li>The Schwann cells stay behind, clear the debris, and <b>line up into a tube</b>, sending out growth signals.</li><li>The axon <b>regrows through the tube</b>, about 1 mm a day. Central axons in the brain and spinal cord rarely get this help.</li></ol>
+        <div class="ctl"><button class="btn" id="pp" type="button">❚❚ Pause</button><button class="btn" id="rs" type="button">↺ Restart</button></div></div>
+    </div>
+  </section>
+
+  <section id="wrong">
+    <h2><span class="n">3</span>When it goes wrong: Guillain–Barré syndrome</h2>
+    <div class="pair">
+      <figure><svg class="fig" viewBox="0 0 440 300" role="img" aria-label="Healthy nerve"><defs>
+  <filter id="rough" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b6f76"/></marker>
+</defs><g filter="url(#rough)"><rect x="10" y="141" width="420" height="18" rx="9" fill="#f3d58a" stroke="#b9892b" stroke-width="3"/><rect x="25" y="104" width="110" height="92" rx="46" fill="#fdf0e6" stroke="#b8683d" stroke-width="4"/><path d="M55 119 H105" stroke="#f1d2bd" stroke-width="2"/><path d="M55 134 H105" stroke="#f1d2bd" stroke-width="2"/><path d="M55 149 H105" stroke="#f1d2bd" stroke-width="2"/><path d="M55 164 H105" stroke="#f1d2bd" stroke-width="2"/><path d="M55 179 H105" stroke="#f1d2bd" stroke-width="2"/><ellipse cx="80.0" cy="100" rx="34" ry="16" fill="#f2b48c" stroke="#b8683d" stroke-width="3"/><rect x="165" y="104" width="110" height="92" rx="46" fill="#fdf0e6" stroke="#b8683d" stroke-width="4"/><path d="M195 119 H245" stroke="#f1d2bd" stroke-width="2"/><path d="M195 134 H245" stroke="#f1d2bd" stroke-width="2"/><path d="M195 149 H245" stroke="#f1d2bd" stroke-width="2"/><path d="M195 164 H245" stroke="#f1d2bd" stroke-width="2"/><path d="M195 179 H245" stroke="#f1d2bd" stroke-width="2"/><ellipse cx="220.0" cy="100" rx="34" ry="16" fill="#f2b48c" stroke="#b8683d" stroke-width="3"/><rect x="305" y="104" width="110" height="92" rx="46" fill="#fdf0e6" stroke="#b8683d" stroke-width="4"/><path d="M335 119 H385" stroke="#f1d2bd" stroke-width="2"/><path d="M335 134 H385" stroke="#f1d2bd" stroke-width="2"/><path d="M335 149 H385" stroke="#f1d2bd" stroke-width="2"/><path d="M335 164 H385" stroke="#f1d2bd" stroke-width="2"/><path d="M335 179 H385" stroke="#f1d2bd" stroke-width="2"/><ellipse cx="360.0" cy="100" rx="34" ry="16" fill="#f2b48c" stroke="#b8683d" stroke-width="3"/></g></svg><figcaption>Healthy nerve</figcaption></figure>
+      <figure><svg class="fig" viewBox="0 0 440 300" role="img" aria-label="Guillain–Barré syndrome"><defs>
+  <filter id="rough" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b6f76"/></marker>
+</defs><g filter="url(#rough)"><rect x="10" y="141" width="420" height="18" rx="9" fill="#f3d58a" stroke="#b9892b" stroke-width="3"/><rect x="25" y="118" width="110" height="64" rx="32" fill="#fbe9e2" stroke="#c4473a" stroke-width="3" stroke-dasharray="7 6"/><rect x="165" y="118" width="110" height="64" rx="32" fill="#fbe9e2" stroke="#c4473a" stroke-width="3" stroke-dasharray="7 6"/><rect x="305" y="104" width="110" height="92" rx="46" fill="#fdf0e6" stroke="#b8683d" stroke-width="4"/><path d="M335 119 H385" stroke="#f1d2bd" stroke-width="2"/><path d="M335 134 H385" stroke="#f1d2bd" stroke-width="2"/><path d="M335 149 H385" stroke="#f1d2bd" stroke-width="2"/><path d="M335 164 H385" stroke="#f1d2bd" stroke-width="2"/><path d="M335 179 H385" stroke="#f1d2bd" stroke-width="2"/><ellipse cx="360.0" cy="100" rx="34" ry="16" fill="#f2b48c" stroke="#b8683d" stroke-width="3"/><g transform="translate(80 220)"><circle r="11" fill="#9fb7d8" stroke="#4f6e98" stroke-width="2"/><path d="M-6 -16 l-5 -8 M6 -16 l5 -8 M0 -17 v-9" stroke="#4f6e98" stroke-width="2.5" stroke-linecap="round"/></g><g transform="translate(210 225)"><circle r="11" fill="#9fb7d8" stroke="#4f6e98" stroke-width="2"/><path d="M-6 -16 l-5 -8 M6 -16 l5 -8 M0 -17 v-9" stroke="#4f6e98" stroke-width="2.5" stroke-linecap="round"/></g><g transform="translate(140 75)"><circle r="11" fill="#9fb7d8" stroke="#4f6e98" stroke-width="2"/><path d="M-6 -16 l-5 -8 M6 -16 l5 -8 M0 -17 v-9" stroke="#4f6e98" stroke-width="2.5" stroke-linecap="round"/></g><text x="220" y="275" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="21" fill="#a33a2e">immune cells strip the myelin</text></g></svg><figcaption>Guillain–Barré syndrome</figcaption></figure>
+    </div>
+    <p class="wrongtxt">In <b>Guillain–Barré syndrome</b>, the immune system attacks the myelin made by Schwann cells, often after an infection. Signals in the nerves slow down, causing tingling and weakness that usually starts in the feet and legs and climbs upward. Because Schwann cells can rebuild myelin, most people recover over weeks to months.</p>
+  </section>
+
+  <section id="extra"><h2><span class="n">4</span>Schwann cells vs. oligodendrocytes</h2><table class="cmp"><tr><th></th><th>Schwann cell</th><th>Oligodendrocyte</th></tr>
+      <tr><td><b>Where</b></td><td>Peripheral nervous system (body)</td><td>Central nervous system (brain and spinal cord)</td></tr>
+      <tr><td><b>Axons wrapped</b></td><td>One segment of one axon</td><td>Segments of many axons</td></tr>
+      <tr><td><b>Helps regrowth?</b></td><td>Yes, forms a guide tube</td><td>Not much</td></tr>
+      <tr><td><b>Attacked in</b></td><td>Guillain–Barré syndrome</td><td>Multiple sclerosis</td></tr></table></section>
+
+  <section id="check">
+    <h2><span class="n">5</span>Quick check</h2>
+    <div id="quiz"></div>
+    <p class="sub" style="margin-top:18px">Meet more cells:</p><div class="related"><a href="../glial-cells/">All glial cells</a><a href="../oligodendrocytes/">Oligodendrocytes</a><a href="../saltatory-conduction/">Saltatory conduction sim</a></div>
+  </section>
+
+  <div class="foot">
+    <p class="embed"><span>Embed:</span>
+      <code id="embedCode">&lt;iframe src="https://nelurad.github.io/neurosims/schwann-cells/" width="100%" height="1400" style="border:0" title="Schwann Cells"&gt;&lt;/iframe&gt;</code>
+      <button id="copyBtn" type="button">Copy</button></p>
+    
+    <p>Part of <a href="../">NeuroSims</a>, made by <a href="https://nelurad.github.io/">Nelu Radpour</a> (Florida State University). Content licensed CC BY 4.0; code licensed MIT. Free to use and adapt with credit.</p>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const PARTS = [{"k": "cell", "name": "Schwann cell", "text": "Each Schwann cell rolls itself around one short stretch of a single axon. It takes a whole line of Schwann cells to cover one long axon."}, {"k": "nucleus", "name": "Nucleus", "text": "The Schwann cell\u2019s nucleus sits on the outside of the wrap, squeezed to the edge. Its outer layer, with the nucleus, is called the <b>neurilemma</b>."}, {"k": "spiral", "name": "Layers of wrap", "text": "Cut across, the myelin looks like a rolled-up jelly roll. The cell\u2019s membrane spirals around the axon dozens of times."}, {"k": "node", "name": "Node of Ranvier", "text": "The bare gap between two Schwann cells. The action potential jumps from node to node, just like in the brain."}, {"k": "axon", "name": "Axon", "text": "A peripheral axon can be very long: some run from your spinal cord all the way to your toes, about a meter."}], STEPS = [{"t": 0, "text": "A healthy nerve fiber, wrapped by Schwann cells."}, {"t": 2.2, "text": "The nerve is <b>cut</b>. The part of the axon cut off from its cell body breaks down."}, {"t": 5.6, "text": "The Schwann cells stay behind, clear the debris, and <b>line up into a tube</b>, sending out growth signals."}, {"t": 8, "text": "The axon <b>regrows through the tube</b>, about 1 mm a day. Central axons in the brain and spinal cord rarely get this help."}], QUIZ = [{"q": "How many axons does one Schwann cell wrap?", "opts": ["One segment of one axon", "About 50 axons", "Every axon in a nerve", "None"], "a": 0, "why": "One Schwann cell, one segment of one axon. Oligodendrocytes are the ones that wrap many."}, {"q": "Why can a cut nerve in your finger grow back better than a cut axon in your spinal cord?", "opts": ["Finger axons are shorter", "Schwann cells form a tube that guides the regrowing axon", "The spinal cord has no axons", "Oligodendrocytes make axons grow faster"], "a": 1, "why": "Schwann cells clear debris and line up into a guide tube. In the central nervous system, the environment (including the glial scar) blocks regrowth."}], DUR = 14;
+// ---- meet: clickable parts
+const meet = $('meetSvg'), chips = $('chips');
+function pick(k){
+  const p = PARTS.find(x => x.k === k); if (!p) return;
+  $('pName').textContent = p.name; $('pText').innerHTML = p.text;
+  meet.querySelectorAll('[data-p]').forEach(g => g.classList.toggle('on', g.dataset.p === k));
+  chips.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === k));
+  seen.add(k); $('pHint').textContent = seen.size < PARTS.length ? `${seen.size} of ${PARTS.length} parts explored.` : 'You explored every part!';
+}
+const seen = new Set();
+PARTS.forEach(p => { const b = document.createElement('button'); b.className = 'chip'; b.type = 'button'; b.dataset.p = p.k; b.textContent = p.name; b.onclick = () => pick(p.k); chips.appendChild(b); });
+meet.addEventListener('click', e => { const g = e.target.closest('[data-p]'); if (g) pick(g.dataset.p); });
+pick(PARTS[0].k);
+// ---- does: captions follow the SMIL clock
+const does = $('doesSvg');
+if (does && STEPS.length){
+  const lis = [...document.querySelectorAll('#steps li')];
+  let paused = false;
+  const tick = () => { const t = (does.getCurrentTime() % DUR + DUR) % DUR; let k = 0; STEPS.forEach((s, i) => { if (t >= s.t) k = i; }); lis.forEach((li, i) => li.classList.toggle('on', i === k)); requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+  $('pp').onclick = () => { paused = !paused; paused ? does.pauseAnimations() : does.unpauseAnimations(); $('pp').textContent = paused ? '▶ Play' : '❚❚ Pause'; };
+  $('rs').onclick = () => { does.setCurrentTime(0); };
+  lis.forEach((li, i) => { li.style.cursor = 'pointer'; li.onclick = () => does.setCurrentTime(STEPS[i].t + .05); });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches){ does.pauseAnimations(); paused = true; $('pp').textContent = '▶ Play'; }
+}
+// ---- quiz
+QUIZ.forEach((q, qi) => {
+  const d = document.createElement('div'); d.className = 'q';
+  d.innerHTML = `<p>${qi + 1}. ${q.q}</p><div class="opts"></div><p class="fb" aria-live="polite"></p>`;
+  q.opts.forEach((o, oi) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = o;
+    b.onclick = () => { const ok = oi === q.a; b.classList.add(ok ? 'right' : 'wrong'); d.querySelector('.fb').innerHTML = (ok ? '✓ ' : '✗ ') + (ok ? q.why : (q.hint || 'Not quite. Try another answer.')); };
+    d.querySelector('.opts').appendChild(b); });
+  $('quiz').appendChild(d);
+});
+$('copyBtn').addEventListener('click', () => { navigator.clipboard.writeText($('embedCode').textContent).then(() => { $('copyBtn').textContent = 'Copied'; setTimeout(() => $('copyBtn').textContent = 'Copy', 1500); }); });
+</script>
+</body>
+</html>

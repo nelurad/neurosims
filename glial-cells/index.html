@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glial Cells</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Meet the glia: astrocytes, oligodendrocytes, microglia, ependymal cells, Schwann cells and satellite cells. What each one does and where it lives.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+  :root{ --bg:#fffdf8; --paper:#fff; --ink:#2a2a2a; --muted:#6b6f76; --line:#e2ddd2; --acc:#3d6f8e;
+    --hand:"Patrick Hand","Segoe Print","Chalkboard SE","Comic Sans MS",cursive;
+    --serif:Georgia,"Times New Roman",serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace; }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+  .wrap{margin:0 auto;padding:20px 16px 32px;max-width:1180px}
+  a{color:#3d6fa8}
+  .back{font-size:14px;color:var(--muted);text-decoration:none}
+  .back:hover{text-decoration:underline}
+  .kicker{font-family:var(--hand);font-size:19px;color:var(--acc);margin:14px 0 0}
+  h1{font-family:var(--serif);font-weight:normal;font-size:clamp(30px,3.4vw,46px);margin:0 0 6px;letter-spacing:-.01em;line-height:1.1}
+  .intro{margin:0 0 6px;max-width:46em;font-family:var(--serif);font-size:clamp(16.5px,1.35vw,19px);line-height:1.55}
+  h2{font-family:var(--hand);font-weight:normal;font-size:clamp(28px,2.7vw,36px);margin:0 0 4px;line-height:1.1}
+  h2 .n{display:inline-block;width:1.25em;height:1.25em;line-height:1.3em;text-align:center;border:2px solid var(--ink);border-radius:50%;font-size:.7em;margin-right:8px;vertical-align:.18em}
+  .sub{margin:0 0 10px;color:var(--muted);max-width:52em}
+  section{margin:34px 0 0;padding-top:24px;border-top:1.5px dashed var(--line)}
+  .stage{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(250px,1fr);gap:26px;align-items:start}
+  svg.fig{display:block;width:100%;height:auto;background:var(--paper);border:1.5px solid var(--line);border-radius:14px}
+  .part{cursor:pointer}
+  .part:hover .ink,.part.on .ink{filter:drop-shadow(0 0 5px var(--acc))}
+  .lbl{font-family:var(--hand);font-size:23px;fill:var(--ink);cursor:pointer;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+  .lbl.on{fill:var(--acc)}
+  .lead{stroke:#8a8579;stroke-width:1.6;fill:none}
+  .panel h3{font-family:var(--hand);font-weight:normal;font-size:clamp(26px,2.4vw,32px);margin:0 0 4px;line-height:1.15;color:var(--acc)}
+  .panel p{margin:0 0 8px;font-size:16.5px;line-height:1.55}
+  .panel .hint{color:var(--muted);font-size:14.5px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+  .chip{font:inherit;font-size:14px;background:#fff;border:1.5px solid #cfc9bd;border-radius:999px;padding:4px 12px;cursor:pointer;color:var(--ink)}
+  .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .steps{list-style:none;margin:0;padding:0;counter-reset:s}
+  .steps li{counter-increment:s;position:relative;padding:8px 0 8px 38px;color:#9a958a;font-size:16.5px;line-height:1.45;transition:color .3s}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:7px;width:26px;height:26px;border:1.8px solid currentColor;border-radius:50%;text-align:center;font:15px/23px var(--hand)}
+  .steps li.on{color:var(--ink)}
+  .steps li.on::before{background:var(--acc);border-color:var(--acc);color:#fff}
+  .ctl{display:flex;gap:8px;margin-top:10px}
+  .btn{font:inherit;font-size:14.5px;background:#fff;border:1.5px solid #bdb7aa;border-radius:6px;padding:5px 14px;cursor:pointer;color:var(--ink)}
+  .btn:hover{border-color:var(--ink)}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:4px 0 12px}
+  .pair figure{margin:0}
+  .pair figcaption{font-family:var(--hand);font-size:21px;text-align:center;margin-top:4px}
+  .wrongtxt{max-width:50em;font-family:var(--serif);font-size:17.5px;line-height:1.6}
+  .q{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 12px;max-width:52em}
+  .q p{margin:0 0 8px;font-weight:600}
+  .q .opts{display:flex;flex-wrap:wrap;gap:8px}
+  .q button{font:inherit;font-size:15px;background:#fff;border:1.5px solid #cfc9bd;border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--ink);text-align:left}
+  .q button.right{border-color:#2a9d55;background:#eaf6ee}
+  .q button.wrong{border-color:#c4473a;background:#fbecea}
+  .q .fb{margin:8px 0 0;font-size:15px;min-height:1.4em}
+  .related{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .related a{font-family:var(--hand);font-size:19px;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid #cfc9bd;border-radius:999px;padding:4px 14px}
+  .related a:hover{border-color:var(--ink)}
+  table.cmp{border-collapse:collapse;font-size:15.5px;margin:6px 0 0;max-width:100%}
+  table.cmp th,table.cmp td{border-bottom:1.5px solid var(--line);padding:7px 14px 7px 0;text-align:left;vertical-align:top}
+  table.cmp th{font-family:var(--hand);font-weight:normal;font-size:20px}
+  .foot{margin-top:40px;padding-top:14px;border-top:1px dashed #c9c3b6;font-size:12.5px;color:var(--muted)}
+  .foot p{margin:0 0 8px}
+  .embed{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
+  .embed code{flex:1;min-width:0;font-family:var(--mono);font-size:11.5px;background:#fff;border:1px solid var(--line);padding:5px 8px;overflow-wrap:anywhere}
+  .embed button{font:inherit;font-size:12px;padding:4px 10px;background:#fff;border:1px solid #bdb7aa;border-radius:4px;cursor:pointer}
+  :focus-visible{outline:2px solid #3d6fa8;outline-offset:2px}
+  @media (max-width:860px){ .stage{grid-template-columns:minmax(0,1fr)} }
+  @media (max-width:560px){ .pair{grid-template-columns:1fr} }
+  @media (prefers-reduced-motion:reduce){ .steps li{transition:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">← All NeuroSims</a>
+  <p class="kicker">Cells of the Nervous System</p>
+  <h1>Glial Cells</h1>
+  <p class="intro">Neurons get most of the attention, but they could not work without <b>glial cells</b>. The name comes from the Greek word for glue, because scientists once thought glia simply held the brain together. Today we know they insulate axons, feed and protect neurons, clean up damage, and even help shape synapses.</p>
+
+  <section id="meet">
+    <h2><span class="n">1</span>Meet the cell</h2>
+    <p class="sub">Click any part of the drawing, or a name below, to learn what it does.</p>
+    <div class="stage">
+      <div>
+        <div class="chips" id="chips" role="group" aria-label="Parts"></div>
+        <svg class="fig" id="meetSvg" viewBox="0 0 900 540" role="img" aria-label="Glial Cells drawing with labeled parts">
+          <defs>
+  <filter id="rough" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b6f76"/></marker>
+</defs>
+          
+<g class="part" data-p="ependymal"><g class="ink" filter="url(#rough)"><rect x="0" y="0" width="620" height="70" fill="#dcefff"/><rect x="6" y="70" width="58" height="46" rx="7" fill="#9fc3e6" stroke="#4f7fae" stroke-width="3"/><path d="M16 70 q-3 -12 2 -22" stroke="#4f7fae" stroke-width="2.5" fill="none"/><path d="M28 70 q-3 -12 2 -22" stroke="#4f7fae" stroke-width="2.5" fill="none"/><path d="M40 70 q-3 -12 2 -22" stroke="#4f7fae" stroke-width="2.5" fill="none"/><path d="M52 70 q-3 -12 2 -22" stroke="#4f7fae" stroke-width="2.5" fill="none"/><rect x="68" y="70" width="58" height="46" rx="7" fill="#9fc3e6" stroke="#4f7fae" stroke-width="3"/><path d="M78 70 q-3 -12 2 -22" stroke="#4f7fae" stroke-width="2.5" fill="none"/><path d="M90 70 q-3 -12 2 -22" stroke="#4f7fae" stroke-width="2.5" fill="none"/><path d="M102 70 q-3 -12 2 -22" stroke="#4f7fae" stroke-width="2.5" fill="none"/><path d="M114 70 q-3 -12 2 -22" stroke="#4f7fae" stroke-width="2.5" fill="none"/><rect x="130" y="70" width="58" height="46" rx="7" fill="#9fc3e6" stroke="#4f7fae" stroke-width="3"/><path d="M140 70 q-3 -12 2 -22" stroke="#4f7fae" stroke-width="2.5" fill="none"/><path d="M152 70 q-3 -12 2 -22" stroke="#4f7fae" stroke-width="2.5" fill="none"/><path d="M164 70 q-3 -12 2 -22" stroke="#4f7fae" stroke-width="2.5" fill="none"/><path d="M176 70 q-3 -12 2 -22" stroke="#4f7fae" stroke-width="2.5" fill="none"/><rect x="192" y="70" width="58" height="46" rx="7" fill="#9fc3e6" stroke="#4f7fae" stroke-width="3"/><path d="M202 70 q-3 -12 2 -22" stroke="#4f7fae" stroke-width="2.5" fill="none"/><path d="M214 70 q-3 -12 2 -22" stroke="#4f7fae" stroke-width="2.5" fill="none"/><path d="M226 70 q-3 -12 2 -22" stroke="#4f7fae" stroke-width="2.5" fill="none"/><path d="M238 70 q-3 -12 2 -22" stroke="#4f7fae" stroke-width="2.5" fill="none"/><rect x="254" y="70" width="58" height="46" rx="7" fill="#9fc3e6" stroke="#4f7fae" stroke-width="3"/><path d="M264 70 q-3 -12 2 -22" stroke="#4f7fae" stroke-width="2.5" fill="none"/><path d="M276 70 q-3 -12 2 -22" stroke="#4f7fae" stroke-width="2.5" fill="none"/><path d="M288 70 q-3 -12 2 -22" stroke="#4f7fae" stroke-width="2.5" fill="none"/><path d="M300 70 q-3 -12 2 -22" stroke="#4f7fae" stroke-width="2.5" fill="none"/><rect x="316" y="70" width="58" height="46" rx="7" fill="#9fc3e6" stroke="#4f7fae" stroke-width="3"/><path d="M326 70 q-3 -12 2 -22" stroke="#4f7fae" stroke-width="2.5" fill="none"/><path d="M338 70 q-3 -12 2 -22" stroke="#4f7fae" stroke-width="2.5" fill="none"/><path d="M350 70 q-3 -12 2 -22" stroke="#4f7fae" stroke-width="2.5" fill="none"/><path d="M362 70 q-3 -12 2 -22" stroke="#4f7fae" stroke-width="2.5" fill="none"/><rect x="378" y="70" width="58" height="46" rx="7" fill="#9fc3e6" stroke="#4f7fae" stroke-width="3"/><path d="M388 70 q-3 -12 2 -22" stroke="#4f7fae" stroke-width="2.5" fill="none"/><path d="M400 70 q-3 -12 2 -22" stroke="#4f7fae" stroke-width="2.5" fill="none"/><path d="M412 70 q-3 -12 2 -22" stroke="#4f7fae" stroke-width="2.5" fill="none"/><path d="M424 70 q-3 -12 2 -22" stroke="#4f7fae" stroke-width="2.5" fill="none"/><rect x="440" y="70" width="58" height="46" rx="7" fill="#9fc3e6" stroke="#4f7fae" stroke-width="3"/><path d="M450 70 q-3 -12 2 -22" stroke="#4f7fae" stroke-width="2.5" fill="none"/><path d="M462 70 q-3 -12 2 -22" stroke="#4f7fae" stroke-width="2.5" fill="none"/><path d="M474 70 q-3 -12 2 -22" stroke="#4f7fae" stroke-width="2.5" fill="none"/><path d="M486 70 q-3 -12 2 -22" stroke="#4f7fae" stroke-width="2.5" fill="none"/><rect x="502" y="70" width="58" height="46" rx="7" fill="#9fc3e6" stroke="#4f7fae" stroke-width="3"/><path d="M512 70 q-3 -12 2 -22" stroke="#4f7fae" stroke-width="2.5" fill="none"/><path d="M524 70 q-3 -12 2 -22" stroke="#4f7fae" stroke-width="2.5" fill="none"/><path d="M536 70 q-3 -12 2 -22" stroke="#4f7fae" stroke-width="2.5" fill="none"/><path d="M548 70 q-3 -12 2 -22" stroke="#4f7fae" stroke-width="2.5" fill="none"/><rect x="564" y="70" width="58" height="46" rx="7" fill="#9fc3e6" stroke="#4f7fae" stroke-width="3"/><path d="M574 70 q-3 -12 2 -22" stroke="#4f7fae" stroke-width="2.5" fill="none"/><path d="M586 70 q-3 -12 2 -22" stroke="#4f7fae" stroke-width="2.5" fill="none"/><path d="M598 70 q-3 -12 2 -22" stroke="#4f7fae" stroke-width="2.5" fill="none"/><path d="M610 70 q-3 -12 2 -22" stroke="#4f7fae" stroke-width="2.5" fill="none"/></g></g>
+<g class="part" data-p="neuron"><g class="ink" filter="url(#rough)"><rect x="20" y="150" width="60" height="390" rx="8" fill="#f3c9c6" stroke="#c9827f" stroke-width="3"/><ellipse cx="50" cy="190" rx="12" ry="9" fill="#d9434f"/><ellipse cx="50" cy="260" rx="12" ry="9" fill="#d9434f"/><ellipse cx="50" cy="330" rx="12" ry="9" fill="#d9434f"/><ellipse cx="50" cy="400" rx="12" ry="9" fill="#d9434f"/><ellipse cx="50" cy="470" rx="12" ry="9" fill="#d9434f"/><path d="M300 300 l-60 -50 M300 300 l-70 10 M300 300 l-40 60 M300 300 l30 -70" stroke="#b9892b" stroke-width="7" stroke-linecap="round"/><path d="M300 300 H640" stroke="#b9892b" stroke-width="9"/><path d="M276 318 L300 270 L324 318 Z" fill="#f0c45a" stroke="#b9892b" stroke-width="4"/></g></g>
+<g class="part" data-p="oligo"><g class="ink" filter="url(#rough)"><rect x="350" y="285" width="80" height="30" rx="15" fill="#efe9fb" stroke="#6d58a3" stroke-width="3.5"/><rect x="445" y="285" width="80" height="30" rx="15" fill="#efe9fb" stroke="#6d58a3" stroke-width="3.5"/><rect x="540" y="285" width="80" height="30" rx="15" fill="#efe9fb" stroke="#6d58a3" stroke-width="3.5"/><path d="M470 200 Q430 240 390 285 M470 200 L485 285 M470 200 Q540 230 580 285 M470 200 Q520 170 600 190" stroke="#6d58a3" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="470" cy="200" r="22" fill="#b9a6dc" stroke="#6d58a3" stroke-width="4"/></g></g>
+<g class="part" data-p="astro"><g class="ink" filter="url(#rough)"><path d="M160 400 Q184 410 204 400" stroke="#4f8f74" stroke-width="4.4" fill="none" stroke-linecap="round"/><path d="M160 400 Q176 431 205 437" stroke="#4f8f74" stroke-width="4.4" fill="none" stroke-linecap="round"/><path d="M160 400 Q154 428 168 448" stroke="#4f8f74" stroke-width="4.4" fill="none" stroke-linecap="round"/><path d="M160 400 Q130 423 129 454" stroke="#4f8f74" stroke-width="4.4" fill="none" stroke-linecap="round"/><path d="M160 400 Q128 398 110 418" stroke="#4f8f74" stroke-width="4.4" fill="none" stroke-linecap="round"/><path d="M160 400 Q131 373 97 377" stroke="#4f8f74" stroke-width="4.4" fill="none" stroke-linecap="round"/><path d="M160 400 Q156 366 131 350" stroke="#4f8f74" stroke-width="4.4" fill="none" stroke-linecap="round"/><path d="M160 400 Q175 376 168 353" stroke="#4f8f74" stroke-width="4.4" fill="none" stroke-linecap="round"/><path d="M160 400 Q195 389 207 360" stroke="#4f8f74" stroke-width="4.4" fill="none" stroke-linecap="round"/><circle cx="160" cy="400" r="13" fill="#9ccbb3" stroke="#4f8f74" stroke-width="3"/><path d="M160 400 Q120 360 84 330 M160 400 Q120 440 84 470" stroke="#4f8f74" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M84 305 q12 25 0 50 M84 445 q12 25 0 50" stroke="#4f8f74" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M160 400 Q220 350 270 318" stroke="#4f8f74" stroke-width="5" fill="none" stroke-linecap="round"/></g></g>
+<g class="part" data-p="micro"><g class="ink" filter="url(#rough)"><path d="M420 450 q30 0 59 15" stroke="#a3506a" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M420 450 q19 23 22 48" stroke="#a3506a" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M420 450 q-7 29 -31 45" stroke="#a3506a" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M420 450 q-27 13 -61 7" stroke="#a3506a" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M420 450 q-27 -13 -45 -36" stroke="#a3506a" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M420 450 q-6 -29 5 -52" stroke="#a3506a" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M420 450 q19 -23 52 -29" stroke="#a3506a" stroke-width="3.5" fill="none" stroke-linecap="round"/><ellipse cx="420" cy="450" rx="18" ry="12" fill="#e6a3b4" stroke="#a3506a" stroke-width="3"/></g></g>
+<g class="part" data-p="schwann"><g class="ink" filter="url(#rough)"><rect x="650" y="120" width="235" height="400" rx="14" fill="#fff7ef" stroke="#d9c3a6" stroke-width="2.5" stroke-dasharray="8 6"/><path d="M660 230 H875" stroke="#b9892b" stroke-width="8"/><rect x="668" y="208" width="58" height="44" rx="22" fill="#fdf0e6" stroke="#b8683d" stroke-width="3.5"/><ellipse cx="697" cy="206" rx="14" ry="7" fill="#f2b48c" stroke="#b8683d" stroke-width="2"/><rect x="738" y="208" width="58" height="44" rx="22" fill="#fdf0e6" stroke="#b8683d" stroke-width="3.5"/><ellipse cx="767" cy="206" rx="14" ry="7" fill="#f2b48c" stroke="#b8683d" stroke-width="2"/><rect x="808" y="208" width="58" height="44" rx="22" fill="#fdf0e6" stroke="#b8683d" stroke-width="3.5"/><ellipse cx="837" cy="206" rx="14" ry="7" fill="#f2b48c" stroke="#b8683d" stroke-width="2"/><circle cx="768" cy="410" r="38" fill="#f0c45a" stroke="#b9892b" stroke-width="4"/><circle cx="820" cy="410" r="13" fill="#d7c7a5" stroke="#8f7a52" stroke-width="2.5"/><circle cx="808" cy="443" r="13" fill="#d7c7a5" stroke="#8f7a52" stroke-width="2.5"/><circle cx="777" cy="461" r="13" fill="#d7c7a5" stroke="#8f7a52" stroke-width="2.5"/><circle cx="742" cy="455" r="13" fill="#d7c7a5" stroke="#8f7a52" stroke-width="2.5"/><circle cx="719" cy="428" r="13" fill="#d7c7a5" stroke="#8f7a52" stroke-width="2.5"/><circle cx="719" cy="392" r="13" fill="#d7c7a5" stroke="#8f7a52" stroke-width="2.5"/><circle cx="742" cy="365" r="13" fill="#d7c7a5" stroke="#8f7a52" stroke-width="2.5"/><circle cx="777" cy="359" r="13" fill="#d7c7a5" stroke="#8f7a52" stroke-width="2.5"/><circle cx="808" cy="377" r="13" fill="#d7c7a5" stroke="#8f7a52" stroke-width="2.5"/></g></g>
+<text x="310" y="150" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="22" fill="#8a8579">Brain and spinal cord (CNS)</text>
+<text x="767" y="150" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="21" fill="#8a8579">Body (PNS)</text>
+<g class="part" data-p="ependymal"><text class="lbl" x="440" y="40">ependymal cells</text></g>
+<g class="part" data-p="oligo"><path class="lead" d="M495 190 L540 165"/><text class="lbl" x="544" y="165">oligodendrocyte</text></g>
+<g class="part" data-p="astro"><path class="lead" d="M190 440 L210 500"/><text class="lbl" x="160" y="522">astrocyte</text></g>
+<g class="part" data-p="micro"><path class="lead" d="M450 470 L500 505"/><text class="lbl" x="504" y="515">microglia</text></g>
+<g class="part" data-p="neuron"><path class="lead" d="M300 268 L300 225"/><text class="lbl" x="268" y="215">neuron</text></g>
+<g class="part" data-p="schwann"><text class="lbl" x="700" y="290">Schwann cells</text><text class="lbl" x="700" y="495">satellite cells</text></g>
+
+        </svg>
+      </div>
+      <div class="panel" aria-live="polite"><h3 id="pName"></h3><p id="pText"></p><p class="hint" id="pHint">Tip: try every part.</p></div>
+    </div>
+  </section>
+
+  
+
+  
+
+  <section id="extra"><h2><span class="n">2</span>Who does what?</h2><table class="cmp"><tr><th>Glial cell</th><th>Where</th><th>Main job</th></tr>
+      <tr><td><a href="../astrocytes/">Astrocyte</a></td><td>CNS</td><td>Supports synapses, feeds neurons, controls blood flow, forms scars</td></tr>
+      <tr><td><a href="../oligodendrocytes/">Oligodendrocyte</a></td><td>CNS</td><td>Myelin on many axons</td></tr>
+      <tr><td><a href="../microglia/">Microglia</a></td><td>CNS</td><td>Immune defense and cleanup</td></tr>
+      <tr><td><a href="../ependymal-cells/">Ependymal cell</a></td><td>CNS</td><td>Lines ventricles, moves CSF</td></tr>
+      <tr><td><a href="../schwann-cells/">Schwann cell</a></td><td>PNS</td><td>Myelin on one axon segment, helps nerves regrow</td></tr>
+      <tr><td>Satellite cell</td><td>PNS</td><td>Surrounds and supports neuron cell bodies in ganglia</td></tr></table>
+      <p class="wrongtxt" style="margin-top:16px"><b>A myth to drop:</b> you may have heard that glia outnumber neurons ten to one. Careful counts show the human brain has roughly as many glial cells as neurons, about 1 to 1 overall, with the ratio varying from region to region.</p></section>
+
+  <section id="check">
+    <h2><span class="n">3</span>Quick check</h2>
+    <div id="quiz"></div>
+    <p class="sub" style="margin-top:18px">Meet more cells:</p><div class="related"><a href="../astrocytes/">Astrocytes</a><a href="../oligodendrocytes/">Oligodendrocytes</a><a href="../microglia/">Microglia</a><a href="../ependymal-cells/">Ependymal cells</a><a href="../schwann-cells/">Schwann cells</a><a href="../pyramidal-neurons/">Pyramidal neurons</a></div>
+  </section>
+
+  <div class="foot">
+    <p class="embed"><span>Embed:</span>
+      <code id="embedCode">&lt;iframe src="https://nelurad.github.io/neurosims/glial-cells/" width="100%" height="1400" style="border:0" title="Glial Cells"&gt;&lt;/iframe&gt;</code>
+      <button id="copyBtn" type="button">Copy</button></p>
+    
+    <p>Part of <a href="../">NeuroSims</a>, made by <a href="https://nelurad.github.io/">Nelu Radpour</a> (Florida State University). Content licensed CC BY 4.0; code licensed MIT. Free to use and adapt with credit.</p>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const PARTS = [{"k": "astro", "name": "Astrocyte", "text": "Star-shaped. Wraps synapses, cleans up leftover glutamate, feeds neurons, and touches blood vessels to control blood flow. <a href=\"../astrocytes/\">Open the astrocyte card \u2192</a>"}, {"k": "oligo", "name": "Oligodendrocyte", "text": "Wraps myelin around segments of <b>many</b> axons in the brain and spinal cord, so signals jump and travel fast. <a href=\"../oligodendrocytes/\">Open the oligodendrocyte card \u2192</a>"}, {"k": "micro", "name": "Microglia", "text": "The brain\u2019s immune cells. They patrol with moving branches, then round up and swallow debris. <a href=\"../microglia/\">Open the microglia card \u2192</a>"}, {"k": "ependymal", "name": "Ependymal cells", "text": "Line the fluid-filled ventricles. Their beating cilia keep cerebrospinal fluid moving. <a href=\"../ependymal-cells/\">Open the ependymal cell card \u2192</a>"}, {"k": "schwann", "name": "Schwann and satellite cells", "text": "Glia of the body\u2019s nerves (PNS). <b>Schwann cells</b> wrap myelin around one segment of one axon and help cut nerves regrow. <b>Satellite cells</b> surround neuron cell bodies in ganglia and support them. <a href=\"../schwann-cells/\">Open the Schwann cell card \u2192</a>"}, {"k": "neuron", "name": "Neuron (for comparison)", "text": "The cell that sends electrical signals. Every glial cell in this picture is there to support it. For neuron shapes, see <a href=\"../neuron-types/\">Types of Neurons</a> and <a href=\"../pyramidal-neurons/\">Pyramidal Neurons</a>."}], STEPS = [], QUIZ = [{"q": "Which glial cell makes myelin in the brain and spinal cord?", "opts": ["Schwann cell", "Oligodendrocyte", "Microglia", "Ependymal cell"], "a": 1, "why": "Oligodendrocytes make central myelin. Schwann cells make myelin in the body\u2019s nerves."}, {"q": "Which glial cells act as the brain\u2019s immune system?", "opts": ["Astrocytes", "Microglia", "Satellite cells", "Ependymal cells"], "a": 1, "why": "Microglia patrol the brain and swallow debris and invaders."}, {"q": "Roughly how many glial cells does the human brain have compared with neurons?", "opts": ["Ten times as many", "About the same number", "Half as many", "None"], "a": 1, "why": "Modern counts put the overall ratio near 1 to 1. The ten-to-one figure is a myth."}], DUR = 10;
+// ---- meet: clickable parts
+const meet = $('meetSvg'), chips = $('chips');
+function pick(k){
+  const p = PARTS.find(x => x.k === k); if (!p) return;
+  $('pName').textContent = p.name; $('pText').innerHTML = p.text;
+  meet.querySelectorAll('[data-p]').forEach(g => g.classList.toggle('on', g.dataset.p === k));
+  chips.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === k));
+  seen.add(k); $('pHint').textContent = seen.size < PARTS.length ? `${seen.size} of ${PARTS.length} parts explored.` : 'You explored every part!';
+}
+const seen = new Set();
+PARTS.forEach(p => { const b = document.createElement('button'); b.className = 'chip'; b.type = 'button'; b.dataset.p = p.k; b.textContent = p.name; b.onclick = () => pick(p.k); chips.appendChild(b); });
+meet.addEventListener('click', e => { const g = e.target.closest('[data-p]'); if (g) pick(g.dataset.p); });
+pick(PARTS[0].k);
+// ---- does: captions follow the SMIL clock
+const does = $('doesSvg');
+if (does && STEPS.length){
+  const lis = [...document.querySelectorAll('#steps li')];
+  let paused = false;
+  const tick = () => { const t = (does.getCurrentTime() % DUR + DUR) % DUR; let k = 0; STEPS.forEach((s, i) => { if (t >= s.t) k = i; }); lis.forEach((li, i) => li.classList.toggle('on', i === k)); requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+  $('pp').onclick = () => { paused = !paused; paused ? does.pauseAnimations() : does.unpauseAnimations(); $('pp').textContent = paused ? '▶ Play' : '❚❚ Pause'; };
+  $('rs').onclick = () => { does.setCurrentTime(0); };
+  lis.forEach((li, i) => { li.style.cursor = 'pointer'; li.onclick = () => does.setCurrentTime(STEPS[i].t + .05); });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches){ does.pauseAnimations(); paused = true; $('pp').textContent = '▶ Play'; }
+}
+// ---- quiz
+QUIZ.forEach((q, qi) => {
+  const d = document.createElement('div'); d.className = 'q';
+  d.innerHTML = `<p>${qi + 1}. ${q.q}</p><div class="opts"></div><p class="fb" aria-live="polite"></p>`;
+  q.opts.forEach((o, oi) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = o;
+    b.onclick = () => { const ok = oi === q.a; b.classList.add(ok ? 'right' : 'wrong'); d.querySelector('.fb').innerHTML = (ok ? '✓ ' : '✗ ') + (ok ? q.why : (q.hint || 'Not quite. Try another answer.')); };
+    d.querySelector('.opts').appendChild(b); });
+  $('quiz').appendChild(d);
+});
+$('copyBtn').addEventListener('click', () => { navigator.clipboard.writeText($('embedCode').textContent).then(() => { $('copyBtn').textContent = 'Copied'; setTimeout(() => $('copyBtn').textContent = 'Copy', 1500); }); });
+</script>
+</body>
+</html>
