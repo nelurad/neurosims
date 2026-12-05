@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The BOLD Signal</title>
+<meta name="description" content="Zoom from a breath of air to an fMRI scan: follow hemoglobin carrying oxygen from the lungs to busy neurons, and see why the MRI scanner picks up the BOLD signal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+  :root{ --bg:#ffffff; --ink:#1e1e1e; --muted:#5f6368; --line:#dcdcdc; --accent:#1f4e8c;
+    --oxy:#e3263a; --deoxy:#5b2150; --o2:#3aa0e8;
+    --serif:Georgia,"Times New Roman",Times,serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace; }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+  .wrap{margin:0 auto;padding:20px 16px 32px;max-width:1180px}
+  a{color:var(--accent)}
+  .back{position:absolute;left:16px;top:14px;z-index:20;font:600 16px/1 var(--sans);color:#333;text-decoration:none;background:#fff;border:1px solid #dfe4ea;border-radius:999px;padding:9px 15px;box-shadow:0 2px 8px rgba(20,35,60,.07)}
+  .back:hover{border-color:#333;text-decoration:underline}
+  header{text-align:center;padding:26px 0 6px}
+  h1{font-family:"Caveat","Bradley Hand",cursive;font-weight:700;font-size:clamp(52px,8vw,96px);line-height:.95;margin:0;letter-spacing:1px}
+  h1 .b{color:var(--oxy)} h1 .o{color:var(--o2)}
+  .tag{font-family:var(--serif);font-size:clamp(16px,1.6vw,19px);color:#444;margin:6px auto 0;max-width:720px}
+
+  /* step track */
+  .track{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:18px auto 12px;padding:0;list-style:none}
+  .track button{font:600 13px/1 var(--sans);border:1.5px solid #dfe3e8;background:#fff;color:#555;border-radius:999px;padding:8px 12px;cursor:pointer;display:flex;gap:6px;align-items:center;transition:all .2s}
+  .track button .n{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#eef1f5;font-size:11.5px;color:#556}
+  .track button:hover{border-color:#999}
+  .track button[aria-current="step"]{border-color:var(--oxy);color:#111;box-shadow:0 4px 12px -6px var(--oxy)}
+  .track button[aria-current="step"] .n{background:var(--oxy);color:#fff}
+  .track button.done .n{background:#ffd9dd;color:#a3172a}
+
+  /* stage */
+  .stage{position:relative;border-radius:22px;overflow:hidden;background:#fbf7f4;box-shadow:0 30px 60px -34px rgba(60,20,30,.45),0 3px 12px rgba(20,35,60,.08);aspect-ratio:16/9}
+  #cv{display:block;width:100%;height:100%;cursor:default}
+  .cap{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;margin:16px auto 0;max-width:1060px}
+  .cap .txt{min-height:110px}
+  .cap .kick{font:700 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--oxy)}
+  .cap h2{font-family:"Patrick Hand",cursive;font-weight:400;font-size:clamp(28px,3.2vw,40px);line-height:1.05;margin:4px 0 6px}
+  .cap p{font-family:var(--serif);font-size:clamp(16px,1.45vw,18.5px);line-height:1.5;margin:0;color:#2a2a2a}
+  .cap p b{color:#111}
+  .nav{font:600 15px/1 var(--sans);background:#fff;border:1.5px solid #cfd5dd;border-radius:999px;padding:12px 18px;cursor:pointer;color:#333;white-space:nowrap;box-shadow:0 2px 6px rgba(20,35,60,.06)}
+  .nav:hover{border-color:#333}
+  .nav.go{background:var(--oxy);border-color:var(--oxy);color:#fff}
+  .nav:disabled{opacity:.35;cursor:default}
+  .runbtn{position:absolute;left:3.2%;bottom:5%;font:700 15px/1 var(--sans);background:var(--oxy);color:#fff;border:0;border-radius:999px;padding:13px 20px;cursor:pointer;box-shadow:0 10px 22px -10px var(--oxy);display:none}
+  .runbtn.on{display:block}
+  .runbtn:disabled{opacity:.6;cursor:default}
+  .hint{position:absolute;right:16px;top:12px;font:600 12px/1 var(--sans);color:#8a7f86;background:rgba(255,255,255,.75);padding:6px 10px;border-radius:999px}
+  @media (max-width:760px){ .cap{grid-template-columns:1fr 1fr} .cap .txt{grid-column:1/-1;grid-row:1} .stage{aspect-ratio:4/3} .hint{display:none} }
+
+  .foot{margin-top:40px;padding:18px 0 28px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+  .foot p{margin:0 0 8px}
+  .embed{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
+  .embed code{flex:1;min-width:0;font-family:var(--mono);font-size:11.5px;background:#fafafa;border:1px solid var(--line);padding:5px 8px;overflow-wrap:anywhere}
+  .embed button{font:inherit;font-size:12px;padding:4px 10px;background:#fff;border:1px solid #bbb;border-radius:4px;cursor:pointer}
+</style>
+</head>
+<body>
+<a class="back" href="../">← All NeuroSims</a>
+<div class="wrap">
+  <header>
+    <h1><span class="b">BOLD</span> Signal</h1>
+    <p class="tag">What does fMRI actually measure? Follow one breath of <b>oxygen</b> from your lungs to your busy neurons, and find out why the scanner can see it.</p>
+  </header>
+
+  <ol class="track" id="track" aria-label="Steps"></ol>
+
+  <div class="stage" id="stage">
+    <canvas id="cv" role="img" aria-label=""></canvas>
+    <span class="hint">← → keys or click the steps</span>
+    <button class="runbtn" id="run" type="button">▶ Flash the checkerboard</button>
+  </div>
+
+  <div class="cap" aria-live="polite">
+    <button class="nav" id="prev" type="button">‹ Back</button>
+    <div class="txt"><div class="kick" id="kick"></div><h2 id="ttl"></h2><p id="txt"></p></div>
+    <button class="nav go" id="next" type="button">Zoom in ›</button>
+  </div>
+
+  <div class="foot">
+    <p class="embed"><span>Embed:</span>
+      <code id="embedCode">&lt;iframe src="https://nelurad.github.io/neurosims/bold-signal/" width="100%" height="900" style="border:0" title="The BOLD Signal"&gt;&lt;/iframe&gt;</code>
+      <button id="copyBtn" type="button">Copy</button></p>
+    <p>Part of <a href="../">NeuroSims</a>, made by <a href="https://nelurad.github.io/">Nelu Radpour</a> (Florida State University). Content licensed CC BY 4.0; code licensed MIT. Free to use and adapt with credit.</p>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const cv = $('cv'), ctx = cv.getContext('2d');
+const W = 1600, H = 900;
+const OXY = [227, 38, 58], DEOXY = [91, 33, 80];
+const lerp = (a, b, t) => a + (b - a) * t, clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const mix = (c1, c2, t) => `rgb(${c1.map((v, i) => Math.round(lerp(v, c2[i], t))).join(',')})`;
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function resize(){
+  const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
+  cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
+}
+addEventListener('resize', resize);
+
+/* ---------- drawing helpers ---------- */
+function rbc(x, y, r, oxy, tilt = 0){
+  ctx.save(); ctx.translate(x, y); ctx.rotate(tilt);
+  ctx.fillStyle = mix(DEOXY, OXY, oxy);
+  ctx.beginPath(); ctx.ellipse(0, 0, r, r * .78, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.beginPath(); ctx.ellipse(0, 0, r * .48, r * .36, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.beginPath(); ctx.ellipse(-r * .38, -r * .34, r * .26, r * .12, -.5, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+function o2(x, y, s = 1, a = 1){
+  ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.scale(s, s);
+  ctx.fillStyle = '#3aa0e8'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(-6, 0, 8, 0, Math.PI * 2); ctx.arc(6, 0, 8, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(-6, 0, 8, 0, Math.PI * 2); ctx.stroke(); ctx.beginPath(); ctx.arc(6, 0, 8, 0, Math.PI * 2); ctx.stroke();
+  ctx.fillStyle = '#3aa0e8'; ctx.beginPath(); ctx.arc(-6, 0, 6.8, 0, Math.PI * 2); ctx.arc(6, 0, 6.8, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+function label(t, x, y, o = {}){
+  ctx.save(); ctx.font = `${o.w || 600} ${o.s || 26}px ${o.f || 'system-ui, -apple-system, Segoe UI, sans-serif'}`;
+  ctx.textAlign = o.a || 'center'; ctx.textBaseline = 'middle';
+  if (o.pill){ const m = ctx.measureText(t).width, p = 14, hh = (o.s || 26) * 1.5;
+    const x0 = o.a === 'left' ? x - p : o.a === 'right' ? x - m - p : x - m / 2 - p;
+    ctx.fillStyle = o.pill; rr(x0, y - hh / 2, m + 2 * p, hh, hh / 2); ctx.fill(); }
+  ctx.fillStyle = o.c || '#2a2a2a'; ctx.fillText(t, x, y); ctx.restore();
+}
+function hand(t, x, y, s = 40, c = '#2a2a2a', a = 'center'){ label(t, x, y, { f: '"Patrick Hand", cursive', w: 400, s, c, a }); }
+function rr(x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+function arrow(x1, y1, x2, y2, c = '#444', w = 4){
+  ctx.save(); ctx.strokeStyle = c; ctx.fillStyle = c; ctx.lineWidth = w; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  const a = Math.atan2(y2 - y1, x2 - x1); ctx.beginPath(); ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - 16 * Math.cos(a - .45), y2 - 16 * Math.sin(a - .45)); ctx.lineTo(x2 - 16 * Math.cos(a + .45), y2 - 16 * Math.sin(a + .45)); ctx.closePath(); ctx.fill(); ctx.restore();
+}
+function glow(x, y, r, c, a){ const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, c.replace('A', a)); g.addColorStop(1, c.replace('A', 0)); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); }
+function bg(top, bot){ const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, top); g.addColorStop(1, bot); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+// point along a polyline path (array of [x,y]) at fraction f
+function along(pts, f){
+  let L = 0; const seg = []; for (let i = 1; i < pts.length; i++){ const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(d); L += d; }
+  let s = ((f % 1) + 1) % 1 * L; for (let i = 0; i < seg.length; i++){ if (s <= seg[i]){ const t = s / seg[i]; return [lerp(pts[i][0], pts[i + 1][0], t), lerp(pts[i][1], pts[i + 1][1], t), Math.atan2(pts[i + 1][1] - pts[i][1], pts[i + 1][0] - pts[i][0])]; } s -= seg[i]; }
+  return [...pts[pts.length - 1], 0];
+}
+function strokePath(pts, c, w){ ctx.strokeStyle = c; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(...p) : ctx.moveTo(...p)); ctx.stroke(); }
+function smooth(pts, n = 8){ // catmull-rom resample
+  const out = []; for (let i = 0; i < pts.length - 1; i++){ const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+    for (let k = 0; k < n; k++){ const t = k / n, t2 = t * t, t3 = t2 * t;
+      out.push([0, 1].map(j => .5 * ((2 * p1[j]) + (-p0[j] + p2[j]) * t + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t2 + (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * t3))); } }
+  out.push(pts[pts.length - 1]); return out;
+}
+
+/* ---------- a friendly body ---------- */
+function body(cx, top, s, o = {}){
+  ctx.save(); ctx.translate(cx, top); ctx.scale(s, s);
+  // torso
+  ctx.fillStyle = o.shirt || '#9cc7b0';
+  ctx.beginPath(); ctx.moveTo(-150, 250); ctx.quadraticCurveTo(-160, 170, -95, 150); ctx.lineTo(95, 150); ctx.quadraticCurveTo(160, 170, 150, 250); ctx.lineTo(160, 720); ctx.lineTo(-160, 720); ctx.closePath(); ctx.fill();
+  // neck + head
+  ctx.fillStyle = '#ebc4a5'; ctx.fillRect(-30, 105, 60, 55);
+  ctx.beginPath(); ctx.ellipse(0, 40, 82, 92, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#2b2321'; ctx.beginPath(); ctx.ellipse(0, -8, 88, 62, 0, Math.PI, 0); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(-62, 20, 26, 60, .15, 0, Math.PI * 2); ctx.fill(); ctx.beginPath(); ctx.ellipse(62, 20, 26, 60, -.15, 0, Math.PI * 2); ctx.fill();
+  // face
+  ctx.fillStyle = '#2b2b2b'; ctx.beginPath(); ctx.arc(-28, 45, 7, 0, Math.PI * 2); ctx.arc(28, 45, 7, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(240,120,130,.45)'; ctx.beginPath(); ctx.ellipse(-46, 70, 13, 8, 0, 0, Math.PI * 2); ctx.ellipse(46, 70, 13, 8, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#7a3b3b'; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath();
+  if (o.breath != null){ const m = 6 + 8 * o.breath; ctx.ellipse(0, 88, 11, m, 0, 0, Math.PI * 2); ctx.fillStyle = '#7a3b3b'; ctx.fill(); } else { ctx.arc(0, 78, 16, .2, Math.PI - .2); ctx.stroke(); }
+  ctx.restore();
+}
+function lungs(cx, cy, s, breathe, a = 1){
+  ctx.save(); ctx.globalAlpha *= a; ctx.translate(cx, cy); ctx.scale(s * (1 + .05 * breathe), s * (1 + .07 * breathe));
+  [[-1], [1]].forEach(([d]) => {
+    ctx.save(); ctx.scale(d, 1);
+    const g = ctx.createLinearGradient(0, -120, 0, 140); g.addColorStop(0, '#f6a7ae'); g.addColorStop(1, '#e27482');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(22, -110); ctx.bezierCurveTo(70, -150, 140, -40, 130, 60); ctx.bezierCurveTo(125, 130, 60, 150, 25, 120); ctx.bezierCurveTo(12, 60, 18, -40, 22, -110); ctx.fill();
+    ctx.strokeStyle = 'rgba(160,40,60,.35)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(10, -60); ctx.quadraticCurveTo(50, -20, 80, -40); ctx.moveTo(10, -60); ctx.quadraticCurveTo(45, 20, 95, 30); ctx.moveTo(10, -60); ctx.quadraticCurveTo(30, 60, 70, 100); ctx.stroke();
+    ctx.restore();
+  });
+  ctx.strokeStyle = '#d98a95'; ctx.lineWidth = 14; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(0, -200); ctx.lineTo(0, -70); ctx.moveTo(0, -70); ctx.lineTo(-14, -58); ctx.moveTo(0, -70); ctx.lineTo(14, -58); ctx.stroke();
+  ctx.restore();
+}
+function heart(cx, cy, s, beat){
+  ctx.save(); ctx.translate(cx, cy); const k = s * (1 + .09 * beat); ctx.scale(k, k);
+  const g = ctx.createLinearGradient(0, -40, 0, 50); g.addColorStop(0, '#ef4b5c'); g.addColorStop(1, '#b81d36');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(0, 46); ctx.bezierCurveTo(-60, 5, -48, -42, -18, -40); ctx.bezierCurveTo(-6, -40, 0, -30, 0, -22); ctx.bezierCurveTo(0, -30, 6, -40, 18, -40); ctx.bezierCurveTo(48, -42, 60, 5, 0, 46); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.beginPath(); ctx.ellipse(-20, -22, 10, 6, -.6, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+function brainShape(cx, cy, s, fill = '#f4b8be', stroke = '#d9838e'){
+  ctx.save(); ctx.translate(cx, cy); ctx.scale(s, s);
+  const P = new Path2D('M-150 30 C-170 -40 -120 -110 -40 -118 C20 -135 110 -120 150 -60 C180 -20 175 40 140 60 C120 80 80 70 60 90 C30 110 -20 100 -50 85 C-90 90 -140 80 -150 30 Z');
+  ctx.fillStyle = fill; ctx.fill(P); ctx.strokeStyle = stroke; ctx.lineWidth = 5 / s * s; ctx.stroke(P);
+  ctx.save(); ctx.clip(P); ctx.strokeStyle = stroke; ctx.lineWidth = 4; ctx.lineCap = 'round';
+  [[-120, -40, -60, -70, -10, -50], [-130, 10, -70, -20, -20, 0], [-60, 50, 0, 20, 60, 40], [10, -90, 40, -50, 90, -70], [20, -20, 70, -40, 120, -10], [-20, -100, -10, -60, 30, -40], [80, 20, 110, 0, 150, 20], [-100, 70, -60, 50, -30, 70]]
+    .forEach(([a, b, c, d, e, f]) => { ctx.beginPath(); ctx.moveTo(a, b); ctx.quadraticCurveTo(c, d, e, f); ctx.stroke(); });
+  ctx.restore();
+  // cerebellum + stem
+  ctx.fillStyle = '#e59aa4'; ctx.beginPath(); ctx.ellipse(95, 95, 52, 30, .15, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#e9b5a8'; ctx.beginPath(); ctx.moveTo(20, 90); ctx.quadraticCurveTo(40, 140, 30, 175); ctx.lineTo(60, 175); ctx.quadraticCurveTo(66, 130, 60, 92); ctx.fill();
+  ctx.restore();
+  return () => { ctx.translate(cx, cy); ctx.scale(s, s); ctx.clip(P); ctx.scale(1 / s, 1 / s); ctx.translate(-cx, -cy); };
+}
+
+/* ---------- scenes ---------- */
+const SCENES = [
+ { id: 'breathe', step: 'Breathe in', kick: 'Step 1 · The lungs', title: 'It starts with a breath',
+   text: 'Every breath pulls <b>oxygen (O₂)</b> down your windpipe into millions of tiny air sacs in your lungs called <b>alveoli</b>. Your brain is about to need some of it.',
+   focus: [990, 520],
+   draw(t){
+     bg('#eef7ff', '#fdf3ee');
+     const br = (Math.sin(t * 1.4) + 1) / 2;
+     body(800, 120, .95, { breath: br });
+     lungs(800, 520, 1.25, br);
+     // air coming in
+     for (let i = 0; i < 16; i++){
+       const f = (t * .22 + i / 16) % 1, path = [[560, 150], [700, 180], [800, 215], [800, 330], [800, 400], [i % 2 ? 700 : 900, 470], [i % 2 ? 690 : 910, 560 + (i % 4) * 25]];
+       const [x, y] = along(path, f); o2(x, y, 1.15, f < .9 ? 1 : (1 - f) * 10);
+     }
+     hand('O₂ in the air', 470, 120, 42, '#2b7cc0');
+     label('lungs', 1080, 640, { s: 30, pill: 'rgba(255,255,255,.85)' });
+     label('windpipe (trachea)', 1030, 330, { s: 26, pill: 'rgba(255,255,255,.85)' });
+     ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(905, 333); ctx.lineTo(815, 333); ctx.stroke();
+   } },
+
+ { id: 'hemoglobin', step: 'Hemoglobin grabs O₂', kick: 'Step 2 · Inside an air sac', title: 'Hemoglobin grabs the oxygen',
+   text: 'Oxygen slips out of the air sac into a tiny blood vessel. There, <b>hemoglobin</b> inside each red blood cell grabs it: up to <b>4 O₂</b> per hemoglobin, and about 270 million hemoglobins per cell. Oxygen-poor blood is <b>dark red</b>; oxygen-rich blood turns <b>bright red</b>.',
+   focus: [1300, 640],
+   draw(t){
+     bg('#fff4f1', '#fde8e6');
+     // alveolus
+     const ax = 560, ay = 300, ar = 210;
+     [[ax - 260, ay - 120, 110], [ax + 250, ay - 140, 100], [ax - 300, ay + 90, 80]].forEach(([x, y, r]) => { ctx.fillStyle = '#ffe9eb'; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = '#f6bcc3'; ctx.lineWidth = 8; ctx.stroke(); });
+     ctx.fillStyle = '#ffe1e4'; ctx.beginPath(); ctx.arc(ax, ay, ar, 0, Math.PI * 2); ctx.fill();
+     ctx.strokeStyle = '#f2a1ab'; ctx.lineWidth = 10; ctx.stroke();
+     hand('air sac (alveolus)', ax, ay - 150, 40, '#b24a5a');
+     for (let i = 0; i < 14; i++){ const a = i * 2.4 + t * (.5 + (i % 3) * .2), b = i * 1.9 + t * (.4 + (i % 4) * .15), r = 50 + (i * 37 % 110); o2(ax + Math.cos(a) * r, ay + 10 + Math.sin(b) * r * .8, 1.2); }
+     // capillary
+     const cy = 610;
+     ctx.fillStyle = '#f7c9cc'; rr(-20, cy - 95, W + 40, 190, 95); ctx.fill();
+     ctx.fillStyle = '#fbe3e1'; rr(-20, cy - 70, W + 40, 140, 70); ctx.fill();
+     label('tiny blood vessel (capillary)', 210, cy + 125, { s: 26, c: '#8b3a48' });
+     // O2 hopping into cells under the alveolus
+     for (let i = 0; i < 8; i++){ const f = (t * .5 + (i * .37) % 1) % 1, x = ax - 150 + (i * 53) % 300 + Math.sin(t * 2 + i) * 6; o2(x, lerp(ay + 170, cy - 20, f), 1, f < .8 ? 1 : (1 - f) * 5); }
+     // red blood cells flowing
+     for (let i = 0; i < 11; i++){
+       const x = ((t * 120 + i * 165) % (W + 200)) - 100, oxy = clamp((x - (ax - 220)) / 420);
+       rbc(x, cy + Math.sin(i * 1.7) * 18, 46, .08 + .92 * oxy, Math.sin(i + t * .5) * .3);
+     }
+     label('oxygen-poor', 120, cy - 130, { s: 26, w: 700, c: '#5b2150' });
+     label('oxygen-rich', W - 150, cy - 130, { s: 26, w: 700, c: '#c4162b' });
+     arrow(260, cy - 130, W - 300, cy - 130, 'rgba(120,40,60,.35)', 4);
+     // hemoglobin inset
+     const hx = 1300, hy = 300, k = Math.floor(t * 1.1) % 6, n = Math.min(4, k);
+     ctx.fillStyle = '#fff'; ctx.shadowColor = 'rgba(80,20,40,.18)'; ctx.shadowBlur = 30; rr(hx - 200, hy - 190, 400, 360, 30); ctx.fill(); ctx.shadowBlur = 0;
+     hand('one hemoglobin', hx, hy - 150, 38, '#333');
+     const sub = [[-55, -40, '#e8818f'], [55, -40, '#d2607a'], [-55, 60, '#d2607a'], [55, 60, '#e8818f']];
+     const filled = n / 4;
+     sub.forEach(([dx, dy, c], i) => {
+       ctx.fillStyle = mix(DEOXY, OXY, i < n ? 1 : .15); ctx.globalAlpha = .9;
+       ctx.beginPath(); ctx.ellipse(hx + dx, hy + dy, 62, 52, i * .7, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
+       ctx.fillStyle = '#ffd36b'; ctx.beginPath(); for (let j = 0; j < 4; j++){ const a = j * Math.PI / 2 + Math.PI / 4; ctx.lineTo(hx + dx + Math.cos(a) * 16, hy + dy + Math.sin(a) * 16); } ctx.closePath(); ctx.fill();
+       if (i < n) o2(hx + dx + (dx > 0 ? 34 : -34), hy + dy - 28, 1);
+     });
+     label(`${n} / 4 O₂`, hx, hy + 150, { s: 30, w: 800, c: n === 4 ? '#c4162b' : '#5b2150' });
+     ctx.globalAlpha = 1; void filled;
+   } },
+
+ { id: 'journey', step: 'Off to the brain', kick: 'Step 3 · The heart pumps', title: 'The heart sends it up to your brain',
+   text: 'Your heart pumps the bright red, oxygen-rich blood up the <b>carotid arteries</b> in your neck to your brain. The brain is only about 2% of your body weight, but it uses about <b>20% of your oxygen</b>. Used, oxygen-poor blood drains back down through the veins.',
+   focus: [800, 140],
+   draw(t){
+     bg('#f6f0ff', '#fdf3ee');
+     body(800, 120, .82, {});
+     ctx.save(); ctx.globalAlpha = .5; lungs(800, 500, .95, 0); ctx.restore();
+     // brain in head
+     ctx.save(); ctx.beginPath(); ctx.ellipse(800, 150, 62, 60, 0, 0, Math.PI * 2); ctx.clip(); brainShape(800, 150, .38); ctx.restore();
+     const beat = Math.max(0, Math.sin(t * 7)) ** 3;
+     const art = smooth([[812, 500], [836, 445], [836, 370], [828, 290], [822, 230], [815, 175]]);
+     const vein = smooth([[782, 175], [778, 230], [772, 290], [766, 370], [766, 445], [788, 500]]);
+     strokePath(art, '#e3263a', 18); strokePath(vein, '#6b3b8a', 18);
+     strokePath(art, 'rgba(255,255,255,.35)', 5);
+     heart(800, 510, 1.15, beat);
+     for (let i = 0; i < 9; i++){ const [x, y, a] = along(art, t * .3 + i / 9); rbc(x, y, 12, 1, a); }
+     for (let i = 0; i < 9; i++){ const [x, y, a] = along(vein, t * .3 + i / 9); rbc(x, y, 12, .1, a); }
+     label('carotid artery: oxygen-rich', 865, 330, { s: 26, a: 'left', w: 700, c: '#c4162b', pill: 'rgba(255,255,255,.85)' });
+     label('vein: oxygen-poor', 735, 390, { s: 26, a: 'right', w: 700, c: '#5b2150', pill: 'rgba(255,255,255,.85)' });
+     label('heart', 900, 560, { s: 28, a: 'left', pill: 'rgba(255,255,255,.85)' });
+     ctx.save(); ctx.fillStyle = '#fff'; ctx.shadowColor = 'rgba(60,30,90,.15)'; ctx.shadowBlur = 24; rr(120, 560, 380, 230, 26); ctx.fill(); ctx.restore();
+     hand('Your brain:', 310, 605, 38, '#333');
+     label('2% of body weight', 310, 665, { s: 26, c: '#555' });
+     label('20% of the oxygen!', 310, 720, { s: 32, w: 800, c: '#c4162b' });
+   } },
+
+ { id: 'fire', step: 'Neurons fire', kick: 'Step 4 · Zoom into the brain', title: 'You look, and neurons fire',
+   text: 'Now you look at a flickering checkerboard in the scanner. Neurons in your <b>visual cortex</b>, at the back of your brain, start firing. Firing takes energy, and making energy uses up <b>oxygen</b>.',
+   focus: [1080, 470],
+   draw(t){
+     bg('#f3f5fb', '#fbf6f2');
+     // checkerboard
+     const on = Math.floor(t * 4) % 2, bx = 120, by = 280, s = 44;
+     ctx.fillStyle = '#222'; rr(bx - 16, by - 16, s * 6 + 32, s * 6 + 32, 16); ctx.fill();
+     for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++){ ctx.fillStyle = (i + j + on) % 2 ? '#fff' : '#111'; ctx.fillRect(bx + i * s, by + j * s, s, s); }
+     hand('flickering checkerboard', bx + s * 3, by - 50, 34, '#333');
+     // light rays to eye
+     ctx.strokeStyle = 'rgba(255,200,60,.55)'; ctx.lineWidth = 6; ctx.setLineDash([12, 14]); ctx.lineDashOffset = -t * 60;
+     ctx.beginPath(); ctx.moveTo(bx + s * 6 + 20, by + s * 3); ctx.lineTo(560, 420); ctx.stroke(); ctx.setLineDash([]);
+     const P = brainShape(900, 450, 2.1);
+     // eye
+     ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(575, 425, 30, 22, 0, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = '#999'; ctx.lineWidth = 3; ctx.stroke();
+     ctx.fillStyle = '#4b6d8a'; ctx.beginPath(); ctx.arc(565, 425, 11, 0, Math.PI * 2); ctx.fill();
+     // visual pathway
+     ctx.strokeStyle = 'rgba(255,190,40,.9)'; ctx.lineWidth = 8; ctx.setLineDash([2, 16]); ctx.lineCap = 'round'; ctx.lineDashOffset = -t * 80;
+     ctx.beginPath(); ctx.moveTo(600, 430); ctx.bezierCurveTo(800, 470, 950, 520, 1150, 470); ctx.stroke(); ctx.setLineDash([]);
+     // occipital glow
+     const pulse = .55 + .45 * Math.sin(t * 6);
+     ctx.save(); P(); glow(1160, 450, 190, 'rgba(255,170,40,A)', .55 * pulse + .25); ctx.restore();
+     // neurons sparks
+     for (let i = 0; i < 9; i++){ const a = i * 2.1, x = 1120 + Math.cos(a) * (40 + i * 9), y = 440 + Math.sin(a) * (30 + i * 7), f = (t * 3 + i * .37) % 1;
+       ctx.fillStyle = `rgba(255,${200 - f * 80},40,${1 - f})`; ctx.beginPath(); ctx.arc(x, y, 6 + f * 14, 0, Math.PI * 2); ctx.fill(); }
+     label('visual cortex', 1250, 330, { s: 30, w: 700, c: '#a35a00', a: 'left', pill: 'rgba(255,255,255,.88)' });
+     label('neurons firing → using O₂', 1250, 378, { s: 24, c: '#555', a: 'left' });
+   } },
+
+ { id: 'rush', step: 'Blood rushes in', kick: 'Step 5 · Zoom into the cortex', title: 'The brain sends too much blood',
+   text: 'Busy neurons and their helper cells (<b>astrocytes</b>) signal nearby blood vessels to <b>widen</b>. Blood flow rises a lot, much more than the extra oxygen the neurons use. So the area fills with <b>bright, oxygen-rich</b> blood and the <b>oxygen-poor</b> blood gets washed out.',
+   focus: [800, 660],
+   draw(t){
+     bg('#f7f3fb', '#fdf1ee');
+     const cyc = (t % 10) / 10, act = cyc < .3 ? 0 : cyc < .4 ? (cyc - .3) / .1 : cyc < .85 ? 1 : 1 - (cyc - .85) / .15;
+     const a = ease(clamp(act));
+     // neurons
+     const neur = [[360, 250], [760, 200], [1150, 260]];
+     neur.forEach(([x, y], i) => {
+       ctx.strokeStyle = '#c49a3a'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+       for (let k = 0; k < 6; k++){ const an = k * 1.05 + i; ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + Math.cos(an) * 60, y + Math.sin(an) * 50, x + Math.cos(an + .3) * 110, y + Math.sin(an + .3) * 85); ctx.stroke(); }
+       ctx.fillStyle = '#e8b84a'; ctx.beginPath(); ctx.arc(x, y, 30, 0, Math.PI * 2); ctx.fill();
+       const f = (t * 2.2 + i * .33) % 1;
+       if (a > .3){ ctx.fillStyle = `rgba(255,150,30,${(1 - f) * a})`; ctx.beginPath(); ctx.arc(x, y, 30 + f * 40, 0, Math.PI * 2); ctx.fill(); }
+     });
+     // astrocyte
+     const sx = 560, sy = 420;
+     ctx.strokeStyle = '#7fb3a0'; ctx.lineWidth = 7;
+     [[360, 250], [760, 200], [470, 560], [640, 560], [820, 560]].forEach(([x, y]) => { ctx.beginPath(); ctx.moveTo(sx, sy); ctx.quadraticCurveTo((sx + x) / 2 + 20, (sy + y) / 2 - 10, x, y); ctx.stroke(); });
+     ctx.fillStyle = '#94c7b3'; ctx.beginPath(); ctx.arc(sx, sy, 34, 0, Math.PI * 2); ctx.fill();
+     label('astrocyte', sx + 50, sy - 52, { s: 24, c: '#3f7a64', a: 'left' });
+     label('neurons', 1150, 140, { s: 26, c: '#8a6414' });
+     if (a > .3){ for (let k = 0; k < 4; k++){ const f = (t * 1.2 + k / 4) % 1; ctx.fillStyle = `rgba(80,170,140,${1 - f})`; ctx.beginPath(); ctx.arc(lerp(sx, 640, f), lerp(sy, 560, f), 7, 0, Math.PI * 2); ctx.fill(); } }
+     // vessel (widens)
+     const vy = 690, r = lerp(70, 112, a);
+     ctx.fillStyle = '#f2b5bb'; rr(-20, vy - r - 22, W + 40, 2 * r + 44, r + 22); ctx.fill();
+     ctx.fillStyle = '#fbe4e2'; rr(-20, vy - r, W + 40, 2 * r, r); ctx.fill();
+     const n = Math.round(lerp(9, 15, a)), speed = lerp(90, 260, a), oxyMean = lerp(.55, .95, a);
+     for (let i = 0; i < n; i++){
+       const x = ((t * speed + i * (W + 200) / n) % (W + 200)) - 100, use = clamp((x - 200) / 1100) * lerp(.35, .3, a);
+       const deoxyish = (i % 3 === 0) && a < .5;
+       rbc(x, vy + Math.sin(i * 2.3) * r * .45, 38, deoxyish ? .12 : clamp(oxyMean - use + .1), Math.sin(i) * .4);
+     }
+     label(a > .5 ? 'vessel widens → more blood rushes in' : 'resting blood vessel', 800, vy + r + 50, { s: 26, w: 700, c: '#8b3a48' });
+     // meters
+     const mx = 1290, my = 330;
+     ctx.save(); ctx.fillStyle = '#fff'; ctx.shadowColor = 'rgba(60,30,90,.15)'; ctx.shadowBlur = 24; rr(mx - 20, my - 60, 300, 260, 24); ctx.fill(); ctx.restore();
+     hand(a > .5 ? 'Neurons firing!' : 'Resting', mx + 130, my - 22, 34, a > .5 ? '#c45a00' : '#666');
+     [['O₂ used', lerp(.3, .42, a), '#e8a23a'], ['blood flow', lerp(.3, .9, a), '#e3263a']].forEach(([nm, v, c], i) => {
+       const yy = my + 30 + i * 80; label(nm, mx, yy, { s: 22, a: 'left', c: '#444' });
+       ctx.fillStyle = '#f0ecef'; rr(mx, yy + 18, 260, 24, 12); ctx.fill(); ctx.fillStyle = c; rr(mx, yy + 18, 260 * v, 24, 12); ctx.fill();
+     });
+   } },
+
+ { id: 'magnet', step: 'What the magnet sees', kick: 'Step 6 · Inside the scanner', title: 'Oxygen-poor blood blurs the signal',
+   text: 'Here is the trick. <b>Oxygen-poor hemoglobin is magnetic</b>: it distorts the scanner\'s magnetic field around it, which makes the MRI signal fade. Oxygen-rich hemoglobin is not. When the rush of fresh blood washes oxygen-poor blood away, there is <b>less distortion</b>, so the signal gets <b>stronger</b>. That is the <b>BOLD</b> signal: <b>B</b>lood <b>O</b>xygen <b>L</b>evel <b>D</b>ependent.',
+   focus: [1240, 600],
+   draw(t){
+     bg('#f1f5fb', '#f7f1f8');
+     const panels = [[60, 'Oxygen-poor hemoglobin', 'magnetic → bends the field → signal fades', .08, true], [820, 'Oxygen-rich hemoglobin', 'not magnetic → field stays smooth → strong signal', 1, false]];
+     panels.forEach(([x0, h, sub, ox, bend]) => {
+       ctx.save(); ctx.fillStyle = '#fff'; ctx.shadowColor = 'rgba(40,40,90,.14)'; ctx.shadowBlur = 26; rr(x0, 60, 720, 470, 28); ctx.fill(); ctx.restore();
+       hand(h, x0 + 360, 112, 40, bend ? '#5b2150' : '#c4162b');
+       const cx = x0 + 360, cy = 320;
+       ctx.save(); rr(x0 + 20, 150, 680, 330, 20); ctx.clip();
+       for (let k = -5; k <= 5; k++){
+         const y0 = cy + k * 30; ctx.strokeStyle = bend ? 'rgba(80,90,200,.55)' : 'rgba(80,90,200,.45)'; ctx.lineWidth = 3; ctx.beginPath();
+         for (let x = x0 + 20; x <= x0 + 700; x += 6){ const dx = x - cx, dy = y0 - cy, d2 = dx * dx + dy * dy;
+           const w = bend ? Math.sign(dy || 1) * 46 * Math.exp(-dx * dx / 14000) * Math.exp(-Math.abs(dy) / 110) + 7 * Math.sin(dx / 16 + t * 3) * Math.exp(-d2 / 16000) : 0;
+           const yy = y0 + w; x === x0 + 20 ? ctx.moveTo(x, yy) : ctx.lineTo(x, yy); }
+         ctx.stroke();
+       }
+       ctx.restore();
+       rbc(cx, cy, 70, ox, Math.sin(t) * .15);
+       if (bend){ ctx.strokeStyle = 'rgba(91,33,80,.35)'; ctx.lineWidth = 4; [118].forEach((r, i) => { ctx.beginPath(); ctx.arc(cx, cy, r + 8 * Math.sin(t * 3 + i), 0, Math.PI * 2); ctx.stroke(); }); }
+       label(sub, cx, 505, { s: 23, c: '#444' });
+     });
+     // voxel strip: rest vs active
+     const cyc = (t % 8) / 8, a = ease(clamp(cyc < .45 ? 0 : cyc < .55 ? (cyc - .45) / .1 : cyc < .9 ? 1 : 1 - (cyc - .9) / .1));
+     const vx = 240, vy = 600, vw = 640, vh = 230;
+     ctx.save(); ctx.fillStyle = '#fff'; ctx.shadowColor = 'rgba(40,40,90,.14)'; ctx.shadowBlur = 26; rr(vx - 30, vy - 62, vw + 60 + 520, vh + 92, 28); ctx.fill(); ctx.restore();
+     ctx.save(); rr(vx, vy, vw, vh, 18); ctx.clip(); ctx.fillStyle = '#fbe4e2'; ctx.fillRect(vx, vy, vw, vh);
+     for (let i = 0; i < 26; i++){ const x = vx + ((i * 97 + t * 50) % (vw + 60)) - 30, y = vy + 30 + (i * 53 % (vh - 60)); rbc(x, y, 22, (i % 3 === 0) ? lerp(.08, .95, a) : (i % 5 === 0 ? lerp(.15, 1, a) : .95), i); }
+     ctx.restore();
+     hand(a > .5 ? 'Active: fresh blood washes the dark cells out' : 'Resting: more oxygen-poor (dark) cells', vx + vw / 2, vy - 30, 30, '#333');
+     // voxel brightness
+     const bx = vx + vw + 90, by = vy + 30; label('MRI signal from this spot', bx + 190, vy - 30, { s: 22, c: '#444' });
+     const v = Math.round(lerp(70, 245, a));
+     ctx.fillStyle = `rgb(${v},${v},${v})`; rr(bx, by, 170, 170, 14); ctx.fill(); ctx.strokeStyle = '#999'; ctx.lineWidth = 2; ctx.stroke();
+     if (a > .5){ glow(bx + 85, by + 85, 120, 'rgba(255,200,60,A)', .35 * a); }
+     label(a > .5 ? 'brighter!' : 'dimmer', bx + 290, by + 85, { s: 32, w: 800, c: a > .5 ? '#c45a00' : '#666' });
+   } },
+
+ { id: 'curve', step: 'The BOLD curve', kick: 'Step 7 · Try it yourself', title: 'The BOLD curve is slow',
+   text: 'Press <b>Flash the checkerboard</b>. The neurons respond in milliseconds, but the blood takes its time: the BOLD signal peaks about <b>5 seconds</b> later, then dips a little below baseline before settling. fMRI measures <b>blood oxygen</b>, an indirect and delayed echo of neural activity.',
+   focus: [800, 450],
+   draw(t){ drawCurve(t); } },
+];
+
+/* ---------- step 7: live BOLD trial ---------- */
+let trial = null; // {t0}
+const TR = 22; // seconds shown
+function hrf(s){ // canonical double gamma (peak ~5 s, undershoot ~15 s) + small early dip
+  if (s <= 0) return 0;
+  const fact = n => n <= 1 ? 1 : n * fact(n - 1), g = (x, k) => Math.pow(x, k - 1) * Math.exp(-x) / fact(k - 1);
+  return (g(s, 6) - g(s, 16) / 6) / .175 - .08 * Math.exp(-((s - 1.2) ** 2) / .35);
+}
+function drawCurve(now){
+  bg('#f6f5fb', '#fbf4f1');
+  const el = trial ? (performance.now() - trial.t0) / 1000 * trial.speed : null, s = el == null ? -1 : Math.min(el, TR);
+  const stim = s >= 0 && s < 2, h = s >= 0 ? hrf(s) : 0;
+  // left: checkerboard
+  const bx = 70, by = 60, sq = 34;
+  ctx.fillStyle = '#222'; rr(bx - 12, by - 12, sq * 6 + 24, sq * 6 + 24, 14); ctx.fill();
+  const on = Math.floor(now * 8) % 2;
+  for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++){ ctx.fillStyle = stim ? ((i + j + on) % 2 ? '#fff' : '#111') : '#3a3a3a'; ctx.fillRect(bx + i * sq, by + j * sq, sq, sq); }
+  label(stim ? 'flashing!' : 'screen off', bx + sq * 3, by + sq * 6 + 40, { s: 24, w: 700, c: stim ? '#c45a00' : '#777' });
+  // neurons spikes indicator
+  const nx = 360, ny = 160;
+  ctx.fillStyle = '#e8b84a'; ctx.beginPath(); ctx.arc(nx, ny, 36, 0, Math.PI * 2); ctx.fill();
+  if (stim){ const f = (now * 4) % 1; ctx.fillStyle = `rgba(255,150,30,${1 - f})`; ctx.beginPath(); ctx.arc(nx, ny, 36 + 40 * f, 0, Math.PI * 2); ctx.fill(); }
+  label('neurons', nx, ny + 66, { s: 22, c: '#8a6414' });
+  label(stim ? 'firing now' : 'quiet', nx, ny + 94, { s: 20, c: '#777' });
+  // capillary with oxygenation driven by hrf
+  const cy = 470, ox = clamp(.55 + .45 * h);
+  ctx.fillStyle = '#f2b5bb'; rr(40, cy - 80, 520, 160, 80); ctx.fill(); ctx.fillStyle = '#fbe4e2'; rr(40, cy - 60, 520, 120, 60); ctx.fill();
+  ctx.save(); rr(40, cy - 60, 520, 120, 60); ctx.clip();
+  const sp = 90 + 160 * clamp(h);
+  for (let i = 0; i < 9; i++){ const x = 40 + ((now * sp + i * 70) % 620) - 50; rbc(x, cy + Math.sin(i * 2.1) * 25, 26, i % 3 === 0 ? clamp(.1 + .9 * clamp(h * 1.3)) : ox, i); }
+  ctx.restore();
+  label('blood in the capillary', 300, cy - 105, { s: 22, c: '#8b3a48' });
+  // voxel
+  const vx = 300, vy = 620; const v = Math.round(lerp(95, 250, clamp(h * 1.05)));
+  label('voxel brightness', 170, vy + 80, { s: 22, c: '#444' });
+  ctx.fillStyle = `rgb(${v},${Math.round(v * .93)},${Math.round(v * .8)})`; rr(vx, vy + 10, 140, 140, 14); ctx.fill(); ctx.strokeStyle = '#aaa'; ctx.lineWidth = 2; ctx.stroke();
+  if (h > .3) glow(vx + 70, vy + 80, 110, 'rgba(255,190,60,A)', .4 * h);
+  // graph
+  const gx = 680, gy = 80, gw = 860, gh = 640, y0 = gy + gh * .72, ky = gh * .62;
+  ctx.save(); ctx.fillStyle = '#fff'; ctx.shadowColor = 'rgba(40,40,90,.12)'; ctx.shadowBlur = 26; rr(gx - 40, gy - 40, gw + 80, gh + 120, 28); ctx.fill(); ctx.restore();
+  const X = sec => gx + 40 + sec / TR * (gw - 60), Y = v => y0 - v * ky;
+  ctx.fillStyle = 'rgba(255,190,60,.25)'; ctx.fillRect(X(0), gy, X(2) - X(0), gh); label('flash', X(1), gy + 18, { s: 20, w: 700, c: '#b07800' });
+  ctx.strokeStyle = '#ccc'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(X(0), y0); ctx.lineTo(X(TR), y0); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(X(0), gy); ctx.lineTo(X(0), gy + gh); ctx.stroke();
+  for (let k = 0; k <= 20; k += 5){ label(k + ' s', X(k), gy + gh + 26, { s: 20, c: '#777' }); }
+  label('time after the flash', X(TR / 2), gy + gh + 62, { s: 22, w: 700, c: '#444' });
+  ctx.save(); ctx.translate(gx - 8, gy + gh / 2); ctx.rotate(-Math.PI / 2); label('BOLD signal', 0, 0, { s: 22, w: 700, c: '#444' }); ctx.restore();
+  // ghost curve
+  ctx.setLineDash([6, 10]); ctx.strokeStyle = 'rgba(227,38,58,.22)'; ctx.lineWidth = 4; ctx.beginPath();
+  for (let q = 0; q <= TR; q += .1){ q ? ctx.lineTo(X(q), Y(hrf(q))) : ctx.moveTo(X(q), Y(hrf(q))); } ctx.stroke(); ctx.setLineDash([]);
+  if (s >= 0){
+    ctx.strokeStyle = '#e3263a'; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath();
+    for (let q = 0; q <= s; q += .05){ q ? ctx.lineTo(X(q), Y(hrf(q))) : ctx.moveTo(X(q), Y(hrf(q))); } ctx.stroke();
+    ctx.fillStyle = '#e3263a'; ctx.beginPath(); ctx.arc(X(s), Y(hrf(s)), 11, 0, Math.PI * 2); ctx.fill();
+    label(`${s.toFixed(1)} s`, X(s), Y(hrf(s)) - 34, { s: 22, w: 800, c: '#333', pill: 'rgba(255,255,255,.9)' });
+    if (s > 6.5){ label('peak ≈ 5 s', X(5), Y(1) - 40, { s: 24, w: 700, c: '#c4162b' }); }
+    if (s > 2.2){ label('tiny early dip', X(1.4), Y(-.08) + 44, { s: 19, c: '#777' }); }
+    if (s > 16){ label('undershoot', X(15.5), Y(-.2) + 40, { s: 22, w: 700, c: '#5b2150' }); }
+  } else {
+    hand('Press “Flash the checkerboard”', X(TR / 2), Y(.45), 40, '#999');
+  }
+  if (trial && el > TR + 1){ trial = null; $('run').disabled = false; $('run').textContent = '↺ Flash it again'; }
+}
+$('run').onclick = () => { trial = { t0: performance.now(), speed: reduce ? 4 : 1.6 }; $('run').disabled = true; $('run').textContent = 'Watching the blood…'; };
+
+/* ---------- step navigation with zoom transitions ---------- */
+let cur = 0, from = null, tStart = 0, dir = 1;
+const DUR = 1100;
+const track = $('track');
+SCENES.forEach((s, i) => { const li = document.createElement('li'); li.innerHTML = `<button type="button"><span class="n">${i + 1}</span>${s.step}</button>`; li.firstChild.onclick = () => go(i); track.appendChild(li); });
+function go(k){
+  k = clamp(k, 0, SCENES.length - 1); if (k === cur) return;
+  from = cur; dir = k > cur ? 1 : -1; cur = k; tStart = performance.now();
+  if (cur !== 6){ trial = null; $('run').disabled = false; $('run').textContent = '▶ Flash the checkerboard'; }
+  ui();
+  history.replaceState(null, '', '#' + SCENES[cur].id);
+}
+function ui(){
+  const s = SCENES[cur];
+  $('kick').textContent = s.kick; $('ttl').textContent = s.title; $('txt').innerHTML = s.text;
+  cv.setAttribute('aria-label', s.title + '. ' + s.text.replace(/<[^>]+>/g, ''));
+  [...track.children].forEach((li, i) => { const b = li.firstChild; b.toggleAttribute('aria-current', i === cur); if (i === cur) b.setAttribute('aria-current', 'step'); b.classList.toggle('done', i < cur); });
+  $('prev').disabled = cur === 0; $('next').textContent = cur === SCENES.length - 1 ? 'Start over ↺' : cur === 2 ? 'Zoom into the brain ›' : 'Zoom in ›';
+  $('run').classList.toggle('on', cur === 6);
+}
+$('prev').onclick = () => go(cur - 1);
+$('next').onclick = () => cur === SCENES.length - 1 ? go(0) : go(cur + 1);
+addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
+
+function drawScene(i, t, scale, ox, oy, alpha){
+  ctx.save(); ctx.globalAlpha = alpha;
+  ctx.translate(ox, oy); ctx.scale(scale, scale); ctx.translate(-ox, -oy);
+  SCENES[i].draw(t); ctx.restore();
+}
+function frame(now){
+  const t = now / 1000;
+  const sx = cv.width / W, sy = cv.height / H, s = Math.max(sx, sy);
+  ctx.setTransform(s, 0, 0, s, (cv.width - W * s) / 2, (cv.height - H * s) / 2);
+  ctx.clearRect(-W, -H, 3 * W, 3 * H);
+  const p = from == null || reduce ? 1 : clamp((now - tStart) / DUR);
+  if (p < 1){
+    const e = ease(p), A = SCENES[from], B = SCENES[cur];
+    if (dir > 0){ // zoom into old scene's focus, new scene grows from small
+      drawScene(from, t, lerp(1, 5, e), A.focus[0], A.focus[1], 1);
+      drawScene(cur, t, lerp(.25, 1, e), W / 2, H / 2, clamp((e - .35) / .5));
+    } else {
+      drawScene(cur, t, lerp(5, 1, e), B.focus[0], B.focus[1], 1);
+      drawScene(from, t, lerp(1, .25, e), W / 2, H / 2, 1 - clamp(e / .5));
+    }
+  } else { from = null; SCENES[cur].draw(t); }
+  requestAnimationFrame(frame);
+}
+const start = Math.max(0, SCENES.findIndex(s => '#' + s.id === location.hash));
+cur = start; resize(); ui(); requestAnimationFrame(frame);
+document.fonts && document.fonts.ready.then(resize);
+
+$('copyBtn').addEventListener('click', () => { navigator.clipboard.writeText($('embedCode').textContent).then(() => { $('copyBtn').textContent = 'Copied'; setTimeout(() => $('copyBtn').textContent = 'Copy', 1500); }); });
+</script>
+</body>
+</html>
