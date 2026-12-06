@@ -96,7 +96,7 @@ PAGE = r'''<!DOCTYPE html>
   <p class="intro">__INTRO__</p>
 
   <section id="meet">
-    <h2><span class="n">1</span>Meet the cell</h2>
+    <h2><span class="n">1</span>__MEETT__</h2>
     <p class="sub">Click any part of the drawing, or a name below, to learn what it does.</p>
     <div class="stage">
       <div>
@@ -224,7 +224,7 @@ def build(c):
         '__DEFS__': DEFS, '__MEET__': c['meet'], '__DOES__': does, '__WRONG__': wrong, '__EXTRA__': extra,
         '__QN__': str(n), '__RELATED__': related, '__SLUG__': c['slug'], '__SOURCES__': sources,
         '__PARTS__': json.dumps(c['parts']), '__STEPS__': json.dumps(c.get('steps', [])), '__QUIZ__': json.dumps(c['quiz']),
-        '__DUR__': str(c.get('dur', 10)),
+        '__DUR__': str(c.get('dur', 10)), '__MEETT__': c.get('meet_title', 'Meet the cell'),
     }
     out = PAGE
     for k, v in rep.items():
