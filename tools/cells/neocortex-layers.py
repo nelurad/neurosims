@@ -1,4 +1,4 @@
-import random
+import random, json
 
 # layer name, top, bottom, band color, text color
 L = [('I', 'Molecular', 30, 80), ('II', 'External granular', 80, 130), ('III', 'External pyramidal', 130, 225),
@@ -215,3 +215,175 @@ CELL = dict(
     ],
     related=[('pyramidal-neurons', 'Pyramidal neurons'), ('glial-cells', 'Glial cells'), ('imaging', 'Seeing the Brain (stains)')],
 )
+
+
+# ================= zoom-in close-ups =================
+BANDS = {('L' + n): (y0, y1) for n, _, y0, y1 in L}
+BANDS['wm'] = WM
+
+
+def mover(path, dur, begin, col='#ffcf3f', r=9, ink='#e4572e'):
+    return (f'<circle r="{r}" fill="{col}" stroke="{ink}" stroke-width="2"><animateMotion dur="{dur}s" begin="{begin}s" repeatCount="indefinite" path="{path}"/>'
+            f'<animate attributeName="opacity" dur="{dur}s" begin="{begin}s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.1;.85;1"/></circle>')
+
+
+def pulse(x, y, r, dur, begin, col='#ffcf3f'):
+    return (f'<circle cx="{x}" cy="{y}" r="{r}" fill="none" stroke="{col}" stroke-width="5" opacity="0">'
+            f'<animate attributeName="r" dur="{dur}s" begin="{begin}s" repeatCount="indefinite" values="{r};{r * 2.4:.0f}" keyTimes="0;1"/>'
+            f'<animate attributeName="opacity" dur="{dur}s" begin="{begin}s" repeatCount="indefinite" values="0;1;0;0" keyTimes="0;.05;.5;1"/></circle>')
+
+
+def bigpyr(x, y, s, col=P, ink=PD, apical_to=-40, axon_to=None):
+    o = f'<path d="M{x} {y - 30 * s:.0f} V{apical_to}" stroke="{ink}" stroke-width="{7 * s:.1f}" stroke-linecap="round"/>'
+    o += ''.join(f'<path d="M{x} {y + 10 * s:.0f} q{dx * s * .5:.0f} {dy * s * .2:.0f} {dx * s:.0f} {dy * s:.0f}" stroke="{ink}" stroke-width="{5 * s:.1f}" fill="none" stroke-linecap="round"/>' for dx, dy in ((-80, 30), (-50, 70), (50, 70), (80, 30)))
+    if axon_to:
+        o += f'<path d="M{x} {y + 30 * s:.0f} V{axon_to}" stroke="#8a5a2a" stroke-width="{4 * s:.1f}"/>'
+    o += f'<path d="M{x - 30 * s:.0f} {y + 22 * s:.0f} L{x} {y - 34 * s:.0f} L{x + 30 * s:.0f} {y + 22 * s:.0f} Q{x} {y + 30 * s:.0f} {x - 30 * s:.0f} {y + 22 * s:.0f} Z" fill="{col}" stroke="{ink}" stroke-width="{3 + s:.1f}" stroke-linejoin="round"/>'
+    return o
+
+
+def stellate(x, y, s=1, col='#8fb37a', ink='#5d8a4a'):
+    from math import cos, sin, pi
+    o = ''.join(f'<path d="M{x} {y} l{cos(a) * 46 * s:.0f} {sin(a) * 46 * s:.0f}" stroke="{ink}" stroke-width="{4 * s:.1f}" stroke-linecap="round"/>' for a in [k * pi / 4 + .3 for k in range(8)])
+    return o + f'<circle cx="{x}" cy="{y}" r="{18 * s:.0f}" fill="{col}" stroke="{ink}" stroke-width="3"/>'
+
+
+def tag(t, x, y, col='#555', a='middle'):
+    return f'<text class="lbl" x="{x}" y="{y}" text-anchor="{a}" fill="{col}" style="cursor:default">{t}</text>'
+
+
+Z = {}
+# I molecular: wires + tufts
+axs = [f'M-20 {y} C250 {y - 25} 600 {y + 25} 920 {y - 5}' for y in (90, 170, 250, 330)]
+Z['LI'] = (f'<rect width="900" height="540" fill="{COL[0]}"/>'
+           + ''.join(f'<path d="{d}" stroke="#d2b484" stroke-width="7" fill="none"/>' for d in axs)
+           + ''.join(mover(d, 3 + i * .6, -i * .7, '#ffe08a', 8, '#c9973a') for i, d in enumerate(axs))
+           + ''.join(f'<path d="M{x} 560 V420" stroke="{PD}" stroke-width="12"/>' + ''.join(f'<path d="M{x} 420 q{dx * .4} -40 {dx} {dy}" stroke="{PD}" stroke-width="7" fill="none" stroke-linecap="round"/>' for dx, dy in ((-120, -230), (-60, -300), (10, -320), (80, -280), (130, -200))) for x in (220, 620))
+           + ''.join(pulse(x, y, 12, 2.4, b) for x, y, b in ((140, 175, 0), (300, 168, .8), (560, 255, 1.4), (700, 92, .4), (650, 330, 1.9)))
+           + '<circle cx="430" cy="210" r="16" fill="#c9a87a" stroke="#8f7650" stroke-width="3"/><circle cx="790" cy="400" r="13" fill="#c9a87a" stroke="#8f7650" stroke-width="3"/>'
+           + tag('axons running sideways', 450, 105) + tag('tufts of apical dendrites from deeper pyramidal cells', 880, 470, '#8f4a1c', 'end') + tag('a rare cell body', 455, 215, '#6b5536', 'start'))
+# II external granular: dense small cells, local chatter
+import random as _r
+rr = _r.Random(2)
+cells2 = ''
+for k in range(26):
+    x, y = rr.uniform(40, 860), rr.uniform(70, 470)
+    cells2 += (f'<circle cx="{x:.0f}" cy="{y:.0f}" r="15" fill="#d79a63" stroke="#a8692f" stroke-width="3"/>' if k % 3 else bigpyr(int(x), int(y), .55, apical_to=int(y) - 70)) + pulse(int(x), int(y), 15, 3, -rr.uniform(0, 3), '#ffcf3f')
+Z['LII'] = (f'<rect width="900" height="540" fill="{COL[1]}"/>' + cells2
+            + '<path d="M300 280 C450 250 600 300 880 260" stroke="#a8692f" stroke-width="5" fill="none" stroke-dasharray="10 8" marker-end="url(#arr)"/>' + mover('M300 280 C450 250 600 300 880 260', 2.4, 0)
+            + tag('small pyramids and round granule cells, packed tight', 450, 105) + tag('chatting with nearby cortex →', 640, 330, '#8f4a1c'))
+# III external pyramidal: medium pyramids, long horizontal axon
+Z['LIII'] = (f'<rect width="900" height="540" fill="{COL[2]}"/>'
+             + ''.join(bigpyr(x, y, 1, apical_to=-20, axon_to=600) for x, y in ((150, 300), (330, 230), (520, 330), (720, 250)))
+             + '<path d="M330 300 Q340 420 500 440 T930 450" stroke="#8a5a2a" stroke-width="5" fill="none"/>' + mover('M330 300 Q340 420 500 440 T930 450', 2.6, 0, '#ffcf3f', 11)
+             + pulse(330, 230, 30, 2.6, 0, '#ff9a3c')
+             + tag('medium-sized pyramidal neurons', 450, 105) + tag('axon to other areas of cortex, even the other hemisphere →', 880, 470, '#8f4a1c', 'end'))
+# IV: thalamic input to stellate cells
+thal = 'M450 600 V420 C450 380 250 360 200 300 M450 420 C450 380 650 360 720 300 M450 420 V250'
+st_pos = ((200, 280), (330, 200), (450, 240), (580, 190), (720, 280), (140, 140), (780, 130))
+Z['LIV'] = (f'<rect width="900" height="540" fill="{COL[3]}"/>'
+            + f'<path d="{thal}" stroke="#4f8a3a" stroke-width="9" fill="none" stroke-linecap="round"/>'
+            + ''.join(stellate(x, y, 1.1) for x, y in st_pos)
+            + ''.join(mover(p, 1.8, -i * .6, '#e8ffd0', 10, '#4f8a3a') for i, p in enumerate(('M450 600 V420 C450 380 250 360 200 300', 'M450 600 V420 C450 380 650 360 720 300', 'M450 600 V250')))
+            + ''.join(pulse(x, y, 20, 1.8, -(i % 3) * .6 + 1.2, '#b6f08a') for i, (x, y) in enumerate(st_pos))
+            + tag('input arriving from the thalamus', 880, 470, '#3f6e2f', 'end') + tag('star-shaped (stellate) cells light up first', 450, 105))
+# V: giant pyramid firing down
+Z['LV'] = (f'<rect width="900" height="540" fill="{COL[4]}"/>'
+           + ''.join(bigpyr(x, y, .8, apical_to=-20, axon_to=600) for x, y in ((140, 220), (760, 240)))
+           + bigpyr(450, 250, 2.2, apical_to=-40, axon_to=600)
+           + pulse(450, 250, 70, 2.2, 0, '#ff7a3c') + mover('M450 320 V600', 2.2, .1, '#ffcf3f', 14)
+           + tag('the main output layer', 450, 105) + tag('↓ to the brainstem and spinal cord', 880, 470, '#8f2a18', 'end')
+           + tag('a giant pyramidal neuron (a Betz cell in motor cortex)', 450, 150, '#8f4a1c'))
+# VI: mixed cells, feedback to thalamus
+rr = _r.Random(5)
+cells6 = ''
+for k in range(14):
+    x, y = rr.uniform(60, 840), rr.uniform(80, 430)
+    cells6 += (f'<ellipse cx="{x:.0f}" cy="{y:.0f}" rx="14" ry="30" fill="#c9a0c9" stroke="#8a5f8a" stroke-width="3" transform="rotate({rr.uniform(-25, 25):.0f} {x:.0f} {y:.0f})"/>' if k % 2 else bigpyr(int(x), int(y), .55, '#c9a0c9', '#8a5f8a', int(y) - 60))
+Z['LVI'] = (f'<rect width="900" height="540" fill="{COL[5]}"/>' + cells6
+            + '<path d="M450 250 C440 380 400 450 380 600" stroke="#6b3f6b" stroke-width="6" fill="none"/>' + mover('M450 250 C440 380 400 450 380 600', 2.4, 0, '#f0d0f0', 11, '#6b3f6b')
+            + bigpyr(450, 250, 1, '#c9a0c9', '#8a5f8a')
+            + tag('many shapes: spindles, small pyramids and more', 450, 105) + tag('feedback back to the thalamus ↓', 880, 470, '#6b3f6b', 'end'))
+# white matter: myelinated axons, saltatory dots
+wm = '<rect width="900" height="540" fill="#eef0f3"/>'
+for i, x in enumerate(range(90, 860, 110)):
+    wm += f'<path d="M{x} -20 V560" stroke="#e0c27a" stroke-width="12"/>'
+    for k in range(5):
+        y0 = -10 + k * 112 + (i % 2) * 50
+        wm += f'<rect x="{x - 15}" y="{y0}" width="30" height="96" rx="15" fill="#efe9fb" stroke="#9a88c6" stroke-width="3"/>'
+    nodes = ';'.join(str(-10 + k * 112 + (i % 2) * 50 - 8) for k in range(1, 6))
+    wm += (f'<circle cx="{x}" r="10" fill="#ffcf3f" stroke="#e4572e" stroke-width="2"><animate attributeName="cy" dur="1.6s" begin="-{i * .2:.1f}s" repeatCount="indefinite" calcMode="discrete" values="{nodes}"/></circle>')
+Z['wm'] = wm + '<rect x="230" y="80" width="440" height="44" rx="22" fill="#fff" opacity=".92"/>' + tag('myelinated axons: signals jump node to node', 450, 110)
+
+LAYER_ORDER = ['LI', 'LII', 'LIII', 'LIV', 'LV', 'LVI', 'wm']
+NAMES = {('L' + n): f'Layer {n} · {nm}' for n, nm, *_ in L}
+NAMES['wm'] = 'White matter'
+
+def minimap(k):
+    o = '<g transform="translate(796 70)"><rect x="-6" y="-6" width="84" height="190" rx="10" fill="#fff" opacity=".92" stroke="#cfc9bd"/>'
+    for i, key in enumerate(LAYER_ORDER):
+        a, b = BANDS[key]; y0, h = (a - 30) * 170 / 510, (b - a) * 170 / 510
+        o += f'<rect x="0" y="{y0:.1f}" width="72" height="{h:.1f}" fill="{(COL + ["#eef0f3"])[i]}" stroke="{"#e4572e" if key == k else "#e2dccd"}" stroke-width="{3 if key == k else 1}"/>'
+    return o + '<text x="36" y="-14" text-anchor="middle" font-family="Patrick Hand, cursive" font-size="16" fill="#8a8579">you are here</text></g>'
+
+MEET_AFTER = ('<div class="zoom" id="zoom" aria-live="polite">'
+              + ''.join(f'<svg class="zs" data-k="{k}" viewBox="0 0 900 540" role="img" aria-label="Close-up of {NAMES[k]}">{Z[k]}{minimap(k)}</svg>' for k in LAYER_ORDER)
+              + '<div class="zbar"><span class="zname" id="zname"></span><span class="zmag" id="zmag"></span></div>'
+              + '<div class="zctl"><button type="button" class="zb" id="zOut">‹ zoom out</button><button type="button" class="zb" id="zUp">↑ layer above</button><button type="button" class="zb go" id="zDown">deeper ↓</button></div>'
+              + '</div>')
+
+ZCSS = """
+  .zoom{position:absolute;inset:0;border-radius:14px;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .45s ease;border:1.5px solid var(--line)}
+  .zoom.on{opacity:1;pointer-events:auto}
+  .zoom .zs{position:absolute;inset:0;width:100%;height:100%;display:none}
+  .zoom .zs.on{display:block}
+  .zbar{position:absolute;left:12px;top:10px;display:flex;gap:8px;align-items:center}
+  .zname{font-family:var(--hand);font-size:clamp(20px,2.2vw,28px);background:rgba(255,255,255,.92);border-radius:999px;padding:2px 14px;color:var(--acc)}
+  .zmag{font:700 12px/1 var(--sans);letter-spacing:.08em;background:var(--ink);color:#fff;border-radius:999px;padding:6px 9px}
+  .zctl{position:absolute;left:12px;bottom:10px;display:flex;gap:6px;flex-wrap:wrap}
+  .zb{font:600 13.5px/1 var(--sans);background:rgba(255,255,255,.95);border:1.5px solid #bdb7aa;border-radius:999px;padding:8px 13px;cursor:pointer;color:var(--ink)}
+  .zb:hover{border-color:var(--ink)}
+  .zb.go{background:var(--acc);border-color:var(--acc);color:#fff}
+  .zb:disabled{opacity:.35;cursor:default}
+  #meetSvg .part{transition:opacity .3s}
+"""
+
+ZJS = """
+const ORDER = %s, BANDS = %s;
+const zoomEl = $('zoom'), svgs = [...zoomEl.querySelectorAll('.zs')];
+let zk = null, raf = 0;
+const VB0 = [0, 0, 900, 540];
+const setVB = v => meet.setAttribute('viewBox', v.map(n => n.toFixed(1)).join(' '));
+function vbFor(k){ const [a, b] = BANDS[k]; const h = Math.max(70, b - a) * 1.25, w = h * 900 / 540, cy = (a + b) / 2; return [300 - w / 2, cy - h / 2, w, h]; }
+function tween(to, ms, done){
+  cancelAnimationFrame(raf); const from = (meet.getAttribute('viewBox') || '0 0 900 540').split(/\\s+/).map(Number), t0 = performance.now();
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const step = () => { const t = reduce ? 1 : Math.min(1, (performance.now() - t0) / ms), e = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    setVB(from.map((f, i) => f + (to[i] - f) * e)); if (t < 1) raf = requestAnimationFrame(step); else done && done(); };
+  raf = requestAnimationFrame(step);
+}
+function zoomIn(k){
+  const fromZoom = zk !== null; zk = k;
+  const show = () => { svgs.forEach(s => s.classList.toggle('on', s.dataset.k === k)); const s = svgs.find(s => s.dataset.k === k); s && s.setCurrentTime && s.setCurrentTime(0);
+    $('zname').textContent = PARTS.find(p => p.k === k).name; $('zmag').textContent = 'CLOSE-UP';
+    zoomEl.classList.add('on'); const i = ORDER.indexOf(k); $('zUp').disabled = i === 0; $('zDown').disabled = i === ORDER.length - 1; };
+  if (fromZoom){ zoomEl.classList.remove('on'); setVB(vbFor(k)); setTimeout(show, 220); }
+  else { setVB(VB0); tween(vbFor(k), 750, show); }
+}
+function zoomOut(){ zoomEl.classList.remove('on'); const k = zk; zk = null; if (k) { setVB(vbFor(k)); tween(VB0, 650); } }
+const basePick = pick;
+pick = function(k){ basePick(k); if (k in BANDS) zoomIn(k); };
+$('zOut').onclick = zoomOut;
+$('zUp').onclick = () => { const i = ORDER.indexOf(zk); if (i > 0) pick(ORDER[i - 1]); };
+$('zDown').onclick = () => { const i = ORDER.indexOf(zk); if (i < ORDER.length - 1) pick(ORDER[i + 1]); };
+document.addEventListener('keydown', e => {
+  if (zk === null || e.target.closest('input,textarea')) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowRight'){ e.preventDefault(); $('zDown').click(); }
+  if (e.key === 'ArrowUp' || e.key === 'ArrowLeft'){ e.preventDefault(); $('zUp').click(); }
+  if (e.key === 'Escape') zoomOut();
+});
+$('pHint').textContent = 'Click a layer to zoom in. Use the arrow keys to move up and down.';
+const hk = location.hash.slice(1); if (hk in BANDS) setTimeout(() => pick(hk), 300);
+""" % (json.dumps(LAYER_ORDER), json.dumps(BANDS))
+
+CELL.update(meet_after=MEET_AFTER, extra_css=ZCSS, extra_js=ZJS)

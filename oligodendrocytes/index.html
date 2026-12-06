@@ -76,6 +76,7 @@
   @media (max-width:860px){ .stage{grid-template-columns:minmax(0,1fr)} }
   @media (max-width:560px){ .pair{grid-template-columns:1fr} }
   @media (prefers-reduced-motion:reduce){ .steps li{transition:none} }
+
 </style>
 </head>
 <body>
@@ -91,6 +92,7 @@
     <div class="stage">
       <div>
         <div class="chips" id="chips" role="group" aria-label="Parts"></div>
+        <div class="figwrap" style="position:relative">
         <svg class="fig" id="meetSvg" viewBox="0 0 900 540" role="img" aria-label="Oligodendrocytes drawing with labeled parts">
           <defs>
   <filter id="rough" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
@@ -115,6 +117,8 @@
 <g class="part" data-p="axon"><path class="lead" d="M880 505 L860 532"/><text class="lbl" x="800" y="535">axons</text></g>
 
         </svg>
+        
+        </div>
       </div>
       <div class="panel" aria-live="polite"><h3 id="pName"></h3><p id="pText"></p><p class="hint" id="pHint">Tip: try every part.</p></div>
     </div>
@@ -226,6 +230,7 @@ QUIZ.forEach((q, qi) => {
   $('quiz').appendChild(d);
 });
 $('copyBtn').addEventListener('click', () => { navigator.clipboard.writeText($('embedCode').textContent).then(() => { $('copyBtn').textContent = 'Copied'; setTimeout(() => $('copyBtn').textContent = 'Copy', 1500); }); });
+
 </script>
 </body>
 </html>

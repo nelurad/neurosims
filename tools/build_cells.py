@@ -86,6 +86,7 @@ PAGE = r'''<!DOCTYPE html>
   @media (max-width:860px){ .stage{grid-template-columns:minmax(0,1fr)} }
   @media (max-width:560px){ .pair{grid-template-columns:1fr} }
   @media (prefers-reduced-motion:reduce){ .steps li{transition:none} }
+__EXTRACSS__
 </style>
 </head>
 <body>
@@ -101,10 +102,13 @@ PAGE = r'''<!DOCTYPE html>
     <div class="stage">
       <div>
         <div class="chips" id="chips" role="group" aria-label="Parts"></div>
+        <div class="figwrap" style="position:relative">
         <svg class="fig" id="meetSvg" viewBox="0 0 900 540" role="img" aria-label="__TITLE__ drawing with labeled parts">
           __DEFS__
           __MEET__
         </svg>
+        __MEETAFTER__
+        </div>
       </div>
       <div class="panel" aria-live="polite"><h3 id="pName"></h3><p id="pText"></p><p class="hint" id="pHint">Tip: try every part.</p></div>
     </div>
@@ -168,6 +172,7 @@ QUIZ.forEach((q, qi) => {
   $('quiz').appendChild(d);
 });
 $('copyBtn').addEventListener('click', () => { navigator.clipboard.writeText($('embedCode').textContent).then(() => { $('copyBtn').textContent = 'Copied'; setTimeout(() => $('copyBtn').textContent = 'Copy', 1500); }); });
+__EXTRAJS__
 </script>
 </body>
 </html>
@@ -224,7 +229,7 @@ def build(c):
         '__DEFS__': DEFS, '__MEET__': c['meet'], '__DOES__': does, '__WRONG__': wrong, '__EXTRA__': extra,
         '__QN__': str(n), '__RELATED__': related, '__SLUG__': c['slug'], '__SOURCES__': sources,
         '__PARTS__': json.dumps(c['parts']), '__STEPS__': json.dumps(c.get('steps', [])), '__QUIZ__': json.dumps(c['quiz']),
-        '__DUR__': str(c.get('dur', 10)), '__MEETT__': c.get('meet_title', 'Meet the cell'),
+        '__DUR__': str(c.get('dur', 10)), '__MEETT__': c.get('meet_title', 'Meet the cell'), '__MEETAFTER__': c.get('meet_after', ''), '__EXTRAJS__': c.get('extra_js', ''), '__EXTRACSS__': c.get('extra_css', ''),
     }
     out = PAGE
     for k, v in rep.items():
