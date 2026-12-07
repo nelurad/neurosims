@@ -92,7 +92,7 @@ __EXTRACSS__
 <body>
 <div class="wrap">
   <a class="back" href="../">← All NeuroSims</a>
-  <p class="kicker">Cells of the Nervous System</p>
+  <p class="kicker">__KICKER__</p>
   <h1>__TITLE__</h1>
   <p class="intro">__INTRO__</p>
 
@@ -222,10 +222,10 @@ def build(c):
         extra = f'<section id="extra"><h2><span class="n">{n}</span>{c["extra_title"]}</h2>{c["extra"]}</section>'; n += 1
     related = ''
     if c.get('related'):
-        related = '<p class="sub" style="margin-top:18px">Meet more cells:</p><div class="related">' + ''.join(f'<a href="../{s}/">{t}</a>' for s, t in c['related']) + '</div>'
+        related = f'<p class="sub" style="margin-top:18px">{c.get("related_label", "Meet more cells:")}</p><div class="related">' + ''.join(f'<a href="../{s}/">{t}</a>' for s, t in c['related']) + '</div>'
     sources = f'<p>Sources: {c["sources"]}</p>' if c.get('sources') else ''
     rep = {
-        '__TITLE__': c['title'], '__DESC__': html.escape(c['desc']), '__ACC__': c['acc'], '__INTRO__': c['intro'],
+        '__KICKER__': c.get('kicker', 'Cells of the Nervous System'), '__TITLE__': c['title'], '__DESC__': html.escape(c['desc']), '__ACC__': c['acc'], '__INTRO__': c['intro'],
         '__DEFS__': DEFS, '__MEET__': c['meet'], '__DOES__': does, '__WRONG__': wrong, '__EXTRA__': extra,
         '__QN__': str(n), '__RELATED__': related, '__SLUG__': c['slug'], '__SOURCES__': sources,
         '__PARTS__': json.dumps(c['parts']), '__STEPS__': json.dumps(c.get('steps', [])), '__QUIZ__': json.dumps(c['quiz']),
