@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Brain's Building Schedule</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Slide from conception to age 25 and see when the brain forms its tube, makes and moves its neurons, wires up synapses, prunes them and wraps axons in myelin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+  :root{ --bg:#fffdf8; --paper:#fff; --ink:#2a2a2a; --muted:#6b6f76; --line:#e2ddd2; --acc:#b5622a;
+    --hand:"Patrick Hand","Segoe Print","Chalkboard SE","Comic Sans MS",cursive;
+    --serif:Georgia,"Times New Roman",serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace; }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+  .wrap{margin:0 auto;padding:20px 16px 32px;max-width:1180px}
+  a{color:#3d6fa8}
+  .back{font-size:14px;color:var(--muted);text-decoration:none}
+  .back:hover{text-decoration:underline}
+  .kicker{font-family:var(--hand);font-size:19px;color:var(--acc);margin:14px 0 0}
+  h1{font-family:var(--serif);font-weight:normal;font-size:clamp(30px,3.4vw,46px);margin:0 0 6px;letter-spacing:-.01em;line-height:1.1}
+  .intro{margin:0 0 6px;max-width:46em;font-family:var(--serif);font-size:clamp(16.5px,1.35vw,19px);line-height:1.55}
+  h2{font-family:var(--hand);font-weight:normal;font-size:clamp(28px,2.7vw,36px);margin:0 0 4px;line-height:1.1}
+  h2 .n{display:inline-block;width:1.25em;height:1.25em;line-height:1.3em;text-align:center;border:2px solid var(--ink);border-radius:50%;font-size:.7em;margin-right:8px;vertical-align:.18em}
+  .sub{margin:0 0 10px;color:var(--muted);max-width:52em}
+  section{margin:34px 0 0;padding-top:24px;border-top:1.5px dashed var(--line)}
+  .stage{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(250px,1fr);gap:26px;align-items:start}
+  svg.fig{display:block;width:100%;height:auto;background:var(--paper);border:1.5px solid var(--line);border-radius:14px}
+  .part{cursor:pointer}
+  .part:hover .ink,.part.on .ink{filter:drop-shadow(0 0 5px var(--acc))}
+  .lbl{font-family:var(--hand);font-size:23px;fill:var(--ink);cursor:pointer;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+  .lbl.on{fill:var(--acc)}
+  .lead{stroke:#8a8579;stroke-width:1.6;fill:none}
+  .panel h3{font-family:var(--hand);font-weight:normal;font-size:clamp(26px,2.4vw,32px);margin:0 0 4px;line-height:1.15;color:var(--acc)}
+  .panel p{margin:0 0 8px;font-size:16.5px;line-height:1.55}
+  .panel .hint{color:var(--muted);font-size:14.5px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+  .chip{font:inherit;font-size:14px;background:#fff;border:1.5px solid #cfc9bd;border-radius:999px;padding:4px 12px;cursor:pointer;color:var(--ink)}
+  .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .steps{list-style:none;margin:0;padding:0;counter-reset:s}
+  .steps li{counter-increment:s;position:relative;padding:8px 0 8px 38px;color:#9a958a;font-size:16.5px;line-height:1.45;transition:color .3s}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:7px;width:26px;height:26px;border:1.8px solid currentColor;border-radius:50%;text-align:center;font:15px/23px var(--hand)}
+  .steps li.on{color:var(--ink)}
+  .steps li.on::before{background:var(--acc);border-color:var(--acc);color:#fff}
+  .ctl{display:flex;gap:8px;margin-top:10px}
+  .btn{font:inherit;font-size:14.5px;background:#fff;border:1.5px solid #bdb7aa;border-radius:6px;padding:5px 14px;cursor:pointer;color:var(--ink)}
+  .btn:hover{border-color:var(--ink)}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:4px 0 12px}
+  .pair figure{margin:0}
+  .pair figcaption{font-family:var(--hand);font-size:21px;text-align:center;margin-top:4px}
+  .wrongtxt{max-width:50em;font-family:var(--serif);font-size:17.5px;line-height:1.6}
+  .q{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 12px;max-width:52em}
+  .q p{margin:0 0 8px;font-weight:600}
+  .q .opts{display:flex;flex-wrap:wrap;gap:8px}
+  .q button{font:inherit;font-size:15px;background:#fff;border:1.5px solid #cfc9bd;border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--ink);text-align:left}
+  .q button.right{border-color:#2a9d55;background:#eaf6ee}
+  .q button.wrong{border-color:#c4473a;background:#fbecea}
+  .q .fb{margin:8px 0 0;font-size:15px;min-height:1.4em}
+  .related{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .related a{font-family:var(--hand);font-size:19px;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid #cfc9bd;border-radius:999px;padding:4px 14px}
+  .related a:hover{border-color:var(--ink)}
+  table.cmp{border-collapse:collapse;font-size:15.5px;margin:6px 0 0;max-width:100%}
+  table.cmp th,table.cmp td{border-bottom:1.5px solid var(--line);padding:7px 14px 7px 0;text-align:left;vertical-align:top}
+  table.cmp th{font-family:var(--hand);font-weight:normal;font-size:20px}
+  .foot{margin-top:40px;padding-top:14px;border-top:1px dashed #c9c3b6;font-size:12.5px;color:var(--muted)}
+  .foot p{margin:0 0 8px}
+  .embed{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
+  .embed code{flex:1;min-width:0;font-family:var(--mono);font-size:11.5px;background:#fff;border:1px solid var(--line);padding:5px 8px;overflow-wrap:anywhere}
+  .embed button{font:inherit;font-size:12px;padding:4px 10px;background:#fff;border:1px solid #bdb7aa;border-radius:4px;cursor:pointer}
+  :focus-visible{outline:2px solid #3d6fa8;outline-offset:2px}
+  @media (max-width:860px){ .stage{grid-template-columns:minmax(0,1fr)} }
+  @media (max-width:560px){ .pair{grid-template-columns:1fr} }
+  @media (prefers-reduced-motion:reduce){ .steps li{transition:none} }
+  .rowlbl{font-family:var(--hand);font-size:22px;fill:var(--ink);cursor:pointer;text-anchor:end}
+  .rowlbl.on{fill:var(--acc)}
+  .bar{cursor:pointer;transition:opacity .25s}
+  #tl.sel .bar:not(.on){opacity:.6}
+  .axis{font:13px var(--sans);fill:var(--muted);text-anchor:middle}
+  .era{font-family:var(--hand);font-size:20px;fill:var(--muted);text-anchor:middle}
+  #tl{touch-action:pan-y;cursor:ew-resize}
+  .rng{display:block;width:calc(100% * 690 / 900);margin:10px 0 0 calc(100% * 190 / 900);accent-color:var(--acc)}
+  .mini{display:block;width:100%;max-width:300px;height:auto;background:#fff;border:1.5px solid var(--line);border-radius:12px;margin:0 0 10px}
+  .now{list-style:none;margin:6px 0 12px;padding:0}
+  .now li{display:grid;grid-template-columns:1fr 80px;gap:10px;align-items:center;font-size:15.5px;padding:3px 0;cursor:pointer}
+  .now li:hover{color:var(--acc)}
+  .now .m{height:9px;border-radius:9px;background:#eee8dc;overflow:hidden}
+  .now .m i{display:block;height:100%;border-radius:9px}
+  .now .none{color:var(--muted);cursor:default}
+  .desc{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}
+  .desc h4{font-family:var(--hand);font-weight:normal;font-size:24px;margin:0 0 2px}
+  .desc p{margin:0;font-size:15.5px}
+  .jumps{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+  .lab{font-family:var(--hand);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">← All NeuroSims</a>
+  <p class="kicker">Developmental Neuroscience</p>
+  <h1>The Brain's Building Schedule</h1>
+  <p class="intro">Building a brain takes more than twenty years, and the jobs overlap. First the neural tube forms. Then neurons are born and travel to their homes. Next they connect, and finally the brain trims its extra connections and insulates the ones it keeps. Slide through time to see which jobs are under way at each age.</p>
+
+  <section id="timeline">
+    <h2><span class="n">1</span>From conception to 25</h2>
+    <p class="sub">Drag across the chart or use the slider. Click a process to read about it. Thicker bands mean the process is busier then. Time is stretched at the start, because so much happens before birth.</p>
+    <div class="stage">
+      <div>
+        <svg class="fig" id="tl" viewBox="0 0 900 420" role="img" aria-label="Timeline of brain development processes from conception to age 25"></svg>
+        <input class="rng" type="range" id="age" min="0" max="1000" value="380" aria-label="Age">
+        <div class="jumps" id="jumps"></div>
+      </div>
+      <div class="panel" aria-live="polite">
+        <svg class="mini" id="mini" viewBox="0 0 240 170" aria-hidden="true"></svg>
+        <h3 id="ageName"></h3>
+        <p id="ageWt"></p>
+        <p class="lab">Happening now</p>
+        <ul class="now" id="now"></ul>
+        <div class="desc"><h4 id="dName"></h4><p id="dText"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="regions">
+    <h2><span class="n">2</span>Different areas, different schedules</h2>
+    <p class="sub">Not every area finishes at once. When researchers counted synapses in human brains of different ages, they found that each area first overshoots, making far more synapses than adults have, and then prunes back. Sensory areas like the visual cortex peak within the first year. The <b>prefrontal cortex</b>, which helps with planning and self-control, peaks years later and keeps pruning through adolescence. It is also among the last areas to finish myelination.</p>
+    <div class="chips" id="rchips" role="group" aria-label="Brain areas"></div>
+    <svg class="fig" id="reg" viewBox="0 0 900 360" role="img" aria-label="Synapse density over age in visual cortex and prefrontal cortex"></svg>
+    <p class="hint" style="font-size:13.5px;color:var(--muted);margin-top:6px">Curves are simplified sketches of the general pattern reported by Huttenlocher and Dabholkar (1997).</p>
+  </section>
+
+  <section id="check">
+    <h2><span class="n">3</span>Quick check</h2>
+    <div id="quiz"></div>
+    <p class="sub" style="margin-top:18px">Keep exploring:</p><div class="related"><a href="../neural-tube/">From Neural Tube to Brain</a><a href="../synaptic-pruning/">Synaptic Pruning</a><a href="../neocortex-layers/">The Six Layers of the Neocortex</a><a href="../oligodendrocytes/">Oligodendrocytes (myelin)</a></div>
+  </section>
+
+  <div class="foot">
+    <p class="embed"><span>Embed:</span>
+      <code id="embedCode">&lt;iframe src="https://nelurad.github.io/neurosims/brain-timeline/" width="100%" height="1500" style="border:0" title="The Brain's Building Schedule"&gt;&lt;/iframe&gt;</code>
+      <button id="copyBtn" type="button">Copy</button></p>
+    <p>Part of <a href="../">NeuroSims</a>, made by <a href="https://nelurad.github.io/">Nelu Radpour</a> (Florida State University). Content licensed CC BY 4.0; code licensed MIT. Free to use and adapt with credit.</p>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const sm = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+
+// time: days since conception; birth = day 266
+const BIRTH = 266, Y = 365, yrs = n => BIRTH + Y * n, END = yrs(25);
+const X0 = 190, X1 = 880, U = d => Math.log(d + 20), U0 = U(0), U1 = U(END);
+const xOf = d => X0 + (U(d) - U0) / (U1 - U0) * (X1 - X0);
+const dOfU = u => Math.exp(u) - 20;
+const dOfX = x => dOfU(U0 + clamp((x - X0) / (X1 - X0)) * (U1 - U0));
+
+const P = [
+  {k: 'tube', name: 'Neural tube forms', short: 'Neural tube forms', c: '#c75b3f', d: [17, 20, 25, 28],
+   text: 'A flat strip of cells on the embryo\'s back rolls up into the neural tube, which becomes the brain and spinal cord. It is all over by about four weeks after conception, often before a person knows they are pregnant. See <a href="../neural-tube/">From Neural Tube to Brain</a>.'},
+  {k: 'born', name: 'Neurons are born', short: 'Neurons are born', c: '#e0913a', d: [35, 49, 120, 215],
+   text: 'Cells lining the tube divide again and again. At the peak the brain makes, by some estimates, about 250,000 new neurons a minute. Nearly all the neurons of the cortex are born before birth; only a few spots, such as part of the hippocampus, may add new ones later.'},
+  {k: 'move', name: 'Neurons migrate', short: 'Neurons migrate', c: '#c9a227', d: [42, 63, 168, 330],
+   text: 'Newborn neurons travel from where they were born to where they will work, many climbing along <b>radial glia</b> like a rope. In the cortex, later-born neurons climb past earlier ones, so the layers fill in from the inside out. See <a href="../neocortex-layers/">The Six Layers of the Neocortex</a>.'},
+  {k: 'syn', name: 'Synapses form', short: 'Synapses form', c: '#4f8f6f', d: [140, 238, yrs(2), yrs(6)],
+   text: 'Neurons grow dendrites and axons and connect. Synapses form fastest from late pregnancy through the first two years, when a young brain has far more synapses than an adult\'s. New synapses keep forming at a slower pace for life, whenever we learn.'},
+  {k: 'prune', name: 'Synaptic pruning', short: 'Synaptic pruning', c: '#7a5cb5', d: [yrs(0.5), yrs(2), yrs(15), END],
+   text: 'Synapses that get used are kept and strengthened; unused ones are removed, partly by microglia. Pruning sculpts sensory areas in early childhood and the prefrontal cortex through adolescence. See <a href="../synaptic-pruning/">Synaptic Pruning</a>.'},
+  {k: 'myel', name: 'Myelination', short: 'Myelination', c: '#4a73b0', d: [182, BIRTH, yrs(2), END],
+   text: '<a href="../oligodendrocytes/">Oligodendrocytes</a> wrap axons in myelin, which makes signals travel much faster. Myelination starts before birth, is fastest in the first two years, and continues into the twenties. Sensory and motor pathways finish first; the prefrontal cortex finishes last.'}
+];
+function inten(p, d){
+  if (d <= 0 && p.d[0] > 0) return 0;
+  const u = U(d), [a, b, c, e] = p.d.map(U);
+  if (u < a || u > e) return 0;
+  if (u < b) return sm((u - a) / (b - a));
+  if (u <= c) return 1;
+  return e >= U1 - 1e-6 ? 1 - 0.55 * sm((u - c) / (e - c)) : 1 - sm((u - c) / (e - c));
+}
+
+// ---------- chart
+const tl = $('tl'), ROW0 = 28, RH = 52, BH = 36;
+el('rect', {x: 0, y: 0, width: 900, height: 420, fill: '#fff'}, tl);
+el('rect', {x: X0, y: 14, width: xOf(BIRTH) - X0, height: 336, fill: '#fbf6ec'}, tl);
+P.forEach((p, i) => { if (i % 2) el('rect', {x: X0, y: ROW0 + i * RH, width: X1 - X0, height: RH, fill: 'rgba(0,0,0,.018)'}, tl); });
+const bars = {}, lbls = {};
+P.forEach((p, i) => {
+  const cy = ROW0 + i * RH + RH / 2, top = [], bot = [];
+  const ua = U(p.d[0]), ue = U(p.d[3]);
+  for (let j = 0; j <= 140; j++){
+    const d = dOfU(ua + (ue - ua) * j / 140), h = BH / 2 * inten(p, d) + 0.6, x = xOf(d);
+    top.push(`${x.toFixed(1)} ${(cy - h).toFixed(1)}`); bot.unshift(`${x.toFixed(1)} ${(cy + h).toFixed(1)}`);
+  }
+  const g = el('g', {class: 'bar', 'data-p': p.k}, tl);
+  el('rect', {x: X0, y: cy - RH / 2, width: X1 - X0, height: RH, fill: 'transparent'}, g);
+  el('path', {d: 'M' + top.join('L') + 'L' + bot.join('L') + 'Z', fill: p.c, 'fill-opacity': .78, stroke: p.c, 'stroke-width': 1.5}, g);
+  if (p.d[3] >= END) el('path', {d: `M${X1 - 2} ${cy - 8} l8 8 l-8 8`, fill: 'none', stroke: p.c, 'stroke-width': 2.5}, g);
+  bars[p.k] = g;
+  const t = el('text', {x: X0 - 12, y: cy + 7, class: 'rowlbl', 'data-p': p.k}, tl); t.textContent = p.short; lbls[p.k] = t;
+});
+// axis
+const AY = ROW0 + P.length * RH + 8;
+el('line', {x1: X0, x2: X1, y1: AY, y2: AY, stroke: '#8a8579', 'stroke-width': 1.5}, tl);
+[[0, 'Conception'], [28, '1 mo'], [91, '3 mo'], [182, '6 mo'], [BIRTH, 'Birth'], [yrs(1), '1 yr'], [yrs(2), '2'], [yrs(6), '6'], [yrs(12), '12'], [yrs(18), '18'], [END, '25 yrs']].forEach(([d, s]) => {
+  const x = xOf(d); el('line', {x1: x, x2: x, y1: AY, y2: AY + 6, stroke: '#8a8579', 'stroke-width': 1.5}, tl);
+  const t = el('text', {x, y: AY + 22, class: 'axis'}, tl); t.textContent = s; if (d === BIRTH) t.setAttribute('style', 'font-weight:700;fill:#2a2a2a');
+});
+el('line', {x1: xOf(BIRTH), x2: xOf(BIRTH), y1: 14, y2: AY, stroke: '#2a2a2a', 'stroke-width': 1.5, 'stroke-dasharray': '4 5'}, tl);
+el('text', {x: (X0 + xOf(BIRTH)) / 2, y: AY + 50, class: 'era'}, tl).textContent = 'before birth (weeks after conception)';
+el('text', {x: (xOf(BIRTH) + X1) / 2, y: AY + 50, class: 'era'}, tl).textContent = 'after birth (age)';
+// cursor
+const cur = el('g', {'pointer-events': 'none'}, tl);
+const curLine = el('line', {y1: 10, y2: AY, stroke: '#b5622a', 'stroke-width': 3}, cur);
+const curKnob = el('circle', {cy: AY, r: 8, fill: '#b5622a', stroke: '#fff', 'stroke-width': 2.5}, cur);
+
+// ---------- mini brain
+const mini = $('mini');
+el('rect', {width: 240, height: 170, fill: '#fff'}, mini);
+const embryo = el('g', {}, mini);
+el('path', {d: 'M92 116 C80 86 98 58 124 56 C150 54 164 72 160 96 C157 116 144 128 138 148', fill: 'none', stroke: '#e48f78', 'stroke-width': 14, 'stroke-linecap': 'round'}, embryo);
+el('path', {d: 'M92 116 C80 86 98 58 124 56 C150 54 164 72 160 96 C157 116 144 128 138 148', fill: 'none', stroke: '#bfe0f5', 'stroke-width': 4, 'stroke-linecap': 'round'}, embryo);
+const brain = el('g', {}, mini);
+el('path', {d: 'M150 118 C152 134 156 148 160 166 L174 166 C170 148 168 132 168 118 Z', fill: '#e9d7c8', stroke: '#a47c62', 'stroke-width': 2}, brain);
+el('ellipse', {cx: 176, cy: 124, rx: 30, ry: 18, fill: '#f0c6b4', stroke: '#a85f45', 'stroke-width': 2}, brain);
+const cbFol = el('g', {fill: 'none', stroke: '#a85f45', 'stroke-width': 1.3}, brain);
+[-8, -2, 4, 10].forEach(o => el('path', {d: `M${150} ${124 + o} Q176 ${118 + o} ${204} ${124 + o}`}, cbFol));
+el('path', {id: 'cer', d: 'M30 92 C26 48 70 16 124 16 C180 16 218 44 216 88 C215 108 200 118 182 118 C168 128 150 126 140 120 C118 134 80 132 60 124 C40 118 32 106 30 92 Z', fill: '#f6cdb9', stroke: '#a85f45', 'stroke-width': 2.2}, brain);
+const gy = el('g', {fill: 'none', stroke: '#a85f45', 'stroke-width': 1.8, 'stroke-linecap': 'round'}, brain);
+['M60 100 C90 88 120 82 150 76', 'M118 20 C112 40 124 56 112 76', 'M44 70 Q56 62 52 50 Q64 44 70 34', 'M80 30 Q90 44 84 56 Q96 64 92 74', 'M140 26 Q150 40 144 52 Q158 58 154 70', 'M168 30 Q172 46 186 50 Q190 62 204 64', 'M176 76 Q186 84 200 86', 'M70 112 Q90 104 110 110 Q124 104 140 108', 'M40 92 Q50 84 64 86', 'M160 94 Q170 102 186 100'].forEach(d => el('path', {d}, gy));
+const lat = gy.firstChild;
+
+const WT = [[45, 0.3], [70, 2], [100, 12], [140, 45], [200, 160], [BIRTH, 370], [yrs(0.5), 650], [yrs(1), 925], [yrs(2), 1075], [yrs(6), 1250], [yrs(12), 1350], [END, 1350]];
+function weight(d){ if (d <= WT[0][0]) return WT[0][1]; for (let i = 1; i < WT.length; i++) if (d <= WT[i][0]){ const [a, wa] = WT[i - 1], [b, wb] = WT[i]; return wa + (wb - wa) * (d - a) / (b - a); } return 1350; }
+function ageName(d){
+  if (d < 7) return 'Conception';
+  if (d < BIRTH - 7){ const w = Math.round(d / 7); return `${w} week${w === 1 ? '' : 's'} after conception`; }
+  if (d < BIRTH + 14) return 'Birth';
+  const m = (d - BIRTH) / (Y / 12);
+  if (m < 24){ const r = Math.round(m); return `${r} month${r === 1 ? '' : 's'} old`; }
+  const y = Math.round((d - BIRTH) / Y); return `${y} years old`;
+}
+
+let day = 0, sel = null;
+function setDay(d){
+  day = clamp(d, 0, END);
+  const x = xOf(day); curLine.setAttribute('x1', x); curLine.setAttribute('x2', x); curKnob.setAttribute('cx', x);
+  $('age').value = Math.round((U(day) - U0) / (U1 - U0) * 1000);
+  $('ageName').textContent = ageName(day);
+  const w = weight(day);
+  $('ageWt').innerHTML = day < 45 ? 'The future brain is a tiny curved tube, a few millimeters long.' : w < 100 ? 'The brain is smaller than a grape, and still smooth.' :
+    `Brain weight: about <b>${Math.round(w / 10) * 10} g</b> (${Math.round(w / 13.5)}% of adult size).`;
+  embryo.setAttribute('opacity', day < 45 ? 1 : 0); brain.setAttribute('opacity', day < 45 ? 0 : 1);
+  const k = Math.cbrt(Math.max(w, 1) / 1350) * 0.92 + 0.08;
+  brain.setAttribute('transform', `translate(122 90) scale(${k.toFixed(3)}) translate(-122 -90)`);
+  [...gy.children].forEach((p, i) => p.setAttribute('opacity', i === 0 ? sm((day - 120) / 60) : sm((day - 170) / 90)));
+  cbFol.setAttribute('opacity', sm((day - 150) / 80));
+  const act = P.map(p => [p, inten(p, day)]).filter(([, v]) => v > 0.02).sort((a, b) => b[1] - a[1]);
+  const ul = $('now'); ul.innerHTML = '';
+  if (!act.length){ const li = document.createElement('li'); li.className = 'none'; li.textContent = 'Nothing yet: the embryo is laying out its body plan.'; ul.appendChild(li); }
+  act.forEach(([p, v]) => { const li = document.createElement('li'); li.innerHTML = `<span>${p.name}</span><span class="m"><i style="width:${Math.round(v * 100)}%;background:${p.c}"></i></span>`; li.onclick = () => choose(p.k, false); ul.appendChild(li); });
+}
+function choose(k, jump){
+  const p = P.find(x => x.k === k); sel = k;
+  tl.classList.add('sel'); P.forEach(q => { bars[q.k].classList.toggle('on', q.k === k); lbls[q.k].classList.toggle('on', q.k === k); });
+  $('dName').textContent = p.name; $('dName').style.color = p.c; $('dText').innerHTML = p.text;
+  if (jump && !(inten(p, day) > 0.5)) animateTo(dOfU((U(p.d[1]) + U(p.d[2])) / 2));
+}
+let raf = 0;
+function animateTo(d){
+  cancelAnimationFrame(raf); const u0 = U(day), u1 = U(d), t0 = performance.now(), red = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const step = () => { const f = red ? 1 : Math.min(1, (performance.now() - t0) / 800); setDay(dOfU(u0 + (u1 - u0) * sm(f))); if (f < 1) raf = requestAnimationFrame(step); };
+  raf = requestAnimationFrame(step);
+}
+$('age').addEventListener('input', e => { cancelAnimationFrame(raf); setDay(dOfU(U0 + e.target.value / 1000 * (U1 - U0))); });
+let drag = false;
+const svgX = e => { const r = tl.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 900; };
+tl.addEventListener('pointerdown', e => {
+  const t = e.target.closest('[data-p]');
+  if (t && svgX(e) < X0){ choose(t.dataset.p, true); return; }
+  if (t) choose(t.dataset.p, false);
+  drag = true; tl.setPointerCapture(e.pointerId); cancelAnimationFrame(raf); setDay(dOfX(svgX(e)));
+});
+tl.addEventListener('pointermove', e => { if (drag) setDay(dOfX(svgX(e))); });
+tl.addEventListener('pointerup', () => drag = false);
+tl.addEventListener('pointercancel', () => drag = false);
+[[24, '3 weeks'], [70, '10 weeks'], [154, '22 weeks'], [BIRTH, 'Birth'], [yrs(2), '2 years'], [yrs(8), '8 years'], [yrs(16), '16 years']].forEach(([d, s]) => {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = s; b.onclick = () => animateTo(d); $('jumps').appendChild(b);
+});
+setDay(yrs(1)); choose('syn', false);
+
+// ---------- regions
+const reg = $('reg'), RX0 = 80, RX1 = 870, xa = a => RX0 + Math.log(1 + a * 4) / Math.log(101) * (RX1 - RX0), ya = r => 300 - r * 240;
+el('rect', {width: 900, height: 360, fill: '#fff'}, reg);
+el('line', {x1: RX0, x2: RX1, y1: 300, y2: 300, stroke: '#8a8579', 'stroke-width': 1.5}, reg);
+el('line', {x1: RX0, x2: RX0, y1: 40, y2: 300, stroke: '#8a8579', 'stroke-width': 1.5}, reg);
+el('line', {x1: RX0, x2: RX1, y1: ya(.6), y2: ya(.6), stroke: '#8a8579', 'stroke-width': 1.2, 'stroke-dasharray': '4 6'}, reg);
+el('text', {x: RX1, y: ya(.6) + 20, class: 'axis', 'text-anchor': 'end', style: 'text-anchor:end'}, reg).textContent = 'adult level';
+const yl = el('text', {x: 30, y: 170, class: 'era', transform: 'rotate(-90 30 170)'}, reg); yl.textContent = 'synapses (density)';
+[[0, 'Birth'], [1, '1'], [2, '2'], [4, '4'], [8, '8'], [12, '12'], [18, '18'], [25, '25 yrs']].forEach(([a, s]) => {
+  const x = xa(a); el('line', {x1: x, x2: x, y1: 300, y2: 306, stroke: '#8a8579'}, reg);
+  el('text', {x, y: 324, class: 'axis'}, reg).textContent = s;
+});
+el('text', {x: (RX0 + RX1) / 2, y: 350, class: 'era'}, reg).textContent = 'age (years)';
+const CURVES = [
+  {k: 'vis', name: 'Visual cortex', c: '#4a73b0', pts: [[0, .32], [.25, .72], [.67, 1], [2, .9], [4, .76], [8, .66], [12, .61], [25, .6]], peak: [.67, 'peaks around 8 months']},
+  {k: 'pfc', name: 'Prefrontal cortex', c: '#c75b3f', pts: [[0, .22], [.5, .48], [1, .7], [3.5, .95], [7, .93], [12, .84], [16, .7], [20, .62], [25, .6]], peak: [3.5, 'peaks around 3 to 4 years']}
+];
+const cg = {};
+function cosInterp(pts, a){ for (let i = 1; i < pts.length; i++) if (a <= pts[i][0]){ const [a0, r0] = pts[i - 1], [a1, r1] = pts[i]; const f = (1 - Math.cos(Math.PI * (a - a0) / (a1 - a0))) / 2; return r0 + (r1 - r0) * f; } return pts[pts.length - 1][1]; }
+CURVES.forEach(c => {
+  const g = el('g', {style: 'transition:opacity .3s'}, reg); let d = '';
+  const q = c.pts.map(([a, r]) => [xa(a), ya(r)]); d = `M${q[0][0]} ${q[0][1]}`;
+  for (let i = 0; i < q.length - 1; i++){ const p0 = q[Math.max(0, i - 1)], p1 = q[i], p2 = q[i + 1], p3 = q[Math.min(q.length - 1, i + 2)];
+    d += ` C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)} ${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)} ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)} ${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`; }
+  el('path', {d, fill: 'none', stroke: c.c, 'stroke-width': 5, 'stroke-linecap': 'round'}, g);
+  const px = xa(c.peak[0]), py = ya(c.pts.find(p => p[0] === c.peak[0])[1]);
+  el('circle', {cx: px, cy: py, r: 7, fill: c.c, stroke: '#fff', 'stroke-width': 2}, g);
+  const t = el('text', {x: px + (c.k === 'vis' ? -18 : 14), y: py - 40, class: 'lbl', 'text-anchor': c.k === 'vis' ? 'end' : 'start', style: `fill:${c.c};font-size:22px`}, g); t.textContent = c.name;
+  const t2 = el('text', {x: px + (c.k === 'vis' ? -18 : 14), y: py - 20, class: 'axis', style: `text-anchor:${c.k === 'vis' ? 'end' : 'start'};fill:${c.c}`}, g); t2.textContent = c.peak[1];
+  cg[c.k] = g;
+});
+function showReg(k){ CURVES.forEach(c => cg[c.k].style.opacity = k === 'both' || k === c.k ? 1 : .12); document.querySelectorAll('#rchips .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k)); }
+[['both', 'Both'], ['vis', 'Visual cortex'], ['pfc', 'Prefrontal cortex']].forEach(([k, s]) => { const b = document.createElement('button'); b.className = 'chip'; b.type = 'button'; b.dataset.k = k; b.textContent = s; b.onclick = () => showReg(k); $('rchips').appendChild(b); });
+showReg('both');
+
+// ---------- quiz
+const QUIZ = [
+  {q: 'Which of these happens first?', opts: ['Myelination', 'Synapse formation', 'Neural tube formation', 'Neuron migration'], a: 2, why: 'The neural tube forms by about four weeks after conception, before any of the others begin.'},
+  {q: 'When are nearly all of the cortex\'s neurons born?', opts: ['Before birth', 'In the first two years', 'In adolescence', 'Throughout adulthood'], a: 0, why: 'Neurogenesis in the cortex is essentially finished before birth. After that the brain grows by adding connections, glia and myelin, not neurons.'},
+  {q: 'A 2-year-old has ___ synapses than an adult.', opts: ['far fewer', 'about the same number of', 'far more'], a: 2, why: 'Young children overproduce synapses; pruning later removes the ones that are not used.'},
+  {q: 'Which area is among the last to finish pruning and myelination?', opts: ['Visual cortex', 'Prefrontal cortex', 'Brainstem', 'Spinal cord'], a: 1, why: 'The prefrontal cortex keeps maturing into the twenties.'},
+  {q: 'Why does a child\'s brain keep getting heavier after birth if few new neurons are added?', opts: ['Neurons divide', 'Growth of dendrites, synapses, glia and myelin', 'The ventricles fill with fluid', 'The skull gets thicker'], a: 1, why: 'Postnatal growth comes mostly from neurons growing bigger and more branched, more glial cells, and myelin.'}
+];
+// ---- quiz
+QUIZ.forEach((q, qi) => {
+  const d = document.createElement('div'); d.className = 'q';
+  d.innerHTML = `<p>${qi + 1}. ${q.q}</p><div class="opts"></div><p class="fb" aria-live="polite"></p>`;
+  q.opts.forEach((o, oi) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = o;
+    b.onclick = () => { const ok = oi === q.a; b.classList.add(ok ? 'right' : 'wrong'); d.querySelector('.fb').innerHTML = (ok ? '✓ ' : '✗ ') + (ok ? q.why : (q.hint || 'Not quite. Try another answer.')); };
+    d.querySelector('.opts').appendChild(b); });
+  $('quiz').appendChild(d);
+});
+$('copyBtn').addEventListener('click', () => { navigator.clipboard.writeText($('embedCode').textContent).then(() => { $('copyBtn').textContent = 'Copied'; setTimeout(() => $('copyBtn').textContent = 'Copy', 1500); }); });
+</script>
+</body>
+</html>

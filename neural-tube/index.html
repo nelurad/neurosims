@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Neural Tube to Brain</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Watch a flat sheet of cells fold into the neural tube, see its three swellings split into five, and follow each one as it grows into a part of the adult brain.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+  :root{ --bg:#fffdf8; --paper:#fff; --ink:#2a2a2a; --muted:#6b6f76; --line:#e2ddd2; --acc:#b5622a;
+    --hand:"Patrick Hand","Segoe Print","Chalkboard SE","Comic Sans MS",cursive;
+    --serif:Georgia,"Times New Roman",serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace; }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+  .wrap{margin:0 auto;padding:20px 16px 32px;max-width:1180px}
+  a{color:#3d6fa8}
+  .back{font-size:14px;color:var(--muted);text-decoration:none}
+  .back:hover{text-decoration:underline}
+  .kicker{font-family:var(--hand);font-size:19px;color:var(--acc);margin:14px 0 0}
+  h1{font-family:var(--serif);font-weight:normal;font-size:clamp(30px,3.4vw,46px);margin:0 0 6px;letter-spacing:-.01em;line-height:1.1}
+  .intro{margin:0 0 6px;max-width:46em;font-family:var(--serif);font-size:clamp(16.5px,1.35vw,19px);line-height:1.55}
+  h2{font-family:var(--hand);font-weight:normal;font-size:clamp(28px,2.7vw,36px);margin:0 0 4px;line-height:1.1}
+  h2 .n{display:inline-block;width:1.25em;height:1.25em;line-height:1.3em;text-align:center;border:2px solid var(--ink);border-radius:50%;font-size:.7em;margin-right:8px;vertical-align:.18em}
+  .sub{margin:0 0 10px;color:var(--muted);max-width:52em}
+  section{margin:34px 0 0;padding-top:24px;border-top:1.5px dashed var(--line)}
+  .stage{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(250px,1fr);gap:26px;align-items:start}
+  svg.fig{display:block;width:100%;height:auto;background:var(--paper);border:1.5px solid var(--line);border-radius:14px}
+  .part{cursor:pointer}
+  .part:hover .ink,.part.on .ink{filter:drop-shadow(0 0 5px var(--acc))}
+  .lbl{font-family:var(--hand);font-size:23px;fill:var(--ink);cursor:pointer;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+  .lbl.on{fill:var(--acc)}
+  .lead{stroke:#8a8579;stroke-width:1.6;fill:none}
+  .panel h3{font-family:var(--hand);font-weight:normal;font-size:clamp(26px,2.4vw,32px);margin:0 0 4px;line-height:1.15;color:var(--acc)}
+  .panel p{margin:0 0 8px;font-size:16.5px;line-height:1.55}
+  .panel .hint{color:var(--muted);font-size:14.5px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+  .chip{font:inherit;font-size:14px;background:#fff;border:1.5px solid #cfc9bd;border-radius:999px;padding:4px 12px;cursor:pointer;color:var(--ink)}
+  .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .steps{list-style:none;margin:0;padding:0;counter-reset:s}
+  .steps li{counter-increment:s;position:relative;padding:8px 0 8px 38px;color:#9a958a;font-size:16.5px;line-height:1.45;transition:color .3s}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:7px;width:26px;height:26px;border:1.8px solid currentColor;border-radius:50%;text-align:center;font:15px/23px var(--hand)}
+  .steps li.on{color:var(--ink)}
+  .steps li.on::before{background:var(--acc);border-color:var(--acc);color:#fff}
+  .ctl{display:flex;gap:8px;margin-top:10px}
+  .btn{font:inherit;font-size:14.5px;background:#fff;border:1.5px solid #bdb7aa;border-radius:6px;padding:5px 14px;cursor:pointer;color:var(--ink)}
+  .btn:hover{border-color:var(--ink)}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:4px 0 12px}
+  .pair figure{margin:0}
+  .pair figcaption{font-family:var(--hand);font-size:21px;text-align:center;margin-top:4px}
+  .wrongtxt{max-width:50em;font-family:var(--serif);font-size:17.5px;line-height:1.6}
+  .q{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 12px;max-width:52em}
+  .q p{margin:0 0 8px;font-weight:600}
+  .q .opts{display:flex;flex-wrap:wrap;gap:8px}
+  .q button{font:inherit;font-size:15px;background:#fff;border:1.5px solid #cfc9bd;border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--ink);text-align:left}
+  .q button.right{border-color:#2a9d55;background:#eaf6ee}
+  .q button.wrong{border-color:#c4473a;background:#fbecea}
+  .q .fb{margin:8px 0 0;font-size:15px;min-height:1.4em}
+  .related{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .related a{font-family:var(--hand);font-size:19px;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid #cfc9bd;border-radius:999px;padding:4px 14px}
+  .related a:hover{border-color:var(--ink)}
+  table.cmp{border-collapse:collapse;font-size:15.5px;margin:6px 0 0;max-width:100%}
+  table.cmp th,table.cmp td{border-bottom:1.5px solid var(--line);padding:7px 14px 7px 0;text-align:left;vertical-align:top}
+  table.cmp th{font-family:var(--hand);font-weight:normal;font-size:20px}
+  .foot{margin-top:40px;padding-top:14px;border-top:1px dashed #c9c3b6;font-size:12.5px;color:var(--muted)}
+  .foot p{margin:0 0 8px}
+  .embed{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
+  .embed code{flex:1;min-width:0;font-family:var(--mono);font-size:11.5px;background:#fff;border:1px solid var(--line);padding:5px 8px;overflow-wrap:anywhere}
+  .embed button{font:inherit;font-size:12px;padding:4px 10px;background:#fff;border:1px solid #bdb7aa;border-radius:4px;cursor:pointer}
+  :focus-visible{outline:2px solid #3d6fa8;outline-offset:2px}
+  @media (max-width:860px){ .stage{grid-template-columns:minmax(0,1fr)} }
+  @media (max-width:560px){ .pair{grid-template-columns:1fr} }
+  @media (prefers-reduced-motion:reduce){ .steps li{transition:none} }
+  .figwrap{position:relative}
+  .ctl{flex-wrap:wrap;align-items:center}
+  .btn.go{background:var(--acc);border-color:var(--acc);color:#fff}
+  .steps li{cursor:pointer}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 0;font-size:14.5px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .legend i{display:inline-block;width:14px;height:14px;border-radius:4px;border:1.5px solid rgba(0,0,0,.25)}
+  .part .ink{transition:opacity .3s}
+  #lin.dim .part:not(.hl) .ink{opacity:.28}
+  #lin.dim .lbl:not(.hl){opacity:.35}
+  #lin .lbl.hl{fill:var(--acc)}
+  .conn{stroke:#b9b3a6;stroke-width:2;stroke-dasharray:5 5;fill:none;transition:stroke .3s}
+  .conn.hl{stroke:var(--acc);stroke-dasharray:none;stroke-width:3}
+  .colhead{font-family:var(--hand);font-size:22px;fill:var(--muted);text-anchor:middle}
+  .tlbl{font-family:var(--hand);font-size:24px;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+  input[type=range]{width:100%;accent-color:var(--acc);margin:12px 0 4px}
+  .ticks{display:flex;justify-content:space-between;font-family:var(--hand);font-size:17px;color:var(--muted)}
+  .ticks button{font:inherit;background:none;border:0;padding:0 2px;cursor:pointer;color:inherit}
+  .ticks button.on{color:var(--acc)}
+  table.cmp td i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1.5px solid rgba(0,0,0,.25)}
+  .vent{color:#3d7fb0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">← All NeuroSims</a>
+  <p class="kicker">Developmental Neuroscience</p>
+  <h1>From Neural Tube to Brain</h1>
+  <p class="intro">Your whole brain and spinal cord started as a flat strip of cells on the back of an embryo less than a month old. The strip rolled up into a hollow <b>neural tube</b>. The front end of the tube swelled into bulges, and each bulge grew into a different part of the adult brain. Even the hollow center survives: it becomes the fluid-filled <b>ventricles</b>.</p>
+
+  <section id="fold">
+    <h2><span class="n">1</span>Rolling up the neural tube</h2>
+    <p class="sub">A cross-section through the embryo's back, about 3 to 4 weeks after conception. Press Play, or click a step.</p>
+    <div class="stage">
+      <div class="figwrap">
+        <svg class="fig" id="tubeSvg" viewBox="0 0 900 470" role="img" aria-label="Cross-section showing the neural plate folding into the neural tube">
+          <rect width="900" height="470" fill="#fff"/>
+          <rect y="0" width="900" height="240" fill="#f6fafd"/>
+          <text x="880" y="30" text-anchor="end" style="font-size:14px;font-family:system-ui,sans-serif;fill:#8aa7bb">outside of the embryo (its back)</text>
+          <circle id="noto" r="20" fill="#d9cdf0" stroke="#7a5cb5" stroke-width="2.5"/>
+          <path id="ectoL" fill="none" stroke="#7aa6c2" stroke-width="12" stroke-linecap="round"/>
+          <path id="ectoR" fill="none" stroke="#7aa6c2" stroke-width="12" stroke-linecap="round"/>
+          <path id="plate" fill="none" stroke="#e48f78" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+          <path id="plateIn" fill="none" stroke="#c4664f" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>
+          <g id="crest"></g>
+          <text class="tlbl" id="tPlate">Neural plate</text>
+          <text class="tlbl" id="tEcto" x="40" y="216">Surface ectoderm (future skin)</text>
+          <text class="tlbl" id="tNoto">Notochord</text>
+          <text class="tlbl" id="tCrest" style="fill:#a77d0c">Neural crest cells</text>
+          <text class="tlbl" id="tCanal" style="fill:#3d7fb0;font-size:20px">hollow center</text>
+        </svg>
+        <div class="ctl">
+          <button class="btn go" id="tPlay" type="button">▶ Play</button>
+          <button class="btn" id="tBack" type="button">← Back</button>
+          <button class="btn" id="tNext" type="button">Next →</button>
+        </div>
+      </div>
+      <div class="panel">
+        <ol class="steps" id="tSteps">
+          <li><b>Neural plate</b> (about day 18). A strip of the outer layer, the ectoderm, thickens along the embryo's back. Below it lies the <b>notochord</b>, a rod that signals the cells above to become neural.</li>
+          <li><b>Neural groove</b> (about day 20). The edges of the plate rise up as <b>neural folds</b>, leaving a groove down the middle.</li>
+          <li><b>Folds meet</b> (about day 22). The folds curl toward each other and start to fuse, first in the middle of the embryo, then zipping toward both ends.</li>
+          <li><b>Neural tube</b> (days 25 to 28). The tube closes and sinks under the surface ectoderm, which becomes skin. <b>Neural crest cells</b> break off from the fold tips and wander away to build most of the peripheral nervous system.</li>
+        </ol>
+        <p class="hint" style="margin-top:10px">If the tube fails to close at the back end, the result is <b>spina bifida</b>; at the front end, <b>anencephaly</b>. Taking folic acid before and early in pregnancy greatly lowers the risk.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="vesicles">
+    <h2><span class="n">2</span>Three swellings, then five</h2>
+    <p class="sub">Soon after it closes, the front of the tube swells into three bulges called <b>primary vesicles</b>. A week later, two of them split, making five <b>secondary vesicles</b>. Click any vesicle to see what it becomes. Blue shows the hollow center, the future ventricles.</p>
+    <div class="stage">
+      <div>
+        <div class="chips" id="chips" role="group" aria-label="Vesicles"></div>
+        <svg class="fig" id="lin" viewBox="0 0 900 520" role="img" aria-label="Three primary vesicles splitting into five secondary vesicles"></svg>
+      </div>
+      <div class="panel" aria-live="polite"><h3 id="pName"></h3><p id="pText"></p><p id="pBecomes"></p><p class="hint" id="pHint"></p></div>
+    </div>
+    <h2 style="margin-top:30px;font-size:28px">The whole family tree</h2>
+    <table class="cmp">
+      <tr><th>3 primary vesicles</th><th>5 secondary vesicles</th><th>Adult brain</th><th>Hollow center becomes</th></tr>
+      <tr><td rowspan="2">Prosencephalon (forebrain)</td><td><i style="background:#f4b29c"></i>Telencephalon</td><td>Cerebral cortex, basal ganglia, hippocampus, amygdala, olfactory bulbs</td><td class="vent">Lateral ventricles</td></tr>
+      <tr><td><i style="background:#f7cf8f"></i>Diencephalon</td><td>Thalamus, hypothalamus, and the retina of each eye</td><td class="vent">Third ventricle</td></tr>
+      <tr><td>Mesencephalon (midbrain)</td><td><i style="background:#a9d5bd"></i>Mesencephalon</td><td>Midbrain: superior and inferior colliculi, substantia nigra</td><td class="vent">Cerebral aqueduct</td></tr>
+      <tr><td rowspan="2">Rhombencephalon (hindbrain)</td><td><i style="background:#a9c4ec"></i>Metencephalon</td><td>Pons and cerebellum</td><td class="vent" rowspan="2">Fourth ventricle</td></tr>
+      <tr><td><i style="background:#c9b6ea"></i>Myelencephalon</td><td>Medulla oblongata</td></tr>
+    </table>
+  </section>
+
+  <section id="grow">
+    <h2><span class="n">3</span>Watch the brain grow</h2>
+    <p class="sub">Drag the slider from 4 weeks to birth. Colors match the five vesicles. The early brains are drawn many times larger than life.</p>
+    <div class="stage">
+      <div>
+        <svg class="fig" id="growSvg" viewBox="0 0 900 470" role="img" aria-label="Side view of the developing brain, colored by vesicle">
+          <defs>
+            <clipPath id="telClip"><ellipse id="telClipE"/></clipPath>
+            <clipPath id="metClip"><ellipse id="metClipE"/></clipPath>
+          </defs>
+          <rect width="900" height="470" fill="#fff"/>
+          <text x="24" y="40" style="font-size:15px;font-family:system-ui,sans-serif;fill:#6b6f76">← front (face)</text>
+          <path id="g-cord" fill="#ddd8cc" stroke="#9b9586" stroke-width="2.5"><title>Spinal cord</title></path>
+          <ellipse id="g-myel" fill="#c9b6ea" stroke="#7a5cb5" stroke-width="2.5"><title>Myelencephalon: becomes the medulla</title></ellipse>
+          <ellipse id="g-met" fill="#a9c4ec" stroke="#4a73b0" stroke-width="2.5"><title>Metencephalon: becomes the pons and cerebellum</title></ellipse>
+          <g id="g-folia" clip-path="url(#metClip)" fill="none" stroke="#4a73b0" stroke-width="2"></g>
+          <ellipse id="g-mes" fill="#a9d5bd" stroke="#4f8f6f" stroke-width="2.5"><title>Mesencephalon: becomes the midbrain</title></ellipse>
+          <ellipse id="g-di" fill="#f7cf8f" stroke="#c98a2c" stroke-width="2.5"><title>Diencephalon: becomes the thalamus and hypothalamus</title></ellipse>
+          <ellipse id="g-tel" fill="#f4b29c" stroke="#c75b3f" stroke-width="2.5"><title>Telencephalon: becomes the cerebral hemispheres</title></ellipse>
+          <g clip-path="url(#telClip)"><g id="g-gyri" fill="none" stroke="#c75b3f" stroke-width="3" stroke-linecap="round"></g></g>
+          <text id="gAge" x="876" y="44" text-anchor="end" class="tlbl" style="font-size:34px;fill:var(--acc)"></text>
+        </svg>
+        <input type="range" id="gRange" min="0" max="400" value="0" aria-label="Age">
+        <div class="ticks" id="gTicks"></div>
+        <div class="legend">
+          <span><i style="background:#f4b29c"></i>Telencephalon</span><span><i style="background:#f7cf8f"></i>Diencephalon</span><span><i style="background:#a9d5bd"></i>Mesencephalon</span><span><i style="background:#a9c4ec"></i>Metencephalon</span><span><i style="background:#c9b6ea"></i>Myelencephalon</span><span><i style="background:#ddd8cc"></i>Spinal cord</span>
+        </div>
+      </div>
+      <div class="panel" aria-live="polite"><h3 id="gName"></h3><p id="gText"></p></div>
+    </div>
+  </section>
+
+  <section id="check">
+    <h2><span class="n">4</span>Quick check</h2>
+    <div id="quiz"></div>
+    <p class="sub" style="margin-top:18px">Keep exploring:</p><div class="related"><a href="../brain-timeline/">The Brain's Building Schedule</a><a href="../synaptic-pruning/">Synaptic Pruning</a><a href="../neocortex-layers/">The Six Layers of the Neocortex</a><a href="../cranial-nerves/">The Cranial Nerves</a></div>
+  </section>
+
+  <div class="foot">
+    <p class="embed"><span>Embed:</span>
+      <code id="embedCode">&lt;iframe src="https://nelurad.github.io/neurosims/neural-tube/" width="100%" height="1500" style="border:0" title="From Neural Tube to Brain"&gt;&lt;/iframe&gt;</code>
+      <button id="copyBtn" type="button">Copy</button></p>
+    <p>Part of <a href="../">NeuroSims</a>, made by <a href="https://nelurad.github.io/">Nelu Radpour</a> (Florida State University). Content licensed CC BY 4.0; code licensed MIT. Free to use and adapt with credit.</p>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const sm = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- 1. folding the neural tube
+const STAGES = [0, 0.38, 0.8, 1];
+let tS = 0, tRaf = 0;
+const crest = $('crest');
+const crestDots = Array.from({length: 10}, (_, i) => el('circle', {r: 7, fill: '#f2c14e', stroke: '#a77d0c', 'stroke-width': 1.5}, crest));
+function drawTube(s){
+  const L = 300, th = 2 * Math.PI * Math.min(1, s / 0.9), y0 = 240 + 140 * sm((s - 0.45) / 0.55);
+  const N = 48, pts = [];
+  for (let i = 0; i <= N; i++){
+    const phi = -th / 2 + th * i / N;
+    if (th < 1e-3) pts.push([300 + L * i / N, y0]);
+    else { const R = L / th; pts.push([450 + R * Math.sin(phi), y0 - R + R * Math.cos(phi)]); }
+  }
+  const closed = s >= 0.9;
+  const d = 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L') + (closed ? 'Z' : '');
+  $('plate').setAttribute('d', d); $('plateIn').setAttribute('d', d);
+  const [xl, yl] = pts[0], [xr, yr] = pts[N];
+  if (!closed){
+    $('ectoL').setAttribute('d', `M30 240 Q${xl - 50} 240 ${xl - 4} ${yl - 2}`);
+    $('ectoR').setAttribute('d', `M870 240 Q${xr + 50} 240 ${xr + 4} ${yr - 2}`);
+  } else {
+    $('ectoL').setAttribute('d', 'M30 240 L450 240'); $('ectoR').setAttribute('d', 'M870 240 L450 240');
+  }
+  $('noto').setAttribute('cx', 450); $('noto').setAttribute('cy', y0 + 52);
+  // neural crest: gathers at the fold tips, then streams sideways after closure
+  const showC = sm((s - 0.3) / 0.2), m = sm((s - 0.9) / 0.1);
+  crestDots.forEach((c, i) => {
+    const side = i % 2 ? 1 : -1, k = Math.floor(i / 2);
+    let x, y;
+    if (!closed){ x = (side < 0 ? xl : xr) + side * (6 + (k % 2) * 9); y = (side < 0 ? yl : yr) - 6 - k * 6; }
+    else { const top = y0 - 2 * (L / (2 * Math.PI)); x = 450 + side * (14 + k * 10 + m * (60 + k * 34)); y = (240 + top) / 2 + 6 + m * (k * 10 + 18); }
+    c.setAttribute('cx', x.toFixed(1)); c.setAttribute('cy', y.toFixed(1)); c.setAttribute('opacity', showC);
+  });
+  // labels
+  const R = th > 1e-3 ? L / th : 0;
+  const tp = $('tPlate');
+  tp.textContent = s < 0.2 ? 'Neural plate' : s < 0.9 ? 'Neural folds' : 'Neural tube';
+  if (s < 0.2){ tp.setAttribute('x', 390); tp.setAttribute('y', y0 - 26); }
+  else { tp.setAttribute('x', 450 + R + 30); tp.setAttribute('y', y0 - R * 0.55 + 8); }
+  $('tNoto').setAttribute('x', 482); $('tNoto').setAttribute('y', y0 + 60);
+  const tc = $('tCrest'); tc.setAttribute('opacity', showC);
+  if (!closed){ tc.setAttribute('x', xr + 24); tc.setAttribute('y', yr - 44); } else { tc.setAttribute('x', 560 + m * 120); tc.setAttribute('y', 236 + 14 + m * 48 + 30); }
+  const tca = $('tCanal'); tca.setAttribute('opacity', closed ? 1 : 0); tca.setAttribute('x', 395); tca.setAttribute('y', y0 - R + 7); tca.setAttribute('text-anchor', 'middle'); tca.setAttribute('x', 450);
+  tca.textContent = 'hollow';
+  const k = STAGES.reduce((b, v, i) => s >= v - 1e-6 ? i : b, 0);
+  document.querySelectorAll('#tSteps li').forEach((li, i) => li.classList.toggle('on', i === k));
+}
+function tweenTube(to, ms, done){
+  cancelAnimationFrame(tRaf); const from = tS, t0 = performance.now();
+  const step = () => { const t = reduce ? 1 : Math.min(1, (performance.now() - t0) / ms); tS = from + (to - from) * sm(t); drawTube(tS); if (t < 1) tRaf = requestAnimationFrame(step); else done && done(); };
+  tRaf = requestAnimationFrame(step);
+}
+const curStage = () => STAGES.reduce((b, v, i) => tS >= v - 1e-6 ? i : b, 0);
+$('tNext').onclick = () => { const k = curStage(); if (k < 3) tweenTube(STAGES[k + 1], 1400); };
+$('tBack').onclick = () => { const k = curStage(); if (k > 0) tweenTube(STAGES[k - 1], 900); };
+$('tPlay').onclick = () => { tS = 0; drawTube(0); tweenTube(1, 5200); };
+document.querySelectorAll('#tSteps li').forEach((li, i) => li.onclick = () => tweenTube(STAGES[i], 1200));
+drawTube(0);
+
+// ---------- 2. vesicle family tree
+const COL = {
+  prosen: ['#f6c09a', '#c9713f'], mesen: ['#a9d5bd', '#4f8f6f'], rhomb: ['#b8bdee', '#5d65b8'],
+  tel: ['#f4b29c', '#c75b3f'], di: ['#f7cf8f', '#c98a2c'], mes: ['#a9d5bd', '#4f8f6f'], met: ['#a9c4ec', '#4a73b0'], myel: ['#c9b6ea', '#7a5cb5'], cord: ['#ddd8cc', '#9b9586']
+};
+const PARTS = [
+  {k: 'prosen', name: 'Prosencephalon', lbl: 'Prosencephalon', kids: ['tel', 'di'], text: 'The <b>forebrain</b> vesicle, at the very front of the tube. About a week later it splits in two: the telencephalon and the diencephalon.', becomes: 'Everything in the forebrain: the cerebral hemispheres, thalamus and hypothalamus.'},
+  {k: 'mesen', name: 'Mesencephalon', lbl: 'Mesencephalon', kids: ['mes'], text: 'The <b>midbrain</b> vesicle. It is the only one that does not split.', becomes: 'The midbrain.'},
+  {k: 'rhomb', name: 'Rhombencephalon', lbl: 'Rhombencephalon', kids: ['met', 'myel'], text: 'The <b>hindbrain</b> vesicle, where the tube joins the spinal cord. It splits into the metencephalon and the myelencephalon.', becomes: 'The pons, cerebellum and medulla.'},
+  {k: 'tel', name: 'Telencephalon', lbl: 'Telencephalon', parent: 'prosen', text: 'It grows out as a pair of bulges, one on each side, which become the two <b>cerebral hemispheres</b>. It grows far more than any other vesicle and ends up covering most of the brain.', becomes: '<b>Becomes:</b> cerebral cortex, basal ganglia, hippocampus, amygdala, olfactory bulbs. <span class="vent">Its hollow center becomes the <b>lateral ventricles</b>.</span>'},
+  {k: 'di', name: 'Diencephalon', lbl: 'Diencephalon', parent: 'prosen', text: 'The middle of the forebrain. Two cups grow out of its sides and become the retinas, so your retina is, strictly speaking, part of the brain.', becomes: '<b>Becomes:</b> thalamus, hypothalamus, and the retina of each eye. <span class="vent">Its hollow center becomes the <b>third ventricle</b>.</span>'},
+  {k: 'mes', name: 'Mesencephalon', lbl: 'Mesencephalon', parent: 'mesen', text: 'Carries on from the primary midbrain vesicle and changes the least of all five.', becomes: '<b>Becomes:</b> the midbrain, including the superior and inferior colliculi and the substantia nigra. <span class="vent">Its hollow center narrows into the <b>cerebral aqueduct</b>.</span>'},
+  {k: 'met', name: 'Metencephalon', lbl: 'Metencephalon', parent: 'rhomb', text: 'The front half of the hindbrain. Its roof thickens and folds into the cerebellum.', becomes: '<b>Becomes:</b> the pons and the cerebellum. <span class="vent">Its hollow center becomes the upper <b>fourth ventricle</b>.</span>'},
+  {k: 'myel', name: 'Myelencephalon', lbl: 'Myelencephalon', parent: 'rhomb', text: 'The last vesicle, which blends into the spinal cord.', becomes: '<b>Becomes:</b> the medulla oblongata, which controls breathing and heart rate. <span class="vent">Its hollow center becomes the lower <b>fourth ventricle</b>.</span>'}
+];
+const lin = $('lin');
+el('text', {x: 250, y: 34, class: 'colhead'}, lin).textContent = '~4 weeks: 3 vesicles';
+el('text', {x: 600, y: 34, class: 'colhead'}, lin).textContent = '~5 weeks: 5 vesicles';
+// shapes [cx, cy, rx, ry]
+const SH = {
+  prosen: [[250, 128, 78, 66]], mesen: [[250, 258, 56, 50]], rhomb: [[250, 386, 66, 76]],
+  tel: [[545, 102, 60, 52], [655, 102, 60, 52]], di: [[600, 190, 52, 40]], mes: [[600, 272, 48, 40]], met: [[600, 354, 58, 42]], myel: [[600, 436, 48, 40]]
+};
+const conns = [];
+const connG = el('g', {}, lin);
+[['prosen', 'tel'], ['prosen', 'di'], ['mesen', 'mes'], ['rhomb', 'met'], ['rhomb', 'myel']].forEach(([a, b]) => {
+  const A = SH[a][0], B = SH[b][0];
+  const x1 = A[0] + A[2] + 6, y1 = A[1], x2 = B[0] - B[2] - 8, y2 = b === 'tel' ? B[1] + 20 : B[1];
+  conns.push({a, b, e: el('path', {d: `M${x1} ${y1} C${x1 + 90} ${y1} ${x2 - 90} ${y2} ${x2} ${y2}`, class: 'conn'}, connG)});
+});
+// cords
+el('rect', {x: 232, y: 450, width: 36, height: 62, rx: 12, fill: COL.cord[0], stroke: COL.cord[1], 'stroke-width': 2.5}, lin);
+el('rect', {x: 584, y: 466, width: 32, height: 46, rx: 12, fill: COL.cord[0], stroke: COL.cord[1], 'stroke-width': 2.5}, lin);
+const partG = {};
+PARTS.forEach(p => {
+  const g = el('g', {class: 'part', 'data-p': p.k, tabindex: 0, role: 'button', 'aria-label': p.name}, lin);
+  const ink = el('g', {class: 'ink'}, g);
+  SH[p.k].forEach(([cx, cy, rx, ry]) => el('ellipse', {cx, cy, rx, ry, fill: COL[p.k][0], stroke: COL[p.k][1], 'stroke-width': 3}, ink));
+  partG[p.k] = g;
+});
+// connect the two telencephalic bulges to the diencephalon
+el('path', {d: 'M560 140 Q600 160 640 140', stroke: COL.tel[1], 'stroke-width': 3, fill: COL.tel[0]}, partG.tel.firstChild);
+// hollow center (future ventricles)
+const lum = el('g', {fill: '#bfe0f5', stroke: '#3d7fb0', 'stroke-width': 2, 'pointer-events': 'none'}, lin);
+el('path', {d: 'M250 112 L250 512', stroke: '#3d7fb0', 'stroke-width': 9, 'stroke-linecap': 'round'}, lum);
+el('path', {d: 'M250 112 L250 512', stroke: '#bfe0f5', 'stroke-width': 5, 'stroke-linecap': 'round'}, lum);
+[[250, 128, 30, 26], [250, 258, 14, 14], [250, 386, 22, 32]].forEach(([cx, cy, rx, ry]) => el('ellipse', {cx, cy, rx, ry}, lum));
+el('path', {d: 'M545 102 L600 190 L655 102 M600 190 L600 512', stroke: '#3d7fb0', 'stroke-width': 9, 'stroke-linecap': 'round', fill: 'none'}, lum);
+el('path', {d: 'M545 102 L600 190 L655 102 M600 190 L600 512', stroke: '#bfe0f5', 'stroke-width': 5, 'stroke-linecap': 'round', fill: 'none'}, lum);
+[[545, 102, 22, 18], [655, 102, 22, 18], [600, 190, 12, 16], [600, 272, 5, 8], [600, 354, 22, 14], [600, 436, 12, 12]].forEach(([cx, cy, rx, ry]) => el('ellipse', {cx, cy, rx, ry}, lum));
+// labels
+const LBL = {prosen: [162, 134, 'end'], mesen: [184, 264, 'end'], rhomb: [174, 392, 'end'], tel: [726, 96, 'start'], di: [664, 196, 'start'], mes: [660, 278, 'start'], met: [670, 360, 'start'], myel: [660, 442, 'start']};
+const lblEl = {};
+PARTS.forEach(p => { const [x, y, a] = LBL[p.k]; const t = el('text', {x, y, 'text-anchor': a, class: 'lbl', 'data-p': p.k}, lin); t.textContent = p.lbl; lblEl[p.k] = t; });
+el('text', {x: 250, y: 505, 'text-anchor': 'middle', class: 'lbl', style: 'font-size:17px;fill:#6b6f76', transform: 'translate(-92 0)'}, lin).textContent = 'spinal cord';
+
+const seen = new Set();
+function pick(k){
+  const p = PARTS.find(x => x.k === k); if (!p) return;
+  const fam = new Set([k, ...(p.kids || []), ...(p.parent ? [p.parent] : [])]);
+  lin.classList.add('dim');
+  PARTS.forEach(q => { partG[q.k].classList.toggle('hl', fam.has(q.k)); partG[q.k].classList.toggle('on', q.k === k); lblEl[q.k].classList.toggle('hl', fam.has(q.k)); });
+  conns.forEach(c => c.e.classList.toggle('hl', fam.has(c.a) && fam.has(c.b)));
+  $('pName').textContent = p.name; $('pText').innerHTML = p.text; $('pBecomes').innerHTML = p.parent || !p.kids ? p.becomes : '<b>Splits into:</b> ' + p.kids.map(c => PARTS.find(x => x.k === c).name).join(' and ') + '.';
+  if (!p.parent && p.kids && p.kids.length === 1) $('pBecomes').innerHTML = '<b>Stays as:</b> the mesencephalon.';
+  document.querySelectorAll('#chips .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === k));
+  seen.add(k); $('pHint').textContent = seen.size < PARTS.length ? `${seen.size} of ${PARTS.length} vesicles explored.` : 'You explored every vesicle!';
+}
+PARTS.forEach(p => { const b = document.createElement('button'); b.className = 'chip'; b.type = 'button'; b.dataset.p = p.k; b.textContent = (p.parent ? '' : '') + p.name + (p.parent ? '' : ' (primary)'); b.onclick = () => pick(p.k); $('chips').appendChild(b); });
+lin.addEventListener('click', e => { const g = e.target.closest('[data-p]'); if (g) pick(g.dataset.p); });
+lin.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset.p){ e.preventDefault(); pick(e.target.dataset.p); } });
+pick('prosen');
+
+// ---------- 3. growth series
+const KF = {
+  tel:  [[345, 245, 48, 44, 0], [318, 236, 74, 64, 0], [380, 190, 150, 105, 0], [420, 190, 230, 150, 0], [430, 185, 270, 165, 0]],
+  di:   [[368, 200, 42, 40, 0], [398, 192, 46, 42, 0], [440, 228, 46, 40, 0], [470, 240, 50, 40, 0], [480, 250, 50, 40, 0]],
+  mes:  [[450, 150, 56, 46, 0], [462, 140, 60, 50, 0], [520, 190, 60, 50, 0], [560, 262, 45, 40, 0], [580, 282, 40, 35, 0]],
+  met:  [[540, 185, 46, 46, 0], [556, 194, 50, 46, 0], [572, 268, 60, 45, 0], [608, 322, 75, 50, 0], [648, 334, 85, 55, 0]],
+  myel: [[586, 262, 36, 56, -15], [592, 272, 38, 60, -15], [592, 335, 30, 46, -10], [588, 382, 28, 40, 0], [600, 398, 26, 38, 0]],
+  cord: [[598, 300, 585, 458, 30], [600, 315, 592, 458, 28], [596, 365, 596, 462, 24], [588, 405, 588, 466, 20], [600, 420, 600, 468, 18]]
+};
+const GST = [
+  {age: '4 weeks', name: '4 weeks: three swellings', text: 'The front of the newly closed tube has three bulges: forebrain, midbrain and hindbrain. The tube bends sharply forward at the midbrain. The whole embryo is only about 4 mm long, the size of a grain of rice.'},
+  {age: '6 weeks', name: '6 weeks: five vesicles', text: 'The forebrain has split into the <b>telencephalon</b> and <b>diencephalon</b>, and the hindbrain into the <b>metencephalon</b> and <b>myelencephalon</b>. The embryo is about 1 cm long.'},
+  {age: '11 weeks', name: '11 weeks: the hemispheres balloon', text: 'The telencephalon swells into two <b>cerebral hemispheres</b> that grow backward over the diencephalon and midbrain. The cerebellum starts to bulge from the metencephalon. The surface is still completely smooth.'},
+  {age: '6 months', name: '6 months: first folds', text: 'The hemispheres now cover most of the brainstem. The first deep grooves appear, such as the <b>lateral sulcus</b>, which separates the temporal lobe. The cerebellum begins to fold too.'},
+  {age: 'Birth', name: 'Birth: folded and growing', text: 'The main folds (gyri and sulci) of the adult brain are in place, packing a large cortex into a small skull. The newborn brain weighs about 350 g, roughly a quarter of its adult weight, and it will keep growing for years. See <a href="../brain-timeline/">The Brain\'s Building Schedule</a>.'}
+];
+// deterministic squiggly gyri, drawn for the final telencephalon and scaled down for earlier ones
+(function makeGyri(){
+  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const g = $('g-gyri');
+  el('path', {id: 'sulcLat', d: 'M250 262 C320 236 380 212 450 196 C500 186 540 178 585 160', 'stroke-width': 4}, g);
+  el('path', {id: 'sulcCen', d: 'M462 22 C452 60 470 90 452 120 C440 140 446 160 432 190', 'stroke-width': 4}, g);
+  const fine = el('g', {id: 'gyriFine'}, g);
+  for (let i = 0; i < 34; i++){
+    const x = 170 + rnd() * 520, y = 40 + rnd() * 300, a = rnd() * Math.PI, len = 50 + rnd() * 70;
+    const dx = Math.cos(a) * len / 4, dy = Math.sin(a) * len / 4;
+    let d = `M${x.toFixed(0)} ${y.toFixed(0)}`;
+    for (let j = 1; j <= 4; j++){ const w = (j % 2 ? 1 : -1) * (8 + rnd() * 10); d += ` Q${(x + dx * (j - .5) - dy / len * 4 * w).toFixed(0)} ${(y + dy * (j - .5) + dx / len * 4 * w).toFixed(0)} ${(x + dx * j).toFixed(0)} ${(y + dy * j).toFixed(0)}`; }
+    el('path', {d}, fine);
+  }
+})();
+const lerp = (a, b, f) => a.map((v, i) => v + (b[i] - v) * f);
+function at(arr, t){ const i = Math.min(3, Math.floor(t)), f = sm(t - i); return lerp(arr[i], arr[i + 1], f); }
+function setE(e, [cx, cy, rx, ry, rot]){ e.setAttribute('cx', cx); e.setAttribute('cy', cy); e.setAttribute('rx', rx); e.setAttribute('ry', ry); e.setAttribute('transform', `rotate(${rot} ${cx} ${cy})`); }
+function drawGrow(t){
+  ['tel', 'di', 'mes', 'met', 'myel'].forEach(k => setE($('g-' + k), at(KF[k], t)));
+  const T = at(KF.tel, t); setE($('telClipE'), T);
+  $('g-gyri').setAttribute('transform', `translate(${T[0]} ${T[1]}) scale(${T[2] / 270} ${T[3] / 165}) translate(-430 -185)`);
+  $('sulcLat').setAttribute('opacity', sm((t - 2.3) / 0.9)); $('sulcCen').setAttribute('opacity', sm((t - 2.9) / 0.8)); $('gyriFine').setAttribute('opacity', sm((t - 3.1) / 0.9));
+  const M = at(KF.met, t); setE($('metClipE'), M);
+  const fol = $('g-folia'); fol.innerHTML = ''; fol.setAttribute('opacity', sm((t - 2.4) / 1.2));
+  for (let i = -2; i <= 3; i++){ const y = M[1] + i * M[3] * 0.28; el('path', {d: `M${M[0] - M[2]} ${y + 10} Q${M[0]} ${y - 14} ${M[0] + M[2]} ${y + 10}`}, fol); }
+  const [x1, y1, x2, y2, w] = at(KF.cord, t);
+  $('g-cord').setAttribute('d', `M${x1 - w / 2} ${y1} L${x2 - w * 0.4} ${y2} L${x2 + w * 0.4} ${y2} L${x1 + w / 2} ${y1} Z`);
+  const k = Math.round(t), st = GST[k];
+  $('gAge').textContent = st.age; $('gName').textContent = st.name; $('gText').innerHTML = st.text;
+  document.querySelectorAll('#gTicks button').forEach((b, i) => b.classList.toggle('on', i === k));
+}
+let gRaf = 0;
+GST.forEach((s, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = s.age; b.onclick = () => {
+  cancelAnimationFrame(gRaf); const from = $('gRange').value / 100, to = i, t0 = performance.now();
+  const step = () => { const f = reduce ? 1 : Math.min(1, (performance.now() - t0) / 900); const v = from + (to - from) * sm(f); $('gRange').value = v * 100; drawGrow(v); if (f < 1) gRaf = requestAnimationFrame(step); };
+  gRaf = requestAnimationFrame(step); }; $('gTicks').appendChild(b); });
+$('gRange').addEventListener('input', e => { cancelAnimationFrame(gRaf); drawGrow(e.target.value / 100); });
+drawGrow(0);
+
+// ---------- quiz
+const QUIZ = [
+  {q: 'What does the hollow center of the neural tube become?', opts: ['The spinal nerves', 'The ventricles', 'The meninges', 'The blood vessels'], a: 1, why: 'The hollow center becomes the ventricles and the central canal of the spinal cord, all filled with cerebrospinal fluid.'},
+  {q: 'Which secondary vesicle becomes the thalamus and hypothalamus?', opts: ['Telencephalon', 'Diencephalon', 'Mesencephalon', 'Metencephalon'], a: 1, why: 'The diencephalon becomes the thalamus and hypothalamus (and the retinas).'},
+  {q: 'The cerebellum grows from which vesicle?', opts: ['Myelencephalon', 'Mesencephalon', 'Metencephalon', 'Telencephalon'], a: 2, why: 'The metencephalon becomes the pons and the cerebellum.'},
+  {q: 'Which primary vesicle does <i>not</i> split in two?', opts: ['Prosencephalon', 'Mesencephalon', 'Rhombencephalon'], a: 1, why: 'The mesencephalon (midbrain) stays as one vesicle.'},
+  {q: 'Neural crest cells mostly go on to build...', opts: ['The cerebral cortex', 'The peripheral nervous system', 'The cerebellum', 'The retina'], a: 1, why: 'Neural crest cells form most of the peripheral nervous system, including sensory and autonomic ganglia and Schwann cells.'}
+];
+// ---- quiz
+QUIZ.forEach((q, qi) => {
+  const d = document.createElement('div'); d.className = 'q';
+  d.innerHTML = `<p>${qi + 1}. ${q.q}</p><div class="opts"></div><p class="fb" aria-live="polite"></p>`;
+  q.opts.forEach((o, oi) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = o;
+    b.onclick = () => { const ok = oi === q.a; b.classList.add(ok ? 'right' : 'wrong'); d.querySelector('.fb').innerHTML = (ok ? '✓ ' : '✗ ') + (ok ? q.why : (q.hint || 'Not quite. Try another answer.')); };
+    d.querySelector('.opts').appendChild(b); });
+  $('quiz').appendChild(d);
+});
+$('copyBtn').addEventListener('click', () => { navigator.clipboard.writeText($('embedCode').textContent).then(() => { $('copyBtn').textContent = 'Copied'; setTimeout(() => $('copyBtn').textContent = 'Copy', 1500); }); });
+</script>
+</body>
+</html>
