@@ -320,6 +320,7 @@
   .cfx .good{color:var(--good);font-weight:700}.cfx .bad{color:var(--bad);font-weight:700}
   @media (max-width:900px){.cfx{grid-template-columns:1fr 1fr}.nextup{padding:18px}}
   @media (max-width:560px){.cfx{grid-template-columns:1fr}}
+  .step .num{display:none!important}
 </style>
 </head>
 <body>
@@ -328,17 +329,10 @@
   <header class="hero" id="top">
     <a class="back" href="../">← All NeuroSims</a>
     <div class="heroText">
-    <p class="kicker" style="margin-top:28px">NeuroSims · Emotion, part 2</p>
     <h1>Emotion <span class="mark" style="--hcol:var(--c5)">Circuits</span></h1>
     <p class="big">Which brain parts make you want things, fear things, or want to fight? Follow the reward circuit, the limbic system, the amygdala's two roads to fear, the overlapping networks behind every emotion, and the biology of aggression.</p>
     </div>
     <div class="heroArt" aria-hidden="true"><svg viewBox="0 0 430 380"><path class="twinkle " d="M40 54 L44.480000000000004 65.52 L56 70 L44.480000000000004 74.48 L40 86 L35.519999999999996 74.48 L24 70 L35.519999999999996 65.52Z" fill="#20b393" stroke="#231d3b" stroke-width="3" stroke-linejoin="round"/><path class="twinkle d2" d="M400 288 L403.36 296.64 L412 300 L403.36 303.36 L400 312 L396.64 303.36 L388 300 L396.64 296.64Z" fill="#ffb627" stroke="#231d3b" stroke-width="3" stroke-linejoin="round"/><g class="floaty"><g transform="translate(0,0)"><rect x="184" y="236" width="56" height="62" rx="14" fill="#ffb3c7" stroke="#231d3b" stroke-width="5.5"/><g stroke="#231d3b" stroke-width="11" fill="#ffb3c7"><circle cx="120" cy="165" r="66"/><circle cx="178" cy="118" r="74"/><circle cx="258" cy="112" r="76"/><circle cx="318" cy="160" r="62"/><circle cx="258" cy="200" r="74"/><circle cx="170" cy="206" r="64"/><circle cx="210" cy="160" r="70"/></g><g fill="#ffb3c7"><circle cx="120" cy="165" r="66"/><circle cx="178" cy="118" r="74"/><circle cx="258" cy="112" r="76"/><circle cx="318" cy="160" r="62"/><circle cx="258" cy="200" r="74"/><circle cx="170" cy="206" r="64"/><circle cx="210" cy="160" r="70"/></g><g fill="none" stroke="#e07a98" stroke-width="5" stroke-linecap="round"><path d="M120 110 q20 -14 36 6 q14 16 30 0"/><path d="M232 74 q16 18 4 34 q-10 16 8 28"/><path d="M300 118 q-18 6 -14 26 q4 18 -12 26"/><path d="M92 168 q18 -8 26 8"/><path d="M330 196 q-20 -2 -26 16"/><path d="M150 246 q10 -16 30 -8"/></g><ellipse cx="180" cy="178" rx="11" ry="14" fill="#231d3b"/><ellipse cx="252" cy="178" rx="11" ry="14" fill="#231d3b"/><circle cx="184" cy="172" r="4" fill="#fff"/><circle cx="256" cy="172" r="4" fill="#fff"/><ellipse cx="156" cy="204" rx="14" ry="8" fill="#ff7d9c" opacity=".55"/><ellipse cx="276" cy="204" rx="14" ry="8" fill="#ff7d9c" opacity=".55"/><path d="M196 206 q20 22 40 0" fill="none" stroke="#231d3b" stroke-width="6" stroke-linecap="round"/></g><path class="twinkle " transform="translate(372 80) scale(1.7)" d="M4 -22 L-10 3 L0 3 L-4 22 L10 -3 L0 -3Z" fill="#ffb627" stroke="#231d3b" stroke-width="1.76" stroke-linejoin="round"/><path class="twinkle d2" transform="translate(58 240) scale(1.3)" d="M4 -22 L-10 3 L0 3 L-4 22 L10 -3 L0 -3Z" fill="#9b5de5" stroke="#231d3b" stroke-width="2.31" stroke-linejoin="round"/><path class="twinkle d3" transform="translate(405 200) scale(1.1)" d="M4 -22 L-10 3 L0 3 L-4 22 L10 -3 L0 -3Z" fill="#ffb627" stroke="#231d3b" stroke-width="2.73" stroke-linejoin="round"/></g></svg></div>
-    <div class="facts3">
-      <div><b>2 routes</b>from the thalamus to the amygdala: a fast, crude "low road" and a slower, detailed "high road"</div>
-      <div><b>~60%</b>stronger amygdala response to upsetting pictures after one night without sleep (Yoo et al., 2007)</div>
-      <div><b>0</b>brain regions that belong to just one emotion. Fear, anger, sadness and joy use overlapping networks.</div>
-    </div>
-    <p class="hint">Teaching on a projector? Press <span class="kbd">P</span> for Present mode, then <span class="kbd">→</span>/<span class="kbd">←</span> to move between sections. <span class="kbd">T</span> switches between light and dark themes.</p>
     <nav class="series" aria-label="Emotion series"><span class="slab">Emotion series</span><a href="../emotion/">1 · What is an emotion?</a><a href="../emotion-circuits/" class="on" aria-current="page">2 · Emotion circuits</a><a href="../stress/">3 · Stress and the HPA axis</a></nav>
   </header>
 
@@ -351,9 +345,8 @@
   </nav>
 
 <section class="s" id="reward" data-title="Reward">
-    <p class="kicker">Part 1</p>
     <h2 class="sec">The brain's reward circuit</h2>
-    <div class="plain"><span class="ptag">In plain words</span>Deep in your brain is a <b>reward circuit</b> that runs on <b>dopamine</b>. It makes things feel good and makes you want to do them again. Rats will press a lever thousands of times just to switch it on.</div>
+    <div class="plain">Deep in your brain is a <b>reward circuit</b> that runs on <b>dopamine</b>. It makes things feel good and makes you want to do them again. Rats will press a lever thousands of times just to switch it on.</div>
     <p class="lede">In 1954, <b>Olds and Milner</b> found that rats would press a lever over and over to get a tiny pulse of electricity into certain brain sites. The best sites run along the <b>medial forebrain bundle</b>, which carries dopamine neurons from the midbrain (VTA) past the hypothalamus to the <b>nucleus accumbens</b>. Choose where to place the electrode, then watch the rat.</p>
     <div class="stage">
       <div class="box"><svg id="rwBrain" viewBox="-70 0 775 430" role="img" aria-label="Side view of the brain with reward regions"></svg>
@@ -370,9 +363,8 @@
   </section>
 
 <section class="s alt" id="limbic" data-title="Limbic system">
-    <p class="kicker">Part 2</p>
     <h2 class="sec">Lesions point to a limbic system</h2>
-    <div class="plain"><span class="ptag">In plain words</span>Early scientists found emotion's brain parts by seeing what changed when areas were damaged. They mapped a ring of structures along the brain's inner wall and called it the <b>limbic system</b>.</div>
+    <div class="plain">Early scientists found emotion's brain parts by seeing what changed when areas were damaged. They mapped a ring of structures along the brain's inner wall and called it the <b>limbic system</b>.</div>
     <p class="lede">Early clues came from damage. Remove an animal's cortex and it flies into rage at the slightest touch (<b>decorticate rage</b>), so the cortex must normally hold rage back. <b>Papez (1937)</b> proposed a loop of interconnected structures on the inner (medial) wall of the brain as the circuit for emotion. Press Play to follow it, then try the lesions.</p>
     <div class="stage">
       <div class="box"><svg id="lbBrain" viewBox="-70 0 775 430" role="img" aria-label="Side view of the brain with the Papez circuit"></svg>
@@ -388,9 +380,8 @@
   </section>
 
 <section class="s" id="fear" data-title="Fear">
-    <p class="kicker">Part 3</p>
     <h2 class="sec">The amygdala: fast and slow roads to fear</h2>
-    <div class="plain"><span class="ptag">In plain words</span>The <b>amygdala</b> is your brain's smoke alarm. It gets a quick, blurry warning (the fast road) so you jump first, then a slower, detailed look (the slow road) that tells you whether it was a snake or just a stick.</div>
+    <div class="plain">The <b>amygdala</b> is your brain's smoke alarm. It gets a quick, blurry warning (the fast road) so you jump first, then a slower, detailed look (the slow road) that tells you whether it was a snake or just a stick.</div>
     <p class="lede">Something long and curved lies on the trail. <b>LeDoux</b> showed that sensory information reaches the amygdala by two routes from the thalamus. The <b>low road</b> goes straight there: fast, crude and unconscious. The <b>high road</b> goes through sensory cortex first: slower, detailed and conscious. Run the race.</p>
     <div class="stage">
       <div class="box"><svg id="frBrain" viewBox="-70 0 775 430" role="img" aria-label="Side view of the brain showing the low road and high road to the amygdala"></svg>
@@ -409,9 +400,8 @@
   </section>
 
 <section class="s alt" id="network" data-title="Overlap">
-    <p class="kicker">Part 4</p>
     <h2 class="sec">Different emotions, overlapping brain regions</h2>
-    <div class="plain"><span class="ptag">In plain words</span>There's no single "happy spot" or "fear spot." Every emotion uses a team of brain areas, and the same players show up in many different emotions. Losing sleep makes the alarm louder and the brakes weaker.</div>
+    <div class="plain">There's no single "happy spot" or "fear spot." Every emotion uses a team of brain areas, and the same players show up in many different emotions. Losing sleep makes the alarm louder and the brakes weaker.</div>
     <p class="lede">There is no "fear center" and "happiness center". Brain-imaging studies find that each emotion activates a <b>network</b>, and the networks overlap heavily (Lindquist et al., 2012). Click through the emotions and watch the same regions light up again and again.</p>
     <div class="stage">
       <div class="box"><svg id="nwBrain" viewBox="-70 0 775 430" role="img" aria-label="Side view of the brain with emotion-related regions"></svg>
@@ -441,9 +431,8 @@
   </section>
 
 <section class="s" id="aggression" data-title="Aggression">
-    <p class="kicker">Part 5</p>
     <h2 class="sec">What makes us aggressive?</h2>
-    <div class="plain"><span class="ptag">In plain words</span>Aggression comes from a mix of hormones, brain chemicals and brain areas. <b>Testosterone</b> tends to push it up (clearly in animals, less clearly in people), <b>serotonin</b> tends to hold it back, and part of the hypothalamus can trigger an attack.</div>
+    <div class="plain">Aggression comes from a mix of hormones, brain chemicals and brain areas. <b>Testosterone</b> tends to push it up (clearly in animals, less clearly in people), <b>serotonin</b> tends to hold it back, and part of the hypothalamus can trigger an attack.</div>
     <p class="lede"><b>Aggression</b> is behavior meant to harm another. Two chemicals and one brain region keep coming up: <b>testosterone</b> (clear in animals, murky in humans), <b>serotonin</b> (which normally holds aggression back) and the <b>ventromedial hypothalamus</b> (which can drive an attack). Adjust them.</p>
     <div class="stage">
       <div class="box">
@@ -460,9 +449,8 @@
   </section>
 
   <section class="s alt" id="review" data-title="Review">
-    <p class="kicker">Review</p>
     <h2 class="sec">Check yourself</h2>
-    <div class="plain"><span class="ptag">In plain words</span>Can you explain these out loud to a friend? If so, you've got it. Then try the quiz.</div>
+    <div class="plain">Can you explain these out loud to a friend? If so, you've got it. Then try the quiz.</div>
     <div class="box" style="max-width:900px"><h3>You should be able to explain…</h3><ul style="margin:.3em 0;padding-left:1.2em;line-height:1.75"><li>Reward circuit: medial forebrain bundle, nucleus accumbens, dopamine</li><li>Decorticate rage, the Papez circuit and Klüver–Bucy syndrome</li><li>The amygdala's low road vs. high road</li><li>Why emotions use overlapping networks, and what sleep loss does to them</li><li>Testosterone and serotonin in aggression</li></ul></div>
     <h3 style="margin-top:34px">Quick review</h3>
     <div class="quiz">

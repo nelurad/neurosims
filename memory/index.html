@@ -342,6 +342,7 @@
   .cfx .good{color:var(--good);font-weight:700}.cfx .bad{color:var(--bad);font-weight:700}
   @media (max-width:900px){.cfx{grid-template-columns:1fr 1fr}.nextup{padding:18px}}
   @media (max-width:560px){.cfx{grid-template-columns:1fr}}
+  .step .num{display:none!important}
 </style>
 </head>
 <body>
@@ -350,17 +351,10 @@
   <header class="hero" id="top">
     <a class="back" href="../">← All NeuroSims</a>
     <div class="heroText">
-    <p class="kicker" style="margin-top:28px">NeuroSims · Memory, part 1</p>
     <h1>The <span class="mark" style="--hcol:var(--c3)">Remembering</span> Brain</h1>
     <p class="big">Where are new memories made? This first part starts with the basics, then follows the patient who couldn't form new memories, the sea-horse-shaped structure he lost, and the brain's built-in map.</p>
     </div>
     <div class="heroArt" aria-hidden="true"><svg viewBox="0 0 430 400"><path class="twinkle " d="M30 256 L33.92 266.08 L44 270 L33.92 273.92 L30 284 L26.08 273.92 L16 270 L26.08 266.08Z" fill="#ffb627" stroke="#231d3b" stroke-width="3" stroke-linejoin="round"/><path class="twinkle d2" d="M410 338 L413.36 346.64 L422 350 L413.36 353.36 L410 362 L406.64 353.36 L398 350 L406.64 346.64Z" fill="#9b5de5" stroke="#231d3b" stroke-width="3" stroke-linejoin="round"/><g class="floaty"><g transform="translate(-10,40)"><rect x="184" y="236" width="56" height="62" rx="14" fill="#ffb3c7" stroke="#231d3b" stroke-width="5.5"/><g stroke="#231d3b" stroke-width="11" fill="#ffb3c7"><circle cx="120" cy="165" r="66"/><circle cx="178" cy="118" r="74"/><circle cx="258" cy="112" r="76"/><circle cx="318" cy="160" r="62"/><circle cx="258" cy="200" r="74"/><circle cx="170" cy="206" r="64"/><circle cx="210" cy="160" r="70"/></g><g fill="#ffb3c7"><circle cx="120" cy="165" r="66"/><circle cx="178" cy="118" r="74"/><circle cx="258" cy="112" r="76"/><circle cx="318" cy="160" r="62"/><circle cx="258" cy="200" r="74"/><circle cx="170" cy="206" r="64"/><circle cx="210" cy="160" r="70"/></g><g fill="none" stroke="#e07a98" stroke-width="5" stroke-linecap="round"><path d="M120 110 q20 -14 36 6 q14 16 30 0"/><path d="M232 74 q16 18 4 34 q-10 16 8 28"/><path d="M300 118 q-18 6 -14 26 q4 18 -12 26"/><path d="M92 168 q18 -8 26 8"/><path d="M330 196 q-20 -2 -26 16"/><path d="M150 246 q10 -16 30 -8"/></g><ellipse cx="180" cy="178" rx="11" ry="14" fill="#231d3b"/><ellipse cx="252" cy="178" rx="11" ry="14" fill="#231d3b"/><circle cx="184" cy="172" r="4" fill="#fff"/><circle cx="256" cy="172" r="4" fill="#fff"/><ellipse cx="156" cy="204" rx="14" ry="8" fill="#ff7d9c" opacity=".55"/><ellipse cx="276" cy="204" rx="14" ry="8" fill="#ff7d9c" opacity=".55"/><path d="M196 206 q20 22 40 0" fill="none" stroke="#231d3b" stroke-width="6" stroke-linecap="round"/></g><circle cx="332" cy="128" r="8" fill="#fff" stroke="#231d3b" stroke-width="4"/><circle cx="350" cy="106" r="12" fill="#fff" stroke="#231d3b" stroke-width="4"/><g transform="rotate(6 360 50)"><rect x="306" y="0" width="116" height="92" rx="10" fill="#fff" stroke="#231d3b" stroke-width="5"/><rect x="318" y="11" width="92" height="56" rx="4" fill="#bfe3ff" stroke="#231d3b" stroke-width="3"/><circle cx="392" cy="26" r="9" fill="#ffb627" stroke="#231d3b" stroke-width="3"/><path d="M318 67 L348 38 L368 54 L382 42 L410 67Z" fill="#20b393" stroke="#231d3b" stroke-width="3" stroke-linejoin="round"/></g><path class="twinkle d3" d="M60 34 L64.48 45.519999999999996 L76 50 L64.48 54.480000000000004 L60 66 L55.519999999999996 54.480000000000004 L44 50 L55.519999999999996 45.519999999999996Z" fill="#4d8dff" stroke="#231d3b" stroke-width="3" stroke-linejoin="round"/></g></svg></div>
-    <div class="facts3">
-      <div><b>1953</b>the year Henry Molaison (H.M.) had surgery that left him unable to form new long-term memories of facts and events</div>
-      <div><b>~5 cm</b>of tissue removed along the inner side of each temporal lobe, as MRI later showed (Corkin et al., 1997)</div>
-      <div><b>2014</b>Nobel Prize for discovering place cells and grid cells, the brain's positioning system</div>
-    </div>
-    <p class="hint">Teaching on a projector? Press <span class="kbd">P</span> for Present mode, then <span class="kbd">→</span>/<span class="kbd">←</span> to move between sections. <span class="kbd">T</span> switches between light and dark themes.</p>
     <nav class="series" aria-label="Memory series"><span class="slab">Memory series</span><a href="../memory/" class="on" aria-current="page">1 · Amnesia and the hippocampus</a><a href="../memory-systems/">2 · Kinds of memory</a><a href="../memory-real-life/">3 · Memory in real life</a></nav>
   </header>
 
@@ -373,9 +367,8 @@
   </nav>
 
 <section class="s" id="basics" data-title="Start here">
-    <p class="kicker">Start here</p>
     <h2 class="sec">What is a memory, anyway?</h2>
-    <div class="plain"><span class="ptag">In plain words</span>A memory is <b>a change in your brain that lets the past shape what you do now</b>. Remembering your friend's name, knowing how to ride a bike and flinching at the sound of a dentist's drill are all memories. Your brain keeps each kind in a different way, in different places.</div>
+    <div class="plain">A memory is <b>a change in your brain that lets the past shape what you do now</b>. Remembering your friend's name, knowing how to ride a bike and flinching at the sound of a dentist's drill are all memories. Your brain keeps each kind in a different way, in different places.</div>
 
     <div class="steps">
       <div class="step"><span class="num">1</span><svg class="ico" viewBox="0 0 220 96" aria-hidden="true"><g stroke="#231d3b" stroke-width="4"><rect x="20" y="22" width="34" height="26" rx="5" fill="#bfe3ff"/><rect x="40" y="56" width="30" height="24" rx="5" fill="#ffd27a"/><rect x="164" y="20" width="36" height="24" rx="5" fill="#cfc6ff"/><rect x="168" y="56" width="30" height="26" rx="5" fill="#a8e6d4"/></g><circle cx="112" cy="44" r="26" fill="#fff" fill-opacity=".7" stroke="#231d3b" stroke-width="5"/><path d="M130 62 L152 84" stroke="#231d3b" stroke-width="9" stroke-linecap="round"/><circle cx="112" cy="44" r="9" fill="#ff6b6b" stroke="#231d3b" stroke-width="3"/></svg><h3>Get it in</h3><p><b>Encoding.</b> You can only remember what you paid attention to. Your senses take in a flood of information, and attention picks what gets through.</p><span class="eg">Can't find your keys? You probably weren't paying attention when you put them down.</span></div>
@@ -412,9 +405,8 @@
   </section>
 
 <section class="s alt" id="hm" data-title="Patient H.M.">
-    <p class="kicker">Part 1</p>
     <h2 class="sec">Patient H.M.: the present kept vanishing</h2>
-    <div class="plain"><span class="ptag">In plain words</span>One man's brain surgery taught us where new memories are made. After a deep part of both sides of his brain was removed, Henry could still talk, joke, think and remember his childhood. But anything new slipped away within minutes, like writing on a whiteboard that kept getting erased.</div>
+    <div class="plain">One man's brain surgery taught us where new memories are made. After a deep part of both sides of his brain was removed, Henry could still talk, joke, think and remember his childhood. But anything new slipped away within minutes, like writing on a whiteboard that kept getting erased.</div>
     <p class="lede">In 1953, a 27-year-old named <b>Henry Molaison</b> had surgery for epilepsy so severe that drugs could not control it. The surgeon removed the <b>medial temporal lobe on both sides</b>: much of the hippocampus, the amygdala and the nearby cortex. The seizures improved, but Henry could no longer form new long-term memories of facts and events. He met his doctors again and again as strangers for the rest of his life.</p>
     <div class="stage even" style="margin-bottom:22px">
       <div class="box">
@@ -459,9 +451,8 @@
   </section>
 
 <section class="s" id="anatomy" data-title="The hippocampus">
-    <p class="kicker">Part 2</p>
     <h2 class="sec">Where new memories are made</h2>
-    <div class="plain"><span class="ptag">In plain words</span>The <b>hippocampus</b> is a curled structure tucked deep inside each side of your brain, shaped a bit like a sea horse. Think of it as the brain's <b>"save" button</b> for new facts and events.</div>
+    <div class="plain">The <b>hippocampus</b> is a curled structure tucked deep inside each side of your brain, shaped a bit like a sea horse. Think of it as the brain's <b>"save" button</b> for new facts and events.</div>
     <p class="lede">The <b>hippocampus</b> (Latin for "sea horse") curls along the inner floor of each temporal lobe. Its output bundle, the <b>fornix</b>, arches up and forward to the <b>mammillary bodies</b> of the hypothalamus. In the drawing the temporal lobe is see-through so you can find it.</p>
     <div class="stage">
       <div class="box"><svg id="latA" viewBox="-80 0 840 490" role="img" aria-label="Side view of the brain with the hippocampus, fornix and mammillary body seen through the temporal lobe"></svg></div>
@@ -489,9 +480,8 @@
   </section>
 
 <section class="s alt" id="space" data-title="Place cells">
-    <p class="kicker">Part 3</p>
     <h2 class="sec">Where am I? Place cells and grid cells</h2>
-    <div class="plain"><span class="ptag">In plain words</span>Your brain has a built-in map. Some neurons fire only when you're in one particular spot in a room. Others mark out a pattern like graph paper, so your brain always knows where you are.</div>
+    <div class="plain">Your brain has a built-in map. Some neurons fire only when you're in one particular spot in a room. Others mark out a pattern like graph paper, so your brain always knows where you are.</div>
     <p class="lede">Record from single neurons in a rat's hippocampus as it explores, and each <b>place cell</b> fires only when the rat is in one particular spot, its <b>place field</b> (O'Keefe &amp; Dostrovsky, 1971). Together they form a <b>cognitive map</b>. Next door in the entorhinal cortex, <b>grid cells</b> fire at many spots that form a hexagonal grid, like map coordinates (Hafting et al., 2005). Watch the fields appear, or steer the rat with your pointer.</p>
     <div class="stage">
       <div class="box">
@@ -509,9 +499,8 @@
   </section>
 
 <section class="s" id="mirror" data-title="Mirror tracing">
-    <p class="kicker">Part 4</p>
     <h2 class="sec">Learning without remembering</h2>
-    <div class="plain"><span class="ptag">In plain words</span>Henry got better at a tricky drawing task every single day, yet never remembered doing it before. So <b>knowing how</b> (skills) and <b>knowing that</b> (facts) must use different brain systems.</div>
+    <div class="plain">Henry got better at a tricky drawing task every single day, yet never remembered doing it before. So <b>knowing how</b> (skills) and <b>knowing that</b> (facts) must use different brain systems.</div>
     <p class="lede">Brenda Milner gave H.M. a hard task: trace a star while seeing your hand only in a <b>mirror</b>. Over three days his errors dropped just like a healthy person's, yet each day he said he had <b>never done the task before</b>. Try it: the mirror flips up and down. Press inside the star near the dot and trace the path between the lines.</p>
     <div class="stage">
       <div class="box">
@@ -528,9 +517,8 @@
   </section>
 
 <section class="s alt" id="circuit" data-title="More patients">
-    <p class="kicker">Part 5</p>
     <h2 class="sec">More patients, one memory circuit</h2>
-    <div class="plain"><span class="ptag">In plain words</span>It's not just the hippocampus. Damage to a few <b>connected</b> brain parts causes the same kind of memory loss, because they work as a team, like stops along one train line. Break any stop and the train can't get through.</div>
+    <div class="plain">It's not just the hippocampus. Damage to a few <b>connected</b> brain parts causes the same kind of memory loss, because they work as a team, like stops along one train line. Break any stop and the train can't get through.</div>
     <p class="lede">Different injuries in different places can cause the same amnesia, which points to a connected <b>circuit</b>: medial temporal lobe, fornix, mammillary bodies and the <b>dorsomedial thalamus</b>. Some patients also show that episodic and semantic memory can come apart.</p>
     <div class="cols3" style="margin-top:0">
       <div class="box card"><span class="tag">Diencephalon</span><h4>Patient N.A.</h4><p>A miniature fencing foil went up his nostril into the brain, damaging the <b>dorsomedial thalamus</b> and the pathway to the <b>mammillary bodies</b>. Like H.M.: short-term memory fine, but few new declarative memories.</p></div>
@@ -552,9 +540,8 @@
   </section>
 
   <section class="s" id="review" data-title="Review">
-    <p class="kicker">Review</p>
     <h2 class="sec">Check yourself</h2>
-    <div class="plain"><span class="ptag">In plain words</span>Quizzing yourself is one of the best ways to make memories stick, and now you know the neuroscience behind why.</div>
+    <div class="plain">Quizzing yourself is one of the best ways to make memories stick, and now you know the neuroscience behind why.</div>
 
     <h3 style="margin-top:34px">Quick review</h3>
     <div class="quiz">

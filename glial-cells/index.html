@@ -77,17 +77,20 @@
   @media (max-width:560px){ .pair{grid-template-columns:1fr} }
   @media (prefers-reduced-motion:reduce){ .steps li{transition:none} }
 
+  /* plainer step numbers */
+  .steps li::before{content:counter(s) "."!important;border:0!important;background:none!important;color:inherit!important;width:auto!important;height:auto!important;border-radius:0!important;font:20px/1.2 var(--hand,cursive)!important;top:8px!important;box-shadow:none!important}
+  .steps li.on::before{color:var(--acc,var(--accent,#b5622a))!important}
+  .steps li{padding-left:28px!important}
 </style>
 </head>
 <body>
 <div class="wrap">
   <a class="back" href="../">← All NeuroSims</a>
-  <p class="kicker">Cells of the Nervous System</p>
   <h1>Glial Cells</h1>
   <p class="intro">Neurons get most of the attention, but they could not work without <b>glial cells</b>. The name comes from the Greek word for glue, because scientists once thought glia simply held the brain together. Today we know they insulate axons, feed and protect neurons, clean up damage, and even help shape synapses.</p>
 
   <section id="meet">
-    <h2><span class="n">1</span>Meet the cell</h2>
+    <h2>Meet the cell</h2>
     <p class="sub">Click any part of the drawing, or a name below, to learn what it does.</p>
     <div class="stage">
       <div>
@@ -118,7 +121,7 @@
         
         </div>
       </div>
-      <div class="panel" aria-live="polite"><h3 id="pName"></h3><p id="pText"></p><p class="hint" id="pHint">Tip: try every part.</p></div>
+      <div class="panel" aria-live="polite"><h3 id="pName"></h3><p id="pText"></p><p class="hint" id="pHint"></p></div>
     </div>
   </section>
 
@@ -126,7 +129,7 @@
 
   
 
-  <section id="extra"><h2><span class="n">2</span>Who does what?</h2><table class="cmp"><tr><th>Glial cell</th><th>Where</th><th>Main job</th></tr>
+  <section id="extra"><h2>Who does what?</h2><table class="cmp"><tr><th>Glial cell</th><th>Where</th><th>Main job</th></tr>
       <tr><td><a href="../astrocytes/">Astrocyte</a></td><td>CNS</td><td>Supports synapses, feeds neurons, controls blood flow, forms scars</td></tr>
       <tr><td><a href="../oligodendrocytes/">Oligodendrocyte</a></td><td>CNS</td><td>Myelin on many axons</td></tr>
       <tr><td><a href="../microglia/">Microglia</a></td><td>CNS</td><td>Immune defense and cleanup</td></tr>
@@ -136,9 +139,9 @@
       <p class="wrongtxt" style="margin-top:16px"><b>A myth to drop:</b> you may have heard that glia outnumber neurons ten to one. Careful counts show the human brain has roughly as many glial cells as neurons, about 1 to 1 overall, with the ratio varying from region to region.</p></section>
 
   <section id="check">
-    <h2><span class="n">3</span>Quick check</h2>
+    <h2>Test yourself</h2>
     <div id="quiz"></div>
-    <p class="sub" style="margin-top:18px">Meet more cells:</p><div class="related"><a href="../astrocytes/">Astrocytes</a><a href="../oligodendrocytes/">Oligodendrocytes</a><a href="../microglia/">Microglia</a><a href="../ependymal-cells/">Ependymal cells</a><a href="../schwann-cells/">Schwann cells</a><a href="../pyramidal-neurons/">Pyramidal neurons</a></div>
+    <p class="sub" style="margin-top:18px">See also:</p><div class="related"><a href="../astrocytes/">Astrocytes</a><a href="../oligodendrocytes/">Oligodendrocytes</a><a href="../microglia/">Microglia</a><a href="../ependymal-cells/">Ependymal cells</a><a href="../schwann-cells/">Schwann cells</a><a href="../pyramidal-neurons/">Pyramidal neurons</a></div>
   </section>
 
   <div class="foot">
@@ -159,7 +162,7 @@ function pick(k){
   $('pName').textContent = p.name; $('pText').innerHTML = p.text;
   meet.querySelectorAll('[data-p]').forEach(g => g.classList.toggle('on', g.dataset.p === k));
   chips.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === k));
-  seen.add(k); $('pHint').textContent = seen.size < PARTS.length ? `${seen.size} of ${PARTS.length} parts explored.` : 'You explored every part!';
+  seen.add(k); 
 }
 const seen = new Set();
 PARTS.forEach(p => { const b = document.createElement('button'); b.className = 'chip'; b.type = 'button'; b.dataset.p = p.k; b.textContent = p.name; b.onclick = () => pick(p.k); chips.appendChild(b); });

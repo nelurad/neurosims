@@ -96,17 +96,20 @@
   .desc p{margin:0;font-size:15.5px}
   .jumps{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
   .lab{font-family:var(--hand);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0}
+  /* plainer step numbers */
+  .steps li::before{content:counter(s) "."!important;border:0!important;background:none!important;color:inherit!important;width:auto!important;height:auto!important;border-radius:0!important;font:20px/1.2 var(--hand,cursive)!important;top:8px!important;box-shadow:none!important}
+  .steps li.on::before{color:var(--acc,var(--accent,#b5622a))!important}
+  .steps li{padding-left:28px!important}
 </style>
 </head>
 <body>
 <div class="wrap">
   <a class="back" href="../">← All NeuroSims</a>
-  <p class="kicker">Developmental Neuroscience</p>
   <h1>The Brain's Building Schedule</h1>
   <p class="intro">Building a brain takes more than twenty years, and the jobs overlap. First the neural tube forms. Then neurons are born and travel to their homes. Next they connect, and finally the brain trims its extra connections and insulates the ones it keeps. Slide through time to see which jobs are under way at each age.</p>
 
   <section id="timeline">
-    <h2><span class="n">1</span>From conception to 25</h2>
+    <h2>From conception to 25</h2>
     <p class="sub">Drag across the chart or use the slider. Click a process to read about it. Thicker bands mean the process is busier then. Time is stretched at the start, because so much happens before birth.</p>
     <div class="stage">
       <div>
@@ -126,7 +129,7 @@
   </section>
 
   <section id="regions">
-    <h2><span class="n">2</span>Different areas, different schedules</h2>
+    <h2>Different areas, different schedules</h2>
     <p class="sub">Not every area finishes at once. When researchers counted synapses in human brains of different ages, they found that each area first overshoots, making far more synapses than adults have, and then prunes back. Sensory areas like the visual cortex peak within the first year. The <b>prefrontal cortex</b>, which helps with planning and self-control, peaks years later and keeps pruning through adolescence. It is also among the last areas to finish myelination.</p>
     <div class="chips" id="rchips" role="group" aria-label="Brain areas"></div>
     <svg class="fig" id="reg" viewBox="0 0 900 360" role="img" aria-label="Synapse density over age in visual cortex and prefrontal cortex"></svg>
@@ -134,9 +137,9 @@
   </section>
 
   <section id="check">
-    <h2><span class="n">3</span>Quick check</h2>
+    <h2>Test yourself</h2>
     <div id="quiz"></div>
-    <p class="sub" style="margin-top:18px">Keep exploring:</p><div class="related"><a href="../neural-tube/">From Neural Tube to Brain</a><a href="../synaptic-pruning/">Synaptic Pruning</a><a href="../neocortex-layers/">The Six Layers of the Neocortex</a><a href="../oligodendrocytes/">Oligodendrocytes (myelin)</a></div>
+    <p class="sub" style="margin-top:18px">See also:</p><div class="related"><a href="../neural-tube/">From Neural Tube to Brain</a><a href="../synaptic-pruning/">Synaptic Pruning</a><a href="../neocortex-layers/">The Six Layers of the Neocortex</a><a href="../oligodendrocytes/">Oligodendrocytes (myelin)</a></div>
   </section>
 
   <div class="foot">

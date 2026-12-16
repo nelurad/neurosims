@@ -77,17 +77,20 @@
   @media (max-width:560px){ .pair{grid-template-columns:1fr} }
   @media (prefers-reduced-motion:reduce){ .steps li{transition:none} }
 
+  /* plainer step numbers */
+  .steps li::before{content:counter(s) "."!important;border:0!important;background:none!important;color:inherit!important;width:auto!important;height:auto!important;border-radius:0!important;font:20px/1.2 var(--hand,cursive)!important;top:8px!important;box-shadow:none!important}
+  .steps li.on::before{color:var(--acc,var(--accent,#b5622a))!important}
+  .steps li{padding-left:28px!important}
 </style>
 </head>
 <body>
 <div class="wrap">
   <a class="back" href="../">← All NeuroSims</a>
-  <p class="kicker">Cells of the Nervous System</p>
   <h1>Oligodendrocytes</h1>
   <p class="intro">Oligodendrocytes are the <b>glial cells that make myelin</b> in the brain and spinal cord (the central nervous system). Each one reaches out several arms and wraps a fatty sheath around pieces of <b>many different axons</b>, which lets signals travel much faster.</p>
 
   <section id="meet">
-    <h2><span class="n">1</span>Meet the cell</h2>
+    <h2>Meet the cell</h2>
     <p class="sub">Click any part of the drawing, or a name below, to learn what it does.</p>
     <div class="stage">
       <div>
@@ -120,12 +123,12 @@
         
         </div>
       </div>
-      <div class="panel" aria-live="polite"><h3 id="pName"></h3><p id="pText"></p><p class="hint" id="pHint">Tip: try every part.</p></div>
+      <div class="panel" aria-live="polite"><h3 id="pName"></h3><p id="pText"></p><p class="hint" id="pHint"></p></div>
     </div>
   </section>
 
   <section id="does">
-    <h2><span class="n">2</span>Myelin makes signals jump</h2>
+    <h2>Myelin makes signals jump</h2>
     <p class="sub">Watch it work. Click a step to jump to it.</p>
     <div class="stage">
       <svg class="fig" id="doesSvg" viewBox="0 0 900 520" role="img" aria-label="Animation: Myelin makes signals jump"><defs>
@@ -162,7 +165,7 @@
   </section>
 
   <section id="wrong">
-    <h2><span class="n">3</span>When it goes wrong: multiple sclerosis</h2>
+    <h2>When it goes wrong: multiple sclerosis</h2>
     <div class="pair">
       <figure><svg class="fig" viewBox="0 0 440 300" role="img" aria-label="Healthy myelin"><defs>
   <filter id="rough" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
@@ -179,9 +182,9 @@
   
 
   <section id="check">
-    <h2><span class="n">4</span>Quick check</h2>
+    <h2>Test yourself</h2>
     <div id="quiz"></div>
-    <p class="sub" style="margin-top:18px">Meet more cells:</p><div class="related"><a href="../glial-cells/">All glial cells</a><a href="../schwann-cells/">Schwann cells</a><a href="../astrocytes/">Astrocytes</a><a href="../saltatory-conduction/">Saltatory conduction sim</a></div>
+    <p class="sub" style="margin-top:18px">See also:</p><div class="related"><a href="../glial-cells/">All glial cells</a><a href="../schwann-cells/">Schwann cells</a><a href="../astrocytes/">Astrocytes</a><a href="../saltatory-conduction/">Saltatory conduction sim</a></div>
   </section>
 
   <div class="foot">
@@ -202,7 +205,7 @@ function pick(k){
   $('pName').textContent = p.name; $('pText').innerHTML = p.text;
   meet.querySelectorAll('[data-p]').forEach(g => g.classList.toggle('on', g.dataset.p === k));
   chips.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === k));
-  seen.add(k); $('pHint').textContent = seen.size < PARTS.length ? `${seen.size} of ${PARTS.length} parts explored.` : 'You explored every part!';
+  seen.add(k); 
 }
 const seen = new Set();
 PARTS.forEach(p => { const b = document.createElement('button'); b.className = 'chip'; b.type = 'button'; b.dataset.p = p.k; b.textContent = p.name; b.onclick = () => pick(p.k); chips.appendChild(b); });

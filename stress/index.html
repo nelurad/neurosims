@@ -320,6 +320,7 @@
   .cfx .good{color:var(--good);font-weight:700}.cfx .bad{color:var(--bad);font-weight:700}
   @media (max-width:900px){.cfx{grid-template-columns:1fr 1fr}.nextup{padding:18px}}
   @media (max-width:560px){.cfx{grid-template-columns:1fr}}
+  .step .num{display:none!important}
 </style>
 </head>
 <body>
@@ -328,17 +329,10 @@
   <header class="hero" id="top">
     <a class="back" href="../">← All NeuroSims</a>
     <div class="heroText">
-    <p class="kicker" style="margin-top:28px">NeuroSims · Emotion, part 3</p>
     <h1><span class="mark" style="--hcol:var(--c2)">Stress</span> and the HPA Axis</h1>
     <p class="big">A test tomorrow, a near-miss on the road, a fight with a friend: your body answers all of them with the same two-wave stress response. Learn how the fast adrenaline wave and the slow cortisol wave work, how the system shuts itself off, and why stress that never ends causes harm.</p>
     </div>
     <div class="heroArt" aria-hidden="true"><svg viewBox="0 0 430 380"><path class="twinkle " d="M40 66 L43.92 76.08 L54 80 L43.92 83.92 L40 94 L36.08 83.92 L26 80 L36.08 76.08Z" fill="#4d8dff" stroke="#231d3b" stroke-width="3" stroke-linejoin="round"/><g class="floaty"><g transform="translate(0,0)"><rect x="184" y="236" width="56" height="62" rx="14" fill="#ffb3c7" stroke="#231d3b" stroke-width="5.5"/><g stroke="#231d3b" stroke-width="11" fill="#ffb3c7"><circle cx="120" cy="165" r="66"/><circle cx="178" cy="118" r="74"/><circle cx="258" cy="112" r="76"/><circle cx="318" cy="160" r="62"/><circle cx="258" cy="200" r="74"/><circle cx="170" cy="206" r="64"/><circle cx="210" cy="160" r="70"/></g><g fill="#ffb3c7"><circle cx="120" cy="165" r="66"/><circle cx="178" cy="118" r="74"/><circle cx="258" cy="112" r="76"/><circle cx="318" cy="160" r="62"/><circle cx="258" cy="200" r="74"/><circle cx="170" cy="206" r="64"/><circle cx="210" cy="160" r="70"/></g><g fill="none" stroke="#e07a98" stroke-width="5" stroke-linecap="round"><path d="M120 110 q20 -14 36 6 q14 16 30 0"/><path d="M232 74 q16 18 4 34 q-10 16 8 28"/><path d="M300 118 q-18 6 -14 26 q4 18 -12 26"/><path d="M92 168 q18 -8 26 8"/><path d="M330 196 q-20 -2 -26 16"/><path d="M150 246 q10 -16 30 -8"/></g><ellipse cx="180" cy="178" rx="11" ry="14" fill="#231d3b"/><ellipse cx="252" cy="178" rx="11" ry="14" fill="#231d3b"/><circle cx="184" cy="172" r="4" fill="#fff"/><circle cx="256" cy="172" r="4" fill="#fff"/><ellipse cx="156" cy="204" rx="14" ry="8" fill="#ff7d9c" opacity=".55"/><ellipse cx="276" cy="204" rx="14" ry="8" fill="#ff7d9c" opacity=".55"/><path d="M196 206 q20 22 40 0" fill="none" stroke="#231d3b" stroke-width="6" stroke-linecap="round"/></g><path class="twinkle " transform="translate(330 70) scale(1.6)" d="M0 -14 C6 -4 10 2 10 7 A10 10 0 0 1 -10 7 C-10 2 -6 -4 0 -14Z" fill="#9fd3ff" stroke="#231d3b" stroke-width="1.88"/><path class="twinkle d2" transform="translate(372 110) scale(1.2)" d="M0 -14 C6 -4 10 2 10 7 A10 10 0 0 1 -10 7 C-10 2 -6 -4 0 -14Z" fill="#9fd3ff" stroke="#231d3b" stroke-width="2.50"/><path class="twinkle d3" transform="translate(92 82) scale(1.3)" d="M0 -14 C6 -4 10 2 10 7 A10 10 0 0 1 -10 7 C-10 2 -6 -4 0 -14Z" fill="#9fd3ff" stroke="#231d3b" stroke-width="2.31"/><path class="twinkle d2" transform="translate(395 230) scale(1.4)" d="M4 -22 L-10 3 L0 3 L-4 22 L10 -3 L0 -3Z" fill="#ffb627" stroke="#231d3b" stroke-width="2.14" stroke-linejoin="round"/><path d="M150 46 l-10 -16 M176 34 l-4 -18 M206 30 l4 -18" stroke="#231d3b" stroke-width="5" stroke-linecap="round"/></g></svg></div>
-    <div class="facts3">
-      <div><b>Seconds</b>for the adrenal medulla to release adrenaline after the sympathetic nerves fire</div>
-      <div><b>20–40 min</b>for cortisol to peak after a stressor begins (Dickerson &amp; Kemeny, 2004)</div>
-      <div><b>For life</b>how long a rat mother's care can tune her pups' stress response (Weaver et al., 2004)</div>
-    </div>
-    <p class="hint">Teaching on a projector? Press <span class="kbd">P</span> for Present mode, then <span class="kbd">→</span>/<span class="kbd">←</span> to move between sections. <span class="kbd">T</span> switches between light and dark themes.</p>
     <nav class="series" aria-label="Emotion series"><span class="slab">Emotion series</span><a href="../emotion/">1 · What is an emotion?</a><a href="../emotion-circuits/">2 · Emotion circuits</a><a href="../stress/" class="on" aria-current="page">3 · Stress and the HPA axis</a></nav>
   </header>
 
@@ -351,9 +345,8 @@
   </nav>
 
   <section class="s" id="basics" data-title="Start here">
-    <p class="kicker">Start here</p>
     <h2 class="sec">What is stress, really?</h2>
-    <div class="plain"><span class="ptag">In plain words</span><b>Stress</b> is your body's response to anything that threatens its balance: a test, a fight, a scary noise, not enough sleep. The thing causing it is the <b>stressor</b>. Your body's reaction is the <b>stress response</b>. A little helps you rise to the moment. A lot, for too long, wears you down.</div>
+    <div class="plain"><b>Stress</b> is your body's response to anything that threatens its balance: a test, a fight, a scary noise, not enough sleep. The thing causing it is the <b>stressor</b>. Your body's reaction is the <b>stress response</b>. A little helps you rise to the moment. A lot, for too long, wears you down.</div>
     <div class="steps">
       <div class="step"><span class="num">1</span><svg class="ico" viewBox="0 0 220 96" aria-hidden="true"><path d="M110 12 C84 12 76 34 76 56 L66 72 H154 L144 56 C144 34 136 12 110 12Z" fill="#ffd27a" stroke="#231d3b" stroke-width="4" stroke-linejoin="round"/><circle cx="110" cy="80" r="9" fill="#ff6b6b" stroke="#231d3b" stroke-width="4"/><path d="M52 30 l-14 -8 M48 50 h-16 M168 30 l14 -8 M172 50 h16" stroke="#ff6b6b" stroke-width="5" stroke-linecap="round"/></svg><h3>The brain spots a threat</h3><p>Your <b>amygdala</b> sounds the alarm, and the <b>hypothalamus</b>, the brain's control center for your body, gets the stress response moving.</p><span class="eg">Like realizing the test you forgot about starts in five minutes.</span></div>
       <div class="step"><span class="num">2</span><svg class="ico" viewBox="0 0 220 96" aria-hidden="true"><path d="M122 6 L84 52 H108 L96 90 L138 40 H112Z" fill="#ffb627" stroke="#231d3b" stroke-width="4" stroke-linejoin="round"/><path d="M40 48 h26 M154 48 h26 M50 24 l18 10 M170 72 l-18 -10" stroke="#4d8dff" stroke-width="5" stroke-linecap="round"/></svg><h3>Fast wave: adrenaline</h3><p>Within <b>seconds</b>, nerves tell the <b>adrenal glands</b> (on top of your kidneys) to release <b>adrenaline</b>. Your heart pounds, you breathe faster and energy floods in.</p><span class="eg">That jolt you feel when you almost miss a step on the stairs.</span></div>
@@ -385,9 +378,8 @@
   </section>
 
   <section class="s alt" id="pathways" data-title="Fast and slow">
-    <p class="kicker">Part 1</p>
     <h2 class="sec">Stress runs on two pathways: fast and slow</h2>
-    <div class="plain"><span class="ptag">In plain words</span>Your body answers stress in two waves. The <b>fast wave</b> uses nerves and adrenaline and takes seconds. The <b>slow wave</b> uses a chain of hormones ending in <b>cortisol</b> and takes minutes. When the danger passes, cortisol itself tells the brain to switch the system off.</div>
+    <div class="plain">Your body answers stress in two waves. The <b>fast wave</b> uses nerves and adrenaline and takes seconds. The <b>slow wave</b> uses a chain of hormones ending in <b>cortisol</b> and takes minutes. When the danger passes, cortisol itself tells the brain to switch the system off.</div>
     <p class="lede">The <b>fast</b> wave is neural: the hypothalamus fires the sympathetic nerves to the <b>adrenal medulla</b>, which releases epinephrine and norepinephrine within seconds. The <b>slow</b> wave is hormonal, the <b>HPA axis</b>: hypothalamus (CRH) → anterior pituitary (ACTH) → <b>adrenal cortex</b> → cortisol, over minutes. Cortisol then tells the hippocampus and hypothalamus to shut the system off. Press <b>Stressor!</b>, then try chronic stress.</p>
     <div class="stage">
       <div class="box"><svg id="hpaSvg" viewBox="0 0 600 440" role="img" aria-label="The fast sympathetic pathway and the slow HPA axis"></svg>
@@ -402,9 +394,8 @@
   </section>
 
   <section class="s" id="chronic" data-title="Acute vs. chronic">
-    <p class="kicker">Part 2</p>
     <h2 class="sec">Acute stress helps, chronic stress harms</h2>
-    <div class="plain"><span class="ptag">In plain words</span>A short burst of stress helps you: more energy, sharper focus, faster reactions. The problem is stress that <b>never switches off</b>. Weeks of high cortisol wear down the body, and even the brain.</div>
+    <div class="plain">A short burst of stress helps you: more energy, sharper focus, faster reactions. The problem is stress that <b>never switches off</b>. Weeks of high cortisol wear down the body, and even the brain.</div>
     <p class="lede"><b>Acute stress</b> (minutes to hours) mobilizes energy, ramps up the heart and lungs and briefly damps the immune system: built for escaping a predator. <b>Chronic stress</b> (weeks to years) keeps cortisol high. Humans and baboons can stay stressed for months over social threats alone. Here is what cortisol does around the body.</p>
     <div class="cfx">
       <div class="box"><h4>Energy</h4><p><span class="good">Short burst:</span> raises blood sugar so your muscles and brain have fuel to act.</p><p><span class="bad">Weeks on end:</span> keeps blood sugar high, linked to belly fat and a higher risk of type 2 diabetes.</p></div>
@@ -416,9 +407,8 @@
   </section>
 
   <section class="s alt" id="earlylife" data-title="Early life">
-    <p class="kicker">Part 3</p>
     <h2 class="sec">Early life tunes the stress system</h2>
-    <div class="plain"><span class="ptag">In plain words</span>How you're cared for as a baby can tune your stress system for life. In rats, pups with attentive mothers grow up calmer under stress, because care changes how their genes are <em>used</em>, not the genes themselves.</div>
+    <div class="plain">How you're cared for as a baby can tune your stress system for life. In rats, pups with attentive mothers grow up calmer under stress, because care changes how their genes are <em>used</em>, not the genes themselves.</div>
     <div class="stage even">
       <div class="box">
         <p style="margin:.2em 0 .6em">Rat pups whose mothers lick and groom them a lot grow up with more cortisol (glucocorticoid) receptors in the hippocampus, so their brake works better (Weaver et al., 2004). Drag the slider.</p>
@@ -434,9 +424,8 @@
   </section>
 
   <section class="s" id="loop" data-title="Sleep and emotion">
-    <p class="kicker">Part 4</p>
     <h2 class="sec">The stress, sleep and emotion loop</h2>
-    <div class="plain"><span class="ptag">In plain words</span>Stress, sleep and emotion feed each other. Stress hurts sleep, bad sleep makes emotions bigger, and big emotions trigger more stress. Breaking any one link can help break the whole loop.</div>
+    <div class="plain">Stress, sleep and emotion feed each other. Stress hurts sleep, bad sleep makes emotions bigger, and big emotions trigger more stress. Breaking any one link can help break the whole loop.</div>
     <p class="lede">Poor sleep makes the amygdala more reactive and weakens the prefrontal brakes (see <a href="../emotion-circuits/#network">Emotion circuits</a>). Heightened emotion switches on the HPA axis. Cortisol disrupts sleep, and around it goes. That loop is part of why sleep problems, mood disorders and anxiety so often go together.</p>
     <div class="stage even">
       <div class="box"><svg id="cycleSvg" viewBox="0 0 440 300" role="img" aria-label="The loop between poor sleep, emotion and stress"></svg></div>
@@ -449,9 +438,8 @@
   </section>
 
   <section class="s alt" id="review" data-title="Review">
-    <p class="kicker">Review</p>
     <h2 class="sec">Check yourself</h2>
-    <div class="plain"><span class="ptag">In plain words</span>Can you explain these out loud to a friend? If so, you've got it. Then try the quiz.</div>
+    <div class="plain">Can you explain these out loud to a friend? If so, you've got it. Then try the quiz.</div>
     <div class="box" style="max-width:900px"><h3>You should be able to explain…</h3><ul style="margin:.3em 0;padding-left:1.2em;line-height:1.75"><li>The fast pathway (sympathetic → adrenal medulla) vs. the slow HPA axis</li><li>CRH → ACTH → cortisol, and how negative feedback shuts it off</li><li>Why acute stress helps but chronic stress harms</li><li>How maternal care changes the stress system through epigenetics</li><li>The stress–sleep–emotion loop and the diathesis–stress model</li></ul></div>
     <h3 style="margin-top:34px">Quick review</h3>
     <div class="quiz">

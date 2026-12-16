@@ -411,6 +411,7 @@
     .twocol,.twocol.flip,.neg-grid{grid-template-columns:1fr}
   }
   @media (max-width:520px){ .clockplate{grid-template-columns:1fr} }
+  .step .num{display:none!important}
 </style>
 </head>
 <body>
@@ -419,17 +420,10 @@
   <header class="hero" id="top">
     <a class="back" href="../">← All NeuroSims</a>
     <div class="heroText">
-    <p class="kicker" style="margin-top:28px">NeuroSims · Attention</p>
     <h1>The Spotlight of <span class="mark" style="--hcol:var(--c2)">Attention</span></h1>
     <p class="big">Your eyes take in a whole messy world, but you only really notice a little piece of it at a time. This sim is about how the brain picks that piece: on purpose, or because something grabbed it.</p>
     </div>
     <div class="heroArt" aria-hidden="true"><svg viewBox="0 0 430 380"><path d="M318 106 L424 324 A54 18 0 0 1 316 324 Z" fill="#fff07a" opacity=".6"/><ellipse cx="370" cy="324" rx="54" ry="18" fill="#fff07a" stroke="#f5c400" stroke-width="3" stroke-dasharray="4 8"/><g class="floaty"><ellipse cx="190" cy="318" rx="110" ry="14" fill="#231d3b" opacity=".1"/><path d="M104 214 C70 204 66 150 102 134 C96 92 142 66 178 82 C194 50 252 46 272 76 C308 62 352 92 342 130 C374 146 372 198 338 208 C342 246 300 264 268 248 C248 276 196 278 180 252 C144 266 98 250 104 214Z" fill="#ffb3c7" stroke="#231d3b" stroke-width="6" stroke-linejoin="round"/><g fill="none" stroke="#231d3b" stroke-width="4" stroke-linecap="round" opacity=".55"><path d="M150 118 C168 128 170 146 158 158"/><path d="M226 92 C220 112 232 124 250 122"/><path d="M128 196 C146 186 162 194 166 210"/><path d="M296 206 C286 192 292 176 308 172"/></g><path d="M112 132 C170 96 250 84 330 112" fill="none" stroke="#4d8dff" stroke-width="14" stroke-linecap="round"/><path d="M112 132 C170 96 250 84 330 112" fill="none" stroke="#231d3b" stroke-width="3" stroke-linecap="round" opacity=".35"/><g><rect x="290" y="88" width="36" height="34" rx="9" fill="#ffb627" stroke="#231d3b" stroke-width="5"/><circle cx="318" cy="105" r="11" fill="#fffbd1" stroke="#231d3b" stroke-width="4"/></g><ellipse cx="196" cy="176" rx="11" ry="14" fill="#231d3b"/><ellipse cx="256" cy="176" rx="11" ry="14" fill="#231d3b"/><circle cx="200" cy="170" r="4" fill="#fff"/><circle cx="260" cy="170" r="4" fill="#fff"/><ellipse cx="176" cy="200" rx="13" ry="8" fill="#ff7aa0" opacity=".6"/><ellipse cx="278" cy="200" rx="13" ry="8" fill="#ff7aa0" opacity=".6"/><path d="M212 204 Q226 218 240 204" fill="none" stroke="#231d3b" stroke-width="5" stroke-linecap="round"/></g><path class="twinkle" d="M370 290 L377 308 L395 314 L377 320 L370 338 L363 320 L345 314 L363 308Z" fill="#ffb627" stroke="#231d3b" stroke-width="4" stroke-linejoin="round"/><path class="twinkle d2" d="M60 70 L63 79 L72 82 L63 85 L60 94 L57 85 L48 82 L57 79Z" fill="#20b393" stroke="#231d3b" stroke-width="3" stroke-linejoin="round"/><path class="twinkle d3" d="M40 290 L43 299 L52 302 L43 305 L40 314 L37 305 L28 302 L37 299Z" fill="#9b5de5" stroke="#231d3b" stroke-width="3" stroke-linejoin="round"/></svg></div>
-    <div class="facts3">
-      <div><b>2 networks</b>one you steer on purpose (dorsal), one that yanks you toward surprises (ventral)</div>
-      <div><b>~20–40 ms</b>how much slower people usually are when a cue points to the wrong place</div>
-      <div><b>The left side</b>is the one that gets ignored after damage to the right parietal lobe</div>
-    </div>
-    <p class="hint">Teaching on a projector? Press <span class="kbd">P</span> for Present mode, then <span class="kbd">→</span>/<span class="kbd">←</span> to move between sections. <span class="kbd">T</span> switches between light and dark themes.</p>
   </header>
 
   <nav class="pipe" aria-label="Sections">
@@ -441,9 +435,8 @@
   </nav>
 
 <section class="s" id="spotlight" data-title="A flashlight">
-  <p class="kicker">Start here</p>
   <h2 class="sec">A flashlight in a dark room</h2>
-  <div class="plain"><span class="ptag">In plain words</span>Attention works a bit like a <b>flashlight</b>. Whatever is in the beam gets seen clearly. Everything else is still there, but it's dim and fuzzy.</div>
+  <div class="plain">Attention works a bit like a <b>flashlight</b>. Whatever is in the beam gets seen clearly. Everything else is still there, but it's dim and fuzzy.</div>
   <p class="lede">A ladybug is hiding somewhere on this desk. Move your mouse (or drag a finger) to shine the light around, and click the ladybug when you find it.</p>
   <div class="spot-wrap ill"><svg id="spotSvg" viewBox="0 0 800 440" role="img" aria-label="A dark desk scene. Move the pointer to light up part of it."></svg></div>
   <div class="spot-bar">
@@ -455,9 +448,8 @@
 </section>
 
 <section class="s alt" id="networks" data-title="Two networks">
-  <p class="kicker">Part 1</p>
   <h2 class="sec">Who aims the flashlight?</h2>
-  <div class="plain"><span class="ptag">In plain words</span>Sometimes <b>you</b> point the flashlight ("where's my friend?"). Sometimes the world grabs it ("what was that noise?!"). The brain uses two different teams for these.</div>
+  <div class="plain">Sometimes <b>you</b> point the flashlight ("where's my friend?"). Sometimes the world grabs it ("what was that noise?!"). The brain uses two different teams for these.</div>
   <div class="twocol">
     <div>
       <div class="ill brainbox"><svg id="netBrain" viewBox="0 30 720 440" role="img" aria-label="Right side of the brain with the dorsal and ventral attention networks marked"></svg></div>
@@ -480,9 +472,8 @@
 </section>
 
 <section class="s" id="posner" data-title="Cue game">
-  <p class="kicker">Part 2</p>
   <h2 class="sec">The cue game</h2>
-  <div class="plain"><span class="ptag">In plain words</span>If someone points to where something will appear, you react faster. If they point the <b>wrong</b> way, you're slower, because your attention has to unstick, move, and land again.</div>
+  <div class="plain">If someone points to where something will appear, you react faster. If they point the <b>wrong</b> way, you're slower, because your attention has to unstick, move, and land again.</div>
   <p class="lede">This is Michael Posner's classic task (1980). Keep your eyes on the <b>+</b> in the middle. When a ⭐ appears in either box, press <span class="kbd">Space</span> or hit the yellow button as fast as you can.</p>
   <div class="twocol posner">
     <div>
@@ -505,9 +496,8 @@
 </section>
 
 <section class="s alt" id="search" data-title="Search game">
-  <p class="kicker">Part 3</p>
   <h2 class="sec">Some things pop out, some don't</h2>
-  <div class="plain"><span class="ptag">In plain words</span>A red thing among blue things <em>jumps out</em> at you instantly. But a red T hiding among blue Ts <b>and</b> red Xs? Now you have to search, one by one.</div>
+  <div class="plain">A red thing among blue things <em>jumps out</em> at you instantly. But a red T hiding among blue Ts <b>and</b> red Xs? Now you have to search, one by one.</div>
   <p class="lede">Click the <b style="color:var(--c1)">red T</b> as fast as you can. Play both versions and watch what happens to your time as the crowd grows.</p>
   <div class="row" style="margin-bottom:12px">
     <button class="chip" id="sFeat" aria-pressed="true">Easy: red T among blue Ts</button>
@@ -534,9 +524,8 @@
 </section>
 
 <section class="s" id="blind" data-title="Missed it">
-  <p class="kicker">Part 4</p>
   <h2 class="sec">Right in front of you</h2>
-  <div class="plain"><span class="ptag">In plain words</span>When your attention is busy, you can miss something big and weird, even when you're looking right at it. It's called <b>inattentional blindness</b>.</div>
+  <div class="plain">When your attention is busy, you can miss something big and weird, even when you're looking right at it. It's called <b>inattentional blindness</b>.</div>
   <p class="lede">Your job: count how many times the <b style="color:#ff6fa8">pink balls</b> bounce off the walls. Ignore the blue ones. It takes 15 seconds.</p>
   <div class="tv">
     <svg class="ant" viewBox="0 0 120 44" aria-hidden="true"><path d="M60 42 L28 6 M60 42 L94 4" stroke="#231d3b" stroke-width="4" stroke-linecap="round"/><circle cx="28" cy="6" r="5" fill="#ff6b6b" stroke="#231d3b" stroke-width="3"/><circle cx="94" cy="4" r="5" fill="#ffb627" stroke="#231d3b" stroke-width="3"/></svg>
@@ -560,9 +549,8 @@
 </section>
 
 <section class="s alt" id="neglect" data-title="Half a world">
-  <p class="kicker">Part 5</p>
   <h2 class="sec">When half the world disappears</h2>
-  <div class="plain"><span class="ptag">In plain words</span>After a stroke in the <b>right parietal lobe</b>, some people stop paying attention to the <b>left side</b> of everything. Their eyes work fine. The left side just doesn't seem to matter or exist. This is <b>hemispatial neglect</b>.</div>
+  <div class="plain">After a stroke in the <b>right parietal lobe</b>, some people stop paying attention to the <b>left side</b> of everything. Their eyes work fine. The left side just doesn't seem to matter or exist. This is <b>hemispatial neglect</b>.</div>
   <div class="neg-grid">
     <div class="box canc">
       <h3>Cross out every line</h3>
@@ -584,9 +572,8 @@
 </section>
 
 <section class="s" id="review" data-title="Review">
-  <p class="kicker">Review</p>
   <h2 class="sec">Check yourself</h2>
-  <div class="plain"><span class="ptag">In plain words</span>Dorsal = I choose where to look. Ventral = something surprising grabs me. Now try a few questions.</div>
+  <div class="plain">Dorsal = I choose where to look. Ventral = something surprising grabs me. Now try a few questions.</div>
   <div class="quiz" style="margin-top:26px">
     <div class="qcard"><p class="q" id="qText"></p><div class="qopts" id="qOpts"></div><p class="why" id="qWhy"></p></div>
     <div class="qnav"><button class="btn" id="qPrev">← Previous</button><span id="qCount"></span><button class="btn primary" id="qNext">Next question →</button></div>

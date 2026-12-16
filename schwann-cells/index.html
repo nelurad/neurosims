@@ -77,17 +77,20 @@
   @media (max-width:560px){ .pair{grid-template-columns:1fr} }
   @media (prefers-reduced-motion:reduce){ .steps li{transition:none} }
 
+  /* plainer step numbers */
+  .steps li::before{content:counter(s) "."!important;border:0!important;background:none!important;color:inherit!important;width:auto!important;height:auto!important;border-radius:0!important;font:20px/1.2 var(--hand,cursive)!important;top:8px!important;box-shadow:none!important}
+  .steps li.on::before{color:var(--acc,var(--accent,#b5622a))!important}
+  .steps li{padding-left:28px!important}
 </style>
 </head>
 <body>
 <div class="wrap">
   <a class="back" href="../">← All NeuroSims</a>
-  <p class="kicker">Cells of the Nervous System</p>
   <h1>Schwann Cells</h1>
   <p class="intro">Schwann cells are the <b>myelin-making glial cells of the peripheral nervous system</b>: the nerves in your arms, legs, and organs. Unlike <a href="../oligodendrocytes/">oligodendrocytes</a>, each Schwann cell wraps <b>just one segment of one axon</b>. They have another superpower: they help cut nerves grow back.</p>
 
   <section id="meet">
-    <h2><span class="n">1</span>Meet the cell</h2>
+    <h2>Meet the cell</h2>
     <p class="sub">Click any part of the drawing, or a name below, to learn what it does.</p>
     <div class="stage">
       <div>
@@ -120,12 +123,12 @@
         
         </div>
       </div>
-      <div class="panel" aria-live="polite"><h3 id="pName"></h3><p id="pText"></p><p class="hint" id="pHint">Tip: try every part.</p></div>
+      <div class="panel" aria-live="polite"><h3 id="pName"></h3><p id="pText"></p><p class="hint" id="pHint"></p></div>
     </div>
   </section>
 
   <section id="does">
-    <h2><span class="n">2</span>Helping a cut nerve grow back</h2>
+    <h2>Helping a cut nerve grow back</h2>
     <p class="sub">Watch it work. Click a step to jump to it.</p>
     <div class="stage">
       <svg class="fig" id="doesSvg" viewBox="0 0 900 520" role="img" aria-label="Animation: Helping a cut nerve grow back"><defs>
@@ -160,7 +163,7 @@
   </section>
 
   <section id="wrong">
-    <h2><span class="n">3</span>When it goes wrong: Guillain–Barré syndrome</h2>
+    <h2>When it goes wrong: Guillain–Barré syndrome</h2>
     <div class="pair">
       <figure><svg class="fig" viewBox="0 0 440 300" role="img" aria-label="Healthy nerve"><defs>
   <filter id="rough" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
@@ -174,16 +177,16 @@
     <p class="wrongtxt">In <b>Guillain–Barré syndrome</b>, the immune system attacks the myelin made by Schwann cells, often after an infection. Signals in the nerves slow down, causing tingling and weakness that usually starts in the feet and legs and climbs upward. Because Schwann cells can rebuild myelin, most people recover over weeks to months.</p>
   </section>
 
-  <section id="extra"><h2><span class="n">4</span>Schwann cells vs. oligodendrocytes</h2><table class="cmp"><tr><th></th><th>Schwann cell</th><th>Oligodendrocyte</th></tr>
+  <section id="extra"><h2>Schwann cells vs. oligodendrocytes</h2><table class="cmp"><tr><th></th><th>Schwann cell</th><th>Oligodendrocyte</th></tr>
       <tr><td><b>Where</b></td><td>Peripheral nervous system (body)</td><td>Central nervous system (brain and spinal cord)</td></tr>
       <tr><td><b>Axons wrapped</b></td><td>One segment of one axon</td><td>Segments of many axons</td></tr>
       <tr><td><b>Helps regrowth?</b></td><td>Yes, forms a guide tube</td><td>Not much</td></tr>
       <tr><td><b>Attacked in</b></td><td>Guillain–Barré syndrome</td><td>Multiple sclerosis</td></tr></table></section>
 
   <section id="check">
-    <h2><span class="n">5</span>Quick check</h2>
+    <h2>Test yourself</h2>
     <div id="quiz"></div>
-    <p class="sub" style="margin-top:18px">Meet more cells:</p><div class="related"><a href="../glial-cells/">All glial cells</a><a href="../oligodendrocytes/">Oligodendrocytes</a><a href="../saltatory-conduction/">Saltatory conduction sim</a></div>
+    <p class="sub" style="margin-top:18px">See also:</p><div class="related"><a href="../glial-cells/">All glial cells</a><a href="../oligodendrocytes/">Oligodendrocytes</a><a href="../saltatory-conduction/">Saltatory conduction sim</a></div>
   </section>
 
   <div class="foot">
@@ -204,7 +207,7 @@ function pick(k){
   $('pName').textContent = p.name; $('pText').innerHTML = p.text;
   meet.querySelectorAll('[data-p]').forEach(g => g.classList.toggle('on', g.dataset.p === k));
   chips.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === k));
-  seen.add(k); $('pHint').textContent = seen.size < PARTS.length ? `${seen.size} of ${PARTS.length} parts explored.` : 'You explored every part!';
+  seen.add(k); 
 }
 const seen = new Set();
 PARTS.forEach(p => { const b = document.createElement('button'); b.className = 'chip'; b.type = 'button'; b.dataset.p = p.k; b.textContent = p.name; b.onclick = () => pick(p.k); chips.appendChild(b); });

@@ -40,7 +40,7 @@
   #cv{display:block;width:100%;height:100%;cursor:default}
   .cap{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;margin:16px auto 0;max-width:1060px}
   .cap .txt{min-height:110px}
-  .cap .kick{font:700 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--oxy)}
+  .cap .kick{display:none}
   .cap h2{font-family:"Patrick Hand",cursive;font-weight:400;font-size:clamp(28px,3.2vw,40px);line-height:1.05;margin:4px 0 6px}
   .cap p{font-family:var(--serif);font-size:clamp(16px,1.45vw,18.5px);line-height:1.5;margin:0;color:#2a2a2a}
   .cap p b{color:#111}
@@ -486,7 +486,7 @@ $('run').onclick = () => { trial = { t0: performance.now(), speed: reduce ? 4 : 
 let cur = 0, from = null, tStart = 0, dir = 1;
 const DUR = 1100;
 const track = $('track');
-SCENES.forEach((s, i) => { const li = document.createElement('li'); li.innerHTML = `<button type="button"><span class="n">${i + 1}</span>${s.step}</button>`; li.firstChild.onclick = () => go(i); track.appendChild(li); });
+SCENES.forEach((s, i) => { const li = document.createElement('li'); li.innerHTML = `<button type="button">${s.step}</button>`; li.firstChild.onclick = () => go(i); track.appendChild(li); });
 function go(k){
   k = clamp(k, 0, SCENES.length - 1); if (k === cur) return;
   from = cur; dir = k > cur ? 1 : -1; cur = k; tStart = performance.now();

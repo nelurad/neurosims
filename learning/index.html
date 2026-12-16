@@ -286,6 +286,7 @@
   @media (prefers-reduced-motion:reduce){ .floaty,.twinkle{animation:none} }
   :root{--accent:#0e8a66;--accent2:#d2452c}
   :root[data-theme="dark"]{--accent:#6fd3a0;--accent2:#ff8f74}
+  .step .num{display:none!important}
 </style>
 </head>
 <body>
@@ -294,18 +295,12 @@
   <header class="hero" id="top">
     <a class="back" href="../">← All NeuroSims</a>
     <div class="heroText">
-    <p class="kicker" style="margin-top:28px">NeuroSims · Learning and memory</p>
     <h1>The <span class="mark">Learning</span> Brain</h1>
     <p class="big">Every time you learn something, your brain physically changes. Synapses get stronger or weaker, new connections sprout, and dendrites grow. This tour starts with the basics, then follows learning from a sea slug's reflex all the way down to a single molecule.</p>
     </div>
     <div class="heroArt" aria-hidden="true"><svg viewBox="0 0 430 360"><path class="twinkle " d="M40 52 L45.04 64.96 L58 70 L45.04 75.04 L40 88 L34.96 75.04 L22 70 L34.96 64.96Z" fill="#ffb627" stroke="#231d3b" stroke-width="3" stroke-linejoin="round"/><path class="twinkle d2" d="M395 46 L398.92 56.08 L409 60 L398.92 63.92 L395 74 L391.08 63.92 L381 60 L391.08 56.08Z" fill="#20b393" stroke="#231d3b" stroke-width="3" stroke-linejoin="round"/><path class="twinkle d3" d="M390 238 L393.36 246.64 L402 250 L393.36 253.36 L390 262 L386.64 253.36 L378 250 L386.64 246.64Z" fill="#4d8dff" stroke="#231d3b" stroke-width="3" stroke-linejoin="round"/><g class="floaty"><rect x="184" y="236" width="56" height="62" rx="14" fill="#ffb3c7" stroke="#231d3b" stroke-width="5.5"/><g stroke="#231d3b" stroke-width="11" fill="#ffb3c7"><circle cx="120" cy="165" r="66"/><circle cx="178" cy="118" r="74"/><circle cx="258" cy="112" r="76"/><circle cx="318" cy="160" r="62"/><circle cx="258" cy="200" r="74"/><circle cx="170" cy="206" r="64"/><circle cx="210" cy="160" r="70"/></g><g fill="#ffb3c7"><circle cx="120" cy="165" r="66"/><circle cx="178" cy="118" r="74"/><circle cx="258" cy="112" r="76"/><circle cx="318" cy="160" r="62"/><circle cx="258" cy="200" r="74"/><circle cx="170" cy="206" r="64"/><circle cx="210" cy="160" r="70"/></g><g fill="none" stroke="#e07a98" stroke-width="5" stroke-linecap="round"><path d="M120 110 q20 -14 36 6 q14 16 30 0"/><path d="M232 74 q16 18 4 34 q-10 16 8 28"/><path d="M300 118 q-18 6 -14 26 q4 18 -12 26"/><path d="M92 168 q18 -8 26 8"/><path d="M330 196 q-20 -2 -26 16"/><path d="M150 246 q10 -16 30 -8"/></g><ellipse cx="180" cy="178" rx="11" ry="14" fill="#231d3b"/><ellipse cx="252" cy="178" rx="11" ry="14" fill="#231d3b"/><circle cx="184" cy="172" r="4" fill="#fff"/><circle cx="256" cy="172" r="4" fill="#fff"/><ellipse cx="156" cy="204" rx="14" ry="8" fill="#ff7d9c" opacity=".55"/><ellipse cx="276" cy="204" rx="14" ry="8" fill="#ff7d9c" opacity=".55"/><path d="M196 206 q20 22 40 0" fill="none" stroke="#231d3b" stroke-width="6" stroke-linecap="round"/><g transform="rotate(-8 225 40)"><path d="M225 6 L320 40 L225 74 L130 40Z" fill="#231d3b"/><path d="M168 54 v24 q57 26 114 0 v-24 L225 74Z" fill="#231d3b"/><path d="M300 46 v44" stroke="#ffb627" stroke-width="5" stroke-linecap="round"/><circle cx="300" cy="94" r="8" fill="#ffb627" stroke="#231d3b" stroke-width="3"/></g><g transform="rotate(35 360 230)"><rect x="345" y="170" width="28" height="104" rx="4" fill="#ffb627" stroke="#231d3b" stroke-width="5"/><rect x="345" y="170" width="28" height="18" fill="#ff6b6b" stroke="#231d3b" stroke-width="5"/><path d="M345 274 L359 306 L373 274Z" fill="#ffe7c2" stroke="#231d3b" stroke-width="5" stroke-linejoin="round"/><path d="M354 294 L359 306 L364 294Z" fill="#231d3b"/></g></g></svg></div>
     
-    <div class="facts3">
-      <div><b>20,000</b>neurons in the sea slug <i>Aplysia</i>, some big enough to see without a microscope. Its reflexes showed learning at a single synapse.</div>
-      <div><b>Hours to weeks</b>how long long-term potentiation (LTP) can last after one second of high-frequency stimulation</div>
-      <div><b>2 conditions</b>for the NMDA receptor to open: glutamate must bind <i>and</i> the cell must already be depolarized</div>
-    </div>
-    <p class="hint">This page covers learning and its cellular basis. For amnesia, patient H.M. and place cells, see <a href="../memory/">The Remembering Brain</a>; for memory systems, see <a href="../memory-systems/">Kinds of Memory</a>. Teaching on a projector? Press <span class="kbd">P</span> for Present mode, <span class="kbd">→</span>/<span class="kbd">←</span> to move, <span class="kbd">T</span> for the dark theme.</p>
+    <p class="hint">This page covers learning and its cellular basis. For amnesia, patient H.M. and place cells, see <a href="../memory/">The Remembering Brain</a>; for memory systems, see <a href="../memory-systems/">Kinds of Memory</a>.</p>
   </header>
 
   <nav class="pipe" aria-label="Sections">
@@ -319,9 +314,8 @@
 
   <!-- 0 START HERE -->
   <section class="s" id="basics" data-title="Start here">
-    <p class="kicker">Start here</p>
     <h2 class="sec">How does a brain learn anything?</h2>
-    <div class="plain"><span class="ptag">In plain words</span>Your brain is a giant web of cells that talk to each other. <b>Learning is that web rewiring itself.</b> Connections you use a lot get stronger, ones you don't use fade, and brand-new ones can grow. Everything else on this page is a closer look at that one idea.</div>
+    <div class="plain">Your brain is a giant web of cells that talk to each other. <b>Learning is that web rewiring itself.</b> Connections you use a lot get stronger, ones you don't use fade, and brand-new ones can grow. Everything else on this page is a closer look at that one idea.</div>
 
     <div class="steps">
       <div class="step"><span class="num">1</span><svg class="ico" viewBox="0 0 220 96" aria-hidden="true"><g stroke="#231d3b" stroke-width="4" stroke-linecap="round" fill="none"><path d="M48 48 L18 22 M48 48 L14 54 M48 48 L26 84 M30 30 L22 12"/><path d="M70 48 H188"/><path d="M188 48 l18 -14 M188 48 l20 2 M188 48 l16 16"/></g><circle cx="54" cy="48" r="20" fill="#ffd27a" stroke="#231d3b" stroke-width="4"/><g fill="#cfc6ff" stroke="#231d3b" stroke-width="3"><rect x="86" y="40" width="26" height="16" rx="8"/><rect x="120" y="40" width="26" height="16" rx="8"/><rect x="154" y="40" width="26" height="16" rx="8"/></g><path d="M96 30 h60" stroke="#4d8dff" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9"/><path d="M150 24 l8 6 -8 6" fill="none" stroke="#4d8dff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Neurons are the talkers</h3><p>You have about <b>86 billion</b> neurons. Each one collects signals on its branchy <b>dendrites</b>. If it gets excited enough, it fires a quick electrical pulse down its long <b>axon</b>.</p></div>
@@ -358,9 +352,8 @@
 
   <!-- 1 KINDS -->
   <section class="s" id="kinds" data-title="Kinds of learning">
-    <p class="kicker">Part 1</p>
     <h2 class="sec">Learning vs. memory, and the kinds of "knowing how"</h2>
-    <div class="plain"><span class="ptag">In plain words</span><b>Learning</b> is your brain changing because of something you experienced. <b>Memory</b> is holding on to that change so you can use it later. Some of what you learn you can put into words (a fact, a date). A lot of it you can't: you can't explain <em>how</em> you keep your balance on a bike, but your brain clearly learned it.</div>
+    <div class="plain"><b>Learning</b> is your brain changing because of something you experienced. <b>Memory</b> is holding on to that change so you can use it later. Some of what you learn you can put into words (a fact, a date). A lot of it you can't: you can't explain <em>how</em> you keep your balance on a bike, but your brain clearly learned it.</div>
     <p class="lede"><b>Learning</b> is acquiring new information or behavior, so that behavior changes with experience. <b>Memory</b> is storing and retrieving it. They are two sides of one process: we only know learning happened because something was remembered. Most of this page is about <b>nondeclarative</b> learning, which shows up in performance rather than in something you can state. Click a type to see which brain regions it relies on.</p>
     <div class="stage">
       <div class="box"><svg id="latBrain" viewBox="0 0 660 430" role="img" aria-label="Side view of the human brain with regions for each kind of learning"></svg></div>
@@ -374,9 +367,8 @@
 
   <!-- 2 APLYSIA -->
   <section class="s alt" id="aplysia" data-title="Aplysia">
-    <p class="kicker">Part 2</p>
     <h2 class="sec">Learning at one synapse: the sea slug <i>Aplysia</i></h2>
-    <div class="plain"><span class="ptag">In plain words</span>A sea slug has very few neurons, and they're huge, so scientists could watch learning happen at <b>a single connection</b>. Poke it gently over and over and it stops bothering to react (<b>habituation</b>, like no longer hearing a ticking clock). Give it a scare and it overreacts to everything for a while (<b>sensitization</b>, like jumping at every creak after a horror movie).</div>
+    <div class="plain">A sea slug has very few neurons, and they're huge, so scientists could watch learning happen at <b>a single connection</b>. Poke it gently over and over and it stops bothering to react (<b>habituation</b>, like no longer hearing a ticking clock). Give it a scare and it overreacts to everything for a while (<b>sensitization</b>, like jumping at every creak after a horror movie).</div>
     <p class="lede">Eric Kandel picked <i>Aplysia</i> because its nervous system has few neurons, and they are large and identifiable. A touch to the <b>siphon</b> excites a sensory neuron, which excites a motor neuron, and the <b>gill withdraws</b>. Two simple, <b>nonassociative</b> forms of learning (only one stimulus is involved) change this reflex. Try them.</p>
     <div class="stage">
       <div class="box">
@@ -396,9 +388,8 @@
 
   <!-- 3 SKILL + PRIMING -->
   <section class="s" id="skill" data-title="Skills and priming">
-    <p class="kicker">Part 3</p>
     <h2 class="sec">Skills and priming: learning without knowing it</h2>
-    <div class="plain"><span class="ptag">In plain words</span>You can get better at something without remembering that you practiced it. Skills are stored by different brain parts than facts. That's why a man who couldn't form new memories still improved at a drawing task every day, and why you can type fast without being able to say where the letters are.</div>
+    <div class="plain">You can get better at something without remembering that you practiced it. Skills are stored by different brain parts than facts. That's why a man who couldn't form new memories still improved at a drawing task every day, and why you can type fast without being able to say where the letters are.</div>
     <p class="lede"><b>Skill learning</b> is getting better at a task through practice: motor skills (mirror tracing), perceptual skills (reading mirror-reversed text) and cognitive skills (puzzles). It relies on the <b>basal ganglia</b> (striatum), <b>cerebellum</b> and <b>motor cortex</b>, and is impaired in Parkinson's and Huntington's disease, which damage the basal ganglia. Patient H.M. improved at mirror tracing across days while insisting each day that he had never tried it.</p>
     <div class="stage even">
       <div class="box">
@@ -421,9 +412,8 @@
 
   <!-- 4 PAVLOV -->
   <section class="s alt" id="pavlov" data-title="Classical">
-    <p class="kicker">Part 4</p>
     <h2 class="sec">Classical (Pavlovian) conditioning</h2>
-    <div class="plain"><span class="ptag">In plain words</span>When one thing reliably comes right before another, your brain links them. The dog learns <em>bell means food</em>, so the bell alone makes it drool. Grabbing your phone when you hear its buzz, or your stomach growling at the lunch bell, is the same kind of learning.</div>
+    <div class="plain">When one thing reliably comes right before another, your brain links them. The dog learns <em>bell means food</em>, so the bell alone makes it drool. Grabbing your phone when you hear its buzz, or your stomach growling at the lunch bell, is the same kind of learning.</div>
     <p class="lede"><b>Associative learning</b> links two events. In Pavlov's experiments, food in a dog's mouth (an <b>unconditioned stimulus, US</b>) triggers salivation (an <b>unconditioned response, UR</b>). A bell starts out meaningless. Ring the bell just before food, again and again, and the bell becomes a <b>conditioned stimulus (CS)</b> that triggers salivation by itself, now a <b>conditioned response (CR)</b>. Run the experiment, then extinguish it.</p>
     <div class="stage">
       <div class="box">
@@ -441,9 +431,8 @@
 
   <!-- 5 EYEBLINK -->
   <section class="s" id="eyeblink" data-title="Cerebellum">
-    <p class="kicker">Part 5</p>
     <h2 class="sec">Eyeblink conditioning: a memory stored in the cerebellum</h2>
-    <div class="plain"><span class="ptag">In plain words</span>Same kind of linking, but here the brain learns <b>timing</b>: a tone means a puff of air is about to hit your eye, so you learn to blink just in time. Scientists tracked down exactly where this memory is kept: a tiny spot in the <b>cerebellum</b>, the brain's timing and coordination center.</div>
+    <div class="plain">Same kind of linking, but here the brain learns <b>timing</b>: a tone means a puff of air is about to hit your eye, so you learn to blink just in time. Scientists tracked down exactly where this memory is kept: a tiny spot in the <b>cerebellum</b>, the brain's timing and coordination center.</div>
     <p class="lede">A tone is followed by a puff of air to the eye. At first you blink only <i>after</i> the puff (the reflex). After many pairings you blink <i>before</i> it, timed to close the eye just as the puff arrives. Richard Thompson's lab traced this memory to the <b>cerebellum</b>: the tone arrives over <b>mossy fibers</b>, the puff over <b>climbing fibers</b> from the inferior olive, and the two converge on Purkinje cells and the deep <b>interpositus nucleus</b>.</p>
     <div class="stage">
       <div class="box">
@@ -461,9 +450,8 @@
 
   <!-- 6 SKINNER -->
   <section class="s alt" id="operant" data-title="Instrumental">
-    <p class="kicker">Part 6</p>
     <h2 class="sec">Instrumental (operant) conditioning</h2>
-    <div class="plain"><span class="ptag">In plain words</span>Here the animal learns from what <b>its own actions</b> cause. Actions that get rewarded happen more. And the pattern of rewards matters: rewards that come unpredictably keep you going the longest, which is the trick behind slot machines and refreshing your feed for likes.</div>
+    <div class="plain">Here the animal learns from what <b>its own actions</b> cause. Actions that get rewarded happen more. And the pattern of rewards matters: rewards that come unpredictably keep you going the longest, which is the trick behind slot machines and refreshing your feed for likes.</div>
     <p class="lede">In <b>instrumental conditioning</b>, an animal learns the link between its <i>own behavior</i> and a consequence. In a <b>Skinner box</b>, a rat learns that pressing a lever delivers a food pellet. How the rewards are scheduled shapes how it responds. Choose a schedule and watch the cumulative record (the steeper the line, the faster the pressing).</p>
     <div class="stage">
       <div class="box">
@@ -482,9 +470,8 @@
 
   <!-- 7 SYNAPSES -->
   <section class="s" id="synapses" data-title="Synaptic change">
-    <p class="kicker">Part 7</p>
     <h2 class="sec">Memory storage requires physical changes at synapses</h2>
-    <div class="plain"><span class="ptag">In plain words</span>If learning is real, it has to leave a <b>physical mark</b> in the brain. Most of that mark is at synapses, the junctions between neurons. A synapse can get "louder" (send more chemical messenger, or listen better), get bigger, or a whole new synapse can grow.</div>
+    <div class="plain">If learning is real, it has to leave a <b>physical mark</b> in the brain. Most of that mark is at synapses, the junctions between neurons. A synapse can get "louder" (send more chemical messenger, or listen better), get bigger, or a whole new synapse can grow.</div>
     <p class="lede">Charles Sherrington, who named the synapse, guessed in 1897 that changing synapses could be the basis of learning. There are several ways to make a synapse more effective, and some are <b>physiological</b> (how much is released, how sensitive the receiver is) while others are <b>structural</b> (bigger or brand-new synapses). Toggle between before and after training.</p>
     <div class="row" style="margin-bottom:12px"><button class="chip" id="synBefore" aria-pressed="true">Before training</button><button class="chip" id="synAfter" aria-pressed="false">After training</button><button class="btn" id="synPlay">Animate the change</button></div>
     <div class="box"><svg id="synSvg" viewBox="0 0 1200 560" role="img" aria-label="Six ways a synapse can change with learning"></svg></div>
@@ -493,9 +480,8 @@
 
   <!-- 8 ENRICHMENT -->
   <section class="s alt" id="enrich" data-title="Enrichment">
-    <p class="kicker">Part 8</p>
     <h2 class="sec">Varied experience makes the brain grow</h2>
-    <div class="plain"><span class="ptag">In plain words</span>Rats with friends, toys and new things to explore grew neurons with <b>more branches</b> than rats in a bare cage. Experience literally builds brain. (Good news for you: new challenges and variety are brain food.)</div>
+    <div class="plain">Rats with friends, toys and new things to explore grew neurons with <b>more branches</b> than rats in a bare cage. Experience literally builds brain. (Good news for you: new challenges and variety are brain food.)</div>
     <p class="lede">In the 1960s, Mark Rosenzweig, Marian Diamond and colleagues raised rats in three kinds of housing: alone in a bare cage (<b>impoverished</b>, IC), in small groups (<b>standard</b>, SC), or in large groups with toys, ladders and wheels that changed daily (<b>enriched</b>, EC). Enriched rats had measurably different brains. Pick a condition.</p>
     <div class="row" style="margin-bottom:12px" id="ecBtns"></div>
     <div class="stage">
@@ -516,9 +502,8 @@
 
   <!-- 9 HEBB -->
   <section class="s" id="hebb" data-title="Hebb">
-    <p class="kicker">Part 9</p>
     <h2 class="sec">Hebb's rule: cells that fire together wire together</h2>
-    <div class="plain"><span class="ptag">In plain words</span><b>"Neurons that fire together wire together."</b> If two cells keep being active at the same moment, the connection between them gets stronger. That's how a bell can get linked to food, one synapse at a time.</div>
+    <div class="plain"><b>"Neurons that fire together wire together."</b> If two cells keep being active at the same moment, the connection between them gets stronger. That's how a bell can get linked to food, one synapse at a time.</div>
     <p class="lede"><b>Donald Hebb (1949)</b> proposed that when neuron A repeatedly helps make neuron B fire, the A→B synapse gets stronger. Synapses that don't contribute weaken. A memory could then be a pattern of strengthened connections. Below, a strong input (food) always fires the cell; a weak input (bell) cannot, at first.</p>
     <div class="stage">
       <div class="box"><svg id="hebbSvg" viewBox="0 0 640 330" role="img" aria-label="Two inputs onto one neuron"></svg>
@@ -535,9 +520,8 @@
 
   <!-- 10 LTP -->
   <section class="s alt" id="ltp" data-title="LTP">
-    <p class="kicker">Part 10</p>
     <h2 class="sec">Long-term potentiation in the hippocampus</h2>
-    <div class="plain"><span class="ptag">In plain words</span>Scientists found Hebb's idea in real brain tissue. Give a pathway in the <b>hippocampus</b> a quick, strong burst of activity and that connection stays stronger for hours, days or longer. This lasting boost is called <b>long-term potentiation (LTP)</b>, and it's a top candidate for how memories get written.</div>
+    <div class="plain">Scientists found Hebb's idea in real brain tissue. Give a pathway in the <b>hippocampus</b> a quick, strong burst of activity and that connection stays stronger for hours, days or longer. This lasting boost is called <b>long-term potentiation (LTP)</b>, and it's a top candidate for how memories get written.</div>
     <p class="lede">In 1973, <b>Bliss and Lømo</b> stimulated the perforant path in the hippocampus of anesthetized rabbits. A brief, high-frequency burst (a <b>tetanus</b>) made every later test pulse produce a bigger response, and the increase lasted for hours. This lasting strengthening is <b>long-term potentiation (LTP)</b>. Run the experiment on a hippocampal slice.</p>
     <div class="stage">
       <div class="box">
@@ -566,9 +550,8 @@
 
   <!-- 11 NMDA -->
   <section class="s" id="nmda" data-title="NMDA & AMPA">
-    <p class="kicker">Part 11</p>
     <h2 class="sec">NMDA and AMPA receptors team up in LTP</h2>
-    <div class="plain"><span class="ptag">In plain words</span>The receiving cell has two kinds of "doors" for the messenger <b>glutamate</b>. <b>AMPA</b> doors open whenever glutamate arrives. <b>NMDA</b> doors are pickier: they need glutamate <em>and</em> a cell that's already active. When both happen at once, calcium rushes in and tells the synapse to get stronger. It's "fire together, wire together" built into one molecule.</div>
+    <div class="plain">The receiving cell has two kinds of "doors" for the messenger <b>glutamate</b>. <b>AMPA</b> doors open whenever glutamate arrives. <b>NMDA</b> doors are pickier: they need glutamate <em>and</em> a cell that's already active. When both happen at once, calcium rushes in and tells the synapse to get stronger. It's "fire together, wire together" built into one molecule.</div>
     <p class="lede">At CA1 synapses, glutamate acts on two receptor types. <b>AMPA receptors</b> open whenever glutamate binds and let Na⁺ in, depolarizing the spine. <b>NMDA receptors</b> also bind glutamate, but at rest their channel is plugged by a <b>magnesium ion (Mg²⁺)</b>. Only when the spine is already depolarized does the Mg²⁺ get pushed out, letting <b>Ca²⁺</b> flood in. That makes the NMDA receptor a <b>coincidence detector</b>: Hebb's rule in one molecule. Set the two conditions.</p>
     <div class="stage">
       <div class="box">
@@ -590,9 +573,8 @@
 
   <!-- 12 EVIDENCE + QUIZ -->
   <section class="s alt" id="evidence" data-title="Review">
-    <p class="kicker">Part 12</p>
     <h2 class="sec">Is LTP a mechanism of memory?</h2>
-    <div class="plain"><span class="ptag">In plain words</span>If LTP really is how memories get made, then blocking it should block learning. It does: rats whose NMDA receptors are blocked can't learn where a hidden platform is in a pool. Then test yourself with the quiz.</div>
+    <div class="plain">If LTP really is how memories get made, then blocking it should block learning. It does: rats whose NMDA receptors are blocked can't learn where a hidden platform is in a pool. Then test yourself with the quiz.</div>
     <p class="lede">LTP has the right properties: it forms fast, lasts long and occurs where memories form. The strongest test: block it and see if learning fails. In the <b>Morris water maze</b>, a rat swims in murky water to find a hidden platform using room cues. Compare a normal rat with one given APV, which blocks hippocampal NMDA receptors (Morris et al., 1986).</p>
     <div class="stage">
       <div class="box"><canvas id="wmCan" style="aspect-ratio:16/8" aria-label="Water maze swim paths and escape times"></canvas>

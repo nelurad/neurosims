@@ -342,6 +342,7 @@
   .cfx .good{color:var(--good);font-weight:700}.cfx .bad{color:var(--bad);font-weight:700}
   @media (max-width:900px){.cfx{grid-template-columns:1fr 1fr}.nextup{padding:18px}}
   @media (max-width:560px){.cfx{grid-template-columns:1fr}}
+  .step .num{display:none!important}
 </style>
 </head>
 <body>
@@ -350,17 +351,10 @@
   <header class="hero" id="top">
     <a class="back" href="../">← All NeuroSims</a>
     <div class="heroText">
-    <p class="kicker" style="margin-top:28px">NeuroSims · Memory, part 3</p>
     <h1>Memory in <span class="mark" style="--hcol:var(--c1)">Real Life</span></h1>
     <p class="big">Memory isn't a video camera. It bends with the questions we're asked, sharpens when emotions run high, and sometimes works too well or not well enough. This part covers false memories, emotional memory and memory disorders.</p>
     </div>
     <div class="heroArt" aria-hidden="true"><svg viewBox="0 0 430 380"><path class="twinkle d2" d="M400 288 L403.36 296.64 L412 300 L403.36 303.36 L400 312 L396.64 303.36 L388 300 L396.64 296.64Z" fill="#20b393" stroke="#231d3b" stroke-width="3" stroke-linejoin="round"/><g class="floaty"><g transform="translate(0,10)"><rect x="184" y="236" width="56" height="62" rx="14" fill="#ffb3c7" stroke="#231d3b" stroke-width="5.5"/><g stroke="#231d3b" stroke-width="11" fill="#ffb3c7"><circle cx="120" cy="165" r="66"/><circle cx="178" cy="118" r="74"/><circle cx="258" cy="112" r="76"/><circle cx="318" cy="160" r="62"/><circle cx="258" cy="200" r="74"/><circle cx="170" cy="206" r="64"/><circle cx="210" cy="160" r="70"/></g><g fill="#ffb3c7"><circle cx="120" cy="165" r="66"/><circle cx="178" cy="118" r="74"/><circle cx="258" cy="112" r="76"/><circle cx="318" cy="160" r="62"/><circle cx="258" cy="200" r="74"/><circle cx="170" cy="206" r="64"/><circle cx="210" cy="160" r="70"/></g><g fill="none" stroke="#e07a98" stroke-width="5" stroke-linecap="round"><path d="M120 110 q20 -14 36 6 q14 16 30 0"/><path d="M232 74 q16 18 4 34 q-10 16 8 28"/><path d="M300 118 q-18 6 -14 26 q4 18 -12 26"/><path d="M92 168 q18 -8 26 8"/><path d="M330 196 q-20 -2 -26 16"/><path d="M150 246 q10 -16 30 -8"/></g><ellipse cx="180" cy="178" rx="11" ry="14" fill="#231d3b"/><ellipse cx="252" cy="178" rx="11" ry="14" fill="#231d3b"/><circle cx="184" cy="172" r="4" fill="#fff"/><circle cx="256" cy="172" r="4" fill="#fff"/><ellipse cx="156" cy="204" rx="14" ry="8" fill="#ff7d9c" opacity=".55"/><ellipse cx="276" cy="204" rx="14" ry="8" fill="#ff7d9c" opacity=".55"/><path d="M196 206 q20 22 40 0" fill="none" stroke="#231d3b" stroke-width="6" stroke-linecap="round"/></g><text class="twinkle" x="330" y="80" style="font:700 64px Fredoka,sans-serif;fill:#ff6b6b;stroke:#231d3b;stroke-width:3;paint-order:stroke">?</text><text class="twinkle d2" x="380" y="140" style="font:700 44px Fredoka,sans-serif;fill:#4d8dff;stroke:#231d3b;stroke-width:3;paint-order:stroke">?</text><text class="twinkle d3" x="50" y="110" style="font:700 50px Fredoka,sans-serif;fill:#ffb627;stroke:#231d3b;stroke-width:3;paint-order:stroke">?</text></g></svg></div>
-    <div class="facts3">
-      <div><b>41 vs. 34 mph</b>average speed estimates when people were asked how fast cars "smashed" vs. "hit" each other (Loftus &amp; Palmer, 1974)</div>
-      <div><b>Sure, but wrong</b>flashbulb memories of shocking news change over time, but confidence stays high (Talarico &amp; Rubin, 2003)</div>
-      <div><b>Every recall</b>reopens a memory so it can be changed before it is stored again (reconsolidation)</div>
-    </div>
-    <p class="hint">Teaching on a projector? Press <span class="kbd">P</span> for Present mode, then <span class="kbd">→</span>/<span class="kbd">←</span> to move between sections. <span class="kbd">T</span> switches between light and dark themes.</p>
     <nav class="series" aria-label="Memory series"><span class="slab">Memory series</span><a href="../memory/">1 · Amnesia and the hippocampus</a><a href="../memory-systems/">2 · Kinds of memory</a><a href="../memory-real-life/" class="on" aria-current="page">3 · Memory in real life</a></nav>
   </header>
 
@@ -373,9 +367,8 @@
   </nav>
 
 <section class="s" id="rebuild" data-title="False memories">
-    <p class="kicker">Part 1</p>
     <h2 class="sec">Remembering is rebuilding</h2>
-    <div class="plain"><span class="ptag">In plain words</span>Remembering isn't like replaying a video. Your brain <b>rebuilds</b> the memory every time, and it can slip in details that never happened, while you feel totally sure.</div>
+    <div class="plain">Remembering isn't like replaying a video. Your brain <b>rebuilds</b> the memory every time, and it can slip in details that never happened, while you feel totally sure.</div>
     <p class="lede">Forgetting is often <b>interference</b>, not just fading: old learning disrupts new (<b>proactive</b>) and new learning disrupts old (<b>retroactive</b>). And every time you recall a memory it becomes unstable again and must be stored again (<b>reconsolidation</b>), so it can be strengthened, weakened or changed.</p>
     <div class="cols2" style="margin-top:0">
       <div class="box">
@@ -401,9 +394,8 @@
   </section>
 
 <section class="s alt" id="emotion" data-title="Emotional memory">
-    <p class="kicker">Part 2</p>
     <h2 class="sec">Why emotional events stick</h2>
-    <div class="plain"><span class="ptag">In plain words</span>Scary, exciting or embarrassing moments stick better. The <b>amygdala</b>, the brain's alarm system, tells the hippocampus <em>this one matters, save it well</em>.</div>
+    <div class="plain">Scary, exciting or embarrassing moments stick better. The <b>amygdala</b>, the brain's alarm system, tells the hippocampus <em>this one matters, save it well</em>.</div>
     <p class="lede">An emotional event activates the <b>amygdala</b> and releases stress hormones: <b>epinephrine</b> from the adrenal medulla and <b>cortisol</b> from the adrenal cortex. The amygdala then boosts consolidation in the hippocampus, so the memory comes out vivid and long-lasting. Block the hormone signal and the boost disappears.</p>
     <div class="stage">
       <div class="box"><svg id="latE" viewBox="-80 0 840 490" role="img" aria-label="Side view of the brain with the amygdala boosting the hippocampus"></svg></div>
@@ -431,9 +423,8 @@
   </section>
 
 <section class="s" id="clinical" data-title="When memory goes wrong">
-    <p class="kicker">Part 3</p>
     <h2 class="sec">When memory goes wrong (Ch. 12)</h2>
-    <div class="plain"><span class="ptag">In plain words</span>Many mental health conditions involve memory systems that work <b>too strongly</b>, <b>too weakly</b> or get <b>stuck in a loop</b>.</div>
+    <div class="plain">Many mental health conditions involve memory systems that work <b>too strongly</b>, <b>too weakly</b> or get <b>stuck in a loop</b>.</div>
     <p class="lede">Several psychological disorders can be understood partly as memory systems working too well, not well enough, or in a loop.</p>
     <div class="cols4" style="margin-top:0">
       <div class="box card"><span class="tag">PTSD</span><h4>A memory that won't fade</h4><p>Flashbacks and intrusive memories: an <b>over-consolidated</b> emotional memory plus fear conditioning that won't extinguish. The hippocampus is smaller in PTSD; twin studies suggest this may be a pre-existing risk factor. Exposure therapy works through extinction, which is <b>new learning</b>.</p></div>
@@ -444,9 +435,8 @@
   </section>
 
   <section class="s alt" id="review" data-title="Review">
-    <p class="kicker">Review</p>
     <h2 class="sec">Check yourself</h2>
-    <div class="plain"><span class="ptag">In plain words</span>Quiz yourself, and remember: if you feel totally sure about an answer, that doesn't always mean it's right!</div>
+    <div class="plain">Quiz yourself, and remember: if you feel totally sure about an answer, that doesn't always mean it's right!</div>
 
     <h3 style="margin-top:34px">Quick review</h3>
     <div class="quiz">

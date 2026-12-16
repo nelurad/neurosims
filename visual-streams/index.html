@@ -421,6 +421,8 @@
     .split,.split.flip,.pathwaybar{grid-template-columns:1fr}
     .ladder button small{display:none}
   }
+  .step .num{display:none!important}
+  #aInfo .tag{background:none!important;border:0!important;padding:0!important;box-shadow:none!important;text-transform:none!important;letter-spacing:0!important;font-style:italic;color:var(--muted)!important}
 </style>
 </head>
 <body>
@@ -429,7 +431,6 @@
   <header class="hero" id="top">
     <a class="back" href="../">← All NeuroSims</a>
     <div class="heroText">
-    <p class="kicker" style="margin-top:28px">NeuroSims · Vision, part 2</p>
     <h1>Two Roads <span class="mark" style="--hcol:var(--c3)">from the Eye</span></h1>
     <p class="big">Your eyes catch light. Your brain does the seeing. A picture enters at the very back of your head as a mess of tiny edges, and as it travels forward it gets built up, piece by piece, into "my cat" and "it's right there, grab it."</p>
     </div>
@@ -453,12 +454,6 @@
       <path class="twinkle" d="M80 80 l5 12 l12 5 l-12 5 l-5 12 l-5 -12 l-12 -5 l12 -5z" fill="#ffb627" stroke="#231d3b" stroke-width="3" stroke-linejoin="round"/>
       <path class="twinkle d2" d="M330 280 l4 9 l9 4 l-9 4 l-4 9 l-4 -9 l-9 -4 l9 -4z" fill="#9b5de5" stroke="#231d3b" stroke-width="3" stroke-linejoin="round"/>
     </svg></div>
-    <div class="facts3">
-      <div><b>~30 areas</b>of monkey cortex are mostly about vision, and humans have many too (Felleman &amp; Van Essen, 1991)</div>
-      <div><b>~0.1 s</b>is roughly how long it takes for neurons in IT cortex to start firing for an object you just saw</div>
-      <div><b>2 roads</b>leave the back of the brain: a <i>what</i> road along the bottom and a <i>where/how</i> road over the top</div>
-    </div>
-    <p class="hint">Teaching on a projector? Press <span class="kbd">P</span> for Present mode, then <span class="kbd">→</span>/<span class="kbd">←</span> to move between sections. <span class="kbd">T</span> switches between light and dark themes.</p>
     <nav class="series" aria-label="Vision series"><span class="slab">Vision series</span><a href="../vision/">1 · From light to sight</a><a href="../visual-streams/" class="on" aria-current="page">2 · Two roads from the eye</a></nav>
   </header>
 
@@ -471,9 +466,8 @@
   </nav>
 
 <section class="s" id="roads" data-title="Two roads">
-    <p class="kicker">Start here</p>
     <h2 class="sec">Back of the head, then forward</h2>
-    <div class="plain"><span class="ptag">In plain words</span>Vision starts at the <b>back</b> of your brain, in <em>V1</em>. From there the signal splits onto two roads. The bottom road figures out <b>what</b> you're looking at. The top road figures out <b>where</b> it is and <b>how</b> to reach for it.</div>
+    <div class="plain">Vision starts at the <b>back</b> of your brain, in <em>V1</em>. From there the signal splits onto two roads. The bottom road figures out <b>what</b> you're looking at. The top road figures out <b>where</b> it is and <b>how</b> to reach for it.</div>
     <div class="split">
       <div class="box">
         <div class="roads" id="roadBtns">
@@ -497,9 +491,8 @@
   </section>
 
 <section class="s alt" id="ladder" data-title="Building a picture">
-    <p class="kicker">Part 1</p>
     <h2 class="sec">From edges to "a cat!"</h2>
-    <div class="plain"><span class="ptag">In plain words</span>No single neuron sees the whole cat at first. Early areas only see <b>tiny bits</b>. Each step forward combines the bits from the step before, so the pieces get <em>bigger</em> and <em>fancier</em> until something at the end can say "cat."</div>
+    <div class="plain">No single neuron sees the whole cat at first. Early areas only see <b>tiny bits</b>. Each step forward combines the bits from the step before, so the pieces get <em>bigger</em> and <em>fancier</em> until something at the end can say "cat."</div>
     <div class="split">
       <div>
         <div class="ladder" id="ladBtns"></div>
@@ -529,9 +522,8 @@
   </section>
 
 <section class="s" id="rf" data-title="Receptive fields">
-    <p class="kicker">Part 2</p>
     <h2 class="sec">Peek through a neuron's window</h2>
-    <div class="plain"><span class="ptag">In plain words</span>Every visual neuron looks through its own little <b>window</b>. In V1 the window is tiny. Farther forward, windows get <em>huge</em> and the neurons care about bigger, more meaningful things. Pick a brain area, then move your mouse (or finger) over the park.</div>
+    <div class="plain">Every visual neuron looks through its own little <b>window</b>. In V1 the window is tiny. Farther forward, windows get <em>huge</em> and the neurons care about bigger, more meaningful things. Pick a brain area, then move your mouse (or finger) over the park.</div>
     <div class="split flip">
       <div class="box">
         <svg id="brainB" viewBox="300 60 340 330" role="img" aria-label="Back half of the brain with stops for V1, V2, V4, IT, MT and parietal cortex"></svg>
@@ -547,9 +539,8 @@
   </section>
 
 <section class="s alt" id="motion" data-title="Motion">
-    <p class="kicker">Part 3</p>
     <h2 class="sec">MT, the motion spotter</h2>
-    <div class="plain"><span class="ptag">In plain words</span>Area <b>MT</b> (also called V5) sits on the top road. Most of its neurons fire for movement in one direction. Let's test <em>your</em> MT. Some of the dots move together and the rest wander randomly. Which way is the group going?</div>
+    <div class="plain">Area <b>MT</b> (also called V5) sits on the top road. Most of its neurons fire for movement in one direction. Let's test <em>your</em> MT. Some of the dots move together and the rest wander randomly. Which way is the group going?</div>
     <div class="split">
       <div>
         <canvas id="motCv" aria-label="Moving dots. Some fraction move left or right together"></canvas>
@@ -567,9 +558,8 @@
   </section>
 
 <section class="s" id="df" data-title="Seeing vs. doing">
-    <p class="kicker">Part 4</p>
     <h2 class="sec">The woman who could post a letter she couldn't see</h2>
-    <div class="plain"><span class="ptag">In plain words</span>A patient known as <b>D.F.</b> had damage to her <em>"what" road</em> after carbon monoxide poisoning. She couldn't say whether a slot was tilted or flat. But when asked to <b>post a card</b> through it, her hand turned the card just right. Her <em>"how" road</em> still worked.</div>
+    <div class="plain">A patient known as <b>D.F.</b> had damage to her <em>"what" road</em> after carbon monoxide poisoning. She couldn't say whether a slot was tilted or flat. But when asked to <b>post a card</b> through it, her hand turned the card just right. Her <em>"how" road</em> still worked.</div>
     <div class="split">
       <div class="box">
         <div class="roads" id="dfWho">
@@ -600,9 +590,8 @@
   </section>
 
 <section class="s alt" id="lesion" data-title="Break it">
-    <p class="kicker">Part 5</p>
     <h2 class="sec">Break one spot, lose one piece</h2>
-    <div class="plain"><span class="ptag">In plain words</span>Because each area does its own job, damage to a small spot can take away <b>one piece</b> of seeing and leave the rest. Click a spot to see the world through that patient's eyes. Then switch to <em>Diagnose</em> and play doctor.</div>
+    <div class="plain">Because each area does its own job, damage to a small spot can take away <b>one piece</b> of seeing and leave the rest. Click a spot to see the world through that patient's eyes. Then switch to <em>Diagnose</em> and play doctor.</div>
     <div class="roads" id="lesMode"><button class="chip" data-m="explore" aria-pressed="true">Explore</button><button class="chip" data-m="quiz" aria-pressed="false">Diagnose</button></div>
     <div class="split">
       <div class="box">
@@ -618,9 +607,8 @@
   </section>
 
   <section class="s" id="review" data-title="Review">
-    <p class="kicker">Review</p>
     <h2 class="sec">Check yourself</h2>
-    <div class="plain"><span class="ptag">In plain words</span>Back of the brain = simple bits, small windows. Moving forward = bigger windows, fancier features. Bottom road = <b>what</b>. Top road = <b>where/how</b>.</div>
+    <div class="plain">Back of the brain = simple bits, small windows. Moving forward = bigger windows, fancier features. Bottom road = <b>what</b>. Top road = <b>where/how</b>.</div>
     <h3 style="margin-top:34px">Quick review</h3>
     <div class="quiz">
       <div class="qcard"><p class="q" id="qText"></p><div class="qopts" id="qOpts"></div><p class="why" id="qWhy"></p></div>

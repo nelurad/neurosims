@@ -320,6 +320,7 @@
   .cfx .good{color:var(--good);font-weight:700}.cfx .bad{color:var(--bad);font-weight:700}
   @media (max-width:900px){.cfx{grid-template-columns:1fr 1fr}.nextup{padding:18px}}
   @media (max-width:560px){.cfx{grid-template-columns:1fr}}
+  .step .num{display:none!important}
 </style>
 </head>
 <body>
@@ -328,17 +329,10 @@
   <header class="hero" id="top">
     <a class="back" href="../">← All NeuroSims</a>
     <div class="heroText">
-    <p class="kicker" style="margin-top:28px">NeuroSims · Emotion, part 1</p>
     <h1>The <span class="mark" style="--hcol:var(--c1)">Emotional</span> Brain</h1>
     <p class="big">Your heart pounds, your face changes, and a feeling rushes in. Where does an emotion come from? This first part covers what an emotion is made of: the body's autonomic wiring, the theories that argue about what comes first, your face, and arousal.</p>
     </div>
     <div class="heroArt" aria-hidden="true"><svg viewBox="0 0 430 380"><path class="twinkle " d="M40 64 L44.480000000000004 75.52 L56 80 L44.480000000000004 84.48 L40 96 L35.519999999999996 84.48 L24 80 L35.519999999999996 75.52Z" fill="#ffb627" stroke="#231d3b" stroke-width="3" stroke-linejoin="round"/><path class="twinkle d2" d="M395 288 L398.36 296.64 L407 300 L398.36 303.36 L395 312 L391.64 303.36 L383 300 L391.64 296.64Z" fill="#4d8dff" stroke="#231d3b" stroke-width="3" stroke-linejoin="round"/><g class="floaty"><g transform="translate(0,0)"><rect x="184" y="236" width="56" height="62" rx="14" fill="#ffb3c7" stroke="#231d3b" stroke-width="5.5"/><g stroke="#231d3b" stroke-width="11" fill="#ffb3c7"><circle cx="120" cy="165" r="66"/><circle cx="178" cy="118" r="74"/><circle cx="258" cy="112" r="76"/><circle cx="318" cy="160" r="62"/><circle cx="258" cy="200" r="74"/><circle cx="170" cy="206" r="64"/><circle cx="210" cy="160" r="70"/></g><g fill="#ffb3c7"><circle cx="120" cy="165" r="66"/><circle cx="178" cy="118" r="74"/><circle cx="258" cy="112" r="76"/><circle cx="318" cy="160" r="62"/><circle cx="258" cy="200" r="74"/><circle cx="170" cy="206" r="64"/><circle cx="210" cy="160" r="70"/></g><g fill="none" stroke="#e07a98" stroke-width="5" stroke-linecap="round"><path d="M120 110 q20 -14 36 6 q14 16 30 0"/><path d="M232 74 q16 18 4 34 q-10 16 8 28"/><path d="M300 118 q-18 6 -14 26 q4 18 -12 26"/><path d="M92 168 q18 -8 26 8"/><path d="M330 196 q-20 -2 -26 16"/><path d="M150 246 q10 -16 30 -8"/></g><ellipse cx="180" cy="178" rx="11" ry="14" fill="#231d3b"/><ellipse cx="252" cy="178" rx="11" ry="14" fill="#231d3b"/><circle cx="184" cy="172" r="4" fill="#fff"/><circle cx="256" cy="172" r="4" fill="#fff"/><ellipse cx="156" cy="204" rx="14" ry="8" fill="#ff7d9c" opacity=".55"/><ellipse cx="276" cy="204" rx="14" ry="8" fill="#ff7d9c" opacity=".55"/><path d="M196 206 q20 22 40 0" fill="none" stroke="#231d3b" stroke-width="6" stroke-linecap="round"/></g><path class="twinkle " transform="translate(370 70) scale(1.6)" d="M0 6 C-10 -6 -22 4 0 20 C22 4 10 -6 0 6Z" fill="#ff6b6b" stroke="#231d3b" stroke-width="1.88" stroke-linejoin="round"/><path class="twinkle d2" transform="translate(60 250) scale(1.2)" d="M0 6 C-10 -6 -22 4 0 20 C22 4 10 -6 0 6Z" fill="#ff9db5" stroke="#231d3b" stroke-width="2.50" stroke-linejoin="round"/><path class="twinkle d3" transform="translate(400 190) scale(1)" d="M0 6 C-10 -6 -22 4 0 20 C22 4 10 -6 0 6Z" fill="#ff6b6b" stroke="#231d3b" stroke-width="3.00" stroke-linejoin="round"/></g></svg></div>
-    <div class="facts3">
-      <div><b>4 parts</b>make up an emotion: a feeling, thoughts, behavior and changes in your body</div>
-      <div><b>8 basic emotions</b>in Plutchik's wheel, arranged in four pairs of opposites, like joy and sadness</div>
-      <div><b>Small but real</b>the effect of your facial expression on your mood, across 138 studies (Coles et al., 2019)</div>
-    </div>
-    <p class="hint">Teaching on a projector? Press <span class="kbd">P</span> for Present mode, then <span class="kbd">→</span>/<span class="kbd">←</span> to move between sections. <span class="kbd">T</span> switches between light and dark themes.</p>
     <nav class="series" aria-label="Emotion series"><span class="slab">Emotion series</span><a href="../emotion/" class="on" aria-current="page">1 · What is an emotion?</a><a href="../emotion-circuits/">2 · Emotion circuits</a><a href="../stress/">3 · Stress and the HPA axis</a></nav>
   </header>
 
@@ -351,9 +345,8 @@
   </nav>
 
 <section class="s" id="body" data-title="The body">
-    <p class="kicker">Part 1</p>
     <h2 class="sec">An emotion has four parts, and one of them is your body</h2>
-    <div class="plain"><span class="ptag">In plain words</span>An emotion isn't just a feeling. It also comes with thoughts, actions and <b>body changes</b>: your heart, lungs, gut and sweat glands all react. Two branches of your nervous system run those changes. One hits the gas (<b>fight or flight</b>), the other hits the brakes (<b>rest and digest</b>).</div>
+    <div class="plain">An emotion isn't just a feeling. It also comes with thoughts, actions and <b>body changes</b>: your heart, lungs, gut and sweat glands all react. Two branches of your nervous system run those changes. One hits the gas (<b>fight or flight</b>), the other hits the brakes (<b>rest and digest</b>).</div>
     <p class="lede">Psychologists split an emotion into a <b>feeling</b> (the experience), <b>thoughts</b> (your appraisal of what is happening), <b>behavior</b> (your face, approaching or escaping) and <b>bodily changes</b>. The body part is run by the <b>autonomic nervous system</b>, which has two branches that pull in opposite directions. Switch between them.</p>
     <div class="stage">
       <div class="box"><svg id="ansSvg" viewBox="0 0 520 470" role="img" aria-label="A body showing the effects of the sympathetic or parasympathetic nervous system"></svg></div>
@@ -368,9 +361,8 @@
   </section>
 
 <section class="s alt" id="theories" data-title="Theories">
-    <p class="kicker">Part 2</p>
     <h2 class="sec">Which comes first, the feeling or the body?</h2>
-    <div class="plain"><span class="ptag">In plain words</span>Scientists have argued for over a century about the order of events. Do you run because you're scared, or are you scared because you notice yourself running? Each theory gives a different answer.</div>
+    <div class="plain">Scientists have argued for over a century about the order of events. Do you run because you're scared, or are you scared because you notice yourself running? Each theory gives a different answer.</div>
     <p class="lede">You meet a bear in the woods. You feel afraid and your heart races. Four classic answers disagree about the <b>order</b>. Pick one and press Play.</p>
     <div class="row" id="thBtns" style="margin-bottom:12px"></div>
     <div class="stage">
@@ -388,9 +380,8 @@
   </section>
 
 <section class="s" id="face" data-title="Facial feedback">
-    <p class="kicker">Part 3</p>
     <h2 class="sec">The facial feedback hypothesis</h2>
-    <div class="plain"><span class="ptag">In plain words</span>Your face doesn't just show your feelings. It may feed back into them a little. Smiling can nudge you to feel slightly happier, and freezing your frown with Botox may soften negative feelings. The effect is real, but small.</div>
+    <div class="plain">Your face doesn't just show your feelings. It may feed back into them a little. Smiling can nudge you to feel slightly happier, and freezing your frown with Botox may soften negative feelings. The effect is real, but small.</div>
     <p class="lede">If James and Lange are right that we feel what our body is doing, then <b>your face should feed back into your feelings</b>. Make the face, and the signal from its muscles travels back to the brain. Try the pen trick, then freeze the frown muscles with Botox.</p>
     <div class="stage even">
       <div class="box">
@@ -414,9 +405,8 @@
   </section>
 
 <section class="s alt" id="core" data-title="Basic emotions">
-    <p class="kicker">Part 4</p>
     <h2 class="sec">Is there a core set of emotions?</h2>
-    <div class="plain"><span class="ptag">In plain words</span>Some emotions, like fear, disgust and joy, show up on faces all over the world and even in other animals. That suggests evolution built them in to help us survive.</div>
+    <div class="plain">Some emotions, like fear, disgust and joy, show up on faces all over the world and even in other animals. That suggests evolution built them in to help us survive.</div>
     <p class="lede"><b>Darwin</b> argued that facial expressions are universal and shared with other primates: a chimpanzee's play face looks a lot like a human laugh. On this view, emotions are <b>motivational programs</b> built by evolution: fear gets you away from danger, disgust keeps you away from infection. <b>Plutchik</b> proposed eight basic emotions in four opposing pairs. Click one to find its opposite.</p>
     <div class="stage">
       <div class="box"><svg id="wheel" viewBox="0 0 440 440" role="img" aria-label="Plutchik's wheel of eight basic emotions"></svg></div>
@@ -434,9 +424,8 @@
   </section>
 
 <section class="s" id="arousal" data-title="Arousal">
-    <p class="kicker">Part 5</p>
     <h2 class="sec">Arousal: label it, or try to lie through it</h2>
-    <div class="plain"><span class="ptag">In plain words</span>Your body's revved-up state (<b>arousal</b>) feels much the same for very different emotions, so your brain looks at the situation to work out what you're feeling. Lie detectors measure that arousal, which is why they catch nervousness, not lies.</div>
+    <div class="plain">Your body's revved-up state (<b>arousal</b>) feels much the same for very different emotions, so your brain looks at the situation to work out what you're feeling. Lie detectors measure that arousal, which is why they catch nervousness, not lies.</div>
     <p class="lede">Two ideas that both rest on the sympathetic nervous system. In <b>Schachter and Singer's (1962)</b> experiment, people got a shot of epinephrine (adrenaline) or a placebo, then waited with an actor who acted either euphoric or angry. Run the experiment yourself.</p>
     <div class="stage even">
       <div class="box">
@@ -459,9 +448,8 @@
   </section>
 
   <section class="s alt" id="review" data-title="Review">
-    <p class="kicker">Review</p>
     <h2 class="sec">Check yourself</h2>
-    <div class="plain"><span class="ptag">In plain words</span>Can you explain these out loud to a friend? If so, you've got it. Then try the quiz.</div>
+    <div class="plain">Can you explain these out loud to a friend? If so, you've got it. Then try the quiz.</div>
     <div class="box" style="max-width:900px"><h3>You should be able to explain…</h3><ul style="margin:.3em 0;padding-left:1.2em;line-height:1.75"><li>Sympathetic vs. parasympathetic nervous system</li><li>James–Lange vs. Cannon–Bard vs. Schachter, and the facial feedback evidence</li><li>Darwin's and Plutchik's ideas about basic emotions</li><li>Why a polygraph detects arousal, not lies</li></ul></div>
     <h3 style="margin-top:34px">Quick review</h3>
     <div class="quiz">

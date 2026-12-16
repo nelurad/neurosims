@@ -423,6 +423,7 @@
   @media (max-width:560px){.crew{grid-template-columns:1fr}.stop span.l{display:none}}
   @media (prefers-reduced-motion:reduce){.spot.on .glow,.pin,.routeLine.draw{animation:none}.routeLine.draw{stroke-dashoffset:0}}
   :root[data-theme="dark"] .stop .dot{background:#f4f1ff} :root[data-theme="dark"] .stop[aria-pressed="true"] .dot{background:var(--c2)}
+  .step .num{display:none!important}
 </style>
 </head>
 <body>
@@ -434,7 +435,6 @@
   <header class="hero" id="top">
     <a class="back" href="../">← All NeuroSims</a>
     <div class="heroText">
-    <p class="kicker" style="margin-top:28px">NeuroSims · Learning and memory</p>
     <h1>The <span class="mark" style="--hcol:var(--c2)">Taxi Driver's</span> Brain</h1>
     <p class="big">To drive a black cab in London, you have to memorize the whole city. No sat-nav allowed. Scientists scanned these drivers' brains and found that all that learning had changed the shape of one small, seahorse-shaped part: the hippocampus. Hop in and we'll see how.</p>
     </div>
@@ -468,12 +468,6 @@
       </g>
       <g stroke="#231d3b" stroke-width="4.5" stroke-linecap="round" opacity=".55"><path d="M8,214 L32,214"/><path d="M0,244 L28,244"/><path d="M12,274 L34,274"/></g>
     </svg></div>
-    <div class="facts3">
-      <div><b>25,000 streets</b>within six miles of Charing Cross, plus thousands of landmarks. Learning them is called "the Knowledge."</div>
-      <div><b>3 to 4 years</b>of study, usually on a moped, before the exams. About half the trainees never pass.</div>
-      <div><b>Bigger at the back</b>Drivers have more gray matter in the back of the hippocampus, and more of it the longer they have been driving.</div>
-    </div>
-    <p class="hint">Teaching on a projector? Press <span class="kbd">P</span> for Present mode, then <span class="kbd">→</span>/<span class="kbd">←</span> to move between stops. <span class="kbd">T</span> switches between light and dark themes.</p>
   </header>
 
   <nav class="pipe" aria-label="Sections">
@@ -488,9 +482,8 @@
 
 <!-- 1 -->
 <section class="s" id="knowledge" data-title="The Knowledge">
-  <p class="kicker">Stop 1</p>
   <h2 class="sec">A city with no grid</h2>
-  <div class="plain"><span class="ptag">In plain words</span>Some cities are laid out like graph paper. If you know the street numbers, you can work out any route. London grew for 2,000 years without a plan, so its streets curve, merge and dead-end. The only way to get around is to <b>remember</b> the map.</div>
+  <div class="plain">Some cities are laid out like graph paper. If you know the street numbers, you can work out any route. London grew for 2,000 years without a plan, so its streets curve, merge and dead-end. The only way to get around is to <b>remember</b> the map.</div>
   <div class="scene">
     <div class="paper tilt">
       <span class="tape"></span>
@@ -512,9 +505,8 @@
 
 <!-- 2 -->
 <section class="s alt" id="anatomy" data-title="The hippocampus">
-  <p class="kicker">Stop 2</p>
   <h2 class="sec">Meet the seahorse</h2>
-  <div class="plain"><span class="ptag">In plain words</span>Deep inside each temporal lobe sits a curled-up structure called the <b>hippocampus</b> (Greek for "seahorse"). You have two, one on each side. Its <em>front end</em> sits near your ears, close to the amygdala. Its <em>back end</em> curls up toward the middle of your head.</div>
+  <div class="plain">Deep inside each temporal lobe sits a curled-up structure called the <b>hippocampus</b> (Greek for "seahorse"). You have two, one on each side. Its <em>front end</em> sits near your ears, close to the amygdala. Its <em>back end</em> curls up toward the middle of your head.</div>
   <div class="scene flip">
     <div class="side">
       <h3>Drive for years. Watch it change.</h3>
@@ -533,9 +525,8 @@
 
 <!-- 3 -->
 <section class="s" id="storing" data-title="Storing a street">
-  <p class="kicker">Stop 3</p>
   <h2 class="sec">How a new street gets stored</h2>
-  <div class="plain"><span class="ptag">In plain words</span>Meet Priya, a trainee. Today she rides her moped down Hatton Garden, a little street full of jewelry shops. Follow that memory step by step: in through the doorway, around the hippocampus, and back out to the cortex, where it will live for years.</div>
+  <div class="plain">Meet Priya, a trainee. Today she rides her moped down Hatton Garden, a little street full of jewelry shops. Follow that memory step by step: in through the doorway, around the hippocampus, and back out to the cortex, where it will live for years.</div>
   <div class="scene">
     <div class="paper"><svg id="circ" class="circ" viewBox="0 0 640 340" role="img" aria-label="Memory circuit through the hippocampus"></svg></div>
     <div class="side">
@@ -553,9 +544,8 @@
 
 <!-- 4 -->
 <section class="s alt" id="scans" data-title="The brain scans">
-  <p class="kicker">Stop 4</p>
   <h2 class="sec">What the scans showed</h2>
-  <div class="plain"><span class="ptag">In plain words</span>Eleanor Maguire's team put 16 London cabbies in an MRI scanner and compared them with 50 men who didn't drive taxis. The cabbies had <b>more gray matter at the back</b> of the hippocampus and <b>less at the front</b>. The longer they had been driving, the bigger the back part was.</div>
+  <div class="plain">Eleanor Maguire's team put 16 London cabbies in an MRI scanner and compared them with 50 men who didn't drive taxis. The cabbies had <b>more gray matter at the back</b> of the hippocampus and <b>less at the front</b>. The longer they had been driving, the bigger the back part was.</div>
   <div class="scene">
     <div class="paper tilt"><span class="tape"></span>
       <canvas id="scatter" style="height:330px" aria-label="Scatter plot of years driving against hippocampus size"></canvas>
@@ -574,9 +564,8 @@
 
 <!-- 5 -->
 <section class="s" id="born" data-title="Born that way?">
-  <p class="kicker">Stop 5</p>
   <h2 class="sec">Chicken or egg?</h2>
-  <div class="plain"><span class="ptag">In plain words</span>Maybe people with a big hippocampus are just good at directions, so they become cabbies. To find out, scientists had to scan trainees <b>before</b> they learned the Knowledge, then again years later.</div>
+  <div class="plain">Maybe people with a big hippocampus are just good at directions, so they become cabbies. To find out, scientists had to scan trainees <b>before</b> they learned the Knowledge, then again years later.</div>
   <div class="row" style="margin:0 0 18px"><button class="chip" id="scan1" aria-pressed="true">Scan 1: day one of training</button><button class="chip" id="scan2" aria-pressed="false">Scan 2: about 4 years later</button></div>
   <div class="paper"><div class="crew" id="crew"></div></div>
   <div class="scene" style="margin-top:30px">
@@ -593,9 +582,8 @@
 
 <!-- 6 -->
 <section class="s alt" id="gridcells" data-title="Grid cells">
-  <p class="kicker">Stop 6</p>
   <h2 class="sec">Graph paper inside your head</h2>
-  <div class="plain"><span class="ptag">In plain words</span>London has no grid, but your brain brings its own. Just next to the hippocampus, in the <b>entorhinal cortex</b>, <em>grid cells</em> fire at spots arranged in triangles, like a sheet of graph paper laid over the world. Next door, the hippocampus's <em>place cells</em> fire at one spot each. Together they work like a GPS.</div>
+  <div class="plain">London has no grid, but your brain brings its own. Just next to the hippocampus, in the <b>entorhinal cortex</b>, <em>grid cells</em> fire at spots arranged in triangles, like a sheet of graph paper laid over the world. Next door, the hippocampus's <em>place cells</em> fire at one spot each. Together they work like a GPS.</div>
   <div class="scene">
     <div class="paper tilt2">
       <canvas id="gridCv" class="cv" style="height:440px;cursor:crosshair" aria-label="Map with grid cell firing patterns. Move or tap to choose where the cab is."></canvas>
@@ -612,9 +600,8 @@
 
 <!-- 7 -->
 <section class="s" id="axis" data-title="Front vs. back">
-  <p class="kicker">Stop 7</p>
   <h2 class="sec">Zoomed out at the front, zoomed in at the back</h2>
-  <div class="plain"><span class="ptag">In plain words</span>The hippocampus isn't the same from end to end. Place cells near the <b>back</b> fire in small spots, so they know exactly which corner you're on. Place cells near the <b>front</b> fire across big areas, so they know the neighborhood. A cabbie needs a lot of street-level detail, and that's the part that grew.</div>
+  <div class="plain">The hippocampus isn't the same from end to end. Place cells near the <b>back</b> fire in small spots, so they know exactly which corner you're on. Place cells near the <b>front</b> fire across big areas, so they know the neighborhood. A cabbie needs a lot of street-level detail, and that's the part that grew.</div>
   <div class="scene flip">
     <div class="side">
       <h3>Slide along the seahorse</h3>
@@ -630,9 +617,8 @@
 
 <!-- 8 -->
 <section class="s alt" id="ride" data-title="A ride in the scanner">
-  <p class="kicker">Stop 8</p>
   <h2 class="sec">Take a ride in the scanner</h2>
-  <div class="plain"><span class="ptag">In plain words</span>Taxi drivers lay in an MRI scanner and drove around a very realistic video game version of London. Afterward, they described what they had been thinking at each moment. Different parts of the trip lit up different parts of the brain. Click each stop on the ride.</div>
+  <div class="plain">Taxi drivers lay in an MRI scanner and drove around a very realistic video game version of London. Afterward, they described what they had been thinking at each moment. Different parts of the trip lit up different parts of the brain. Click each stop on the ride.</div>
   <div class="stops" id="stops"></div>
   <div class="scene">
     <div class="paper tilt"><svg id="rideBrain" viewBox="20 30 740 440" role="img" aria-label="Side view of the brain, showing which areas are active"></svg></div>
@@ -646,9 +632,8 @@
 
 <!-- 9 -->
 <section class="s" id="review" data-title="Review">
-  <p class="kicker">Last stop</p>
   <h2 class="sec">Check yourself</h2>
-  <div class="plain"><span class="ptag">In plain words</span>The big lesson: <b>the adult brain is not fixed.</b> Years of practice at one thing can change its structure, even if the change is small, and it may come with a cost.</div>
+  <div class="plain">The big lesson: <b>the adult brain is not fixed.</b> Years of practice at one thing can change its structure, even if the change is small, and it may come with a cost.</div>
   <div class="quiz" style="margin-top:30px">
     <div class="qcard"><p class="q" id="qText"></p><div class="qopts" id="qOpts"></div><p class="why" id="qWhy"></p></div>
     <div class="qnav"><button class="btn" id="qPrev">← Previous</button><span id="qCount"></span><button class="btn primary" id="qNext">Next question →</button></div>

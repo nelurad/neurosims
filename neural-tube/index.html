@@ -97,17 +97,20 @@
   .ticks button.on{color:var(--acc)}
   table.cmp td i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1.5px solid rgba(0,0,0,.25)}
   .vent{color:#3d7fb0}
+  /* plainer step numbers */
+  .steps li::before{content:counter(s) "."!important;border:0!important;background:none!important;color:inherit!important;width:auto!important;height:auto!important;border-radius:0!important;font:20px/1.2 var(--hand,cursive)!important;top:8px!important;box-shadow:none!important}
+  .steps li.on::before{color:var(--acc,var(--accent,#b5622a))!important}
+  .steps li{padding-left:28px!important}
 </style>
 </head>
 <body>
 <div class="wrap">
   <a class="back" href="../">← All NeuroSims</a>
-  <p class="kicker">Developmental Neuroscience</p>
   <h1>From Neural Tube to Brain</h1>
   <p class="intro">Your whole brain and spinal cord started as a flat strip of cells on the back of an embryo less than a month old. The strip rolled up into a hollow <b>neural tube</b>. The front end of the tube swelled into bulges, and each bulge grew into a different part of the adult brain. Even the hollow center survives: it becomes the fluid-filled <b>ventricles</b>.</p>
 
   <section id="fold">
-    <h2><span class="n">1</span>Rolling up the neural tube</h2>
+    <h2>Rolling up the neural tube</h2>
     <p class="sub">A cross-section through the embryo's back, about 3 to 4 weeks after conception. Press Play, or click a step.</p>
     <div class="stage">
       <div class="figwrap">
@@ -146,7 +149,7 @@
   </section>
 
   <section id="vesicles">
-    <h2><span class="n">2</span>Three swellings, then five</h2>
+    <h2>Three swellings, then five</h2>
     <p class="sub">Soon after it closes, the front of the tube swells into three bulges called <b>primary vesicles</b>. A week later, two of them split, making five <b>secondary vesicles</b>. Click any vesicle to see what it becomes. Blue shows the hollow center, the future ventricles.</p>
     <div class="stage">
       <div>
@@ -167,7 +170,7 @@
   </section>
 
   <section id="grow">
-    <h2><span class="n">3</span>Watch the brain grow</h2>
+    <h2>Watch the brain grow</h2>
     <p class="sub">Drag the slider from 4 weeks to birth. Colors match the five vesicles. The early brains are drawn many times larger than life.</p>
     <div class="stage">
       <div>
@@ -199,9 +202,9 @@
   </section>
 
   <section id="check">
-    <h2><span class="n">4</span>Quick check</h2>
+    <h2>Test yourself</h2>
     <div id="quiz"></div>
-    <p class="sub" style="margin-top:18px">Keep exploring:</p><div class="related"><a href="../brain-timeline/">The Brain's Building Schedule</a><a href="../synaptic-pruning/">Synaptic Pruning</a><a href="../neocortex-layers/">The Six Layers of the Neocortex</a><a href="../cranial-nerves/">The Cranial Nerves</a></div>
+    <p class="sub" style="margin-top:18px">See also:</p><div class="related"><a href="../brain-timeline/">The Brain's Building Schedule</a><a href="../synaptic-pruning/">Synaptic Pruning</a><a href="../neocortex-layers/">The Six Layers of the Neocortex</a><a href="../cranial-nerves/">The Cranial Nerves</a></div>
   </section>
 
   <div class="foot">
@@ -344,7 +347,7 @@ function pick(k){
   $('pName').textContent = p.name; $('pText').innerHTML = p.text; $('pBecomes').innerHTML = p.parent || !p.kids ? p.becomes : '<b>Splits into:</b> ' + p.kids.map(c => PARTS.find(x => x.k === c).name).join(' and ') + '.';
   if (!p.parent && p.kids && p.kids.length === 1) $('pBecomes').innerHTML = '<b>Stays as:</b> the mesencephalon.';
   document.querySelectorAll('#chips .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === k));
-  seen.add(k); $('pHint').textContent = seen.size < PARTS.length ? `${seen.size} of ${PARTS.length} vesicles explored.` : 'You explored every vesicle!';
+  seen.add(k); 
 }
 PARTS.forEach(p => { const b = document.createElement('button'); b.className = 'chip'; b.type = 'button'; b.dataset.p = p.k; b.textContent = (p.parent ? '' : '') + p.name + (p.parent ? '' : ' (primary)'); b.onclick = () => pick(p.k); $('chips').appendChild(b); });
 lin.addEventListener('click', e => { const g = e.target.closest('[data-p]'); if (g) pick(g.dataset.p); });

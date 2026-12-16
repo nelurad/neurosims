@@ -150,16 +150,8 @@
 
   <header class="hero" id="top">
     <a class="back" href="../">← All NeuroSims</a>
-    <p class="kicker" style="margin-top:28px">NeuroSims · Research methods</p>
     <h1>Seeing the Brain</h1>
     <p class="big">The brain is locked inside a skull, made of billions of cells too small to see, and its signals last thousandths of a second. No single tool captures all of that. This tour shows the main ways neuroscientists look at brain structure, watch it work, switch parts of it on and off, and stain its cells, plus what each method is good for and where it falls short.</p>
-    <div class="facts3">
-      <div><b>Structure</b>CT, MRI, DTI: what the brain looks like and how it is wired</div>
-      <div><b>Function</b>fMRI, PET, fNIRS, EEG, MEG: what the brain is doing</div>
-      <div><b>Stimulation</b>TMS: switch a region on or off to test whether it is needed</div>
-      <div><b>Histology</b>Stains on thin slices: the cells themselves, usually after death</div>
-    </div>
-    <p class="hint">Teaching on a projector? Press <span class="kbd">P</span> for Present mode, then <span class="kbd">→</span>/<span class="kbd">←</span> to move between sections. <span class="kbd">T</span> switches between light and dark themes.</p>
   </header>
 
   <nav class="pipe" aria-label="Sections">
@@ -172,7 +164,6 @@
 
   <!-- 1 TRADEOFFS -->
   <section class="s" id="tradeoffs" data-title="Trade-offs">
-    <p class="kicker">Part 1</p>
     <h2 class="sec">Every method trades space for time</h2>
     <p class="lede">Two questions decide which tool to use. <b>Where</b>: how small a piece of brain can it tell apart (spatial resolution)? <b>When</b>: how quickly can it follow changes (temporal resolution)? A third question is <b>how invasive</b> it is. Click a box to read about each method.</p>
     <div class="stage">
@@ -189,7 +180,6 @@
 
   <!-- 2 CT -->
   <section class="s alt" id="ct" data-title="CT">
-    <p class="kicker">Part 2 · Structure</p>
     <h2 class="sec">Computerized tomography (CT)</h2>
     <p class="lede">A CT scanner spins an X-ray source around the head and measures how much of each beam gets through. A computer then reconstructs a <b>slice</b> ("tomo" = slice). Dense tissue like bone blocks X-rays and looks white; fluid looks dark. Fresh blood is denser than brain, so a bleed shows up bright. Pick a patient.</p>
     <div class="stage">
@@ -211,7 +201,6 @@
 
   <!-- 3 MRI -->
   <section class="s" id="mri" data-title="MRI">
-    <p class="kicker">Part 3 · Structure</p>
     <h2 class="sec">Magnetic resonance imaging (MRI)</h2>
     <p class="lede">Your body is full of water, and every water molecule has hydrogen nuclei (protons) that act like tiny magnets. A powerful magnet lines them up, a radio pulse knocks them over, and as they <b>relax</b> back they give off radio signals. Gray matter, white matter and fluid relax at different rates, which gives MRI its detail. Move through the brain in any of the three planes.</p>
     <div class="stage">
@@ -233,7 +222,6 @@
 
   <!-- 4 DTI -->
   <section class="s alt" id="dti" data-title="DTI">
-    <p class="kicker">Part 4 · Wiring</p>
     <h2 class="sec">Diffusion tensor imaging (DTI)</h2>
     <p class="lede">Water inside a bundle of axons can only flow <b>along</b> the bundle, like water in a pack of straws. DTI is an MRI scan that measures which way water flows at each spot, and a computer connects the dots into the brain's <b>wiring</b>. Colors show which way each fiber runs.</p>
     <div class="stage">
@@ -256,7 +244,6 @@
 
   <!-- 5 fMRI -->
   <section class="s" id="fmri" data-title="fMRI">
-    <p class="kicker">Part 5 · Function</p>
     <h2 class="sec">Functional MRI (fMRI)</h2>
     <p class="lede">Active neurons use energy, and within a few seconds the blood vessels around them deliver extra oxygen-rich blood, more than the neurons use. Oxygen-rich and oxygen-poor hemoglobin affect the MRI signal differently, so the scanner picks up this <b>BOLD</b> (blood-oxygen-level-dependent) signal. Choose a task and run the scan.</p>
     <div class="stage">
@@ -288,7 +275,6 @@
 
   <!-- 6 PET -->
   <section class="s alt" id="pet" data-title="PET">
-    <p class="kicker">Part 6 · Function</p>
     <h2 class="sec">Positron emission tomography (PET)</h2>
     <p class="lede">A short-lived radioactive tracer is injected into the bloodstream. The most common is <b>FDG</b>, a form of glucose that active brain cells take up and trap. As the tracer decays it gives off positrons, which produce pairs of gamma rays that the scanner detects. The result is a color-coded map of where the tracer collected.</p>
     <div class="stage">
@@ -309,7 +295,6 @@
 
   <!-- 7 fNIRS -->
   <section class="s" id="fnirs" data-title="fNIRS">
-    <p class="kicker">Part 7 · Function</p>
     <h2 class="sec">Functional near-infrared spectroscopy (fNIRS)</h2>
     <p class="lede">The person wears a cap of small lights and sensors. Near-infrared light (about 700–1000 nm) passes through skin and bone surprisingly well. A <b>source</b> on the scalp shines it in; it scatters around in the tissue, and a <b>detector</b> a few centimeters away catches the light that makes it back out. Oxygen-rich and oxygen-poor hemoglobin absorb these wavelengths differently, so changes in the light reveal changes in blood oxygen in the cortex beneath.</p>
     <div class="stage">
@@ -336,7 +321,6 @@
 
   <!-- 8 EEG / MEG -->
   <section class="s alt" id="meg" data-title="EEG &amp; MEG">
-    <p class="kicker">Part 8 · Function</p>
     <h2 class="sec">EEG and MEG: millisecond timing</h2>
     <p class="lede">When thousands of neighboring neurons are active together, their currents add up. <b>EEG</b> picks up the resulting voltages with electrodes on the scalp (see <a href="../sleep/">The Sleeping Brain</a> for how). Every electric current also makes a <b>magnetic field</b>, and <b>MEG</b> measures those tiny fields with ultrasensitive sensors in a helmet. Show the participant a face or an object.</p>
     <div class="stage">
@@ -356,7 +340,6 @@
 
   <!-- 9 TMS -->
   <section class="s" id="tms" data-title="TMS">
-    <p class="kicker">Part 9 · Stimulation</p>
     <h2 class="sec">Transcranial magnetic stimulation (TMS)</h2>
     <p class="lede">Imaging shows which areas are active, but not whether they are <b>needed</b>. TMS can test that. A figure-8 coil held against the head sends a brief, strong magnetic pulse that passes through the skull and induces an electric current in the cortex beneath, making neurons fire or briefly disrupting what they were doing. Drag the coil, then fire a pulse.</p>
     <div class="stage">
@@ -376,7 +359,6 @@
 
   <!-- 10 HISTOLOGY -->
   <section class="s alt" id="histology" data-title="Histology">
-    <p class="kicker">Part 10 · Cells</p>
     <h2 class="sec">Histology: staining the cells themselves</h2>
     <p class="lede">To see individual neurons, researchers usually need brain tissue: from animals, from biopsies, or donated after death. The tissue is cut into slices thinner than a hair and treated with stains that label different things. Switch stains on the same piece of tissue.</p>
     <div class="row" id="histBtns" style="margin-bottom:12px"></div>
@@ -395,7 +377,6 @@
 
   <!-- 11 COMPARE -->
   <section class="s" id="compare" data-title="Compare">
-    <p class="kicker">Part 11</p>
     <h2 class="sec">Pick the right tool</h2>
     <p class="lede">A research question decides the method. Try matching each question to the best tool, then check the summary table.</p>
     <div class="box" style="max-width:1000px">
@@ -411,7 +392,6 @@
 
   <!-- 12 QUIZ -->
   <section class="s alt" id="review" data-title="Review">
-    <p class="kicker">Part 12</p>
     <h2 class="sec">Quick review</h2>
     <div class="quiz">
       <div class="qcard">

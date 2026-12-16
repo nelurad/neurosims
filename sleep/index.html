@@ -244,6 +244,7 @@
     .dinfo,.qopts{grid-template-columns:1fr}
     .tools .lbl{display:none}
   }
+  .hero{min-height:34vh!important}
 </style>
 </head>
 <body>
@@ -251,15 +252,8 @@
 
   <header class="hero" id="top">
     <a class="back" href="../">← All NeuroSims</a>
-    <p class="kicker" style="margin-top:28px">NeuroSims · Sleep and brain rhythms</p>
     <h1>The Sleeping Brain</h1>
     <p class="big">You spend about a third of your life asleep, but your brain is far from off. Every night it cycles through distinct states, each with its own brain waves, chemistry and jobs.</p>
-    <div class="facts3">
-      <div><b>~90 min</b>length of one sleep cycle, repeated 4–6 times a night</div>
-      <div><b>~25 years</b>of an average lifetime spent asleep</div>
-      <div><b>7–9 h</b>what most adults need; about 1 in 3 U.S. adults gets less than 7</div>
-    </div>
-    <p class="hint">Teaching on a projector? Press <span class="kbd">P</span> for Present mode (one section per screen), then use <span class="kbd">→</span>/<span class="kbd">←</span> or <span class="kbd">1</span>–<span class="kbd">9</span>, <span class="kbd">0</span>, <span class="kbd">-</span>, <span class="kbd">=</span> to jump. <span class="kbd">F</span> for full screen, <span class="kbd">T</span> to switch between the dark and bright-room themes.</p>
   </header>
 
   <nav class="pipe" aria-label="Sections">
@@ -272,7 +266,6 @@
 
   <!-- =================== WAVE BASICS =================== -->
   <section class="s" id="basics" style="--sc:var(--s1)" data-title="Basics">
-    <p class="kicker">Part 1</p>
     <h2 class="sec">Brain waves, from scratch</h2>
     <p class="lede">Your brain's neurons talk to each other with tiny electrical signals. When large groups of them rise and fall <b>together</b>, their activity adds up to a rhythm that electrodes on the scalp can pick up: a <b>brain wave</b>. Brain waves are named by their <b>frequency</b>, how many times the wave goes up and down each second, measured in <b>hertz (Hz)</b>. Your brain makes several rhythms at once; what changes with what you're doing is <b>which one is strongest</b>.</p>
     <div class="bcards" id="bandCards"></div>
@@ -296,7 +289,6 @@
 
   <!-- =================== DRIFTING OFF =================== -->
   <section class="s" id="journey" style="--sc:var(--s1)" data-title="Journey">
-    <p class="kicker">Part 2</p>
     <h2 class="sec">Drifting off: a journey through one night</h2>
     <p class="lede">Press <b>Fall asleep</b> and follow the sleeper. In this picture, <b>higher means deeper sleep</b>: they float up from the rooftops through light sleep and into the deep clouds, then sink back toward the surface to <b>dream</b>. The glowing trail they leave is a map of the night. Watch the brain waves underneath change at every level.</p>
     <div class="box flush">
@@ -311,7 +303,6 @@
 
   <!-- =================== EEG vs ERP =================== -->
   <section class="s" id="signal" style="--sc:var(--s1)" data-title="EEG &amp; ERP">
-    <p class="kicker">Part 3</p>
     <h2 class="sec">What an EEG actually measures</h2>
     <p class="lede">A scalp electrode does not record individual neurons firing. It picks up the <b>summed electrical currents</b> of huge numbers of cortical neurons, mostly <b>postsynaptic potentials</b> in pyramidal cells, and only when those cells are <b>lined up</b> and active <b>at the same time</b>. An <b>ERP</b> (event-related potential) is the small part of that signal that is time-locked to an event, pulled out by averaging many trials.</p>
     <div class="tabs" role="tablist" id="sigTabs">
@@ -350,7 +341,6 @@
 
   <!-- =================== 1. BRAIN WAVES =================== -->
   <section class="s" id="waves" style="--sc:var(--s1)" data-title="Waves">
-    <p class="kicker">Part 4</p>
     <h2 class="sec">The stages, wave by wave</h2>
     <p class="lede">Sleep is defined by three signals recorded at once: <b>EEG</b> (brain waves from the scalp), <b>EOG</b> (eye movements) and <b>EMG</b> (chin muscle tone). Pick a state and watch how all three change. As you fall deeper asleep, the brain waves get <b>slower and bigger</b>, because more neurons fire together in sync.</p>
     <div class="chips" id="stageChips"></div>
@@ -385,7 +375,6 @@
 
   <!-- =================== STAGE BY STAGE =================== -->
   <section class="s" id="closer" style="--sc:var(--s1)" data-title="Stage by stage">
-    <p class="kicker">Part 5</p>
     <h2 class="sec">Going down: the stages one at a time</h2>
     <p class="lede">Sleep comes in two kinds: <b>REM sleep</b> and <b>non-REM sleep</b>. Your textbook numbers the non-REM stages <b>Stage 1, Stage 2 and Stage 3</b>. (Sleep labs write the same stages as N1, N2 and N3, and some older books split Stage 3 into "Stages 3 and 4.") <b>Scroll down</b> to fall asleep one stage at a time. Every trace below uses the <b>same scale</b>, so you can compare how big the waves get.</p>
     <div id="descent"></div>
@@ -394,7 +383,6 @@
 
   <!-- =================== SPINDLES & K =================== -->
   <section class="s" id="spk" style="--sc:var(--s1)" data-title="Spindles &amp; K">
-    <p class="kicker">Part 6</p>
     <h2 class="sec">Sleep spindles and K-complexes, up close</h2>
     <p class="lede">These two landmarks of Stage 2 aren't random squiggles. Each one is the footprint of a specific event in the brain. Watch a live Stage 2 recording, then <b>make some noise in the bedroom</b> and see how the sleeping brain responds.</p>
     <div class="box flush">
@@ -438,7 +426,6 @@
 
   <!-- =================== 2. A NIGHT =================== -->
   <section class="s" id="night" style="--sc:var(--s2)" data-title="Cycles">
-    <p class="kicker">Part 7</p>
     <h2 class="sec">A night of sleep: the cycles</h2>
     <p class="lede">A <b>hypnogram</b> plots sleep stage across the night. Press play or drag across the night. Notice two patterns: <b>deep Stage 3 is front-loaded</b> into the first half of the night, and <b>REM periods get longer toward morning</b>. Then compare a newborn, an older adult, and a recovery night after an all-nighter.</p>
     <div class="chips" id="presetChips"></div>
@@ -466,7 +453,6 @@
 
   <!-- =================== LIGHT & CLOCK =================== -->
   <section class="s" id="clock" style="--sc:var(--s3)" data-title="Light">
-    <p class="kicker">Part 8</p>
     <h2 class="sec">Light, melanopsin and the body clock</h2>
     <p class="lede">Your master clock, the <b>suprachiasmatic nucleus (SCN)</b>, keeps a roughly 24-hour rhythm on its own, but light resets it every day. That light signal comes mainly from a small set of retinal cells that contain the pigment <b>melanopsin</b>, which is most sensitive to <b>blue light</b>. Choose a light source and follow the signal from the eye to the pineal gland.</p>
     <div class="chips" id="lightChips"></div>
@@ -490,7 +476,6 @@
 
   <!-- =================== HAMSTER LAB =================== -->
   <section class="s" id="wheel" style="--sc:var(--s3)" data-title="Hamster lab">
-    <p class="kicker">Part 9</p>
     <h2 class="sec">The running-wheel experiment</h2>
     <p class="lede">How do we know the body has its own clock? Put a hamster in a cage with a running wheel, let a computer record every turn of the wheel, and take control of the lights. The record is called an <b>actogram</b>. Each row is one day, from midnight to midnight, and the black marks show when the hamster was running. Pick an experiment and press <b>Play</b>.</p>
     <div class="chips" id="hamExp"></div>
@@ -511,7 +496,6 @@
 
   <!-- =================== BUNKER =================== -->
   <section class="s" id="bunker" style="--sc:var(--s3)" data-title="Bunker study">
-    <p class="kicker">Part 10</p>
     <h2 class="sec">Living without clocks: the human isolation study</h2>
     <p class="lede">Humans have done the same experiment on themselves. In the 1960s, Jürgen Aschoff and Rütger Wever built an underground apartment in Germany where volunteers lived alone for weeks with <b>no windows, no clocks and no schedule</b>. They slept whenever they felt like it and switched the lights on and off themselves. Our simulated volunteer follows the record in your textbook: normal life for 5 days, then <b>77 days cut off from all time cues</b>, then time cues come back. Bars show when the volunteer was <b>asleep</b>.</p>
     <div class="lab2">
@@ -533,7 +517,6 @@
 
   <!-- =================== 3. TWO PROCESS =================== -->
   <section class="s" id="sleepy" style="--sc:var(--s3)" data-title="Sleepiness">
-    <p class="kicker">Part 11</p>
     <h2 class="sec">Why you get sleepy: two forces</h2>
     <p class="lede"><b>Sleep pressure</b> (Process S) builds every hour you are awake as <b>adenosine</b> accumulates, and drains while you sleep. Your <b>body clock</b> (Process C, run by the SCN) pushes alertness up and down over 24 hours. You fall asleep easily when pressure rises above the clock's alerting signal. Try an all-nighter, a coffee, or a nap, and drag across the two days.</p>
     <div class="chips" id="twoChips"></div>
@@ -566,7 +549,6 @@
 
   <!-- =================== 4. CIRCUIT =================== -->
   <section class="s" id="switch" style="--sc:var(--s4)" data-title="Switch">
-    <p class="kicker">Part 12</p>
     <h2 class="sec">Sleep in the brain: the flip-flop switch</h2>
     <p class="lede">Wake-promoting centers in the brainstem and hypothalamus and the sleep-promoting <b>VLPO</b> inhibit each other, like a seesaw that is either up or down, so you switch between states quickly instead of drifting. <b>Orexin</b> holds the switch steady. A separate switch in the <b>pons</b> turns on REM and paralyzes your muscles. Pick a state, then click any region.</p>
     <div class="chips" id="circChips"></div>
@@ -587,7 +569,6 @@
 
   <!-- =================== 5. FUNCTIONS =================== -->
   <section class="s" id="why" style="--sc:var(--s5)" data-title="Why sleep?">
-    <p class="kicker">Part 13</p>
     <h2 class="sec">What is sleep for?</h2>
     <p class="lede">Every animal studied sleeps, even though sleeping leaves it defenseless. So sleep must do something that cannot be done while awake. Scientists have found several jobs, and they likely all matter.</p>
     <div class="tabs" role="tablist" id="fnTabs">
@@ -646,7 +627,6 @@
 
   <!-- =================== 6. DEPRIVATION =================== -->
   <section class="s" id="dep" style="--sc:var(--s6)" data-title="Sleep loss">
-    <p class="kicker">Part 14</p>
     <h2 class="sec">Sleep deprivation</h2>
     <p class="lede">Drag to stay awake longer, starting from a 7 AM wake-up. Then look at the quieter danger: <b>chronic short sleep</b>, which adds up night after night while you barely notice it.</p>
     <div class="tabs" role="tablist" id="depTabs">
@@ -688,7 +668,6 @@
 
   <!-- =================== 7. DISORDERS =================== -->
   <section class="s" id="dis" style="--sc:var(--s7)" data-title="Disorders">
-    <p class="kicker">Part 15</p>
     <h2 class="sec">Sleep disorders</h2>
     <p class="lede">Pick a disorder to see how its night differs from a healthy one (faint line) and what is going on in the brain.</p>
     <div class="dlist" id="dList"></div>
@@ -703,7 +682,6 @@
 
   <!-- =================== 8. REVIEW =================== -->
   <section class="s" id="review" style="--sc:var(--s8)" data-title="Review">
-    <p class="kicker">Part 16</p>
     <h2 class="sec">Quick review</h2>
     <p class="lede">Have the room call out an answer before you click.</p>
     <div class="quiz">
