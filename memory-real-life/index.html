@@ -7,6 +7,7 @@
 <link rel="icon" href="data:,">
 <meta name="description" content="How memory works outside the lab: false memories, the misinformation effect and reconsolidation, why emotional events stick, flashbulb memories, and memory in PTSD, depression, schizophrenia and OCD. Part 3 of the NeuroSims memory series.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
 <style>
   :root{
@@ -343,6 +344,29 @@
   @media (max-width:900px){.cfx{grid-template-columns:1fr 1fr}.nextup{padding:18px}}
   @media (max-width:560px){.cfx{grid-template-columns:1fr}}
   .step .num{display:none!important}
+
+  /* ================= Calmer, hand-made look (Dec 2026) ================= */
+  :root{
+    --body:var(--sans);
+    --display:"Patrick Hand","Segoe Print",cursive;
+    --bg:#ffffff; --edge:#dcd8e6; --shadow:transparent; --dot:transparent;
+  }
+  :root[data-theme="dark"]{ --bg:#17142a; --edge:#3d3760; --shadow:transparent; --dot:transparent; }
+  body{background-image:none}
+  .hero h1{font-family:"Caveat","Patrick Hand",cursive;font-weight:600;font-size:clamp(56px,7.4vw,120px);line-height:.95;letter-spacing:.01em}
+  .hero h1 .mark{color:inherit}
+  .hero h1 .mark::before{display:none}
+  .hero .big{font-family:Georgia,"Times New Roman",serif}
+  h2.sec{font-weight:400;font-size:clamp(32px,3.4vw,54px)}
+  h3,.card h4,.q{font-weight:400}
+  .box,.quiz .qcard,.step,.facts3 div{border-width:1.5px!important;border-radius:16px;transform:none!important}
+  .chip,.btn,.tbtn,button.card,.qopts button,.embed button{border-width:1.5px!important;font-weight:600}
+  .chip:hover,.btn:hover,.tbtn:hover,button.card:hover,.qopts button:hover{transform:none;border-color:var(--ink)}
+  .pipe{border-bottom-width:1px!important}
+  .meter{border-width:1.5px!important}
+  .plain{background:transparent!important;color:var(--ink)!important;border:0!important;border-left:3px solid var(--tint)!important;border-radius:0!important;transform:none!important;padding:4px 0 4px 18px!important;font-family:Georgia,"Times New Roman",serif;font-size:1.06em;font-style:italic}
+  .plain em{background:none!important;font-style:normal}
+  .plain b{font-style:normal}
 </style>
 </head>
 <body>
