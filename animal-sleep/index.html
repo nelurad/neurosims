@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Animals Sleep</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Bats sleep 20 hours a day and wild elephants about 2. Dolphins and ducks can sleep with half the brain at a time. Compare sleep across animals and watch each hemisphere's brain waves.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+  :root{ --bg:#fffdf8; --paper:#fff; --ink:#2a2a2a; --muted:#6b6f76; --line:#e2ddd2; --acc:#b5622a;
+    --hand:"Patrick Hand","Segoe Print","Chalkboard SE","Comic Sans MS",cursive;
+    --serif:Georgia,"Times New Roman",serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace; }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+  .wrap{margin:0 auto;padding:20px 16px 32px;max-width:1180px}
+  a{color:#3d6fa8}
+  .back{font-size:14px;color:var(--muted);text-decoration:none}
+  .back:hover{text-decoration:underline}
+  .kicker{font-family:var(--hand);font-size:19px;color:var(--acc);margin:14px 0 0}
+  h1{font-family:var(--serif);font-weight:normal;font-size:clamp(30px,3.4vw,46px);margin:0 0 6px;letter-spacing:-.01em;line-height:1.1}
+  .intro{margin:0 0 6px;max-width:46em;font-family:var(--serif);font-size:clamp(16.5px,1.35vw,19px);line-height:1.55}
+  h2{font-family:var(--hand);font-weight:normal;font-size:clamp(28px,2.7vw,36px);margin:0 0 4px;line-height:1.1}
+  h2 .n{display:inline-block;width:1.25em;height:1.25em;line-height:1.3em;text-align:center;border:2px solid var(--ink);border-radius:50%;font-size:.7em;margin-right:8px;vertical-align:.18em}
+  .sub{margin:0 0 10px;color:var(--muted);max-width:52em}
+  section{margin:34px 0 0;padding-top:24px;border-top:1.5px dashed var(--line)}
+  .stage{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(250px,1fr);gap:26px;align-items:start}
+  svg.fig{display:block;width:100%;height:auto;background:var(--paper);border:1.5px solid var(--line);border-radius:14px}
+  .part{cursor:pointer}
+  .part:hover .ink,.part.on .ink{filter:drop-shadow(0 0 5px var(--acc))}
+  .lbl{font-family:var(--hand);font-size:23px;fill:var(--ink);cursor:pointer;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+  .lbl.on{fill:var(--acc)}
+  .lead{stroke:#8a8579;stroke-width:1.6;fill:none}
+  .panel h3{font-family:var(--hand);font-weight:normal;font-size:clamp(26px,2.4vw,32px);margin:0 0 4px;line-height:1.15;color:var(--acc)}
+  .panel p{margin:0 0 8px;font-size:16.5px;line-height:1.55}
+  .panel .hint{color:var(--muted);font-size:14.5px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+  .chip{font:inherit;font-size:14px;background:#fff;border:1.5px solid #cfc9bd;border-radius:999px;padding:4px 12px;cursor:pointer;color:var(--ink)}
+  .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .steps{list-style:none;margin:0;padding:0;counter-reset:s}
+  .steps li{counter-increment:s;position:relative;padding:8px 0 8px 38px;color:#9a958a;font-size:16.5px;line-height:1.45;transition:color .3s}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:7px;width:26px;height:26px;border:1.8px solid currentColor;border-radius:50%;text-align:center;font:15px/23px var(--hand)}
+  .steps li.on{color:var(--ink)}
+  .steps li.on::before{background:var(--acc);border-color:var(--acc);color:#fff}
+  .ctl{display:flex;gap:8px;margin-top:10px}
+  .btn{font:inherit;font-size:14.5px;background:#fff;border:1.5px solid #bdb7aa;border-radius:6px;padding:5px 14px;cursor:pointer;color:var(--ink)}
+  .btn:hover{border-color:var(--ink)}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:4px 0 12px}
+  .pair figure{margin:0}
+  .pair figcaption{font-family:var(--hand);font-size:21px;text-align:center;margin-top:4px}
+  .wrongtxt{max-width:50em;font-family:var(--serif);font-size:17.5px;line-height:1.6}
+  .q{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 12px;max-width:52em}
+  .q p{margin:0 0 8px;font-weight:600}
+  .q .opts{display:flex;flex-wrap:wrap;gap:8px}
+  .q button{font:inherit;font-size:15px;background:#fff;border:1.5px solid #cfc9bd;border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--ink);text-align:left}
+  .q button.right{border-color:#2a9d55;background:#eaf6ee}
+  .q button.wrong{border-color:#c4473a;background:#fbecea}
+  .q .fb{margin:8px 0 0;font-size:15px;min-height:1.4em}
+  .related{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .related a{font-family:var(--hand);font-size:19px;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid #cfc9bd;border-radius:999px;padding:4px 14px}
+  .related a:hover{border-color:var(--ink)}
+  table.cmp{border-collapse:collapse;font-size:15.5px;margin:6px 0 0;max-width:100%}
+  table.cmp th,table.cmp td{border-bottom:1.5px solid var(--line);padding:7px 14px 7px 0;text-align:left;vertical-align:top}
+  table.cmp th{font-family:var(--hand);font-weight:normal;font-size:20px}
+  .foot{margin-top:40px;padding-top:14px;border-top:1px dashed #c9c3b6;font-size:12.5px;color:var(--muted)}
+  .foot p{margin:0 0 8px}
+  .embed{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
+  .embed code{flex:1;min-width:0;font-family:var(--mono);font-size:11.5px;background:#fff;border:1px solid var(--line);padding:5px 8px;overflow-wrap:anywhere}
+  .embed button{font:inherit;font-size:12px;padding:4px 10px;background:#fff;border:1px solid #bdb7aa;border-radius:4px;cursor:pointer}
+  :focus-visible{outline:2px solid #3d6fa8;outline-offset:2px}
+  @media (max-width:860px){ .stage{grid-template-columns:minmax(0,1fr)} }
+  @media (max-width:560px){ .pair{grid-template-columns:1fr} }
+  @media (prefers-reduced-motion:reduce){ .steps li{transition:none} }
+  h1{font-family:"Caveat","Patrick Hand",cursive;font-weight:600;font-size:clamp(52px,6vw,88px);line-height:1;margin:10px 0 8px;letter-spacing:.01em;color:#2c3566}
+  .row{cursor:pointer}
+  .row text{font-family:var(--hand);font-size:22px;fill:var(--ink)}
+  .row .hrs{font-family:var(--sans);font-size:14px;fill:var(--muted)}
+  .row:hover text,.row.on text{fill:var(--acc)}
+  .row .bar{transition:opacity .25s}
+  #plot.sel .row:not(.on) .bar{opacity:.4}
+  .ringwrap{display:flex;gap:16px;align-items:center;margin:0 0 10px}
+  .ringwrap svg{width:130px;height:130px;flex:none}
+  .big{font-family:var(--hand);font-size:34px;line-height:1;color:#2c3566;margin:0}
+  .modes{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;min-height:30px}
+  .hemi text{font-family:var(--hand)}
+  .trace-l{font-family:var(--hand);font-size:20px;fill:var(--ink)}
+  .src{font-size:13px;color:var(--muted);max-width:60em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">← All NeuroSims</a>
+  <h1>How Animals Sleep</h1>
+  <p class="intro">Nearly every animal that has been studied sleeps, from fruit flies to some jellyfish. But how much, and how, varies wildly. A little brown bat sleeps about 20 hours a day; a wild elephant gets by on about 2. And some animals have found a way to sleep and stay alert at once: they let <b>one half of the brain sleep while the other half stays awake</b>.</p>
+
+  <section id="hours">
+    <h2>Hours of sleep in a day</h2>
+    <p class="sub">Click an animal. Most of these numbers come from animals in labs and zoos, so treat them as rough.</p>
+    <div class="stage">
+      <svg class="fig" id="plot" viewBox="0 0 900 470" role="img" aria-label="Average hours of sleep per day for eleven animals"></svg>
+      <div class="panel" aria-live="polite">
+        <div class="ringwrap"><svg id="ring" viewBox="0 0 130 130" aria-hidden="true"></svg><div><p class="big" id="aHrs"></p><p class="hint" style="margin:4px 0 0">of every 24 hours asleep</p></div></div>
+        <h3 id="aName"></h3><p id="aText"></p>
+      </div>
+    </div>
+    <p class="wrongtxt" style="margin-top:16px">Look at who is at each end. The big grazers (cows, horses, giraffes, elephants) sleep the least: they need many hours a day to eat enough plants, and they can't easily hide from predators. Animals with a safe place to sleep and food that comes in rich, short bursts, like bats and big cats, sleep the most. Brain size alone doesn't explain it: a human and a rat are far apart in brain size but only a few hours apart in sleep.</p>
+  </section>
+
+  <section id="half">
+    <h2>Sleeping with half a brain</h2>
+    <p class="sub">The view is from above, with the animal facing up the screen. Each half of the brain gets its own brain-wave recording. Pick an animal, then a situation.</p>
+    <div class="chips" id="hchips" role="group" aria-label="Animal"></div>
+    <div class="modes" id="mchips" role="group" aria-label="Situation"></div>
+    <div class="stage">
+      <svg class="fig" id="hemi" viewBox="0 0 900 430" role="img" aria-label="Top view of a head with two brain hemispheres and their brain waves">
+        <rect width="900" height="430" fill="#fff"/>
+        <g class="hemi" transform="translate(190 215)">
+          <ellipse cx="0" cy="10" rx="128" ry="160" fill="#f3efe6" stroke="#b7ae9c" stroke-width="2.5"/>
+          <path id="snout" fill="#f3efe6" stroke="#b7ae9c" stroke-width="2.5"/>
+          <g transform="translate(0 18) scale(.72 .82)">
+          <path id="hL" d="M-6 -118 C-60 -118 -100 -80 -100 -10 C-100 60 -70 110 -6 112 Z" stroke="#2c3566" stroke-width="2.5"/>
+          <path id="hR" d="M6 -118 C60 -118 100 -80 100 -10 C100 60 70 110 6 112 Z" stroke="#2c3566" stroke-width="2.5"/>
+          <g id="zL" font-size="26" fill="#cfd6ff"><text x="-62" y="-10">z</text><text x="-46" y="-30" font-size="20">z</text></g>
+          <g id="zR" font-size="26" fill="#cfd6ff"><text x="40" y="-10">z</text><text x="56" y="-30" font-size="20">z</text></g>
+          </g>
+          <g id="eyeL"></g><g id="eyeR"></g>
+          <text x="-52" y="150" text-anchor="middle" font-size="19" fill="#6b6f76">left half</text>
+          <text x="52" y="150" text-anchor="middle" font-size="19" fill="#6b6f76">right half</text>
+        </g>
+        <text class="trace-l" x="380" y="60" id="tLl">Left half</text>
+        <text class="trace-l" x="380" y="250" id="tRl">Right half</text>
+        <rect x="380" y="74" width="490" height="120" rx="10" fill="#fafaf7" stroke="#e2ddd2"/>
+        <rect x="380" y="264" width="490" height="120" rx="10" fill="#fafaf7" stroke="#e2ddd2"/>
+        <path id="trL" fill="none" stroke="#2c3566" stroke-width="2.2" stroke-linejoin="round"/>
+        <path id="trR" fill="none" stroke="#2c3566" stroke-width="2.2" stroke-linejoin="round"/>
+      </svg>
+      <div class="panel" aria-live="polite"><h3 id="hName"></h3><p id="hText"></p><p class="hint" id="hState"></p></div>
+    </div>
+    <p class="wrongtxt" style="margin-top:16px">Why would the <b>open eye</b> be on the same side as the <b>sleeping</b> half? In these animals, almost all of the wiring from each eye crosses to the opposite side of the brain. The left eye reports to the right hemisphere. So when the left hemisphere sleeps, the right hemisphere is awake and watching through the left eye.</p>
+  </section>
+
+  <section id="check">
+    <h2>Test yourself</h2>
+    <div id="quiz"></div>
+    <p class="sub" style="margin-top:18px">See also:</p><div class="related"><a href="../sleep/">The Sleeping Brain</a><a href="../sight-to-sleep/">From Sight to Sleep</a></div>
+    <p class="src" style="margin-top:18px">Sources: Siegel (2005), <i>Nature</i>, for most sleep times; Gravett et al. (2017), <i>PLoS ONE</i>, wild elephants; Rattenborg et al. (1999), <i>Nature</i>, ducks; Rattenborg et al. (2016), <i>Nature Communications</i>, frigatebirds; Lyamin et al. (2018), fur seals; Mukhametov (1984) and later work, dolphins.</p>
+  </section>
+
+  <div class="foot">
+    <p class="embed"><span>Embed:</span>
+      <code id="embedCode">&lt;iframe src="https://nelurad.github.io/neurosims/animal-sleep/" width="100%" height="1500" style="border:0" title="How Animals Sleep"&gt;&lt;/iframe&gt;</code>
+      <button id="copyBtn" type="button">Copy</button></p>
+    <p>Part of <a href="../">NeuroSims</a>, made by <a href="https://nelurad.github.io/">Nelu Radpour</a> (Florida State University). Content licensed CC BY 4.0; code licensed MIT. Free to use and adapt with credit.</p>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- 1. hours of sleep
+const A = [
+  ['Little brown bat', 19.9, 'Sleeps most of the day hanging upside down, and wakes for the few hours around dusk when the insects it eats are flying.'],
+  ['Giant armadillo', 18.1, 'One of the sleepiest mammals ever measured. It spends most of the day in its burrow.'],
+  ['Tiger', 15.8, 'Big cats hunt in short, intense bursts and rest for most of the remaining hours.'],
+  ['Rat', 12.6, 'Rats sleep in many short bouts spread over day and night, mostly during the light hours.'],
+  ['Cat', 12.5, 'House cats sleep about half the day, in many short naps.'],
+  ['Dog', 10.1, 'Dogs sleep about 10 hours, much of it in short naps during the day.'],
+  ['Human (adult)', 8.0, 'Adults need about 7 to 9 hours, in one long stretch at night. Newborns sleep 14 to 17 hours, and about half of it is REM sleep.'],
+  ['Cow', 4.0, 'Grazers spend most of the day eating and chewing their cud, and sleep in short bouts.'],
+  ['Horse', 2.9, 'Horses can doze standing up, because their legs lock in place. They have to lie down for REM sleep, when their muscles go slack.'],
+  ['Wild elephant', 2.0, 'Wild African elephants tracked in Botswana slept about 2 hours a day, often standing, and sometimes went nearly two days without sleeping at all.'],
+  ['Giraffe', 1.9, 'Giraffes sleep in short bouts, often standing, with the head resting on the rump when they lie down. Captive studies find anywhere from under 2 to about 4.5 hours.']
+];
+const plot = $('plot'), X0 = 190, X1 = 860, xh = h => X0 + h / 24 * (X1 - X0);
+el('rect', {width: 900, height: 470, fill: '#fff'}, plot);
+// night shading for the 8-hour human mark and 24 h grid
+[0, 6, 12, 18, 24].forEach(h => { el('line', {x1: xh(h), x2: xh(h), y1: 14, y2: 430, stroke: '#eee9df', 'stroke-width': 1.5}, plot); el('text', {x: xh(h), y: 452, 'text-anchor': 'middle', style: 'font:13px system-ui,sans-serif;fill:#6b6f76'}, plot).textContent = h + (h === 24 ? ' hours' : ''); });
+const rows = A.map((a, i) => {
+  const y = 22 + i * 37, g = el('g', {class: 'row', tabindex: 0, role: 'button', 'aria-label': `${a[0]}, about ${a[1]} hours`}, plot);
+  el('rect', {x: 0, y: y - 4, width: 900, height: 36, fill: 'transparent'}, g);
+  const t = el('text', {x: X0 - 14, y: y + 20, 'text-anchor': 'end'}, g); t.textContent = a[0];
+  el('rect', {class: 'bar', x: X0, y: y + 5, width: xh(a[1]) - X0, height: 20, rx: 10, fill: i === 6 ? '#e48f78' : '#7d8fd6'}, g);
+  // little moon at the end of each bar
+  el('circle', {class: 'bar', cx: xh(a[1]), cy: y + 15, r: 9, fill: '#fff6cf', stroke: '#c9a227', 'stroke-width': 1.5}, g);
+  el('text', {class: 'hrs', x: xh(a[1]) + 16, y: y + 20}, g).textContent = a[1] + ' h';
+  g.onclick = () => pickA(i); g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); pickA(i); } };
+  return g;
+});
+const ring = $('ring');
+el('circle', {cx: 65, cy: 65, r: 50, fill: 'none', stroke: '#f1ecdf', 'stroke-width': 18}, ring);
+const arc = el('circle', {cx: 65, cy: 65, r: 50, fill: 'none', stroke: '#7d8fd6', 'stroke-width': 18, transform: 'rotate(-90 65 65)', 'stroke-dasharray': '0 999'}, ring);
+el('text', {x: 65, y: 72, 'text-anchor': 'middle', style: 'font:22px "Patrick Hand",cursive;fill:#6b6f76'}, ring).textContent = '24 h';
+let ringRaf = 0, ringNow = 0;
+function pickA(i){
+  const a = A[i]; plot.classList.add('sel'); rows.forEach((r, j) => r.classList.toggle('on', j === i));
+  $('aName').textContent = a[0]; $('aText').textContent = a[2]; $('aHrs').textContent = `about ${a[1]} h`;
+  arc.setAttribute('stroke', i === 6 ? '#e48f78' : '#7d8fd6');
+  const C = 2 * Math.PI * 50, to = a[1] / 24, from = ringNow, t0 = performance.now(); cancelAnimationFrame(ringRaf);
+  const step = () => { const f = reduce ? 1 : Math.min(1, (performance.now() - t0) / 600), v = from + (to - from) * (1 - Math.pow(1 - f, 3)); ringNow = v; arc.setAttribute('stroke-dasharray', `${v * C} ${C}`); if (f < 1) ringRaf = requestAnimationFrame(step); };
+  ringRaf = requestAnimationFrame(step);
+}
+pickA(6);
+
+// ---------- 2. half-brain sleep
+// state(t) returns [leftAsleep, rightAsleep], each 0 (awake) to 1 (deep slow-wave sleep)
+const sw = (t, period) => (Math.floor(t / period) % 2);
+const H = [
+  {k: 'dolphin', name: 'Bottlenose dolphin', snout: 'dolphin', modes: [
+    {name: 'Resting at sea', text: 'A dolphin has to swim to the surface to breathe, and it has to watch for sharks. So it never puts its whole brain to sleep. One hemisphere sleeps while the other keeps it swimming and breathing, then they swap. Each half gets its share over the day. (The swaps are sped up here.)', st: t => sw(t, 6) ? [0, 1] : [1, 0]}]},
+  {k: 'duck', name: 'Mallard duck', snout: 'beak', modes: [
+    {name: 'Middle of the row', text: 'Ducks sleeping in a row are protected by their neighbors. Ducks in the middle mostly sleep with both halves at once, both eyes closed.', st: t => [1, 1]},
+    {name: 'End of the row', text: 'A duck at the end of the row is exposed. It sleeps with one half of the brain and keeps one eye open, pointed away from the group, toward where a predator could come from. In one study, ducks at the ends did this about 2.5 times as often as ducks in the middle.', st: t => [1, 0]}]},
+  {k: 'seal', name: 'Northern fur seal', snout: 'seal', modes: [
+    {name: 'In the water', text: 'In the water, a fur seal sleeps on its side with one half of the brain, paddling with one flipper to stay in place, and gets almost no REM sleep.', st: t => sw(t, 8) ? [0, 1] : [1, 0]},
+    {name: 'On land', text: 'Back on land, the same seal sleeps like most mammals: both halves at once, with plenty of REM sleep.', st: t => [1, 1]}]},
+  {k: 'frigate', name: 'Great frigatebird', snout: 'beak', modes: [
+    {name: 'Flying over the ocean', text: 'Frigatebirds fly over the ocean for weeks. Recordings from birds in flight showed they sleep only about 40 minutes a day in the air, in bursts of about 10 seconds. Often only one half sleeps, with the open eye looking the way the bird is flying.', st: t => { const c = t % 7; return c < 1.5 ? [1, 0] : c > 4 && c < 5 ? [0, 1] : [0, 0]; }},
+    {name: 'Back on land', text: 'On land, the same birds sleep more than 12 hours a day, mostly with both halves at once.', st: t => [1, 1]}]},
+  {k: 'human', name: 'Human', snout: 'none', modes: [
+    {name: 'A normal night', text: 'In people, both halves of the brain fall asleep together. Deep sleep shows up as big, slow waves on both sides at once.', st: t => [1, 1]},
+    {name: 'First night somewhere new', text: 'There is a faint human version. On the first night in a new place, the left hemisphere sleeps a little less deeply and reacts more to odd sounds, a bit like a night watchman. This is called the first-night effect.', st: t => [0.55, 1]}]}
+];
+let hAnimal = 0, hMode = 0;
+function eye(g, x, open){ g.innerHTML = ''; if (open){ el('ellipse', {cx: x, cy: -62, rx: 12, ry: 10, fill: '#fff', stroke: '#2c3566', 'stroke-width': 2.5}, g); el('circle', {cx: x, cy: -62, r: 5.5, fill: '#2c3566'}, g); el('circle', {cx: x + 2, cy: -64, r: 2, fill: '#fff'}, g); }
+  else el('path', {d: `M${x - 12} -62 Q${x} -54 ${x + 12} -62`, fill: 'none', stroke: '#2c3566', 'stroke-width': 3, 'stroke-linecap': 'round'}, g); }
+function setSnout(kind){
+  const d = {dolphin: 'M-40 -150 Q0 -230 40 -150 Z', beak: 'M-34 -146 Q0 -215 34 -146 Z', seal: 'M-46 -145 Q0 -195 46 -145 Z', none: 'M-30 -147 Q0 -165 30 -147 Z'}[kind];
+  $('snout').setAttribute('d', d); $('snout').setAttribute('fill', kind === 'beak' ? '#f6c25b' : '#f3efe6');
+}
+function drawChips(){
+  $('hchips').innerHTML = ''; $('mchips').innerHTML = '';
+  H.forEach((h, i) => { const b = document.createElement('button'); b.className = 'chip'; b.type = 'button'; b.textContent = h.name; b.setAttribute('aria-pressed', i === hAnimal); b.onclick = () => { hAnimal = i; hMode = 0; drawChips(); }; $('hchips').appendChild(b); });
+  const h = H[hAnimal];
+  if (h.modes.length > 1) h.modes.forEach((m, i) => { const b = document.createElement('button'); b.className = 'chip'; b.type = 'button'; b.textContent = m.name; b.setAttribute('aria-pressed', i === hMode); b.onclick = () => { hMode = i; drawChips(); }; $('mchips').appendChild(b); });
+  $('hName').textContent = h.name + (h.modes.length > 1 ? ': ' + h.modes[hMode].name.toLowerCase() : ''); $('hText').textContent = h.modes[hMode].text;
+  setSnout(h.snout);
+}
+drawChips();
+// brain-wave buffers
+const N = 240, bufL = new Array(N).fill(0), bufR = new Array(N).fill(0);
+let ph = [0, 0], noise = [0, 0], last = performance.now(), T = 0, lvl = [1, 1];
+const mix = (a, b, f) => a + (b - a) * f;
+function sample(i, s, dt){
+  // asleep: big slow waves (~1.5 Hz); awake: small fast, irregular activity
+  ph[i] += dt * mix(16, 1.4, s) * 2 * Math.PI; noise[i] = noise[i] * 0.6 + (Math.random() - 0.5) * 0.8;
+  return mix(7, 44, s) * Math.sin(ph[i]) + mix(9, 4, s) * noise[i];
+}
+function tracePath(buf, y0){ let d = ''; buf.forEach((v, j) => { d += (j ? 'L' : 'M') + (388 + j * (474 / (N - 1))).toFixed(1) + ' ' + (y0 - v).toFixed(1); }); return d; }
+function frame(now){
+  const dt = Math.min(0.05, (now - last) / 1000); last = now; T += dt;
+  const target = H[hAnimal].modes[hMode].st(T);
+  for (let i = 0; i < 2; i++) lvl[i] += (target[i] - lvl[i]) * Math.min(1, dt * 3);
+  const per = 3;
+  for (let k = 0; k < per; k++){ bufL.push(sample(0, lvl[0], dt / per)); bufL.shift(); bufR.push(sample(1, lvl[1], dt / per)); bufR.shift(); }
+  $('trL').setAttribute('d', tracePath(bufL, 134)); $('trR').setAttribute('d', tracePath(bufR, 324));
+  const col = s => { const a = [255, 214, 110], b = [59, 74, 134]; return `rgb(${a.map((v, i) => Math.round(mix(v, b[i], s))).join(',')})`; };
+  $('hL').setAttribute('fill', col(lvl[0])); $('hR').setAttribute('fill', col(lvl[1]));
+  $('zL').setAttribute('opacity', Math.max(0, lvl[0] - .4) / .6); $('zR').setAttribute('opacity', Math.max(0, lvl[1] - .4) / .6);
+  // each eye is watched by the opposite hemisphere
+  eye($('eyeL'), -101, lvl[1] < 0.5); eye($('eyeR'), 101, lvl[0] < 0.5);
+  $('tLl').textContent = 'Left half: ' + (lvl[0] > .7 ? 'asleep (big, slow waves)' : lvl[0] > .35 ? 'lightly asleep' : 'awake (small, fast waves)');
+  $('tRl').textContent = 'Right half: ' + (lvl[1] > .7 ? 'asleep (big, slow waves)' : lvl[1] > .35 ? 'lightly asleep' : 'awake (small, fast waves)');
+  const both = lvl[0] > .5 && lvl[1] > .5, none = lvl[0] < .5 && lvl[1] < .5;
+  $('hState').textContent = both ? 'Right now: both halves asleep, both eyes closed.' : none ? 'Right now: both halves awake.' : `Right now: the ${lvl[0] > .5 ? 'left' : 'right'} half sleeps, and the ${lvl[0] > .5 ? 'left' : 'right'} eye is open, watched by the awake ${lvl[0] > .5 ? 'right' : 'left'} half.`;
+  requestAnimationFrame(frame);
+}
+{ const t0 = H[hAnimal].modes[hMode].st(0); lvl = [t0[0], t0[1]]; for (let k = 0; k < N; k++){ bufL.push(sample(0, lvl[0], 1 / 180)); bufL.shift(); bufR.push(sample(1, lvl[1], 1 / 180)); bufR.shift(); } }
+requestAnimationFrame(frame);
+
+// ---------- quiz
+const QUIZ = [
+  {q: 'Which of these animals sleeps the most each day?', opts: ['Human', 'Little brown bat', 'Horse', 'Dog'], a: 1, why: 'Little brown bats sleep about 20 hours a day.'},
+  {q: 'Why do big grazers like horses and elephants sleep so little?', opts: ['Their brains are too small', 'They need many hours to eat, and they are exposed to predators', 'They only sleep in winter', 'They do not have REM sleep'], a: 1, why: 'Eating enough plants takes most of the day, and a big animal lying down in the open is vulnerable.'},
+  {q: 'A dolphin\'s left hemisphere is asleep. Which eye is most likely open?', opts: ['The left eye', 'The right eye', 'Both eyes', 'Neither eye'], a: 0, why: 'The left eye reports to the right hemisphere, which is awake, so the left eye stays open.'},
+  {q: 'A duck at the end of a sleeping row usually keeps open the eye that faces...', opts: ['Toward its neighbors', 'Away from the group', 'Up at the sky', 'Neither; both eyes close'], a: 1, why: 'It watches the exposed side, where a predator could come from.'}
+];
+// ---- quiz
+QUIZ.forEach((q, qi) => {
+  const d = document.createElement('div'); d.className = 'q';
+  d.innerHTML = `<p>${qi + 1}. ${q.q}</p><div class="opts"></div><p class="fb" aria-live="polite"></p>`;
+  q.opts.forEach((o, oi) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = o;
+    b.onclick = () => { const ok = oi === q.a; b.classList.add(ok ? 'right' : 'wrong'); d.querySelector('.fb').innerHTML = (ok ? '✓ ' : '✗ ') + (ok ? q.why : (q.hint || 'Not quite. Try another answer.')); };
+    d.querySelector('.opts').appendChild(b); });
+  $('quiz').appendChild(d);
+});
+$('copyBtn').addEventListener('click', () => { navigator.clipboard.writeText($('embedCode').textContent).then(() => { $('copyBtn').textContent = 'Copied'; setTimeout(() => $('copyBtn').textContent = 'Copy', 1500); }); });
+</script>
+</body>
+</html>
