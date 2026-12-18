@@ -6,65 +6,83 @@
 <title>The Salty Banana · NeuroSims</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&display=swap">
 <style>
 :root{
-  --paper:#fbf7ee;
-  --ink:#26221d;
-  --soft:#6d655a;
-  --rule:#d9cfbd;
-  --na:#ff9126;
-  --k:#9b5fe8;
-  --hand:"Shantell Sans","Comic Sans MS","Segoe Print",system-ui,sans-serif;
+  --paper:#fffdf8; --ink:#2c2620; --soft:#6f675c; --rule:#e8e1d4;
+  --na:#f08a3c; --k:#8b6cc9;
+  --hand:"Patrick Hand","Segoe Print","Comic Sans MS",cursive;
+  --serif:Georgia,"Times New Roman",Times,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   color-scheme:light;
 }
 *{box-sizing:border-box}
 html,body{background:var(--paper);color:var(--ink);margin:0}
-body{font-family:var(--hand);font-size:18px;line-height:1.5;padding-inline:16px;padding-block:24px 48px}
+body{font-family:var(--serif);font-size:17px;line-height:1.5;padding-inline:16px;padding-block:18px 48px}
 [hidden]{display:none!important}
-.wrap{max-width:980px;margin:0 auto;display:grid;gap:16px}
-h1{font-weight:800;font-size:clamp(28px,4.5vw,40px);line-height:1.05;margin:0}
-.back{font-size:15px;color:var(--soft)}
-.stage{border:2.5px solid var(--ink);border-radius:10px;overflow:hidden;background:#8fd3e8}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:980px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.back{justify-self:start;font:600 15px/1 var(--sans);color:#333;text-decoration:none;background:#fff;border:1px solid #e3ddd2;border-radius:999px;padding:8px 14px;box-shadow:0 2px 8px rgba(60,40,10,.06)}
+.back:hover{border-color:#333}
+h1{margin:-6px 0 -10px;line-height:0}
+h1 svg{display:block;width:100%;height:auto;overflow:visible}
+h1 text{font-family:"Caveat","Bradley Hand","Segoe Print",cursive;font-weight:500;font-size:132px;letter-spacing:5px}
+.stage{position:relative;border-radius:18px;overflow:hidden;background:#8fd3e8;box-shadow:0 20px 40px -22px rgba(60,40,10,.45),0 2px 6px rgba(60,40,10,.08)}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .34 0 0 0 0 .22 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:multiply;opacity:.28}
 #stage{display:block;width:100%;aspect-ratio:1000/560;max-width:100%}
 .caption{display:grid;gap:14px}
-#text{margin:0;font-size:clamp(19px,2.3vw,23px);line-height:1.45;max-width:46ch;min-height:3em}
-.na{color:#d36a00;font-weight:800}.k{color:#7a3fd0;font-weight:800}
+#text{margin:4px 0 0;font-family:var(--hand);font-size:clamp(21px,2.5vw,26px);line-height:1.35;max-width:46ch;min-height:3em}
+#text b{font-weight:400;color:#000;text-decoration:underline wavy rgba(240,138,60,.55) 1.5px;text-underline-offset:5px}
+.na{color:#c9621a}.k{color:#6f49b8}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.btn{font:inherit;font-size:17px;font-weight:600;cursor:pointer;border:2px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:8px;padding:6px 16px}
+.btn{font-family:var(--hand);font-size:20px;line-height:1.2;cursor:pointer;border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:5px 18px}
+.btn:hover{background:#f6f1e7}
 .btn.next{background:var(--ink);color:var(--paper)}
-.btn.do{background:#ffd84a}
-.btn:disabled{opacity:.35;cursor:default}
+.btn.next:hover{background:#000}
+.btn.do{background:#ffe9a3}
+.btn.do:hover{background:#ffdf7a}
+.btn:disabled{opacity:.3;cursor:default}
 .btn:focus-visible{outline:3px solid var(--na);outline-offset:2px}
-.pulse{animation:nudge 1s ease-in-out infinite}
-@keyframes nudge{50%{transform:translateX(4px)}}
-.steps{display:flex;gap:5px;margin-left:auto;align-items:center}
-.steps button{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);background:transparent;padding:0;cursor:pointer}
-.steps button.on{background:var(--ink)}
-.steps span{font-size:14px;color:var(--soft);margin-right:6px}
-#arrival{font-size:16px;color:var(--soft)}
-.graph{border-top:2px dashed var(--rule);padding-top:12px}
-.graph p{margin:0 0 4px;font-size:15px;color:var(--soft)}
+.pulse{animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(3px)}}
+.steps{display:flex;gap:6px;margin-left:auto;align-items:center}
+.steps button{width:10px;height:10px;border-radius:50%;border:1.5px solid #8a8174;background:transparent;padding:0;cursor:pointer}
+.steps button.on{background:#8a8174}
+.steps span{display:none}
+#myelinWrap{font-family:var(--hand);font-size:20px}
+#arrival{font-family:var(--hand);font-size:19px;color:var(--soft)}
+.graph{padding-top:6px}
+.graph p{margin:0 0 2px;font-size:15px;font-style:italic;color:var(--soft)}
 #scope{display:block;width:100%;max-width:640px;aspect-ratio:640/220}
 
-.extras{margin-top:28px;padding-top:14px;border-top:2px dashed var(--rule);font-size:14px;color:var(--soft);display:grid;gap:14px}
-.embed-box{display:flex;gap:8px;align-items:center;background:#fffdf6;border:1.5px solid var(--rule);border-radius:8px;padding:8px 10px}
-.embed-box b{white-space:nowrap;color:var(--ink);font-size:14px}
+.extras{margin-top:28px;padding-top:16px;border-top:1px solid var(--rule);font-size:14px;color:var(--soft);display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.embed-box{display:flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:8px 10px;font-family:var(--sans)}
+.embed-box b{white-space:nowrap;color:var(--ink);font-size:13px}
 .embed-box code{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;font:12px ui-monospace,Menlo,monospace;color:var(--ink)}
-.embed-box button{font:inherit;font-size:13px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:6px;padding:3px 10px;cursor:pointer}
+.embed-box button{font:inherit;font-size:13px;border:1px solid #cfc7b8;background:#fff;color:var(--ink);border-radius:999px;padding:3px 12px;cursor:pointer}
 .extras h4{margin:0 0 4px;font-size:14px;color:var(--ink)}
 .extras .refs{margin:0;padding-left:18px;font-size:13px;line-height:1.45}
 .extras .refs li{margin:2px 0}
 footer{font-size:14px;color:var(--soft);margin-top:8px;line-height:1.5}
 footer a{color:var(--ink)}
-@media (max-width:560px){ .steps{margin-left:0;width:100%} body{font-size:16px} }
+@media (max-width:560px){ .steps{margin-left:0;width:100%} body{font-size:16px} h1{margin:0 0 -4px} }
 @media (prefers-reduced-motion:reduce){ .pulse{animation:none} }
 </style>
 </head>
 <body>
 <div class="wrap">
   <a class="back" href="../">&larr; All NeuroSims</a>
-  <h1>The Salty Banana</h1>
+  <h1><span class="sr">The Salty Banana</span>
+    <svg viewBox="0 0 1200 190" aria-hidden="true">
+      <defs>
+        <linearGradient id="titleInk" x1="0" x2="1">
+          <stop offset="0" stop-color="#3d7fa8"/><stop offset=".3" stop-color="#c8920f"/><stop offset=".62" stop-color="#dc7a2e"/><stop offset="1" stop-color="#7b5aa6"/></linearGradient>
+        <path id="titleArc" d="M40 160 C300 70 520 170 700 118 S1000 58 1160 146">
+          <animate attributeName="d" dur="8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"
+            values="M40 160 C300 70 520 170 700 118 S1000 58 1160 146;M40 150 C310 92 520 146 700 122 S990 80 1160 160;M40 160 C300 70 520 170 700 118 S1000 58 1160 146"/></path>
+      </defs>
+      <text fill="url(#titleInk)" opacity=".93"><textPath href="#titleArc" startOffset="50%" text-anchor="middle">The Salty Banana</textPath></text>
+    </svg></h1>
   <div class="stage"><canvas id="stage" aria-label="Animation of the current step"></canvas></div>
   <div class="caption">
     <p id="text" aria-live="polite"></p>
@@ -72,7 +90,7 @@ footer a{color:var(--ink)}
       <button class="btn do" id="pokeSoft" type="button">Poke gently</button>
       <button class="btn do" id="pokeHard" type="button">Poke hard</button>
       <button class="btn do" id="fire" type="button">Fire!</button>
-      <label id="myelinWrap" style="display:flex;gap:6px;align-items:center;font-size:17px"><input type="checkbox" id="myelin"> add myelin</label>
+      <label id="myelinWrap" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="myelin"> add myelin</label>
       <span id="arrival"></span>
     </div>
     <div class="row">
@@ -117,8 +135,8 @@ const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const cv = document.getElementById("stage"), ctx = cv.getContext("2d");
 const sc = document.getElementById("scope"), sx = sc.getContext("2d");
 const $ = id => document.getElementById(id);
-const C = { na:"#ff9126", k:"#9b5fe8", ink:"#26221d", hot:"#ff4f5e" };
-const HAND = '"Shantell Sans","Comic Sans MS",system-ui,sans-serif';
+const C = { na:"#f08a3c", k:"#8b6cc9", ink:"#2c2620", hot:"#ff4f5e" };
+const HAND = '"Patrick Hand","Segoe Print","Comic Sans MS",cursive';
 const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
 const lerp = (a,b,t) => a + (b-a)*t;
 const ease = t => t<.5 ? 2*t*t : 1 - Math.pow(-2*t+2,2)/2;
@@ -335,76 +353,102 @@ function stepCable(dt){
 function fireCable(){ CB.fireT = CB.t; CB.arrive=null; $("arrival").textContent=""; }
 
 function banana(x,y,L,ang,o={}){
-  const mood=o.mood||"chill";
+  const mood=o.mood||"chill", lw=Math.max(1.3,L*.017);
   ctx.save(); ctx.translate(x,y); ctx.rotate(ang||0); ctx.globalAlpha *= (o.alpha??1);
-  if(o.glow){ ctx.shadowColor="rgba(255,79,94,.9)"; ctx.shadowBlur=28*o.glow; }
-  ctx.beginPath();
-  ctx.moveTo(-L/2,-L*.05);
-  ctx.quadraticCurveTo(0,L*.44,L/2,-L*.05);
-  ctx.quadraticCurveTo(0,L*.1,-L/2,-L*.05);
-  ctx.closePath();
-  const g=ctx.createLinearGradient(0,-L*.05,0,L*.2);
-  g.addColorStop(0, o.fill||"#ffe679"); g.addColorStop(1, o.fill2||"#f4c22b");
+  ctx.lineJoin="round"; ctx.lineCap="round";
+  const body=()=>{ ctx.beginPath(); ctx.moveTo(-L*.47,-L*.05);
+    ctx.bezierCurveTo(-L*.3,L*.4,L*.3,L*.4,L*.47,-L*.08);
+    ctx.bezierCurveTo(L*.3,L*.13,-L*.28,L*.15,-L*.47,-L*.05); ctx.closePath(); };
+  if(o.glow){ ctx.shadowColor="rgba(255,120,80,.85)"; ctx.shadowBlur=26*o.glow; }
+  body();
+  const g=ctx.createLinearGradient(0,L*.06,0,L*.27);
+  g.addColorStop(0,o.fill||"#fdea94"); g.addColorStop(.55,o.fill2||"#f6cf45"); g.addColorStop(1,"#dfa62a");
   ctx.fillStyle=g; ctx.fill(); ctx.shadowBlur=0;
-  ctx.lineWidth=Math.max(1.2,L*.018); ctx.strokeStyle="#26221d"; ctx.stroke();
-  // ridge line
-  ctx.beginPath(); ctx.moveTo(-L*.42,-L*.02); ctx.quadraticCurveTo(0,L*.33,L*.42,-L*.02); ctx.strokeStyle="rgba(185,134,26,.35)"; ctx.lineWidth=Math.max(1,L*.01); ctx.stroke();
-  // tips
-  ctx.fillStyle="#5c3b16"; ctx.beginPath(); ctx.arc(L/2-L*.01,-L*.05,L*.022,0,7); ctx.fill();
-  ctx.save(); ctx.translate(-L/2,-L*.05); ctx.rotate(-.5); ctx.fillStyle="#7a6a2a"; ctx.fillRect(-L*.07,-L*.02,L*.08,L*.04); ctx.restore();
-  // speckles
-  ctx.fillStyle="rgba(120,74,22,.45)";
-  [[-.3,.06],[.22,.1],[.05,.17],[-.12,.15],[.33,.03]].forEach(([a,b])=>{ctx.beginPath();ctx.arc(L*a,L*b,L*.009,0,7);ctx.fill();});
-  // face
-  const fx=0, fy=L*.115, e=L*.055;
-  ctx.fillStyle="rgba(255,120,120,.45)";
-  ctx.beginPath(); ctx.arc(fx-e*1.7,fy+L*.035,L*.022,0,7); ctx.arc(fx+e*1.7,fy+L*.035,L*.022,0,7); ctx.fill();
-  ctx.strokeStyle="#2a1a08"; ctx.fillStyle="#2a1a08"; ctx.lineWidth=Math.max(1,L*.012); ctx.lineCap="round";
+  ctx.save(); body(); ctx.clip();
+  ctx.strokeStyle="rgba(255,255,236,.75)"; ctx.lineWidth=L*.028;
+  ctx.beginPath(); ctx.moveTo(-L*.36,L*.045); ctx.bezierCurveTo(-L*.18,L*.165,L*.18,L*.155,L*.36,L*.015); ctx.stroke();
+  ctx.strokeStyle="rgba(170,115,20,.26)"; ctx.lineWidth=Math.max(1,L*.008);
+  ctx.beginPath(); ctx.moveTo(-L*.42,-L*.01); ctx.bezierCurveTo(-L*.25,L*.3,L*.25,L*.3,L*.42,-L*.04); ctx.stroke();
+  ctx.fillStyle="rgba(120,74,22,.38)";
+  [[-.31,.1,.012],[.25,.12,.009],[.34,.05,.014],[-.2,.21,.008],[.12,.225,.01],[-.38,.03,.009]].forEach(([a,b,r])=>{ ctx.beginPath(); ctx.ellipse(L*a,L*b,L*r*1.4,L*r,.4,0,7); ctx.fill(); });
+  ctx.restore();
+  body(); ctx.lineWidth=lw; ctx.strokeStyle=C.ink; ctx.stroke();
+  // stem on one end, a dark tip on the other
+  ctx.save(); ctx.translate(L*.455,-L*.075); ctx.rotate(-.65);
+  ctx.beginPath(); ctx.roundRect(-L*.01,-L*.021,L*.085,L*.042,L*.012); ctx.fillStyle="#97923f"; ctx.fill(); ctx.lineWidth=lw*.8; ctx.stroke();
+  ctx.fillStyle="#5a4520"; ctx.fillRect(L*.065,-L*.02,L*.02,L*.04); ctx.restore();
+  ctx.fillStyle="#4a3418"; ctx.beginPath(); ctx.arc(-L*.465,-L*.05,L*.019,0,7); ctx.fill();
+  face(mood,0,L*.18,L*1.35);
+  ctx.restore();
+}
+/* little hand-drawn faces: chill (eyes shut, content), happy, curious, zap (just fired), tired (after the spike) */
+function face(mood,fx,fy,L){
+  const e=L*.05, lw=Math.max(1.1,L*.011), ey=fy-L*.012;
+  ctx.save(); ctx.lineCap="round"; ctx.lineJoin="round";
+  ctx.fillStyle="rgba(240,110,110,.33)";
+  ctx.beginPath(); ctx.ellipse(fx-e*1.8,fy+L*.02,L*.022,L*.014,0,0,7); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(fx+e*1.8,fy+L*.02,L*.022,L*.014,0,0,7); ctx.fill();
+  ctx.strokeStyle="#2a1a08"; ctx.fillStyle="#2a1a08"; ctx.lineWidth=lw;
+  const dot=(x,r)=>{ ctx.beginPath(); ctx.arc(x,ey,r,0,7); ctx.fill(); ctx.fillStyle="#fff"; ctx.beginPath(); ctx.arc(x+r*.35,ey-r*.35,r*.35,0,7); ctx.fill(); ctx.fillStyle="#2a1a08"; };
+  const arcS=(x,y,r,a0,a1)=>{ ctx.beginPath(); ctx.arc(x,y,r,a0,a1); ctx.stroke(); };
   if(mood==="chill"){
-    ctx.beginPath(); ctx.roundRect(fx-e*1.45,fy-L*.03,e*1.25,L*.04,L*.012); ctx.roundRect(fx+e*.2,fy-L*.03,e*1.25,L*.04,L*.012); ctx.fill();
-    ctx.beginPath(); ctx.moveTo(fx-e*.2,fy-L*.022); ctx.lineTo(fx+e*.2,fy-L*.022); ctx.stroke();
-    ctx.fillStyle="rgba(255,255,255,.5)"; ctx.fillRect(fx-e*1.3,fy-L*.026,e*.35,L*.008);
-    ctx.beginPath(); ctx.arc(fx,fy+L*.035,L*.03,.2,Math.PI-.2); ctx.stroke();
+    arcS(fx-e,ey+L*.01,L*.015,Math.PI*1.15,Math.PI*1.85); arcS(fx+e,ey+L*.01,L*.015,Math.PI*1.15,Math.PI*1.85);
+    arcS(fx,fy+L*.012,L*.016,.3,Math.PI-.3);
+  } else if(mood==="happy"){
+    dot(fx-e,L*.012); dot(fx+e,L*.012);
+    arcS(fx,fy+L*.01,L*.018,.25,Math.PI-.25);
   } else if(mood==="curious"){
-    ctx.beginPath(); ctx.arc(fx-e*.8,fy-L*.01,L*.012,0,7); ctx.arc(fx+e*.8,fy-L*.01,L*.012,0,7); ctx.fill();
-    ctx.beginPath(); ctx.arc(fx,fy+L*.04,L*.012,0,7); ctx.stroke();
+    dot(fx-e,L*.013); dot(fx+e,L*.013);
+    ctx.beginPath(); ctx.moveTo(fx+e*.55,ey-L*.03); ctx.lineTo(fx+e*1.35,ey-L*.038); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(fx,fy+L*.026,L*.007,L*.009,0,0,7); ctx.stroke();
   } else if(mood==="zap"){
-    ctx.fillStyle="#fff"; ctx.beginPath(); ctx.arc(fx-e*.85,fy-L*.012,L*.024,0,7); ctx.arc(fx+e*.85,fy-L*.012,L*.024,0,7); ctx.fill(); ctx.stroke();
-    ctx.fillStyle="#2a1a08"; ctx.beginPath(); ctx.arc(fx-e*.85,fy-L*.012,L*.01,0,7); ctx.arc(fx+e*.85,fy-L*.012,L*.01,0,7); ctx.fill();
-    ctx.beginPath(); ctx.ellipse(fx,fy+L*.045,L*.02,L*.026,0,0,7); ctx.fill();
-  } else if(mood==="tired"){
-    ctx.beginPath(); ctx.moveTo(fx-e*1.2,fy-L*.01); ctx.lineTo(fx-e*.4,fy-L*.01); ctx.moveTo(fx+e*.4,fy-L*.01); ctx.lineTo(fx+e*1.2,fy-L*.01); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(fx-L*.025,fy+L*.045); ctx.quadraticCurveTo(fx,fy+L*.03,fx+L*.025,fy+L*.045); ctx.stroke();
-    ctx.fillStyle="#7cc8ff"; ctx.beginPath(); ctx.ellipse(fx+e*1.8,fy-L*.04,L*.01,L*.016,0,0,7); ctx.fill();
+    ctx.fillStyle="#fff";
+    ctx.beginPath(); ctx.arc(fx-e*1.05,ey,L*.021,0,7); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(fx+e*1.05,ey,L*.021,0,7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle="#2a1a08";
+    ctx.beginPath(); ctx.arc(fx-e*1.05,ey,L*.009,0,7); ctx.fill();
+    ctx.beginPath(); ctx.arc(fx+e*1.05,ey,L*.009,0,7); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(fx,fy+L*.03,L*.012,L*.016,0,0,7); ctx.fill();
+  } else {
+    ctx.beginPath(); ctx.moveTo(fx-e*1.45,ey); ctx.lineTo(fx-e*.55,ey+L*.004); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(fx+e*.55,ey+L*.004); ctx.lineTo(fx+e*1.45,ey); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(fx-L*.018,fy+L*.03); ctx.quadraticCurveTo(fx-L*.006,fy+L*.02,fx,fy+L*.028); ctx.quadraticCurveTo(fx+L*.008,fy+L*.036,fx+L*.018,fy+L*.026); ctx.stroke();
+    ctx.fillStyle="#8ccdf5"; ctx.beginPath(); ctx.moveTo(fx+e*2,ey-L*.05); ctx.quadraticCurveTo(fx+e*2.35,ey-L*.02,fx+e*2,ey-L*.012); ctx.quadraticCurveTo(fx+e*1.65,ey-L*.02,fx+e*2,ey-L*.05); ctx.fill();
   }
   ctx.restore();
 }
 function sun(x,y,r,T){
-  ctx.save(); ctx.translate(x,y);
-  ctx.fillStyle="rgba(255,214,74,.35)"; ctx.beginPath(); ctx.arc(0,0,r*1.7,0,7); ctx.fill();
-  ctx.rotate(T*.15); ctx.strokeStyle="#ffcf3a"; ctx.lineWidth=5; ctx.lineCap="round";
-  for(let i=0;i<12;i++){ ctx.rotate(Math.PI/6); ctx.beginPath(); ctx.moveTo(r*1.25,0); ctx.lineTo(r*1.6+Math.sin(T*2+i)*4,0); ctx.stroke(); }
+  ctx.save(); ctx.translate(x,y); ctx.lineCap="round";
+  ctx.strokeStyle="#eaa92a"; ctx.lineWidth=3.4;
+  for(let i=0;i<11;i++){ const a=i/11*Math.PI*2+.2+Math.sin(T*.7+i)*.04, r0=r*1.28, r1=r*(1.55+((i*37)%5)*.07);
+    ctx.beginPath(); ctx.moveTo(Math.cos(a)*r0,Math.sin(a)*r0); ctx.lineTo(Math.cos(a)*r1,Math.sin(a)*r1); ctx.stroke(); }
+  ctx.beginPath();
+  for(let k=0;k<=48;k++){ const a=k/48*Math.PI*2, rr=r*(1+Math.sin(a*3+1)*.03+Math.sin(a*5)*.02); k?ctx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr):ctx.moveTo(Math.cos(a)*rr,Math.sin(a)*rr); }
+  ctx.closePath();
+  const g=ctx.createRadialGradient(-r*.35,-r*.35,r*.1,0,0,r); g.addColorStop(0,"#fff3b0"); g.addColorStop(1,"#f8c540");
+  ctx.fillStyle=g; ctx.fill(); ctx.strokeStyle=C.ink; ctx.lineWidth=2.2; ctx.stroke();
+  face("chill",0,r*.02,r*2.6);
   ctx.restore();
-  ctx.fillStyle="#ffd23f"; ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fill();
 }
-
-function drawFace(mood, L){
-  const e=L*.055, fy=0;
-  ctx.fillStyle="rgba(255,120,120,.45)"; ctx.beginPath(); ctx.arc(-e*1.9,fy+L*.04,L*.03,0,7); ctx.arc(e*1.9,fy+L*.04,L*.03,0,7); ctx.fill();
-  ctx.strokeStyle="#2a1a08"; ctx.fillStyle="#2a1a08"; ctx.lineWidth=2.4; ctx.lineCap="round";
-  if(mood==="chill"){ ctx.beginPath(); ctx.roundRect(-e*1.6,-L*.035,e*1.35,L*.05,4); ctx.roundRect(e*.25,-L*.035,e*1.35,L*.05,4); ctx.fill();
-    ctx.beginPath(); ctx.moveTo(-e*.3,-L*.025); ctx.lineTo(e*.3,-L*.025); ctx.stroke(); ctx.beginPath(); ctx.arc(0,L*.04,L*.04,.2,Math.PI-.2); ctx.stroke(); }
-  else if(mood==="curious"){ ctx.beginPath(); ctx.arc(-e*.9,-L*.01,3.5,0,7); ctx.arc(e*.9,-L*.01,3.5,0,7); ctx.fill(); ctx.beginPath(); ctx.arc(0,L*.05,4,0,7); ctx.stroke(); }
-  else if(mood==="zap"){ ctx.fillStyle="#fff"; ctx.beginPath(); ctx.arc(-e*.95,-L*.01,8,0,7); ctx.arc(e*.95,-L*.01,8,0,7); ctx.fill(); ctx.stroke(); ctx.fillStyle="#2a1a08"; ctx.beginPath(); ctx.arc(-e*.95,-L*.01,3.5,0,7); ctx.arc(e*.95,-L*.01,3.5,0,7); ctx.fill(); ctx.beginPath(); ctx.ellipse(0,L*.07,6,8,0,0,7); ctx.fill(); }
-  else { ctx.beginPath(); ctx.moveTo(-e*1.3,-L*.01); ctx.lineTo(-e*.5,-L*.01); ctx.moveTo(e*.5,-L*.01); ctx.lineTo(e*1.3,-L*.01); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-6,L*.06); ctx.quadraticCurveTo(0,L*.045,6,L*.06); ctx.stroke(); ctx.fillStyle="#7cc8ff"; ctx.beginPath(); ctx.ellipse(e*2,-L*.05,3,5,0,0,7); ctx.fill(); }
+function cloud(x,y,s){
+  ctx.save(); ctx.translate(x,y); ctx.scale(s,s);
+  ctx.beginPath(); ctx.moveTo(-52,14); ctx.bezierCurveTo(-66,-6,-42,-24,-26,-13); ctx.bezierCurveTo(-20,-38,18,-40,24,-15);
+  ctx.bezierCurveTo(44,-24,64,-2,50,14); ctx.closePath();
+  ctx.fillStyle="#fffefa"; ctx.fill(); ctx.strokeStyle=C.ink; ctx.lineWidth=2/s; ctx.lineJoin="round"; ctx.stroke(); ctx.restore();
 }
+function drawFace(mood, L){ face(mood,0,0,L*2.4); }
 
-
+/* a long line with a gentle hand wobble */
+function wob(x0,y0,x1,y1,amp=1.7){
+  const n=Math.max(2,Math.ceil(Math.hypot(x1-x0,y1-y0)/10)); ctx.moveTo(x0,y0);
+  for(let i=1;i<=n;i++){ const t=i/n, x=lerp(x0,x1,t), y=lerp(y0,y1,t), d=amp*(Math.sin(x*.021+y*.05)+.55*Math.sin(x*.067+y*.11+1.3));
+    ctx.lineTo(x+(x1===x0?d:0), y+(x1===x0?0:d)); }
+}
 /* ---------- hand-lettered notes ---------- */
 function note(text,x,y,o={}){
   ctx.save();
-  ctx.font=`${o.w||600} ${o.size||19}px ${HAND}`; ctx.textAlign=o.align||"left"; ctx.textBaseline="middle";
-  ctx.lineJoin="round"; ctx.strokeStyle=o.halo||"rgba(255,255,255,.9)"; ctx.lineWidth=6; ctx.strokeText(text,x,y);
+  ctx.font=`${Math.round((o.size||19)*1.2)}px ${HAND}`; ctx.textAlign=o.align||"left"; ctx.textBaseline="middle";
+  ctx.lineJoin="round"; ctx.strokeStyle=o.halo||"rgba(255,253,246,.7)"; ctx.lineWidth=4; ctx.strokeText(text,x,y);
   ctx.fillStyle=o.color||C.ink; ctx.fillText(text,x,y); ctx.restore();
 }
 function arrow(x0,y0,x1,y1,bend=30){
@@ -455,9 +499,12 @@ const SEA_NA = Array.from({length:36},()=>({x:rnd(0,W),y:rnd(215,H),ph:rnd(0,6)}
 let oceanFire={link:0,t:0}, banGlow=new Array(BAN.length).fill(0);
 const banPos=(b,T,i)=>[b.x+Math.sin(T*.6+i)*6, b.y+Math.sin(T*1.1+i*1.3)*5];
 function drawOcean(T,dt){
-  ctx.fillStyle="#c4ecf7"; ctx.fillRect(0,0,W,200);
-  sun(110,80,38,T);
-  ctx.fillStyle="#38afcd"; ctx.strokeStyle=C.ink; ctx.lineWidth=2.5;
+  const sky=ctx.createLinearGradient(0,0,0,200); sky.addColorStop(0,"#b9e2f3"); sky.addColorStop(1,"#e9f6fa");
+  ctx.fillStyle=sky; ctx.fillRect(0,0,W,200);
+  cloud((420+T*7)%1120-60,62,.85); cloud((860+T*4.5)%1120-60,112,.6);
+  sun(110,84,36,T);
+  const sea=ctx.createLinearGradient(0,190,0,H); sea.addColorStop(0,"#53b7cf"); sea.addColorStop(1,"#2e88a8");
+  ctx.fillStyle=sea; ctx.strokeStyle=C.ink; ctx.lineWidth=2.5;
   ctx.beginPath(); ctx.moveTo(0,190); for(let x=0;x<=W;x+=10) ctx.lineTo(x,188+Math.sin(x/40+T*1.4)*5);
   ctx.lineTo(W,H); ctx.lineTo(0,H); ctx.fill();
   ctx.beginPath(); for(let x=0;x<=W;x+=10){ const y=188+Math.sin(x/40+T*1.4)*5; x?ctx.lineTo(x,y):ctx.moveTo(x,y);} ctx.stroke();
@@ -474,7 +521,7 @@ function drawOcean(T,dt){
   ctx.fillStyle="#fffbe0"; ctx.shadowColor="#ffef7a"; ctx.shadowBlur=14;
   ctx.beginPath(); ctx.arc(lerp(pos[la][0],pos[lb][0],e), lerp(pos[la][1],pos[lb][1],e), 6,0,7); ctx.fill(); ctx.shadowBlur=0;
   BAN.forEach((b,i)=>{ banGlow[i]=Math.max(0,banGlow[i]-dt*1.5);
-    banana(pos[i][0],pos[i][1],b.L,b.a+Math.sin(T+i)*.05,{mood:banGlow[i]>.4?"zap":"chill",glow:banGlow[i]}); });
+    banana(pos[i][0],pos[i][1],b.L,b.a+Math.sin(T+i)*.05,{mood:banGlow[i]>.4?"zap":(i%3===1?"happy":"chill"),glow:banGlow[i]}); });
   note("our neuron", 600, 440, {size:20}); arrow(598,430,560,395,-10);
   note("salty sea (lots of Na⁺)", 640, 222, {size:18});
 }
@@ -497,7 +544,7 @@ function drawMembrane(T){
   }
   // charge layer
   const Vd=toDisp(N.V), a=clamp(Math.abs(Vd)/70,0,1);
-  ctx.font=`800 20px ${HAND}`; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.globalAlpha=a;
+  ctx.font=`24px ${HAND}`; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.globalAlpha=a;
   for(let x=40;x<W;x+=64){
     ctx.fillStyle=Vd<0?"#d33b2c":"#2b4aa8"; ctx.fillText(Vd<0?"+":"−", x, MT-10);
     ctx.fillStyle=Vd<0?"#2b4aa8":"#d33b2c"; ctx.fillText(Vd<0?"−":"+", x+32, MB+11);
@@ -506,7 +553,7 @@ function drawMembrane(T){
   // the peel
   ctx.fillStyle="#ffd84a"; ctx.fillRect(0,MT,W,MB-MT);
   ctx.strokeStyle=C.ink; ctx.lineWidth=2.5;
-  ctx.beginPath(); ctx.moveTo(0,MT); ctx.lineTo(W,MT); ctx.moveTo(0,MB); ctx.lineTo(W,MB); ctx.stroke();
+  ctx.beginPath(); wob(0,MT,W,MT); wob(0,MB,W,MB); ctx.stroke();
   ctx.fillStyle="rgba(110,70,20,.55)";
   for(let i=0;i<14;i++){ const x=(i*173+40)%W; ctx.beginPath(); ctx.ellipse(x,MT+14+(i*37)%28,4,2.5,0,0,7); ctx.fill(); }
   // channels
@@ -517,15 +564,15 @@ function drawMembrane(T){
   if(SHOW.includes("nav")) drawChannel("nav",{open:mOpen,tint:"#ffd0a0",gate:true,ball:inact,state:inact>.5?"plugged":mOpen>.5?"open!":"closed"});
   if(SHOW.includes("kv")) drawChannel("kv",{open:nOpen,tint:"#d9c2fa",gate:true,state:nOpen>.5?"open!":"closed"});
   for(const p of P) drawIon(p);
-  note("OUTSIDE  ·  salty sea", 18, 26, {size:18});
-  note("INSIDE  ·  banana", 18, H-24, {size:18});
+  note("outside: the salty sea", 18, 28, {size:18});
+  note("inside: the banana", 18, H-26, {size:18});
   // mood + voltage
   ctx.fillStyle="#fffdf6"; ctx.strokeStyle=C.ink; ctx.lineWidth=2.5;
   ctx.beginPath(); ctx.roundRect(W-176,12,162,132,10); ctx.fill(); ctx.stroke();
   banana(W-95,46,108,0,{mood:moodFor(Vd,N.dV)});
-  ctx.font=`800 30px ${HAND}`; ctx.textAlign="center"; ctx.fillStyle = Vd>-50?"#d33b2c":Vd<-71.5?"#6b3fd0":C.ink;
+  ctx.font=`36px ${HAND}`; ctx.textAlign="center"; ctx.fillStyle = Vd>-50?"#d33b2c":Vd<-71.5?"#6b3fd0":C.ink;
   ctx.fillText(fmtV(Vd), W-95, 116); ctx.textAlign="left";
-  if(held){ note("paused · press Next", W/2, H-26, {align:"center", size:20, w:800}); }
+  if(held){ note("paused, press Next", W/2, H-26, {align:"center", size:20, w:800}); }
 }
 function drawChannel(key,o){
   const x=CH_X[key], gap=6+o.open*12;
@@ -553,7 +600,7 @@ function drawPump(T){
 }
 function drawIon(p){
   ctx.fillStyle=C[p.sp]; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,7); ctx.fill();
-  ctx.fillStyle="#fff"; ctx.font=`800 10px ${HAND}`; ctx.textAlign="center"; ctx.textBaseline="middle";
+  ctx.fillStyle="#fff"; ctx.font=`12px ${HAND}`; ctx.textAlign="center"; ctx.textBaseline="middle";
   ctx.fillText(p.sp==="na"?"Na":"K", p.x, p.y+.5); ctx.textAlign="left";
 }
 
@@ -599,19 +646,19 @@ function drawAxon(T){
 function drawScope(){
   const w=640,h=220,L=96,R=10,T=14,B=22;
   const y=v=>T+(45-v)/(45+92)*(h-T-B);
-  sx.fillStyle="#fbf7ee"; sx.fillRect(0,0,w,h);
-  sx.font=`600 14px ${HAND}`; sx.textBaseline="middle"; sx.textAlign="right";
-  for(const [v,t,c,d] of [[30,"+30","#9a9184",0],[0,"0","#9a9184",0],[-55,"threshold −55","#d36a00",1],[-70,"rest −70","#26221d",0]]){
-    sx.strokeStyle=d?"#ff9126":"#d9cfbd"; sx.setLineDash(d?[6,5]:[]); sx.lineWidth=1.5;
+  sx.fillStyle="#fffdf8"; sx.fillRect(0,0,w,h);
+  sx.font=`17px ${HAND}`; sx.textBaseline="middle"; sx.textAlign="right";
+  for(const [v,t,c,d] of [[30,"+30","#9a9184",0],[0,"0","#9a9184",0],[-55,"threshold −55","#d36a00",1],[-70,"rest −70","#2c2620",0]]){
+    sx.strokeStyle=d?"#f08a3c":"#d9cfbd"; sx.setLineDash(d?[6,5]:[]); sx.lineWidth=1.5;
     sx.beginPath(); sx.moveTo(L,y(v)); sx.lineTo(w-R,y(v)); sx.stroke(); sx.setLineDash([]); sx.fillStyle=c; sx.fillText(t,L-8,y(v)); }
   sx.fillStyle="#9a9184"; sx.fillText("time →", w-R, h-8);
   const axon=CH[cur].view==="axon";
-  const series=axon?[[CB.probe,1,"#26221d"],[CB.probe,2,"#e8457a"]]:[[N.trace,1,"#26221d"]];
+  const series=axon?[[CB.probe,1,"#2c2620"],[CB.probe,2,"#e8457a"]]:[[N.trace,1,"#2c2620"]];
   const tNow=axon?CB.t:N.t, span=axon?30:40, xOf=t=>L+(t-(tNow-span))/span*(w-L-R);
   for(const [arr,idx,col] of series){ if(!arr.length) continue;
     sx.strokeStyle=col; sx.lineWidth=3; sx.lineJoin="round"; sx.beginPath();
     arr.forEach((p,i)=>{ const X=xOf(p[0]), Y=y(clamp(p[idx],-92,45)); i?sx.lineTo(X,Y):sx.moveTo(X,Y); }); sx.stroke(); }
-  if(axon){ sx.textAlign="left"; sx.fillStyle="#26221d"; sx.fillText("near cell body", L+8, h-8); sx.fillStyle="#e8457a"; sx.fillText("near the end", L+140, h-8); }
+  if(axon){ sx.textAlign="left"; sx.fillStyle="#2c2620"; sx.fillText("near cell body", L+8, h-8); sx.fillStyle="#e8457a"; sx.fillText("near the end", L+140, h-8); }
 }
 
 /* ---------- steps ---------- */
