@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Salty Banana · NeuroSims</title>
+<title>A Very Salty Banana · NeuroSims</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&display=swap">
@@ -26,7 +26,7 @@ body{font-family:var(--serif);font-size:17px;line-height:1.5;padding-inline:16px
 .back:hover{border-color:#333}
 h1{margin:-6px 0 -10px;line-height:0}
 h1 svg{display:block;width:100%;height:auto;overflow:visible}
-h1 text{font-family:"Caveat","Bradley Hand","Segoe Print",cursive;font-weight:500;font-size:132px;letter-spacing:5px}
+h1 text{font-family:"Caveat","Bradley Hand","Segoe Print",cursive;font-weight:500;font-size:118px;letter-spacing:4px}
 .stage{position:relative;border-radius:18px;overflow:hidden;background:#8fd3e8;box-shadow:0 20px 40px -22px rgba(60,40,10,.45),0 2px 6px rgba(60,40,10,.08)}
 .stage::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .34 0 0 0 0 .22 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:multiply;opacity:.28}
 #stage{display:block;width:100%;aspect-ratio:1000/560;max-width:100%}
@@ -72,7 +72,7 @@ footer a{color:var(--ink)}
 <body>
 <div class="wrap">
   <a class="back" href="../">&larr; All NeuroSims</a>
-  <h1><span class="sr">The Salty Banana</span>
+  <h1><span class="sr">A Very Salty Banana</span>
     <svg viewBox="0 0 1200 190" aria-hidden="true">
       <defs>
         <linearGradient id="titleInk" x1="0" x2="1">
@@ -81,7 +81,7 @@ footer a{color:var(--ink)}
           <animate attributeName="d" dur="8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"
             values="M40 160 C300 70 520 170 700 118 S1000 58 1160 146;M40 150 C310 92 520 146 700 122 S990 80 1160 160;M40 160 C300 70 520 170 700 118 S1000 58 1160 146"/></path>
       </defs>
-      <text fill="url(#titleInk)" opacity=".93"><textPath href="#titleArc" startOffset="50%" text-anchor="middle">The Salty Banana</textPath></text>
+      <text fill="url(#titleInk)" opacity=".93"><textPath href="#titleArc" startOffset="50%" text-anchor="middle">A Very Salty Banana</textPath></text>
     </svg></h1>
   <div class="stage"><canvas id="stage" aria-label="Animation of the current step"></canvas></div>
   <div class="caption">
@@ -107,7 +107,7 @@ footer a{color:var(--ink)}
   <div class="extras">
     <div class="embed-box">
       <b>Embed:</b>
-      <code id="embedCode">&lt;iframe src="https://nelurad.github.io/neurosims/action-potential/" width="100%" height="1000" style="border:0" title="The Salty Banana"&gt;&lt;/iframe&gt;</code>
+      <code id="embedCode">&lt;iframe src="https://nelurad.github.io/neurosims/action-potential/" width="100%" height="1000" style="border:0" title="A Very Salty Banana"&gt;&lt;/iframe&gt;</code>
       <button type="button" onclick="navigator.clipboard.writeText(document.getElementById('embedCode').textContent).then(()=>{this.textContent='Copied!'})">Copy</button>
     </div>
     <div>
