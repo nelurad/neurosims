@@ -51,6 +51,15 @@
   .extras .refs li{margin:2px 0}
   footer{max-width:62em;margin:14px auto 0;font-size:13px;color:var(--muted);line-height:1.5}
   footer a{color:var(--ink)}
+  details.refbox{margin:6px 0 10px;font-size:13px}
+  details.refbox>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:7px;font-size:13px;opacity:.7;user-select:none}
+  details.refbox>summary::-webkit-details-marker{display:none}
+  details.refbox>summary::before{content:"";border-left:5px solid currentColor;border-top:4px solid transparent;border-bottom:4px solid transparent;transition:transform .15s}
+  details.refbox[open]>summary::before{transform:rotate(90deg)}
+  details.refbox>summary:hover,details.refbox[open]>summary{opacity:1}
+  details.refbox>summary:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:3px}
+  details.refbox .refs{margin-top:6px}
+  details.refbox p{margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -97,11 +106,11 @@
       <button type="button" onclick="navigator.clipboard.writeText(document.getElementById('embedCode').textContent).then(()=>{this.textContent='Copied!'})">Copy</button>
     </div>
     <div>
-      <h4>References</h4>
+      <details class="refbox"><summary>References</summary>
       <ul class="refs">
         <li>Huxley, A. F., &amp; Stämpfli, R. (1949). Evidence for saltatory conduction in peripheral myelinated nerve fibres. <i>Journal of Physiology, 108</i>(3), 315&ndash;339.</li>
         <li>Purves, D., et al. (Eds.). <i>Neuroscience</i>. Oxford University Press / Sinauer.</li>
-      </ul>
+      </ul></details>
     </div>
   </div>
 

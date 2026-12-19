@@ -90,6 +90,15 @@
   .hemi text{font-family:var(--hand)}
   .trace-l{font-family:var(--hand);font-size:20px;fill:var(--ink)}
   .src{font-size:13px;color:var(--muted);max-width:60em}
+  details.refbox{margin:6px 0 10px;font-size:13px}
+  details.refbox>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:7px;font-size:13px;opacity:.7;user-select:none}
+  details.refbox>summary::-webkit-details-marker{display:none}
+  details.refbox>summary::before{content:"";border-left:5px solid currentColor;border-top:4px solid transparent;border-bottom:4px solid transparent;transition:transform .15s}
+  details.refbox[open]>summary::before{transform:rotate(90deg)}
+  details.refbox>summary:hover,details.refbox[open]>summary{opacity:1}
+  details.refbox>summary:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:3px}
+  details.refbox .refs{margin-top:6px}
+  details.refbox p{margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -148,7 +157,7 @@
     <h2>Test yourself</h2>
     <div id="quiz"></div>
     <p class="sub" style="margin-top:18px">See also:</p><div class="related"><a href="../sleep/">The Sleeping Brain</a><a href="../sight-to-sleep/">From Sight to Sleep</a></div>
-    <p class="src" style="margin-top:18px">Sources: Siegel (2005), <i>Nature</i>, for most sleep times; Gravett et al. (2017), <i>PLoS ONE</i>, wild elephants; Rattenborg et al. (1999), <i>Nature</i>, ducks; Rattenborg et al. (2016), <i>Nature Communications</i>, frigatebirds; Lyamin et al. (2018), fur seals; Mukhametov (1984) and later work, dolphins.</p>
+    <details class="refbox src" style="margin-top:18px"><summary>Sources</summary><p>Siegel (2005), <i>Nature</i>, for most sleep times; Gravett et al. (2017), <i>PLoS ONE</i>, wild elephants; Rattenborg et al. (1999), <i>Nature</i>, ducks; Rattenborg et al. (2016), <i>Nature Communications</i>, frigatebirds; Lyamin et al. (2018), fur seals; Mukhametov (1984) and later work, dolphins.</p></details>
   </section>
 
   <div class="foot">

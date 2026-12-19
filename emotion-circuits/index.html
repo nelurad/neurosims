@@ -345,6 +345,15 @@
   .plain{background:transparent!important;color:var(--ink)!important;border:0!important;border-left:3px solid var(--tint)!important;border-radius:0!important;transform:none!important;padding:4px 0 4px 18px!important;font-family:Georgia,"Times New Roman",serif;font-size:1.06em;font-style:italic}
   .plain em{background:none!important;font-style:normal}
   .plain b{font-style:normal}
+  details.refbox{margin:6px 0 10px;font-size:13px}
+  details.refbox>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:7px;font-size:13px;opacity:.7;user-select:none}
+  details.refbox>summary::-webkit-details-marker{display:none}
+  details.refbox>summary::before{content:"";border-left:5px solid currentColor;border-top:4px solid transparent;border-bottom:4px solid transparent;transition:transform .15s}
+  details.refbox[open]>summary::before{transform:rotate(90deg)}
+  details.refbox>summary:hover,details.refbox[open]>summary{opacity:1}
+  details.refbox>summary:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:3px}
+  details.refbox .refs{margin-top:6px}
+  details.refbox p{margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -489,7 +498,7 @@
     <p class="embed"><span>Embed:</span>
       <code id="embedCode">&lt;iframe src="https://nelurad.github.io/neurosims/emotion-circuits/" width="100%" height="6500" style="border:0" title="Emotion Circuits"&gt;&lt;/iframe&gt;</code>
       <button id="copyBtn">Copy</button></p>
-    <p style="margin-bottom:2px">References</p>
+    <details class="refbox"><summary>References</summary>
     <ul class="refs">
       <li>Higley, J. D., et al. (1992). Cerebrospinal fluid monoamine and adrenal correlates of aggression in free-ranging rhesus monkeys. <i>Archives of General Psychiatry</i>, 49, 436–441.</li>
       <li>Klüver, H., &amp; Bucy, P. C. (1939). Preliminary analysis of functions of the temporal lobes in monkeys. <i>Archives of Neurology and Psychiatry</i>, 42, 979–1000.</li>
@@ -499,7 +508,7 @@
       <li>Olds, J., &amp; Milner, P. (1954). Positive reinforcement produced by electrical stimulation of septal area and other regions of rat brain. <i>Journal of Comparative and Physiological Psychology</i>, 47, 419–427.</li>
       <li>Papez, J. W. (1937). A proposed mechanism of emotion. <i>Archives of Neurology and Psychiatry</i>, 38, 725–743.</li>
       <li>Yoo, S.-S., Gujar, N., Hu, P., Jolesz, F. A., &amp; Walker, M. P. (2007). The human emotional brain without sleep: a prefrontal amygdala disconnect. <i>Current Biology</i>, 17, R877–R878.</li>
-    </ul>
+    </ul></details>
     <p>Brain drawings are simplified side (medial) views; the amygdala and insula sit deeper toward the side of the brain and are drawn as if seen through it. Free to use, share and adapt with credit to "Nelu Radpour, NeuroSims." Content <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code MIT. Spot a bug or an inaccuracy? <a href="https://github.com/nelurad/neurosims/issues">Open an issue</a>.</p>
   </footer>
 </div>

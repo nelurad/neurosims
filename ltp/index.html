@@ -183,6 +183,15 @@
   html.thumb .hero h1{font-size:76px}
   html.thumb .hero .sub{font-size:23px}
   html.thumb .kick{font-size:25px}
+  details.refbox{margin:6px 0 10px;font-size:13px}
+  details.refbox>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:7px;font-size:13px;opacity:.7;user-select:none}
+  details.refbox>summary::-webkit-details-marker{display:none}
+  details.refbox>summary::before{content:"";border-left:5px solid currentColor;border-top:4px solid transparent;border-bottom:4px solid transparent;transition:transform .15s}
+  details.refbox[open]>summary::before{transform:rotate(90deg)}
+  details.refbox>summary:hover,details.refbox[open]>summary{opacity:1}
+  details.refbox>summary:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:3px}
+  details.refbox .refs{margin-top:6px}
+  details.refbox p{margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -475,7 +484,7 @@
   <p class="embed"><span>Embed:</span>
     <code id="embedCode">&lt;iframe src="https://nelurad.github.io/neurosims/ltp/" width="100%" height="15000" style="border:0" title="The Spine That Learned: LTP, LTD &amp; Plasticity"&gt;&lt;/iframe&gt;</code>
     <button id="copyBtn">Copy</button></p>
-  <p style="margin-bottom:2px">References</p>
+  <details class="refbox"><summary>References</summary>
   <ul class="refs">
     <li>Bi, G.-Q., &amp; Poo, M.-M. (1998). Synaptic modifications in cultured hippocampal neurons: Dependence on spike timing, synaptic strength, and postsynaptic cell type. <i>Journal of Neuroscience</i>, 18, 10464–10472.</li>
     <li>Bliss, T. V. P., &amp; Lømo, T. (1973). Long-lasting potentiation of synaptic transmission in the dentate area of the anaesthetized rabbit following stimulation of the perforant path. <i>Journal of Physiology</i>, 232, 331–356.</li>
@@ -501,7 +510,7 @@
     <li>Yang, G., Lai, C. S. W., Cichon, J., Ma, L., Li, W., &amp; Gan, W.-B. (2014). Sleep promotes branch-specific formation of dendritic spines after learning. <i>Science</i>, 344, 1173–1178.</li>
     <li>Yang, G., Pan, F., &amp; Gan, W.-B. (2009). Stably maintained dendritic spines are associated with lifelong memories. <i>Nature</i>, 462, 920–924.</li>
     <li>Yin, H. H., &amp; Knowlton, B. J. (2006). The role of the basal ganglia in habit formation. <i>Nature Reviews Neuroscience</i>, 7, 464–476.</li>
-  </ul>
+  </ul></details>
   <p>All drawings and simulations are original, simplified illustrations. Numbers in the simulations (receptor counts, calcium levels, timings) are made to show the idea, not measured values; the 100 Hz burst and 1 Hz stimulation are slowed down or sped up so you can see them. The Mg²⁺ block follows the measured voltage dependence (Jahr &amp; Stevens, 1990), and the calcium rule follows the shape proposed by Shouval, Bear and Cooper (2002). Free to use, share and adapt with credit to "Nelu Radpour, NeuroSims." Content <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code MIT. Spot a bug or an inaccuracy? <a href="https://github.com/nelurad/neurosims/issues">Open an issue</a>.</p>
 </footer>
 </main>

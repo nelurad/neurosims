@@ -448,6 +448,15 @@
   .plain{background:transparent!important;color:var(--ink)!important;border:0!important;border-left:3px solid var(--tint)!important;border-radius:0!important;transform:none!important;padding:4px 0 4px 18px!important;font-family:Georgia,"Times New Roman",serif;font-size:1.06em;font-style:italic}
   .plain em{background:none!important;font-style:normal}
   .plain b{font-style:normal}
+  details.refbox{margin:6px 0 10px;font-size:13px}
+  details.refbox>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:7px;font-size:13px;opacity:.7;user-select:none}
+  details.refbox>summary::-webkit-details-marker{display:none}
+  details.refbox>summary::before{content:"";border-left:5px solid currentColor;border-top:4px solid transparent;border-bottom:4px solid transparent;transition:transform .15s}
+  details.refbox[open]>summary::before{transform:rotate(90deg)}
+  details.refbox>summary:hover,details.refbox[open]>summary{opacity:1}
+  details.refbox>summary:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:3px}
+  details.refbox .refs{margin-top:6px}
+  details.refbox p{margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -670,7 +679,7 @@
     <p class="embed"><span>Embed:</span>
       <code id="embedCode">&lt;iframe src="https://nelurad.github.io/neurosims/taxi-brain/" width="100%" height="7000" style="border:0" title="The Taxi Driver's Brain"&gt;&lt;/iframe&gt;</code>
       <button id="copyBtn">Copy</button></p>
-    <p style="margin-bottom:2px">References</p>
+    <details class="refbox"><summary>References</summary>
     <ul class="refs">
       <li>Doeller, C. F., Barry, C., &amp; Burgess, N. (2010). Evidence for grid cells in a human memory network. <i>Nature</i>, 463, 657–661.</li>
       <li>Hafting, T., Fyhn, M., Molden, S., Moser, M.-B., &amp; Moser, E. I. (2005). Microstructure of a spatial map in the entorhinal cortex. <i>Nature</i>, 436, 801–806.</li>
@@ -684,7 +693,7 @@
       <li>Spiers, H. J., &amp; Maguire, E. A. (2006). Thoughts, behaviour, and brain dynamics during navigation in the real world. <i>NeuroImage</i>, 31, 1826–1840.</li>
       <li>Stensola, H., Stensola, T., Solstad, T., et al. (2012). The entorhinal grid map is discretized. <i>Nature</i>, 492, 72–78.</li>
       <li>Woollett, K., &amp; Maguire, E. A. (2011). Acquiring "the Knowledge" of London's layout drives structural brain changes. <i>Current Biology</i>, 21, 2109–2114.</li>
-    </ul>
+    </ul></details>
     <p>All drawings and simulations are original, simplified illustrations; the street maps are made up, not real London streets, and brain regions deep inside the brain are shown as if seen through it. Free to use, share and adapt with credit to "Nelu Radpour, NeuroSims." Content <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code MIT. Spot a bug or an inaccuracy? <a href="https://github.com/nelurad/neurosims/issues">Open an issue</a>.</p>
   </footer>
 </div>

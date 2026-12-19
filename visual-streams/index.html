@@ -447,6 +447,15 @@
   .plain{background:transparent!important;color:var(--ink)!important;border:0!important;border-left:3px solid var(--tint)!important;border-radius:0!important;transform:none!important;padding:4px 0 4px 18px!important;font-family:Georgia,"Times New Roman",serif;font-size:1.06em;font-style:italic}
   .plain em{background:none!important;font-style:normal}
   .plain b{font-style:normal}
+  details.refbox{margin:6px 0 10px;font-size:13px}
+  details.refbox>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:7px;font-size:13px;opacity:.7;user-select:none}
+  details.refbox>summary::-webkit-details-marker{display:none}
+  details.refbox>summary::before{content:"";border-left:5px solid currentColor;border-top:4px solid transparent;border-bottom:4px solid transparent;transition:transform .15s}
+  details.refbox[open]>summary::before{transform:rotate(90deg)}
+  details.refbox>summary:hover,details.refbox[open]>summary{opacity:1}
+  details.refbox>summary:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:3px}
+  details.refbox .refs{margin-top:6px}
+  details.refbox p{margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -646,7 +655,7 @@
     <p class="embed"><span>Embed:</span>
       <code id="embedCode">&lt;iframe src="https://nelurad.github.io/neurosims/visual-streams/" width="100%" height="6000" style="border:0" title="Two Roads from the Eye"&gt;&lt;/iframe&gt;</code>
       <button id="copyBtn">Copy</button></p>
-    <p style="margin-bottom:2px">References</p>
+    <details class="refbox"><summary>References</summary>
     <ul class="refs">
       <li>Britten, K. H., Shadlen, M. N., Newsome, W. T., &amp; Movshon, J. A. (1992). The analysis of visual motion: A comparison of neuronal and psychophysical performance. <i>Journal of Neuroscience</i>, 12, 4745–4765.</li>
       <li>Desimone, R., Albright, T. D., Gross, C. G., &amp; Bruce, C. (1984). Stimulus-selective properties of inferior temporal neurons in the macaque. <i>Journal of Neuroscience</i>, 4, 2051–2062.</li>
@@ -660,7 +669,7 @@
       <li>Ungerleider, L. G., &amp; Mishkin, M. (1982). Two cortical visual systems. In D. J. Ingle, M. A. Goodale, &amp; R. J. W. Mansfield (Eds.), <i>Analysis of Visual Behavior</i> (pp. 549–586). MIT Press.</li>
       <li>von der Heydt, R., Peterhans, E., &amp; Baumgartner, G. (1984). Illusory contours and cortical neuron responses. <i>Science</i>, 224, 1260–1262.</li>
       <li>Zihl, J., von Cramon, D., &amp; Mai, N. (1983). Selective disturbance of movement vision after bilateral brain damage. <i>Brain</i>, 106, 313–340.</li>
-    </ul>
+    </ul></details>
     <p>All drawings and simulations are original, simplified illustrations; brain regions on the underside or inside of the brain are shown as if seen through it. Free to use, share and adapt with credit to "Nelu Radpour, NeuroSims." Content <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code MIT. Spot a bug or an inaccuracy? <a href="https://github.com/nelurad/neurosims/issues">Open an issue</a>.</p>
   </footer>
 </div>

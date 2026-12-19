@@ -134,6 +134,15 @@
   .refs{margin:0 0 10px;padding-left:18px}
   @media (max-width:600px){ .two{grid-template-columns:1fr} }
   @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+  details.refbox{margin:6px 0 10px;font-size:13px}
+  details.refbox>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:7px;font-size:13px;opacity:.7;user-select:none}
+  details.refbox>summary::-webkit-details-marker{display:none}
+  details.refbox>summary::before{content:"";border-left:5px solid currentColor;border-top:4px solid transparent;border-bottom:4px solid transparent;transition:transform .15s}
+  details.refbox[open]>summary::before{transform:rotate(90deg)}
+  details.refbox>summary:hover,details.refbox[open]>summary{opacity:1}
+  details.refbox>summary:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:3px}
+  details.refbox .refs{margin-top:6px}
+  details.refbox p{margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -452,7 +461,7 @@
     <p class="embed"><span>Embed:</span>
       <code id="embedCode">&lt;iframe src="https://nelurad.github.io/neurosims/sight-to-sleep/" width="100%" height="5200" style="border:0" title="From Sight to Sleep"&gt;&lt;/iframe&gt;</code>
       <button id="copyBtn">Copy</button></p>
-    <p style="margin-bottom:2px">References</p>
+    <details class="refbox"><summary>References</summary>
     <ul class="refs">
       <li>Hobson, J. A. (1989). <i>Sleep</i>. Scientific American Library.</li>
       <li>Murzyn, E. (2008). Do we only dream in colour? <i>Consciousness and Cognition</i>, 17, 1228–1237.</li>
@@ -462,7 +471,7 @@
       <li>Borbély, A. A. (1982). A two process model of sleep regulation. <i>Human Neurobiology</i>, 1, 195–204.</li>
       <li>Xie, L., et al. (2013). Sleep drives metabolite clearance from the adult brain. <i>Science</i>, 342, 373–377.</li>
       <li>Buzsáki, G. (2006). <i>Rhythms of the Brain</i>. Oxford University Press.</li>
-    </ul>
+    </ul></details>
     <p>Part of <a href="../">NeuroSims</a>, made by Nelu Radpour (Florida State University) for PSB 2000. Content licensed CC BY 4.0; code licensed MIT. Free to use and adapt with credit. Color-vision views are approximate simulations.</p>
   </footer>
 </div>

@@ -65,6 +65,15 @@
   .extras h4 { margin: 0 0 4px; font-size: 13px; color: #111; }
   .extras .refs { margin: 0; padding-left: 18px; line-height: 1.45; }
   .extras .refs li { margin: 2px 0; }
+  details.refbox{margin:6px 0 10px;font-size:13px}
+  details.refbox>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:7px;font-size:13px;opacity:.7;user-select:none}
+  details.refbox>summary::-webkit-details-marker{display:none}
+  details.refbox>summary::before{content:"";border-left:5px solid currentColor;border-top:4px solid transparent;border-bottom:4px solid transparent;transition:transform .15s}
+  details.refbox[open]>summary::before{transform:rotate(90deg)}
+  details.refbox>summary:hover,details.refbox[open]>summary{opacity:1}
+  details.refbox>summary:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:3px}
+  details.refbox .refs{margin-top:6px}
+  details.refbox p{margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -163,13 +172,13 @@
       <button type="button" onclick="navigator.clipboard.writeText(document.getElementById('embedCode').textContent).then(()=>{this.textContent='Copied!'})">Copy</button>
     </div>
     <div>
-      <h4>References</h4>
+      <details class="refbox"><summary>References</summary>
       <ul class="refs">
         <li>Huttenlocher, P. R., &amp; Dabholkar, A. S. (1997). Regional differences in synaptogenesis in human cerebral cortex. <i>Journal of Comparative Neurology, 387</i>(2), 167&ndash;178.</li>
         <li>Petanjek, Z., et al. (2011). Extraordinary neoteny of synaptic spines in the human prefrontal cortex. <i>PNAS, 108</i>(32), 13281&ndash;13286.</li>
         <li>Stevens, B., et al. (2007). The classical complement cascade mediates CNS synapse elimination. <i>Cell, 131</i>(6), 1164&ndash;1178.</li>
         <li>Schafer, D. P., et al. (2012). Microglia sculpt postnatal neural circuits in an activity and complement-dependent manner. <i>Neuron, 74</i>(4), 691&ndash;705.</li>
-      </ul>
+      </ul></details>
     </div>
   </div>
 <script>

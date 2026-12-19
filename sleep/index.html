@@ -245,6 +245,15 @@
     .tools .lbl{display:none}
   }
   .hero{min-height:34vh!important}
+  details.refbox{margin:6px 0 10px;font-size:13px}
+  details.refbox>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:7px;font-size:13px;opacity:.7;user-select:none}
+  details.refbox>summary::-webkit-details-marker{display:none}
+  details.refbox>summary::before{content:"";border-left:5px solid currentColor;border-top:4px solid transparent;border-bottom:4px solid transparent;transition:transform .15s}
+  details.refbox[open]>summary::before{transform:rotate(90deg)}
+  details.refbox>summary:hover,details.refbox[open]>summary{opacity:1}
+  details.refbox>summary:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:3px}
+  details.refbox .refs{margin-top:6px}
+  details.refbox p{margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -698,7 +707,7 @@
     <p class="embed"><span>Embed:</span>
       <code id="embedCode">&lt;iframe src="https://nelurad.github.io/neurosims/sleep/" width="100%" height="8000" style="border:0" title="The Sleeping Brain"&gt;&lt;/iframe&gt;</code>
       <button id="copyBtn">Copy</button></p>
-    <p style="margin-bottom:2px">References</p>
+    <details class="refbox"><summary>References</summary>
     <ul class="refs">
       <li>Berry, R. B., et al. (2020). <i>The AASM Manual for the Scoring of Sleep and Associated Events</i> (v2.6). American Academy of Sleep Medicine.</li>
       <li>Luck, S. J. (2014). <i>An Introduction to the Event-Related Potential Technique</i> (2nd ed.). MIT Press.</li>
@@ -729,7 +738,7 @@
       <li>Benjafield, A. V., et al. (2019). Estimation of the global prevalence and burden of obstructive sleep apnoea: a literature-based analysis. <i>Lancet Respiratory Medicine</i>, 7, 687–698.</li>
       <li>Postuma, R. B., et al. (2019). Risk and predictors of dementia and parkinsonism in idiopathic REM sleep behaviour disorder: a multicentre study. <i>Brain</i>, 142, 744–759.</li>
       <li>Sharpless, B. A., &amp; Barber, J. P. (2011). Lifetime prevalence rates of sleep paralysis: a systematic review. <i>Sleep Medicine Reviews</i>, 15, 311–315.</li>
-    </ul>
+    </ul></details>
     <p>Part of <a href="../">NeuroSims</a>, made by Nelu Radpour (Florida State University). Content licensed CC BY 4.0; code licensed MIT. Free to use and adapt with credit.</p>
   </footer>
 </div>

@@ -367,6 +367,15 @@
   .plain{background:transparent!important;color:var(--ink)!important;border:0!important;border-left:3px solid var(--tint)!important;border-radius:0!important;transform:none!important;padding:4px 0 4px 18px!important;font-family:Georgia,"Times New Roman",serif;font-size:1.06em;font-style:italic}
   .plain em{background:none!important;font-style:normal}
   .plain b{font-style:normal}
+  details.refbox{margin:6px 0 10px;font-size:13px}
+  details.refbox>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:7px;font-size:13px;opacity:.7;user-select:none}
+  details.refbox>summary::-webkit-details-marker{display:none}
+  details.refbox>summary::before{content:"";border-left:5px solid currentColor;border-top:4px solid transparent;border-bottom:4px solid transparent;transition:transform .15s}
+  details.refbox[open]>summary::before{transform:rotate(90deg)}
+  details.refbox>summary:hover,details.refbox[open]>summary{opacity:1}
+  details.refbox>summary:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:3px}
+  details.refbox .refs{margin-top:6px}
+  details.refbox p{margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -475,14 +484,14 @@
     <p class="embed"><span>Embed:</span>
       <code id="embedCode">&lt;iframe src="https://nelurad.github.io/neurosims/memory-real-life/" width="100%" height="6000" style="border:0" title="Memory in Real Life"&gt;&lt;/iframe&gt;</code>
       <button id="copyBtn">Copy</button></p>
-    <p style="margin-bottom:2px">References</p>
+    <details class="refbox"><summary>References</summary>
     <ul class="refs">
       <li>Cahill, L., Prins, B., Weber, M., &amp; McGaugh, J. L. (1994). β-adrenergic activation and memory for emotional events. <i>Nature</i>, 371, 702–704.</li>
       <li>Loftus, E. F., &amp; Palmer, J. C. (1974). Reconstruction of automobile destruction. <i>Journal of Verbal Learning and Verbal Behavior</i>, 13, 585–589.</li>
       <li>Nader, K., Schafe, G. E., &amp; LeDoux, J. E. (2000). Fear memories require protein synthesis in the amygdala for reconsolidation after retrieval. <i>Nature</i>, 406, 722–726.</li>
       <li>Roediger, H. L., &amp; McDermott, K. B. (1995). Creating false memories. <i>Journal of Experimental Psychology: Learning, Memory, and Cognition</i>, 21, 803–814.</li>
       <li>Talarico, J. M., &amp; Rubin, D. C. (2003). Confidence, not consistency, characterizes flashbulb memories. <i>Psychological Science</i>, 14, 455–461.</li>
-    </ul>
+    </ul></details>
     <p>All drawings and simulations are original, simplified illustrations; brain regions drawn deep inside the brain are shown as if seen through it. Free to use, share and adapt with credit to "Nelu Radpour, NeuroSims." Content <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code MIT. Spot a bug or an inaccuracy? <a href="https://github.com/nelurad/neurosims/issues">Open an issue</a>.</p>
   </footer>
 </div>

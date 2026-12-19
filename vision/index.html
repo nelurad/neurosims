@@ -118,6 +118,15 @@
   .embed button{font:inherit;font-size:12px;padding:4px 10px;background:#fff;border:1px solid #bdb7aa;border-radius:4px;cursor:pointer}
   .refs{margin:4px 0 10px;padding-left:18px}
   @media (max-width:860px){ .stage{grid-template-columns:minmax(0,1fr)} .tiles{grid-template-columns:repeat(6,1fr)} }
+  details.refbox{margin:6px 0 10px;font-size:13px}
+  details.refbox>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:7px;font-size:13px;opacity:.7;user-select:none}
+  details.refbox>summary::-webkit-details-marker{display:none}
+  details.refbox>summary::before{content:"";border-left:5px solid currentColor;border-top:4px solid transparent;border-bottom:4px solid transparent;transition:transform .15s}
+  details.refbox[open]>summary::before{transform:rotate(90deg)}
+  details.refbox>summary:hover,details.refbox[open]>summary{opacity:1}
+  details.refbox>summary:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:3px}
+  details.refbox .refs{margin-top:6px}
+  details.refbox p{margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -305,7 +314,7 @@
     <p class="embed"><span>Embed:</span>
       <code id="embedCode">&lt;iframe src="https://nelurad.github.io/neurosims/vision/" width="100%" height="4400" style="border:0" title="From Light to Sight"&gt;&lt;/iframe&gt;</code>
       <button id="copyBtn">Copy</button></p>
-    <p style="margin-bottom:2px">References</p>
+    <details class="refbox"><summary>References</summary>
     <ul class="refs">
       <li>Hubel, D. H., &amp; Wiesel, T. N. (1959). Receptive fields of single neurones in the cat’s striate cortex. <i>Journal of Physiology</i>, 148, 574–591.</li>
       <li>Kuffler, S. W. (1953). Discharge patterns and functional organization of mammalian retina. <i>Journal of Neurophysiology</i>, 16, 37–68.</li>
@@ -315,7 +324,7 @@
       <li>Kanwisher, N., McDermott, J., &amp; Chun, M. M. (1997). The fusiform face area. <i>Journal of Neuroscience</i>, 17, 4302–4311.</li>
       <li>von der Heydt, R., Peterhans, E., &amp; Baumgartner, G. (1984). Illusory contours and cortical neuron responses. <i>Science</i>, 224, 1260–1262.</li>
       <li>Purves, D., et al. <i>Neuroscience</i>. Sinauer / Oxford University Press.</li>
-    </ul>
+    </ul></details>
     <p>Part of <a href="../">NeuroSims</a>, made by Nelu Radpour (Florida State University). Content licensed CC BY 4.0; code licensed MIT. Free to use and adapt with credit.</p>
   </footer>
 </div>

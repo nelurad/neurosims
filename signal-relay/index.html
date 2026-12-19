@@ -118,6 +118,15 @@
   .embed button{font:inherit;font-size:12px;padding:4px 10px;background:#fff;border:1px solid #bdb7aa;border-radius:4px;cursor:pointer}
   .refs{margin:4px 0 10px;padding-left:18px}
   @media (max-width:860px){ .stage{grid-template-columns:minmax(0,1fr)} .score{margin-left:0} }
+  details.refbox{margin:6px 0 10px;font-size:13px}
+  details.refbox>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:7px;font-size:13px;opacity:.7;user-select:none}
+  details.refbox>summary::-webkit-details-marker{display:none}
+  details.refbox>summary::before{content:"";border-left:5px solid currentColor;border-top:4px solid transparent;border-bottom:4px solid transparent;transition:transform .15s}
+  details.refbox[open]>summary::before{transform:rotate(90deg)}
+  details.refbox>summary:hover,details.refbox[open]>summary{opacity:1}
+  details.refbox>summary:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:3px}
+  details.refbox .refs{margin-top:6px}
+  details.refbox p{margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -171,13 +180,13 @@
     <p class="embed"><span>Embed:</span>
       <code id="embedCode">&lt;iframe src="https://nelurad.github.io/neurosims/signal-relay/" width="100%" height="1500" style="border:0" title="Signal Relay"&gt;&lt;/iframe&gt;</code>
       <button id="copyBtn">Copy</button></p>
-    <p style="margin-bottom:2px">References</p>
+    <details class="refbox"><summary>References</summary>
     <ul class="refs">
       <li>Sherman, S. M., &amp; Guillery, R. W. (2006). <i>Exploring the Thalamus and Its Role in Cortical Function</i> (2nd ed.). MIT Press.</li>
       <li>Shepherd, G. M. (2005). Perception without a thalamus: How does olfaction do it? <i>Neuron</i>, 46(2), 166–168.</li>
       <li>Kandel, E. R., et al. <i>Principles of Neural Science</i>. McGraw-Hill.</li>
       <li>Purves, D., et al. <i>Neuroscience</i>. Sinauer / Oxford University Press.</li>
-    </ul>
+    </ul></details>
     <p>Part of <a href="../">NeuroSims</a>, made by Nelu Radpour (Florida State University). Content licensed CC BY 4.0; code licensed MIT. Free to use and adapt with credit.</p>
   </footer>
 </div>

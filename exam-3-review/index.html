@@ -293,6 +293,15 @@
     .cheat h3{-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:9.5pt}
     .cheat .noprint{display:none}
   }
+  details.refbox{margin:6px 0 10px;font-size:13px}
+  details.refbox>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:7px;font-size:13px;opacity:.7;user-select:none}
+  details.refbox>summary::-webkit-details-marker{display:none}
+  details.refbox>summary::before{content:"";border-left:5px solid currentColor;border-top:4px solid transparent;border-bottom:4px solid transparent;transition:transform .15s}
+  details.refbox[open]>summary::before{transform:rotate(90deg)}
+  details.refbox>summary:hover,details.refbox[open]>summary{opacity:1}
+  details.refbox>summary:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:3px}
+  details.refbox .refs{margin-top:6px}
+  details.refbox p{margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -1069,7 +1078,7 @@
   <p class="embed"><span>Embed:</span>
     <code id="embedCode">&lt;iframe src="https://nelurad.github.io/neurosims/exam-3-review/" width="100%" height="1400" style="border:0" title="Exam 3 Review"&gt;&lt;/iframe&gt;</code>
     <button id="copyBtn">Copy</button></p>
-  <p style="margin-bottom:2px">References</p>
+  <details class="refbox"><summary>References</summary>
   <ul class="refs">
     <li>Purves, D., et al. <i>Neuroscience</i>. Sinauer / Oxford University Press.</li>
     <li>Damasio, H., Grabowski, T., Frank, R., Galaburda, A. M., &amp; Damasio, A. R. (1994). The return of Phineas Gage. <i>Science</i>, 264, 1102–1105.</li>
@@ -1082,7 +1091,7 @@
     <li>Thompson, R. F. (2005). In search of memory traces. <i>Annual Review of Psychology</i>, 56, 1–23.</li>
     <li>Xie, L., et al. (2013). Sleep drives metabolite clearance from the adult brain. <i>Science</i>, 342, 373–377.</li>
     <li>Yoo, S.-S., Gujar, N., Hu, P., Jolesz, F. A., &amp; Walker, M. P. (2007). The human emotional brain without sleep: A prefrontal amygdala disconnect. <i>Current Biology</i>, 17, R877–R878.</li>
-  </ul>
+  </ul></details>
   <p>Drawings are simplified and not to scale. Part of <a href="../">NeuroSims</a>, made by <a href="https://nelurad.github.io/">Nelu Radpour</a> (Florida State University). Content licensed CC BY 4.0; code licensed MIT. Free to use and adapt with credit.</p>
 </footer>
 </main>

@@ -367,6 +367,15 @@
   .plain{background:transparent!important;color:var(--ink)!important;border:0!important;border-left:3px solid var(--tint)!important;border-radius:0!important;transform:none!important;padding:4px 0 4px 18px!important;font-family:Georgia,"Times New Roman",serif;font-size:1.06em;font-style:italic}
   .plain em{background:none!important;font-style:normal}
   .plain b{font-style:normal}
+  details.refbox{margin:6px 0 10px;font-size:13px}
+  details.refbox>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:7px;font-size:13px;opacity:.7;user-select:none}
+  details.refbox>summary::-webkit-details-marker{display:none}
+  details.refbox>summary::before{content:"";border-left:5px solid currentColor;border-top:4px solid transparent;border-bottom:4px solid transparent;transition:transform .15s}
+  details.refbox[open]>summary::before{transform:rotate(90deg)}
+  details.refbox>summary:hover,details.refbox[open]>summary{opacity:1}
+  details.refbox>summary:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:3px}
+  details.refbox .refs{margin-top:6px}
+  details.refbox p{margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -580,7 +589,7 @@
     <p class="embed"><span>Embed:</span>
       <code id="embedCode">&lt;iframe src="https://nelurad.github.io/neurosims/memory/" width="100%" height="8000" style="border:0" title="The Remembering Brain"&gt;&lt;/iframe&gt;</code>
       <button id="copyBtn">Copy</button></p>
-    <p style="margin-bottom:2px">References</p>
+    <details class="refbox"><summary>References</summary>
     <ul class="refs">
       <li>Annese, J., et al. (2014). Postmortem examination of patient H.M.'s brain based on histological sectioning and digital 3D reconstruction. <i>Nature Communications</i>, 5, 3122.</li>
       <li>Corkin, S., Amaral, D. G., González, R. G., Johnson, K. A., &amp; Hyman, B. T. (1997). H.M.'s medial temporal lobe lesion: findings from magnetic resonance imaging. <i>Journal of Neuroscience</i>, 17, 3964–3979.</li>
@@ -591,7 +600,7 @@
       <li>Squire, L. R. (2004). Memory systems of the brain: a brief history and current perspective. <i>Neurobiology of Learning and Memory</i>, 82, 171–177.</li>
       <li>Squire, L. R., &amp; Alvarez, P. (1995). Retrograde amnesia and memory consolidation: a neurobiological perspective. <i>Current Opinion in Neurobiology</i>, 5, 169–177.</li>
       <li>Zola-Morgan, S., Squire, L. R., &amp; Amaral, D. G. (1989). Lesions of the hippocampal formation but not lesions of the fornix or the mammillary nuclei produce long-lasting memory impairment in monkeys. <i>Journal of Neuroscience</i>, 9, 898–913.</li>
-    </ul>
+    </ul></details>
     <p>All drawings and simulations are original, simplified illustrations; brain regions drawn deep inside the brain are shown as if seen through it. Free to use, share and adapt with credit to "Nelu Radpour, NeuroSims." Content <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code MIT. Spot a bug or an inaccuracy? <a href="https://github.com/nelurad/neurosims/issues">Open an issue</a>.</p>
   </footer>
 </div>

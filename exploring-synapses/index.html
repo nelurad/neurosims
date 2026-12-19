@@ -67,6 +67,15 @@
   .extras .refs li { margin: 2px 0; }
   footer { font-size: 13px; color: #355; margin-top: 14px; line-height: 1.5; }
   footer a { color: #1a4f8b; }
+  details.refbox{margin:6px 0 10px;font-size:13px}
+  details.refbox>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:7px;font-size:13px;opacity:.7;user-select:none}
+  details.refbox>summary::-webkit-details-marker{display:none}
+  details.refbox>summary::before{content:"";border-left:5px solid currentColor;border-top:4px solid transparent;border-bottom:4px solid transparent;transition:transform .15s}
+  details.refbox[open]>summary::before{transform:rotate(90deg)}
+  details.refbox>summary:hover,details.refbox[open]>summary{opacity:1}
+  details.refbox>summary:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:3px}
+  details.refbox .refs{margin-top:6px}
+  details.refbox p{margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -172,12 +181,12 @@
       <button type="button" onclick="navigator.clipboard.writeText(document.getElementById('embedCode').textContent).then(()=>{this.textContent='Copied!'})">Copy</button>
     </div>
     <div>
-      <h4>Background reading</h4>
+      <details class="refbox"><summary>Background reading</summary>
       <ul class="refs">
         <li>Purves, D., et al. (Eds.). <i>Neuroscience</i>. Oxford University Press / Sinauer.</li>
         <li>Bear, M. F., Connors, B. W., &amp; Paradiso, M. A. <i>Neuroscience: Exploring the Brain</i>. Wolters Kluwer.</li>
         <li>Kandel, E. R., et al. <i>Principles of Neural Science</i>. McGraw Hill.</li>
-      </ul>
+      </ul></details>
     </div>
   </div>
   <footer>
