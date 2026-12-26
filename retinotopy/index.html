@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Map in Visual Cortex</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Draw on the visual field and watch it land upside down, swapped and stretched on V1. Damage the cortex to find the blind spot it leaves, and see how fMRI traces the map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#242229;--muted:#5d5a63;--line:#d8d5ce;--accent:#4a5a9c;--soft:#f5f3ee;--pen:"Patrick Hand","Segoe Print",cursive;--script:"Caveat","Bradley Hand","Segoe Print",cursive;--read:Georgia,"Times New Roman",serif}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;font-size:clamp(17px,1.2vw,22px)}
+  body{margin:0;background:#fff;color:var(--ink);font-family:var(--read);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1240px;margin:0 auto;padding:16px 24px 40px}
+  .back{font-size:.85rem;color:var(--muted);text-decoration:none}.back:hover{text-decoration:underline}
+  a{color:var(--accent)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  h1{margin:0;line-height:0}h1 svg{display:block;width:100%;height:auto;overflow:visible}
+  .intro{font-size:1.12rem;max-width:42em;margin:10px auto 0}
+  section{padding:54px 0 10px}
+  h2{font-family:var(--pen);font-weight:400;font-size:clamp(30px,3vw,48px);line-height:1.1;margin:0 0 10px}
+  h3{font-family:var(--pen);font-weight:400;font-size:1.5rem;line-height:1.15;margin:0 0 6px}
+  section>p{max-width:44em;margin:0 0 16px}
+  .two{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);gap:34px;align-items:start}
+  .two.mid{align-items:center}
+  svg,canvas{display:block;width:100%}svg{height:auto}
+  svg text{font-family:var(--pen)}
+  h1 svg text{font-family:var(--script);font-weight:500;letter-spacing:5px}
+  canvas{touch-action:pan-y}
+  .chips{display:flex;flex-wrap:wrap;gap:8px 9px;align-items:center;margin:0 0 14px;font-family:var(--pen);font-size:1.05rem}
+  .chips>span{color:var(--muted)}
+  button{font-family:var(--pen);font-size:1.05rem;color:var(--ink);background:none;border:1.3px solid var(--line);border-radius:9px;padding:4px 14px;cursor:pointer}
+  button:hover{border-color:var(--ink)}
+  button[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,transparent)}
+  button.go{background:var(--accent);border-color:var(--accent);color:#fff}
+  button:disabled{opacity:.45;cursor:default}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .say{font-family:var(--pen);font-size:1.22rem;line-height:1.36;margin:0 0 10px}
+  .say b{font-weight:400;color:var(--accent)}
+  .side p{margin:0 0 10px}
+  .slide{display:flex;gap:12px;align-items:center;font-family:var(--pen);font-size:1.05rem;margin:10px 0}
+  .slide input{flex:1;min-width:120px;accent-color:var(--accent);height:28px}
+  .slide output{min-width:5em}
+  .small{font-size:.8rem;color:var(--muted);max-width:56em}
+  .foot{margin-top:60px;padding-top:14px;border-top:1px solid var(--line);font-size:.74rem;color:var(--muted)}.foot p{margin:0 0 8px}
+  .embed{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}.embed code{flex:1;min-width:0;font-size:.68rem;overflow-wrap:anywhere;border:1px solid var(--line);padding:5px 8px}
+  .embed button{font-size:.8rem;padding:3px 10px}
+  .refbox summary{cursor:pointer}.refs{padding-left:18px;margin:6px 0}
+  @media (max-width:860px){.two{grid-template-columns:minmax(0,1fr);gap:16px}.wrap{padding:12px 16px 30px}}
+.maps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.52fr);gap:30px;align-items:start}figure{margin:0}figcaption{font-family:var(--pen);font-size:1.1rem;text-align:center;color:var(--muted);margin-top:6px}.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px}.rules p{margin:0}@media(max-width:860px){.maps,.rules{grid-template-columns:minmax(0,1fr);gap:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">&larr; All NeuroSims</a>
+  <h1><span class="sr">The Map in Visual Cortex</span>
+    <svg viewBox="0 0 1200 185" aria-hidden="true"><defs><linearGradient id="titleInk" x1="0" x2="1"><stop offset="0.00" stop-color="#c4533a"/><stop offset="0.25" stop-color="#c98a1c"/><stop offset="0.50" stop-color="#4d8a5a"/><stop offset="0.75" stop-color="#4a6fb5"/><stop offset="1.00" stop-color="#8a5aa6"/></linearGradient>
+      <path id="titleArc" d="M40 140 C280 84 470 168 690 122 S1010 84 1160 142"><animate attributeName="d" dur="9s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1" values="M40 140 C280 84 470 168 690 122 S1010 84 1160 142;M40 134 C290 100 480 150 690 128 S1000 100 1160 150;M40 140 C280 84 470 168 690 122 S1010 84 1160 142"/></path></defs>
+      <text fill="url(#titleInk)" style="font-size:116px"><textPath href="#titleArc" startOffset="50%" text-anchor="middle">The Map in Visual Cortex</textPath></text></svg></h1>
+  <p class="intro">There's a picture of the world laid out across the back of your brain. It's swapped left for right, flipped upside down, and stretched so that whatever you look straight at takes up most of the room. This is <b>retinotopic mapping</b>.</p>
+
+  <section id="draw"><h2>Draw something you see</h2>
+    <p>Keep your eye on the cross and draw anywhere in the circle. The same drawing appears on <b>primary visual cortex</b> (V1), unfolded and laid flat. Then switch to damage and click the cortex to see what goes missing.</p>
+    <div class="chips"><span>Show:</span><span class="chips" id="pre" style="margin:0"></span></div>
+    <div class="chips"><span>Pencil:</span><span class="chips" id="ink" style="margin:0"></span><button id="dmg" type="button" aria-pressed="false">Damage the cortex</button><button id="clr" type="button">Clear</button></div>
+    <div class="maps"><figure><canvas id="fld" style="aspect-ratio:1;touch-action:none;cursor:crosshair" aria-label="The visual field, which you can draw on"></canvas><figcaption>What you see</figcaption></figure>
+      <figure><canvas id="ctx" style="aspect-ratio:640/420;cursor:default" aria-label="The left and right primary visual cortex laid flat, showing where the drawing lands"></canvas><figcaption>Where it lands in V1</figcaption></figure></div>
+    <p class="say" id="mapSay" style="max-width:42em" aria-live="polite"></p>
+    <p class="small">Drawn with the log-polar formula Eric Schwartz proposed in 1977, which fits real maps well near the center. This circle covers only the middle 30 degrees of what you see (15 on each side); the full field stretches to about 90 degrees on each side and would fill the outer ends of the map.</p>
+  </section>
+
+  <section id="rules"><h2>Three rules of the map</h2>
+    <div class="rules"><div><h3>It's swapped</h3><p>The left half of what you see goes to the <b>right</b> hemisphere, and the right half goes to the left. This is about halves of the <b>scene</b>, not left eye and right eye. Each eye sends signals to both sides.</p></div>
+      <div><h3>It's upside down</h3><p>V1 lines a deep groove called the <b>calcarine sulcus</b>. The lower half of the scene lands on the bank above the groove, and the upper half on the bank below it.</p></div>
+      <div><h3>The center is huge</h3><p>The middle 10 degrees of vision take up roughly <b>half</b> of V1. This is <b>cortical magnification</b>. It's why you point your eyes at words to read them.</p></div></div>
+  </section>
+
+  <section id="chart"><h2>See your own magnification</h2>
+    <p>Stare at the dot in the middle, up close, without letting your eyes wander. When every letter is the same size, the outer ones turn to mush. When they grow to match the cortex each one gets, you can read them all at once.</p>
+    <div class="chips" id="chPick"></div>
+    <canvas id="letters" style="aspect-ratio:16/9;max-width:900px" aria-label="Letters around a central dot"></canvas>
+    <p class="small">After a chart made by Stuart Anstis (1974). Letters far from center also blur together because of <b>crowding</b>, not only because of their size.</p>
+  </section>
+
+  <section id="fmri"><h2>How scientists find your map</h2>
+    <p>Lie in an MRI scanner and watch a slowly turning wedge or a growing ring. Each patch of cortex lights up when the pattern crosses <b>its</b> part of the scene. The <b>timing</b> gives away what that patch sees.</p>
+    <div class="chips" id="fmPick"></div>
+    <div class="maps"><figure><canvas id="fld2" style="aspect-ratio:1" aria-label="A checkerboard wedge or ring moving through the visual field"></canvas><figcaption>On the screen in the scanner</figcaption></figure>
+      <figure><canvas id="ctx2" style="aspect-ratio:640/420" aria-label="The activity sweeping across V1, with two marked spots"></canvas><figcaption>Activity in V1</figcaption></figure></div>
+    <canvas id="ts" style="aspect-ratio:16/3.6;margin-top:10px" aria-label="Activity over time at the two marked spots"></canvas>
+    <p class="say" id="fmSay" style="max-width:42em;margin-top:10px"></p>
+    <p>V1 isn't the only map. Its neighbors <b>V2</b> and <b>V3</b> have their own, and each one is a <b>mirror image</b> of the map beside it. Researchers find the border between two areas by looking for the line where the map reverses. More than 20 areas in the human brain contain some kind of map of the visual scene.</p>
+    <p class="small">Real fMRI signals lag the picture by about 5 seconds because blood flow is slow. The lag is left out here so the match is easy to see. Learn more in <a href="../bold-signal/">The BOLD Signal</a>.</p>
+  </section>
+
+  <section id="hist"><h2>A map drawn by war</h2>
+    <p>Much of this was first worked out from injuries. In the Russo-Japanese War, the eye doctor <b>Tatsuji Inouye</b> examined soldiers shot through the back of the head. By comparing the path of each bullet with the soldier's blind area, he worked out in 1909 that the center of vision sits at the very back and takes up far more than its share of cortex. <b>Gordon Holmes</b> did the same with soldiers from the First World War. In the first figure above, you can do what they did in reverse: damage a patch and find the blind area, called a <b>scotoma</b>.</p>
+    <p>For the journey from the eye to V1, visit <a href="../vision/">From Light to Sight</a>. For what happens after V1, visit <a href="../visual-streams/">Two Roads from the Eye</a>.</p>
+  </section>
+  <footer class="foot">
+    <p class="embed"><span>Embed:</span>
+      <code id="embedCode">&lt;iframe src="https://nelurad.github.io/neurosims/retinotopy/" width="100%" height="5000" style="border:0" title="The Map in Visual Cortex"&gt;&lt;/iframe&gt;</code>
+      <button id="copyBtn" type="button">Copy</button></p>
+    <details class="refbox"><summary>References</summary><ul class="refs">
+<li>Anstis, S. M. (1974). A chart demonstrating variations in acuity with retinal position. <i>Vision Research</i>, 14, 589–592.</li>
+<li>Engel, S. A., Glover, G. H., &amp; Wandell, B. A. (1997). Retinotopic organization in human visual cortex and the spatial precision of functional MRI. <i>Cerebral Cortex</i>, 7, 181–192.</li>
+<li>Glickstein, M., &amp; Whitteridge, D. (1987). Tatsuji Inouye and the mapping of the visual fields on the human cerebral cortex. <i>Trends in Neurosciences</i>, 10, 350–353.</li>
+<li>Horton, J. C., &amp; Hoyt, W. F. (1991). The representation of the visual field in human striate cortex: A revision of the classic Holmes map. <i>Archives of Ophthalmology</i>, 109, 816–824.</li>
+<li>Schwartz, E. L. (1977). Spatial mapping in the primate sensory projection: Analytic structure and relevance to perception. <i>Biological Cybernetics</i>, 25, 181–194.</li>
+<li>Sereno, M. I., et al. (1995). Borders of multiple visual areas in humans revealed by functional magnetic resonance imaging. <i>Science</i>, 268, 889–893.</li>
+<li>Wandell, B. A., Dumoulin, S. O., &amp; Brewer, A. A. (2007). Visual field maps in human cortex. <i>Neuron</i>, 56, 366–383.</li>
+    </ul></details>
+    <p>Part of <a href="../">NeuroSims</a>, made by <a href="https://nelurad.github.io/">Nelu Radpour</a> (Florida State University). Content licensed CC BY 4.0; code licensed MIT. Free to use and adapt with credit.</p>
+  </footer>
+</div>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg', TAU=Math.PI*2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PEN='"Patrick Hand","Segoe Print",cursive', INK='#242229', MUTED='#5d5a63', LINE='#d8d5ce', ACC='#4a5a9c';
+function el(tag,attrs,parent,text){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(text!=null) e.textContent=text; if(parent) parent.appendChild(e); return e; }
+function setup(c){ const d=Math.min(2,window.devicePixelRatio||1), w=Math.max(10,c.clientWidth), h=Math.max(10,c.clientHeight); if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){ c.width=Math.round(w*d); c.height=Math.round(h*d); } const x=c.getContext('2d'); x.setTransform(d,0,0,d,0,0); x.clearRect(0,0,w,h); x.lineJoin=x.lineCap='round'; return {x,w,h}; }
+// draw in a fixed W-wide coordinate system; phones get larger lettering
+function stage(c,W){ const {x,w,h}=setup(c), k=w/W; x.scale(k,k); return {x,W,H:h/k,fs:clamp(14.5/k,20,36)}; }
+function txt(x,s,a,b,size,col=INK,align='left'){ x.font=`${size}px ${PEN}`; x.fillStyle=col; x.textAlign=align; x.textBaseline='middle'; x.fillText(s,a,b); }
+const anims=[]; function onFrame(node,fn){ const a={fn,vis:true}; anims.push(a); new IntersectionObserver(es=>es.forEach(e=>a.vis=e.isIntersecting),{rootMargin:'80px'}).observe(node); }
+function start(){ let p=performance.now(); const loop=n=>{ const dt=Math.min(.05,(n-p)/1000); p=n; anims.forEach(a=>a.vis&&a.fn(dt,n/1000)); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+// a row of buttons where one is chosen
+function pick(id,opts,fn,first){ const box=$(id), bs=opts.map(([k,label])=>{ const b=document.createElement('button'); b.type='button'; b.textContent=label; b.onclick=()=>choose(k); b.dataset.k=k; box.appendChild(b); return b; }); function choose(k){ bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k)); fn(k); } if(first!=null) choose(first); return choose; }
+const OUT='M96,236 C88,160 150,86 252,64 C350,44 452,56 532,104 C592,142 624,204 612,264 C604,302 580,322 548,326 C520,328 498,320 476,328 C446,344 404,366 352,373 C300,379 244,376 210,358 C186,346 172,330 176,312 C178,302 186,296 198,294 C170,292 132,290 116,282 C100,272 96,256 96,236Z';
+const SULCI=[['M200,293 C260,280 330,262 410,236 C420,230 428,222 432,212',3],['M352,50 C345,100 330,140 335,180 C338,205 330,225 322,250',2.6],['M300,58 C292,110 280,150 285,195 C287,215 280,235 276,256',1.6],['M404,60 C398,110 384,150 390,190 C392,205 386,222 382,238',1.6],['M288,112 C240,104 190,112 142,140',1.6],['M284,186 C240,180 190,190 140,212',1.6],['M396,150 C450,150 500,170 546,202',1.6],['M560,178 C576,220 580,260 570,300',1.6],['M230,318 C300,305 380,290 450,266 C482,256 510,262 532,282',1.8],['M240,350 C310,345 390,330 470,312',1.4],['M470,110 C480,130 500,140 520,150',1.3],['M160,250 C180,240 200,238 230,244',1.3]];
+// left hemisphere from the side, front of the head on the left
+function sideBrain(svg,under){ const g=el('g',{},svg);
+  el('path',{d:'M402,340 C410,384 412,420 414,470 L450,470 C450,430 452,392 470,350Z',fill:'#efd9cf',stroke:'#8d6a66','stroke-width':2},g);
+  el('path',{d:'M470,322 C500,312 560,310 604,324 C628,346 626,392 596,408 C560,424 500,422 470,400 C452,386 450,346 470,322Z',fill:'#efd9cf',stroke:'#8d6a66','stroke-width':2},g);
+  for(let i=0;i<6;i++) el('path',{d:`M${472+i*3},${342+i*12} C510,${334+i*13} 560,${334+i*13} ${606-i*5},${344+i*11}`,fill:'none',stroke:'#c9a49c','stroke-width':1.3},g);
+  el('path',{d:OUT,fill:'#fae8e2',stroke:'#8d6a66','stroke-width':2.6},g); if(under) under(el('g',{},g));
+  SULCI.forEach(([d,w])=>el('path',{d,fill:'none',stroke:'#c39a94','stroke-width':w,'stroke-linecap':'round','pointer-events':'none'},g)); return g; }
+$('copyBtn').onclick=()=>navigator.clipboard.writeText($('embedCode').textContent).then(()=>{ $('copyBtn').textContent='Copied'; setTimeout(()=>$('copyBtn').textContent='Copy',1500); });
+
+const RAD=15, A0=.75, FS=420, CW=640, CH=420, UM=Math.log(RAD+A0)-Math.log(A0), SC=(CW/2-22)/UM; // field radius in degrees; canvas sizes
+// where each cortex pixel looks in the field. x right, y up, in degrees. Foveas meet in the middle; upper field lies at the bottom.
+const C2F=new Float32Array(CW*CH*2).fill(NaN);
+for(let j=0;j<CH;j++) for(let i=0;i<CW;i++){ const dx=i-CW/2, hemi=dx<0?1:-1, u=(Math.abs(dx)-6)/SC, v=(j-CH/2)/SC; if(u<0) continue; const e=Math.exp(u+Math.log(A0)), re=e*Math.cos(v)-A0, im=e*Math.sin(v); if(Math.abs(v)<Math.PI/2&&re>=0&&re*re+im*im<=RAD*RAD){ const k=(j*CW+i)*2; C2F[k]=hemi*re; C2F[k+1]=im; } }
+const F2C=(fx,fy)=>{ const h=fx>=0?1:-1, re=Math.abs(fx)+A0; return [CW/2-h*(6+SC*(Math.log(Math.hypot(re,fy))-Math.log(A0))), CH/2+SC*Math.atan2(fy,re)]; };
+const mk=(w,h)=>{ const c=document.createElement('canvas'); c.width=w; c.height=h; return c; };
+const EDGE=(()=>{ const c=mk(CW,CH),x=c.getContext('2d'); x.strokeStyle='#8d6a66'; x.lineWidth=2.5; x.lineJoin='round'; [1,-1].forEach(h=>{ x.beginPath(); for(let i=0;i<=80;i++){ const q=i/40-1,p=F2C(h*.0001,RAD*q*q*q); i?x.lineTo(...p):x.moveTo(...p); } for(let i=0;i<=40;i++){ const a=Math.PI/2-i/40*Math.PI,p=F2C(h*Math.max(.0001,RAD*Math.cos(a)),RAD*Math.sin(a)); x.lineTo(...p); } x.closePath(); x.stroke(); }); return c; })();
+const outC=mk(CW,CH), outX=outC.getContext('2d'), img=outX.createImageData(CW,CH);
+function warp(src,les){ const d=src.getContext('2d').getImageData(0,0,FS,FS).data, o=img.data; for(let p=0;p<CW*CH;p++){ const fx=C2F[p*2],q=p*4; if(fx!==fx){ o[q+3]=0; continue; } if(les&&les[p]){ o[q]=88; o[q+1]=80; o[q+2]=92; o[q+3]=255; continue; } const i=clamp((fx/RAD*.5+.5)*FS|0,0,FS-1), j=clamp((.5-C2F[p*2+1]/RAD*.5)*FS|0,0,FS-1), k=(j*FS+i)*4, a=d[k+3]/255; o[q]=lerp(253,d[k],a); o[q+1]=lerp(239,d[k+1],a); o[q+2]=lerp(233,d[k+2],a); o[q+3]=255; } outX.putImageData(img,0,0); }
+function showCtx(c,mark){ const {x,w,h}=setup(c),k=w/CW; x.scale(k,k); x.drawImage(outC,0,0); x.drawImage(EDGE,0,0); const f=clamp(14.5/k,17,34); if(mark) mark(x,f); txt(x,'left brain',14,CH-14,f,MUTED); txt(x,'right brain',CW-14,CH-14,f,MUTED,'right'); }
+function cross(x,s){ x.strokeStyle=INK; x.lineWidth=2.5; x.beginPath(); x.moveTo(s/2-8,s/2); x.lineTo(s/2+8,s/2); x.moveTo(s/2,s/2-8); x.lineTo(s/2,s/2+8); x.stroke(); }
+/* ---------- 1. draw and damage ---------- */
+(()=>{ const f=$('fld'),c=$('ctx'),S=mk(FS,FS),X=S.getContext('2d'); let col='#c4533a',dmg=false,les=new Uint8Array(CW*CH),any=false,dirty=true,last=null; const sc=mk(FS,FS),SX=sc.getContext('2d');
+  const D=(ex,ey)=>[(ex/RAD*.5+.5)*FS,(.5-ey/RAD*.5)*FS];
+  const say=t=>$('mapSay').innerHTML=t;
+  const P={ smile(){ X.lineWidth=11; X.strokeStyle='#c98a1c'; X.fillStyle='#ffe9a8'; X.beginPath(); X.arc(...D(0,0),150,0,TAU); X.fill(); X.stroke(); X.fillStyle='#4a6fb5'; X.beginPath(); X.arc(...D(-4,4.2),19,0,TAU); X.fill(); X.fillStyle='#4d8a5a'; X.beginPath(); X.arc(...D(4,4.2),19,0,TAU); X.fill(); X.strokeStyle='#c4533a'; X.beginPath(); X.arc(...D(0,0),88,.35,Math.PI-.35); X.stroke(); say('A face, looking straight at its nose. Its <b>blue eye</b> is on the left, so it lands in the right brain. The eyes end up <b>below</b> the mouth. And the nose area, where there\'s nothing drawn, takes up a big share of the cortex.'); },
+    rings(){ [[13,'#8a5aa6'],[9,'#4a6fb5'],[5.4,'#4d8a5a'],[2.8,'#e0a72e'],[1.1,'#c4533a']].forEach(([r,k])=>{ X.fillStyle=k; X.beginPath(); X.arc(...D(0,0),r/RAD*FS/2,0,TAU); X.fill(); }); say('The tiny <b>red dot</b> in the middle spreads over a big patch of cortex. The purple ring covers about 70 times more of the page, yet its strip is much <b>thinner</b>. Rings turn into <b>bands</b>, from the center of gaze out to the edge.'); },
+    pie(){ const k=['#c4533a','#e0a72e','#4d8a5a','#2f7f8a','#4a6fb5','#8a5aa6','#b0527c','#d9772f']; k.forEach((q,i)=>{ X.fillStyle=q; X.beginPath(); X.moveTo(...D(0,0)); X.arc(...D(0,0),FS/2,i*TAU/8,(i+1)*TAU/8); X.fill(); }); say('Slices of the scene turn into <b>stripes</b> running along the cortex. Follow the slices from top to bottom and the stripes go from bottom to top.'); },
+    word(){ X.fillStyle=INK; X.font='700 60px Georgia'; X.textAlign='center'; X.textBaseline='middle'; X.fillText('LOOK',FS/2,FS/2); X.font='700 34px Georgia'; X.fillText('up here',FS/2,70); X.fillText('down here',FS/2,350); say('The word you\'re looking at is split down the middle: <b>LO</b> goes to the right brain and <b>OK</b> to the left. The words above and below get squeezed into thin slivers.'); } };
+  const clear=()=>{ X.clearRect(0,0,FS,FS); dirty=true; };
+  const ch=pick('pre',[['smile','a face'],['rings','rings'],['pie','pie slices'],['word','words']],k=>{ clear(); P[k](); dirty=true; },'smile');
+  pick('ink',[['#c4533a','red'],['#4a6fb5','blue'],['#4d8a5a','green']],k=>col=k,'#c4533a');
+  $('dmg').onclick=()=>{ dmg=!dmg; $('dmg').setAttribute('aria-pressed',dmg); c.style.cursor=dmg?'crosshair':'default'; if(dmg) say('Click on the cortex to damage a patch. Try one near the middle, then the same size near the edge.'); };
+  $('clr').onclick=()=>{ clear(); les.fill(0); any=false; SX.clearRect(0,0,FS,FS); $('pre').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',false)); say('A clean slate. Draw a line across the middle, or two dots the same size: one at the cross and one near the edge.'); };
+  const at=e=>{ const b=f.getBoundingClientRect(); return [(e.clientX-b.left)/b.width*FS,(e.clientY-b.top)/b.height*FS]; };
+  f.onpointerdown=e=>{ f.setPointerCapture(e.pointerId); last=at(e); line(last,last); }; f.onpointermove=e=>{ if(last){ const p=at(e); line(last,p); last=p; } }; f.onpointerup=f.onpointercancel=()=>last=null;
+  function line(a,b){ X.strokeStyle=col; X.lineWidth=12; X.lineCap='round'; X.beginPath(); X.moveTo(...a); X.lineTo(b[0]+.01,b[1]); X.stroke(); dirty=true; }
+  c.onpointerdown=e=>{ if(!dmg) return; const b=c.getBoundingClientRect(),cx=(e.clientX-b.left)/b.width*CW,cy=(e.clientY-b.top)/b.height*CH,k0=((cy|0)*CW+(cx|0))*2; const fx=C2F[k0],fy=C2F[k0+1]; if(fx!==fx) return; for(let j=Math.max(0,cy-36|0);j<Math.min(CH,cy+37);j++) for(let i=Math.max(0,cx-36|0);i<Math.min(CW,cx+37);i++) if((i-cx)**2+(j-cy)**2<36*36&&(i<CW/2)===(cx<CW/2)) les[j*CW+i]=1; any=true;
+    const im=SX.createImageData(FS,FS); for(let j=0;j<FS;j++) for(let i=0;i<FS;i++){ const X1=(i/FS-.5)*2*RAD,Y1=(.5-j/FS)*2*RAD; if(X1*X1+Y1*Y1>RAD*RAD) continue; const p=F2C(X1,Y1); if(les[(p[1]|0)*CW+(p[0]|0)]){ const q=(j*FS+i)*4; im.data[q]=88; im.data[q+1]=80; im.data[q+2]=92; im.data[q+3]=235; } } SX.putImageData(im,0,0); dirty=true;
+    const ec=Math.hypot(fx,fy); say(`You damaged the <b>${cx<CW/2?'left':'right'}</b> brain, and vision is lost in the <b>${fy>0?'upper':'lower'} ${fx<0?'left':'right'}</b> part of the scene, in <b>both</b> eyes. ${ec<2?'The blind patch is tiny, but it\'s right where you look, so reading would be very hard.':ec>6?'The same amount of cortex out here covers a much bigger piece of the scene.':'Doctors can work backward from a gap like this to the place that was hurt.'}`); };
+  function draw(){ dirty=false; warp(S,les); showCtx(c); const {x,w}=setup(f),k=w/FS; x.scale(k,k); x.save(); x.beginPath(); x.arc(FS/2,FS/2,FS/2-3,0,TAU); x.fillStyle='#fff'; x.fill(); x.clip(); x.drawImage(S,0,0); if(any) x.drawImage(sc,0,0); x.restore(); x.strokeStyle='#5d5a63'; x.lineWidth=2.5; x.beginPath(); x.arc(FS/2,FS/2,FS/2-3,0,TAU); x.stroke(); x.setLineDash([3,7]); x.strokeStyle='#a9a5ad'; x.lineWidth=1.5; x.beginPath(); x.moveTo(FS/2,4); x.lineTo(FS/2,FS-4); x.moveTo(4,FS/2); x.lineTo(FS-4,FS/2); x.stroke(); x.setLineDash([]); cross(x,FS); }
+  onFrame(f,()=>dirty&&draw()); onFrame(c,()=>dirty&&draw()); addEventListener('resize',()=>dirty=true); document.fonts.ready.then(()=>dirty=true); })();
+/* ---------- 2. letter chart ---------- */
+(()=>{ const c=$('letters'); let mode='same'; const L='RKEHNSZCVDXPFUTAMGYBWJLO'.split(''); function draw(){ const {x,H}=stage(c,1000),cx=500,cy=H/2; x.fillStyle='#c4533a'; x.beginPath(); x.arc(cx,cy,5,0,TAU); x.fill(); let n=0; [[46,0],[100,.39],[176,0],[262,.39]].forEach(([r,o])=>{ for(let i=0;i<8;i++){ const a=o+i*TAU/8,sz=mode==='same'?15:r*.29+2; if(r===262&&Math.abs(Math.sin(a))>.95) continue; const w=r===262?1.25:1; txt(x,L[n++%L.length],cx+Math.cos(a)*r*w,cy+Math.sin(a)*r*.93,sz*1.15,INK,'center'); } }); } pick('chPick',[['same','All the same size'],['big','Sized to match the cortex']],k=>{ mode=k; draw(); },'same'); addEventListener('resize',draw); document.fonts.ready.then(draw); })();
+/* ---------- 3. fMRI ---------- */
+(()=>{ const f=$('fld2'),c=$('ctx2'),g=$('ts'),S=mk(FS,FS),X=S.getContext('2d'); let mode='wedge',ph=0,fl=0; const spots=[{p:[-5,5],col:'#c4533a',h:[]},{p:[2.2,-1.6],col:'#4a6fb5',h:[]}];
+  pick('fmPick',[['wedge','Turning wedge'],['ring','Growing ring']],k=>{ mode=k; ph=0; spots.forEach(s=>s.h=[]); $('fmSay').innerHTML=k==='wedge'?'The wedge finds the <b>direction</b> each spot looks in. The red and blue spots peak at different times because one sees the upper left and the other the lower right.':'The ring finds how <b>far from center</b> each spot looks. The blue spot, near the center, peaks early in each cycle. The red one, farther out, peaks later.'; },'wedge');
+  const ringR=()=>Math.exp(lerp(Math.log(.5),Math.log(RAD),ph%1)); const ad=(a,b)=>Math.abs(((a-b+Math.PI)%TAU+TAU)%TAU-Math.PI);
+  onFrame(c,dt=>{ ph+=dt/(RM?20:9); fl+=dt; X.clearRect(0,0,FS,FS); const m=FS/2,a0=Math.PI/2-ph*TAU,rr=ringR(),flip=Math.floor(fl*4)%2; X.save(); X.beginPath(); if(mode==='wedge'){ X.moveTo(m,m); X.arc(m,m,m,-a0-.4,-a0+.4); X.closePath(); X.clip(); } else { X.arc(m,m,Math.min(m,rr*1.35/RAD*m),0,TAU); X.arc(m,m,rr/1.35/RAD*m,0,TAU,true); X.clip(); }
+    for(let q=0;q<24;q++) for(let k=0;k<11;k++){ const r0=Math.pow(k/11,1.8)*m,r1=Math.pow((k+1)/11,1.8)*m; X.fillStyle=(q+k+flip)%2?'#26242b':'#f2b632'; X.beginPath(); X.arc(m,m,r1,q*TAU/24,(q+1)*TAU/24+.01); X.arc(m,m,r0,(q+1)*TAU/24+.01,q*TAU/24,true); X.fill(); } X.restore();
+    // activity is a smooth hot patch, not the checks themselves
+    const act=mk2(); warp(act); showCtx(c,x=>spots.forEach(s=>{ const p=F2C(...s.p); x.fillStyle=s.col; x.strokeStyle='#fff'; x.lineWidth=3; x.beginPath(); x.arc(p[0],p[1],9,0,TAU); x.fill(); x.stroke(); }));
+    { const {x,w}=setup(f),k=w/FS; x.scale(k,k); x.fillStyle='#e8e6e2'; x.beginPath(); x.arc(m,m,m-3,0,TAU); x.fill(); x.save(); x.clip(); x.drawImage(S,0,0); x.restore(); cross(x,FS); x.strokeStyle='#fff'; spots.forEach(s=>{ const a=m+s.p[0]/RAD*m,b=m-s.p[1]/RAD*m; x.strokeStyle='#fff'; x.lineWidth=7; x.beginPath(); x.arc(a,b,11,0,TAU); x.stroke(); x.strokeStyle=s.col; x.lineWidth=3.5; x.stroke(); }); }
+    spots.forEach(s=>{ const v=mode==='wedge'?Math.exp(-Math.pow(ad(Math.atan2(s.p[1],s.p[0]),a0)/.45,2)):Math.exp(-Math.pow((Math.log(Math.hypot(...s.p))-Math.log(rr))/.36,2)); s.h.push([ph,v]); while(s.h.length&&s.h[0][0]<ph-2.5) s.h.shift(); });
+    const {x,H,fs}=stage(g,1000); spots.forEach((s,i)=>{ const y=H*(i?.93:.44); x.strokeStyle=LINE; x.lineWidth=1.5; x.beginPath(); x.moveTo(130,y); x.lineTo(985,y); x.stroke(); x.strokeStyle=s.col; x.lineWidth=4; x.beginPath(); s.h.forEach(([t,v],j)=>{ const a=985-(ph-t)/2.5*855,b=y-v*H*.36; j?x.lineTo(a,b):x.moveTo(a,b); }); x.stroke(); txt(x,i?'blue spot':'red spot',10,y-H*.1,fs,s.col); }); });
+  const AC=mk(FS,FS),AX=AC.getContext('2d'); function mk2(){ AX.clearRect(0,0,FS,FS); const m=FS/2; if(mode==='wedge'){ const a0=Math.PI/2-ph*TAU; for(let i=9;i>0;i--){ AX.fillStyle='rgba(214,64,38,.21)'; AX.beginPath(); AX.moveTo(m,m); AX.arc(m,m,m*1.02,-a0-i*.075,-a0+i*.075); AX.fill(); } } else { const r=ringR(); for(let i=9;i>0;i--){ AX.fillStyle='rgba(214,64,38,.21)'; AX.beginPath(); AX.arc(m,m,r*Math.exp(i*.055)/RAD*m,0,TAU); AX.arc(m,m,r*Math.exp(-i*.055)/RAD*m,0,TAU,true); AX.fill(); } } return AC; } })();
+
+start();
+})();
+</script>
+</body>
+</html>

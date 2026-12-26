@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Language in the Brain</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Meet Broca&#x27;s patient Tan, damage the classic language route and hear how speech changes, test a split-brain patient, watch an N400, and light up the modern language network.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#242229;--muted:#5d5a63;--line:#d8d5ce;--accent:#4a5a9c;--soft:#f5f3ee;--pen:"Patrick Hand","Segoe Print",cursive;--script:"Caveat","Bradley Hand","Segoe Print",cursive;--read:Georgia,"Times New Roman",serif}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;font-size:clamp(17px,1.2vw,22px)}
+  body{margin:0;background:#fff;color:var(--ink);font-family:var(--read);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1240px;margin:0 auto;padding:16px 24px 40px}
+  .back{font-size:.85rem;color:var(--muted);text-decoration:none}.back:hover{text-decoration:underline}
+  a{color:var(--accent)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  h1{margin:0;line-height:0}h1 svg{display:block;width:100%;height:auto;overflow:visible}
+  .intro{font-size:1.12rem;max-width:42em;margin:10px auto 0}
+  section{padding:54px 0 10px}
+  h2{font-family:var(--pen);font-weight:400;font-size:clamp(30px,3vw,48px);line-height:1.1;margin:0 0 10px}
+  h3{font-family:var(--pen);font-weight:400;font-size:1.5rem;line-height:1.15;margin:0 0 6px}
+  section>p{max-width:44em;margin:0 0 16px}
+  .two{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);gap:34px;align-items:start}
+  .two.mid{align-items:center}
+  svg,canvas{display:block;width:100%}svg{height:auto}
+  svg text{font-family:var(--pen)}
+  h1 svg text{font-family:var(--script);font-weight:500;letter-spacing:5px}
+  canvas{touch-action:pan-y}
+  .chips{display:flex;flex-wrap:wrap;gap:8px 9px;align-items:center;margin:0 0 14px;font-family:var(--pen);font-size:1.05rem}
+  .chips>span{color:var(--muted)}
+  button{font-family:var(--pen);font-size:1.05rem;color:var(--ink);background:none;border:1.3px solid var(--line);border-radius:9px;padding:4px 14px;cursor:pointer}
+  button:hover{border-color:var(--ink)}
+  button[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,transparent)}
+  button.go{background:var(--accent);border-color:var(--accent);color:#fff}
+  button:disabled{opacity:.45;cursor:default}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .say{font-family:var(--pen);font-size:1.22rem;line-height:1.36;margin:0 0 10px}
+  .say b{font-weight:400;color:var(--accent)}
+  .side p{margin:0 0 10px}
+  .slide{display:flex;gap:12px;align-items:center;font-family:var(--pen);font-size:1.05rem;margin:10px 0}
+  .slide input{flex:1;min-width:120px;accent-color:var(--accent);height:28px}
+  .slide output{min-width:5em}
+  .small{font-size:.8rem;color:var(--muted);max-width:56em}
+  .foot{margin-top:60px;padding-top:14px;border-top:1px solid var(--line);font-size:.74rem;color:var(--muted)}.foot p{margin:0 0 8px}
+  .embed{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}.embed code{flex:1;min-width:0;font-size:.68rem;overflow-wrap:anywhere;border:1px solid var(--line);padding:5px 8px}
+  .embed button{font-size:.8rem;padding:3px 10px}
+  .refbox summary{cursor:pointer}.refs{padding-left:18px;margin:6px 0}
+  @media (max-width:860px){.two{grid-template-columns:minmax(0,1fr);gap:16px}.wrap{padding:12px 16px 30px}}
+.talk{font-family:var(--script);font-size:1.9rem;line-height:1.15;margin:0 0 12px;min-height:3.4em}.talk::before{content:"“"}.talk::after{content:"”"}.talk.act::before,.talk.act::after{content:""}.sent{font-family:var(--read);font-size:1.7rem;text-align:center;min-height:1.6em;margin:6px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">&larr; All NeuroSims</a>
+  <h1><span class="sr">Language in the Brain</span>
+    <svg viewBox="0 0 1200 185" aria-hidden="true"><defs><linearGradient id="titleInk" x1="0" x2="1"><stop offset="0.00" stop-color="#8a5aa6"/><stop offset="0.33" stop-color="#4a6fb5"/><stop offset="0.67" stop-color="#2f7f8a"/><stop offset="1.00" stop-color="#c98a1c"/></linearGradient>
+      <path id="titleArc" d="M40 140 C280 84 470 168 690 122 S1010 84 1160 142"><animate attributeName="d" dur="9s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1" values="M40 140 C280 84 470 168 690 122 S1010 84 1160 142;M40 134 C290 100 480 150 690 128 S1000 100 1160 150;M40 140 C280 84 470 168 690 122 S1010 84 1160 142"/></path></defs>
+      <text fill="url(#titleInk)" style="font-size:120px"><textPath href="#titleArc" startOffset="50%" text-anchor="middle">Language in the Brain</textPath></text></svg></h1>
+  <p class="intro">In one second you can turn a thought into words, or someone else's words into a thought. For 150 years, scientists have argued about how the brain does it. This page tells the old story first, then what we've learned since.</p>
+
+  <section id="old"><h2>The old story: two areas and a cable</h2>
+    <p>In 1861, <b>Paul Broca</b> met Louis Victor Leborgne, a man who seemed to understand people but could say almost nothing except "tan." After he died, Broca found damage in his left frontal lobe. In 1874, <b>Carl Wernicke</b> described the reverse: patients who spoke easily but made little sense and didn't understand others, with damage farther back.</p>
+    <p>Together they inspired the <b>classic model</b>: Wernicke's area understands, Broca's area produces, and a bundle of fibers called the <b>arcuate fasciculus</b> connects them. Give this brain a job, then damage it.</p>
+    <div class="chips" id="job"><span>Ask them to</span></div>
+    <div class="chips" id="les"><span>Damage:</span></div>
+    <div class="two"><svg id="cls" viewBox="70 30 580 450" role="img" aria-label="Left side of the brain with Broca's area, Wernicke's area and the arcuate fasciculus"></svg>
+      <div class="side"><p class="talk" id="talk" aria-live="polite"></p><p id="lesSay"></p></div></div>
+    <p class="small">The speech samples were written for this page to show typical patterns. Real aphasia varies a lot from person to person, and many people recover some of their language with time and therapy. Aphasia affects language, not intelligence.</p>
+  </section>
+
+  <section id="split"><h2>Two halves, one mouth</h2>
+    <p>For most people, the <b>left</b> hemisphere does the talking: about 95% of right-handers and roughly 7 in 10 left-handers. In a few people with severe epilepsy, surgeons cut the <b>corpus callosum</b>, the bridge between the halves. <b>Roger Sperry</b> and <b>Michael Gazzaniga</b> found a clever way to talk to each half alone.</p>
+    <div class="chips" id="spWho"></div>
+    <div class="chips"><button class="go" id="spGo" type="button">Flash two words</button><button id="spSay" type="button" disabled>Ask: "What did you see?"</button><button id="spHand" type="button" disabled>Ask the left hand to pick</button></div>
+    <div class="two mid"><svg id="sp" viewBox="0 0 820 520" role="img" aria-label="A person looking at a screen where a word flashes on each side, with the two brain halves and a tray of objects"></svg><p class="say" id="spOut" aria-live="polite"></p></div>
+    <p class="small">Words are flashed for less than a fifth of a second so the eyes don't have time to move. In daily life, split-brain patients turn their heads and eyes, so both halves see everything and few people notice a difference. The right hemisphere can usually read simple words but rarely controls speech.</p>
+  </section>
+
+  <section id="cracks"><h2>Cracks in the old story</h2>
+    <p><b>Broca's area isn't enough.</b> When only Broca's area is damaged, people often recover their speech within weeks. Lasting Broca's aphasia takes a much larger injury. When Leborgne's preserved brain was finally scanned, more than a century later, the damage reached far deeper than Broca could see.</p>
+    <p><b>Wernicke's area isn't a dictionary.</b> Damage limited to it mostly disrupts finding and ordering the sounds of words. Understanding words depends on a wide stretch of the temporal lobe, including its front end.</p>
+    <p>A newer view swaps the single cable for <b>two streams</b>, a lot like the two streams in vision.</p>
+    <div class="chips" id="dual"></div>
+    <div class="two mid"><svg id="ds" viewBox="70 30 580 450" role="img" aria-label="Two language streams leaving auditory cortex, one running up and forward, one running down the temporal lobe"></svg><p class="say" id="dsSay" aria-live="polite"></p></div>
+  </section>
+
+  <section id="net"><h2>The language network today</h2>
+    <p>Everyone's language areas sit in slightly different spots, so averaging brains together blurs them. Many labs now find each person's own network first: they compare reading <b>sentences</b> with reading strings of <b>made-up words</b>. Then they ask what else those exact areas care about. Try it.</p>
+    <div class="chips" id="task"></div>
+    <div class="two"><svg id="nw" viewBox="70 30 580 450" role="img" aria-label="Left side of the brain with the language network and its neighbors, brightening with each task"></svg>
+      <div class="side"><p class="say" id="nwSay" aria-live="polite"></p><p><span style="color:#b0527c">The language network</span> cares about words and how they combine, whether you read, listen, speak or sign. <span style="color:#2f7f8a">The multiple-demand network</span> works harder whenever <b>any</b> task gets hard.</p><p>The two are next-door neighbors in the frontal lobe, and "Broca's area" contains bits of <b>both</b>. That may be why studies disagreed for so long about what it does.</p></div></div>
+    <p class="small">Brightness is illustrative, based on the pattern of results in the studies listed below. Only the left hemisphere is shown; matching areas on the right usually respond more weakly. Some researchers still argue that parts of Broca's area handle grammar separately from meaning.</p>
+  </section>
+
+  <section id="n400"><h2>Catching meaning in the act</h2>
+    <p>fMRI shows <b>where</b>. EEG shows <b>when</b>. In 1980, Marta Kutas and Steven Hillyard found that a word that doesn't fit its sentence makes a bigger negative wave about <b>400 milliseconds</b> later: the <b>N400</b>. Finish the sentence and compare.</p>
+    <p class="sent" id="sent"></p>
+    <div class="chips" id="end" style="justify-content:center"></div>
+    <canvas id="erp" style="aspect-ratio:16/6" aria-label="Brain waves after the last word, larger around 400 milliseconds for surprising words"></canvas>
+    <p class="say" id="erpSay" style="max-width:42em;margin-top:10px" aria-live="polite"></p>
+    <p class="small">Simulated averages at a central scalp electrode. Negative is plotted <b>up</b>, as many language labs do. Every word makes an N400. What changes is its size, which depends on how expected the word is and how easily its meaning comes to mind.</p>
+  </section>
+  <footer class="foot">
+    <p class="embed"><span>Embed:</span>
+      <code id="embedCode">&lt;iframe src="https://nelurad.github.io/neurosims/language/" width="100%" height="5000" style="border:0" title="Language in the Brain"&gt;&lt;/iframe&gt;</code>
+      <button id="copyBtn" type="button">Copy</button></p>
+    <details class="refbox"><summary>References</summary><ul class="refs">
+<li>Dronkers, N. F., Plaisant, O., Iba-Zizen, M. T., &amp; Cabanis, E. A. (2007). Paul Broca's historic cases: High resolution MR imaging of the brains of Leborgne and Lelong. <i>Brain</i>, 130, 1432–1441.</li>
+<li>Fedorenko, E., Behr, M. K., &amp; Kanwisher, N. (2011). Functional specificity for high-level linguistic processing in the human brain. <i>PNAS</i>, 108, 16428–16433.</li>
+<li>Fedorenko, E., Duncan, J., &amp; Kanwisher, N. (2012). Language-selective and domain-general regions lie side by side within Broca's area. <i>Current Biology</i>, 22, 2059–2062.</li>
+<li>Fedorenko, E., Ivanova, A. A., &amp; Regev, T. I. (2024). The language network as a natural kind within the broader landscape of the human brain. <i>Nature Reviews Neuroscience</i>, 25, 289–312.</li>
+<li>Gazzaniga, M. S. (2005). Forty-five years of split-brain research and still going strong. <i>Nature Reviews Neuroscience</i>, 6, 653–659.</li>
+<li>Hickok, G., &amp; Poeppel, D. (2007). The cortical organization of speech processing. <i>Nature Reviews Neuroscience</i>, 8, 393–402.</li>
+<li>Ivanova, A. A., et al. (2020). Comprehension of computer code relies primarily on domain-general executive brain regions. <i>eLife</i>, 9, e58906.</li>
+<li>Kutas, M., &amp; Hillyard, S. A. (1980). Reading senseless sentences: Brain potentials reflect semantic incongruity. <i>Science</i>, 207, 203–205.</li>
+<li>Kutas, M., &amp; Federmeier, K. D. (2011). Thirty years and counting: Finding meaning in the N400 component of the event-related brain potential (ERP). <i>Annual Review of Psychology</i>, 62, 621–647.</li>
+<li>Malik-Moraleda, S., et al. (2022). An investigation across 45 languages and 12 language families reveals a universal language network. <i>Nature Neuroscience</i>, 25, 1014–1019.</li>
+<li>Mesulam, M.-M., Thompson, C. K., Weintraub, S., &amp; Rogalski, E. J. (2015). The Wernicke conundrum and the anatomy of language comprehension in primary progressive aphasia. <i>Brain</i>, 138, 2423–2437.</li>
+<li>Mohr, J. P., et al. (1978). Broca aphasia: Pathologic and clinical. <i>Neurology</i>, 28, 311–324.</li>
+    </ul></details>
+    <p>Part of <a href="../">NeuroSims</a>, made by <a href="https://nelurad.github.io/">Nelu Radpour</a> (Florida State University). Content licensed CC BY 4.0; code licensed MIT. Free to use and adapt with credit.</p>
+  </footer>
+</div>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg', TAU=Math.PI*2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PEN='"Patrick Hand","Segoe Print",cursive', INK='#242229', MUTED='#5d5a63', LINE='#d8d5ce', ACC='#4a5a9c';
+function el(tag,attrs,parent,text){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(text!=null) e.textContent=text; if(parent) parent.appendChild(e); return e; }
+function setup(c){ const d=Math.min(2,window.devicePixelRatio||1), w=Math.max(10,c.clientWidth), h=Math.max(10,c.clientHeight); if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){ c.width=Math.round(w*d); c.height=Math.round(h*d); } const x=c.getContext('2d'); x.setTransform(d,0,0,d,0,0); x.clearRect(0,0,w,h); x.lineJoin=x.lineCap='round'; return {x,w,h}; }
+// draw in a fixed W-wide coordinate system; phones get larger lettering
+function stage(c,W){ const {x,w,h}=setup(c), k=w/W; x.scale(k,k); return {x,W,H:h/k,fs:clamp(14.5/k,20,36)}; }
+function txt(x,s,a,b,size,col=INK,align='left'){ x.font=`${size}px ${PEN}`; x.fillStyle=col; x.textAlign=align; x.textBaseline='middle'; x.fillText(s,a,b); }
+const anims=[]; function onFrame(node,fn){ const a={fn,vis:true}; anims.push(a); new IntersectionObserver(es=>es.forEach(e=>a.vis=e.isIntersecting),{rootMargin:'80px'}).observe(node); }
+function start(){ let p=performance.now(); const loop=n=>{ const dt=Math.min(.05,(n-p)/1000); p=n; anims.forEach(a=>a.vis&&a.fn(dt,n/1000)); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+// a row of buttons where one is chosen
+function pick(id,opts,fn,first){ const box=$(id), bs=opts.map(([k,label])=>{ const b=document.createElement('button'); b.type='button'; b.textContent=label; b.onclick=()=>choose(k); b.dataset.k=k; box.appendChild(b); return b; }); function choose(k){ bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k)); fn(k); } if(first!=null) choose(first); return choose; }
+const OUT='M96,236 C88,160 150,86 252,64 C350,44 452,56 532,104 C592,142 624,204 612,264 C604,302 580,322 548,326 C520,328 498,320 476,328 C446,344 404,366 352,373 C300,379 244,376 210,358 C186,346 172,330 176,312 C178,302 186,296 198,294 C170,292 132,290 116,282 C100,272 96,256 96,236Z';
+const SULCI=[['M200,293 C260,280 330,262 410,236 C420,230 428,222 432,212',3],['M352,50 C345,100 330,140 335,180 C338,205 330,225 322,250',2.6],['M300,58 C292,110 280,150 285,195 C287,215 280,235 276,256',1.6],['M404,60 C398,110 384,150 390,190 C392,205 386,222 382,238',1.6],['M288,112 C240,104 190,112 142,140',1.6],['M284,186 C240,180 190,190 140,212',1.6],['M396,150 C450,150 500,170 546,202',1.6],['M560,178 C576,220 580,260 570,300',1.6],['M230,318 C300,305 380,290 450,266 C482,256 510,262 532,282',1.8],['M240,350 C310,345 390,330 470,312',1.4],['M470,110 C480,130 500,140 520,150',1.3],['M160,250 C180,240 200,238 230,244',1.3]];
+// left hemisphere from the side, front of the head on the left
+function sideBrain(svg,under){ const g=el('g',{},svg);
+  el('path',{d:'M402,340 C410,384 412,420 414,470 L450,470 C450,430 452,392 470,350Z',fill:'#efd9cf',stroke:'#8d6a66','stroke-width':2},g);
+  el('path',{d:'M470,322 C500,312 560,310 604,324 C628,346 626,392 596,408 C560,424 500,422 470,400 C452,386 450,346 470,322Z',fill:'#efd9cf',stroke:'#8d6a66','stroke-width':2},g);
+  for(let i=0;i<6;i++) el('path',{d:`M${472+i*3},${342+i*12} C510,${334+i*13} 560,${334+i*13} ${606-i*5},${344+i*11}`,fill:'none',stroke:'#c9a49c','stroke-width':1.3},g);
+  el('path',{d:OUT,fill:'#fae8e2',stroke:'#8d6a66','stroke-width':2.6},g); if(under) under(el('g',{},g));
+  SULCI.forEach(([d,w])=>el('path',{d,fill:'none',stroke:'#c39a94','stroke-width':w,'stroke-linecap':'round','pointer-events':'none'},g)); return g; }
+$('copyBtn').onclick=()=>navigator.clipboard.writeText($('embedCode').textContent).then(()=>{ $('copyBtn').textContent='Copied'; setTimeout(()=>$('copyBtn').textContent='Copy',1500); });
+
+const blob=(g,x,y,rx,ry,rot,fill,op=1)=>el('ellipse',{cx:x,cy:y,rx,ry,transform:`rotate(${rot} ${x} ${y})`,fill,opacity:op},g);
+const tag=(s,x,y,t,col=INK,a='middle')=>el('text',{x,y,'font-size':20,fill:col,'text-anchor':a,stroke:'#fff','stroke-width':4,'paint-order':'stroke','stroke-linejoin':'round'},s,t);
+/* ---------- 1. classic model ---------- */
+(()=>{ const s=$('cls'); let job='talk',les='none',run=null; const P={}; let under;
+  sideBrain(s,g=>{ under=g; P.motor=blob(g,312,226,15,26,12,'#d9a24a',.75); P.aud=blob(g,350,266,28,11,-17,'#6f9fcf',.8); P.vis=blob(g,588,236,18,44,-8,'#8fb77f',.75); P.broca=blob(g,256,226,30,27,0,'#8a5aa6',.75); P.wern=blob(g,428,258,36,21,-20,'#2f7f8a',.75); });
+  el('path',{d:'M424,250 C452,196 420,168 366,168 C318,166 276,184 262,214',fill:'none',stroke:'#c98a1c','stroke-width':9,'stroke-linecap':'round',opacity:.55},s);
+  tag(s,196,206,'Broca\'s area','#6d3f8c'); tag(s,470,306,'Wernicke\'s area','#1f626c'); tag(s,370,152,'arcuate fasciculus','#8f5f00'); tag(s,330,320,'hearing',MUTED); tag(s,574,302,'seeing',MUTED); tag(s,326,196,'mouth',MUTED);
+  const R={talk:'M428,258 C452,196 420,168 366,168 C318,166 276,184 262,214 L256,226 L312,226',cmd:'M350,266 L428,258',rep:'M350,266 L428,258 C452,196 420,168 366,168 C318,166 276,184 262,214 L256,226 L312,226',read:'M588,236 C540,214 500,206 474,216 L428,258 C452,196 420,168 366,168 C318,166 276,184 262,214 L256,226 L312,226'};
+  const route=el('path',{fill:'none',stroke:'#c4533a','stroke-width':3,'stroke-dasharray':'2 8','stroke-linecap':'round'},s), hurt=el('g',{},s), dot=el('circle',{r:9,fill:'#fff',stroke:'#c4533a','stroke-width':4},s);
+  const LP={broca:[256,226],wern:[428,258],arc:[366,168]};
+  const T={none:{n:'Nothing',talk:'A girl\'s kite is stuck in a tree, and her dad is climbing up to get it.',cmd:'*points to the ceiling*',rep:'The phone is ringing.',read:'The phone is ringing.',x:'Healthy language feels effortless. In the classic model, the message passes from Wernicke\'s area along the arcuate fasciculus to Broca\'s area, then to the part of motor cortex that moves the mouth.'},
+    broca:{n:'Broca\'s area',talk:'Kite… uh… tree. Girl… cry. Dad… up… up… ladder.',cmd:'*points to the ceiling*',rep:'Phone… ring.',read:'Phone… uh… ring.',x:'<b>Broca\'s aphasia.</b> Speech is slow and effortful, with the small grammar words missing. People usually know what they want to say, which makes it very frustrating. Simple requests go fine, but tricky grammar such as "the girl was chased by the boy" can trip them up.'},
+    wern:{n:'Wernicke\'s area',talk:'Well, that\'s the winding of the tabber, and she was in it with the greeming when they all went over.',cmd:'*smiles and keeps chatting*',rep:'The fenner is, yes, that\'s the one I told him.',read:'They ringle it over, the whole time.',x:'<b>Wernicke\'s aphasia.</b> Speech flows with a normal rhythm but is full of wrong or invented words. Understanding is poor, and people often don\'t realize that they aren\'t making sense.'},
+    arc:{n:'The arcuate fasciculus',talk:'The girl\'s kipe… kike… kite is stuck, and her dad is climbing up.',cmd:'*points to the ceiling*',rep:'The phome is… the fone is wringing… no, ringing.',read:'The phome… phone is ringing.',x:'<b>Conduction aphasia.</b> Understanding is good and speech is fairly fluent, but <b>repeating</b> is surprisingly hard. People hear their mistakes and try again and again. Newer studies link it more to damage in cortex near the back of the lateral fissure than to the cable itself.'}};
+  function go(){ const v=T[les][job],act=v[0]==='*'; $('talk').textContent=v.replace(/\*/g,''); $('talk').className='talk'+(act?' act':''); $('lesSay').innerHTML=T[les].x; hurt.innerHTML=''; if(les!=='none'){ const [a,b]=LP[les]; el('path',{d:`M${a-32},${b+4} C${a-34},${b-26} ${a-8},${b-32} ${a+10},${b-24} C${a+36},${b-20} ${a+34},${b+16} ${a+16},${b+24} C${a-6},${b+32} ${a-30},${b+24} ${a-32},${b+4}Z`,fill:'#4b4350',opacity:.82},hurt); }
+    route.setAttribute('d',R[job]); const L=route.getTotalLength(); let stop=1; if(les!=='none') for(let i=0;i<=100;i++){ const q=route.getPointAtLength(L*i/100); if(Math.hypot(q.x-LP[les][0],q.y-LP[les][1])<30){ stop=i/100; break; } } run={L,stop,t:0}; }
+  onFrame(s,dt=>{ if(!run) return; run.t+=dt/2.2; if(run.t>1.5) run.t=0; const f=Math.min(run.t,1),st=f>=run.stop&&run.stop<1,q=route.getPointAtLength(run.L*Math.min(f,run.stop)); dot.setAttribute('cx',q.x); dot.setAttribute('cy',q.y); dot.setAttribute('opacity',st?.4:1); });
+  pick('job',[['talk','describe a picture'],['cmd','point to the ceiling'],['rep','repeat "The phone is ringing"'],['read','read "The phone is ringing" aloud']],k=>{ job=k; go(); },'talk'); pick('les',Object.entries(T).map(([k,v])=>[k,v.n]),k=>{ les=k; go(); },'none'); })();
+/* ---------- 2. split brain ---------- */
+(()=>{ const s=$('sp'), O={key:g=>{ el('circle',{cx:-22,cy:0,r:14,fill:'none',stroke:'#c98a1c','stroke-width':7},g); el('path',{d:'M-8,0 H34 M22,0 V12 M32,0 V14',stroke:'#c98a1c','stroke-width':7,fill:'none','stroke-linecap':'round'},g); },cup:g=>{ el('path',{d:'M-24,-20 H16 L12,22 H-20Z',fill:'#6f9fcf',stroke:'#2f5f8f','stroke-width':3,'stroke-linejoin':'round'},g); el('path',{d:'M15,-10 C36,-12 34,14 13,10',fill:'none',stroke:'#2f5f8f','stroke-width':5},g); },ball:g=>{ el('circle',{r:23,fill:'#c4533a',stroke:'#7c2f22','stroke-width':3},g); el('path',{d:'M-21,-8 Q0,6 21,-8 M-16,16 Q0,2 16,16',stroke:'#fff','stroke-width':3,fill:'none'},g); },spoon:g=>{ el('ellipse',{cx:-24,cy:0,rx:16,ry:11,fill:'#d5d8dc',stroke:'#6b7078','stroke-width':3},g); el('path',{d:'M-8,0 H36',stroke:'#6b7078','stroke-width':6,'stroke-linecap':'round'},g); }}, names=Object.keys(O);
+  el('rect',{x:150,y:14,width:520,height:150,rx:8,fill:'#fff',stroke:'#5d5a63','stroke-width':3},s); el('path',{d:'M402,89 H418 M410,81 V97',stroke:'#c4533a','stroke-width':3},s); const wl=el('text',{x:270,y:102,'font-size':44,'text-anchor':'middle',fill:INK},s), wr=el('text',{x:550,y:102,'font-size':44,'text-anchor':'middle',fill:INK},s);
+  // seen from behind: left hemisphere on the left
+  const H=[-1,1].map(k=>el('path',{d:`M${410+k*6},208 C${410+k*60},186 ${410+k*122},220 ${410+k*122},282 C${410+k*122},340 ${410+k*62},366 ${410+k*6},352Z`,fill:'#fae8e2',stroke:'#8d6a66','stroke-width':3},s)); const bridge=el('g',{},s); const cut=el('path',{d:'M410,196 V366',stroke:'#1d1b22','stroke-width':4,'stroke-dasharray':'9 7'},s);
+  [262,276,290].forEach(y=>el('path',{d:`M380,${y} H440`,stroke:'#c98a1c','stroke-width':6,'stroke-linecap':'round'},bridge)); const tl=el('text',{x:346,y:326,'font-size':24,'text-anchor':'middle',fill:INK},s), tr=el('text',{x:474,y:326,'font-size':24,'text-anchor':'middle',fill:INK},s);
+  el('text',{x:278,y:246,'font-size':20,'text-anchor':'end',fill:MUTED},s,'left half (talks)'); el('text',{x:542,y:246,'font-size':20,fill:MUTED},s,'right half (runs the left hand)');
+  const r1=el('path',{d:'M270,120 C300,170 440,170 474,214',fill:'none',stroke:'#4a6fb5','stroke-width':3.5,'stroke-dasharray':'4 8',opacity:0},s), r2=el('path',{d:'M550,120 C520,170 380,170 346,214',fill:'none',stroke:'#c4533a','stroke-width':3.5,'stroke-dasharray':'4 8',opacity:0},s);
+  const items={}; names.forEach((n,i)=>{ const g=el('g',{transform:`translate(${175+i*157} 452)`},s); el('rect',{x:-62,y:-42,width:124,height:84,rx:10,fill:'#f5f3ee',stroke:LINE,'stroke-width':2.5},g); O[n](g); items[n]=g.firstChild; });
+  let who='split',L=null,Rw=null,tm=0; const wipe=()=>names.forEach(n=>{ items[n].setAttribute('stroke',LINE); items[n].setAttribute('stroke-width',2.5); });
+  const reset=()=>{ clearTimeout(tm); wipe(); [wl,wr,tl,tr].forEach(e=>e.textContent=''); r1.setAttribute('opacity',0); r2.setAttribute('opacity',0); $('spSay').disabled=$('spHand').disabled=true; };
+  pick('spWho',[['split','Split-brain patient'],['whole','Corpus callosum intact']],k=>{ who=k; reset(); cut.setAttribute('opacity',k==='split'?1:0); bridge.setAttribute('opacity',k==='split'?.15:1); $('spOut').innerHTML='Look at the red cross, then flash the words. The person is seen from behind, looking at the screen.'; },'split');
+  $('spGo').onclick=()=>{ reset(); L=names[Math.random()*4|0]; do Rw=names[Math.random()*4|0]; while(Rw===L); wl.textContent=L; wr.textContent=Rw; r1.setAttribute('opacity',1); r2.setAttribute('opacity',1); tl.textContent=Rw; tr.textContent=L; if(who==='whole') tl.textContent=tr.textContent=`${L}, ${Rw}`; if(who==='whole'){ tl.setAttribute('font-size',19); tr.setAttribute('font-size',19); } else { tl.setAttribute('font-size',24); tr.setAttribute('font-size',24); }
+    $('spOut').innerHTML=`The word on the left crosses to the <b>right</b> half. The word on the right goes to the <b>left</b> half.${who==='whole'?' Then the bridge shares them, so both halves know both words.':''} Now ask.`; $('spSay').disabled=$('spHand').disabled=false; tm=setTimeout(()=>{ wl.textContent=wr.textContent=''; },900); };
+  $('spSay').onclick=()=>{ $('spOut').innerHTML=who==='split'?`"I saw <b>${Rw}</b>." The talking half only got the word on the right. Ask about the left side and they'll often say they saw nothing there.`:`"I saw <b>${L}</b> and <b>${Rw}</b>." Both words reached the half that talks.`; };
+  $('spHand').onclick=()=>{ wipe(); (who==='split'?[L]:[L,Rw]).forEach(n=>{ items[n].setAttribute('stroke','#4a6fb5'); items[n].setAttribute('stroke-width',6); }); $('spOut').innerHTML=who==='split'?`The left hand picks the <b>${L}</b>, the very word they said they didn't see. Ask why, and the talking half often <b>makes up a reason</b> on the spot. Gazzaniga called this the "interpreter."`:`The left hand can pick either one, because both halves know both words.`; }; })();
+/* ---------- 3. dual streams ---------- */
+(()=>{ const s=$('ds'); sideBrain(s,g=>{ blob(g,366,262,36,13,-17,'#6f9fcf',.85); });
+  const d=el('path',{d:'M392,252 C446,214 420,178 372,172 C326,168 284,186 262,220',fill:'none',stroke:'#c4533a','stroke-width':15,'stroke-linecap':'round'},s), v=el('path',{d:'M392,268 C420,300 380,322 330,326 C286,332 246,336 214,322',fill:'none',stroke:'#4d8a5a','stroke-width':15,'stroke-linecap':'round'},s); const dt=el('circle',{r:7,fill:'#fff'},s); tag(s,346,154,'dorsal stream: how to say it','#9c3a24'); tag(s,300,366,'ventral stream: what it means','#2f6b3e'); tag(s,476,262,'hearing',MUTED); let cur=v,t=0;
+  pick('dual',[['v','Understand "banana"'],['d','Repeat "blicket"']],k=>{ cur=k==='v'?v:d; t=0; v.setAttribute('opacity',k==='v'?.9:.2); d.setAttribute('opacity',k==='d'?.9:.2); $('dsSay').innerHTML=k==='v'?'The <b>ventral stream</b> runs through the temporal lobe and links sounds to meaning. You hear "banana" and think of something yellow and sweet. It involves <b>both</b> hemispheres.':'"Blicket" means nothing, so meaning can\'t help you. The <b>dorsal stream</b> links sounds to mouth movements, which is how you repeat new words and how children pick up new ones. It leans strongly to the <b>left</b>.'; },'v');
+  onFrame(s,q=>{ t=(t+q/1.8)%1; const p=cur.getPointAtLength(cur.getTotalLength()*t); dt.setAttribute('cx',p.x); dt.setAttribute('cy',p.y); }); })();
+/* ---------- 4. language network ---------- */
+(()=>{ const s=$('nw'), G={lang:[],md:[],aud:[],soc:[]}; sideBrain(s,g=>{ const L='#b0527c',M='#2f7f8a'; [[250,238,27,20,-10],[208,262,19,12,10],[268,164,17,20,0],[270,308,50,15,-8],[404,284,56,17,-19]].forEach(a=>G.lang.push(blob(g,...a,L))); [[196,166,34,17,-20],[292,206,11,20,8],[298,122,12,26,8],[452,132,46,15,28]].forEach(a=>G.md.push(blob(g,...a,M))); G.aud.push(blob(g,346,264,30,9,-17,'#4a6fb5')); G.soc.push(blob(g,486,222,25,21,0,'#c98a1c')); });
+  tag(s,366,338,'language','#8f3a60'); tag(s,206,138,'multiple-demand','#1f626c'); const ta=tag(s,346,246,'hearing','#34558f'), ts=tag(s,520,202,'thinking about others','#8f5f00');
+  const T={sent:['Read a sentence',1,.18,.05,.1,'<b>Sentences</b> drive every part of the language network. The same areas respond when you listen instead of read. Researchers have found this network in speakers of 45 languages from 12 language families.'],non:['Read made-up words',.24,.5,.05,.05,'"Florp tib wascot denner." There\'s nothing to understand, so the language network barely responds. The multiple-demand network works a bit harder instead.'],math:['Mental math',.07,1,.04,.05,'Math uses symbols and rules, but it isn\'t language to your brain. The <b>multiple-demand network</b> does the work. Some people with severe aphasia can still do arithmetic.'],code:['Read computer code',.2,.92,.04,.05,'We call them programming <b>languages</b>, but understanding code leans mostly on the <b>multiple-demand network</b>, not the language network.'],music:['Listen to music',.07,.12,1,.05,'Melody has structure a bit like a sentence, but the language network mostly ignores it. <b>Auditory areas</b> respond strongly.'],mind:['Guess what someone is thinking',.14,.12,.04,1,'Working out what others think uses its own network, including the <b>temporoparietal junction</b>. It\'s usually stronger on the right side. Language and social thinking work closely together, but they\'re separate.']};
+  pick('task',Object.entries(T).map(([k,v])=>[k,v[0]]),k=>{ const [,l,m,a,o,t]=T[k]; [[G.lang,l],[G.md,m],[G.aud,a],[G.soc,o]].forEach(([g,v])=>g.forEach(e=>{ e.style.transition='opacity .4s'; e.setAttribute('opacity',(.1+v*.82).toFixed(2)); })); ta.setAttribute('opacity',a>.5?1:0); ts.setAttribute('opacity',o>.5?1:0); $('nwSay').innerHTML=t; },'sent'); })();
+/* ---------- 5. N400 ---------- */
+(()=>{ const c=$('erp'), W='She takes her coffee with cream and'.split(' '), E={sugar:[1.4,'#4d8a5a','<b>Sugar</b> is just what you expected, so its meaning was partly ready before you saw it. The N400 is small.'],honey:[4,'#c98a1c','<b>Honey</b> makes sense but isn\'t the first word that comes to mind. The N400 is in between.'],socks:[8.5,'#c4533a','<b>Socks</b>! The meaning doesn\'t fit, and your brain shows it within half a second. The N400 is large.']}; const seen={}; let cur=null,t=-1,tm=[];
+  const bump=(x,m,w)=>Math.exp(-Math.pow((x-m)/w,2)), wave=(x,a)=>2.6*bump(x,100,32)-3.6*bump(x,190,42)+a*bump(x,400,88)-(3+a*.12)*bump(x,640,150)*(x>0?1:0); // microvolts, + here means negative voltage
+  $('sent').textContent=W.join(' ')+' ____';
+  Object.keys(E).forEach(k=>{ const b=document.createElement('button'); b.type='button'; b.textContent=k; b.onclick=()=>{ tm.forEach(clearTimeout); tm=[]; cur=k; t=-1; $('end').querySelectorAll('button').forEach(q=>q.setAttribute('aria-pressed',q===b)); $('erpSay').textContent='Reading one word at a time…'; W.forEach((w,i)=>tm.push(setTimeout(()=>$('sent').textContent=w,i*260))); tm.push(setTimeout(()=>{ $('sent').textContent=k; t=0; },W.length*260)); }; $('end').appendChild(b); });
+  $('erpSay').textContent='Pick an ending.';
+  onFrame(c,dt=>{ if(t>=0&&t<1000){ t+=dt*560; if(t>=1000){ t=1000; seen[cur]=1; $('erpSay').innerHTML=E[cur][2]+(Object.keys(seen).length<3?' Try another ending.':' All three together show the size of the N400 tracking how surprising the word is.'); $('sent').textContent=W.join(' ')+' '+cur; } }
+    const {x,H,fs}=stage(c,1000), X=v=>90+(v+100)/1100*890, y0=H*.56, Y=v=>y0-v*H*.047; x.fillStyle='#f5f3ee'; x.fillRect(X(300),8,X(500)-X(300),H-52); x.strokeStyle='#a9a5ad'; x.lineWidth=2; x.beginPath(); x.moveTo(X(-100),y0); x.lineTo(X(1000),y0); x.moveTo(X(0),14); x.lineTo(X(0),H-48); x.stroke(); [200,400,600,800,1000].forEach(v=>txt(x,v+(v===1000?' ms':''),v===1000?X(v)-10:X(v),H-20,fs,MUTED,'center')); txt(x,'word appears',X(0),H-20,fs,MUTED,'center'); txt(x,'N400',X(400),26,fs*1.1,INK,'center'); txt(x,'−',X(0)-20,26,fs*1.2,MUTED,'center'); txt(x,'+',X(0)-20,H-64,fs*1.2,MUTED,'center');
+    const line=(k,to,al)=>{ x.globalAlpha=al; x.strokeStyle=E[k][1]; x.lineWidth=4.5; x.beginPath(); for(let v=-100;v<=to;v+=5){ const q=[X(v),Y(wave(v,E[k][0])+Math.sin(v*.041)*.22)]; v===-100?x.moveTo(...q):x.lineTo(...q); } x.stroke(); x.globalAlpha=1; }; Object.keys(seen).forEach(k=>k!==cur&&line(k,1000,.55)); if(cur&&t>=0) line(cur,t,1); let i=0; Object.keys(E).forEach(k=>{ if(seen[k]) txt(x,k,X(720)+(i++)*88,30,fs*1.1,E[k][1]); }); }); })();
+
+start();
+})();
+</script>
+</body>
+</html>
