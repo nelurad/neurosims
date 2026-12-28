@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hunger and the Hypothalamus</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Skip a meal and watch the hunger hormone, set two rival cell groups against each other, solve the mystery of the mice that couldn&#x27;t stop eating, run a fever, and get thirsty on salty chips.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#242229;--muted:#5d5a63;--line:#d8d5ce;--accent:#4a5a9c;--soft:#f5f3ee;--pen:"Patrick Hand","Segoe Print",cursive;--script:"Caveat","Bradley Hand","Segoe Print",cursive;--read:Georgia,"Times New Roman",serif}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;font-size:clamp(17px,1.2vw,22px)}
+  body{margin:0;background:#fff;color:var(--ink);font-family:var(--read);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1240px;margin:0 auto;padding:16px 24px 40px}
+  .back{font-size:.85rem;color:var(--muted);text-decoration:none}.back:hover{text-decoration:underline}
+  a{color:var(--accent)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  h1{margin:0;line-height:0}h1 svg{display:block;width:100%;height:auto;overflow:visible}
+  .intro{font-size:1.12rem;max-width:42em;margin:10px auto 0}
+  section{padding:54px 0 10px}
+  h2{font-family:var(--pen);font-weight:400;font-size:clamp(30px,3vw,48px);line-height:1.1;margin:0 0 10px}
+  h3{font-family:var(--pen);font-weight:400;font-size:1.5rem;line-height:1.15;margin:0 0 6px}
+  section>p{max-width:44em;margin:0 0 16px}
+  .two{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);gap:34px;align-items:start}
+  .two.mid{align-items:center}
+  svg,canvas{display:block;width:100%}svg{height:auto}
+  svg text{font-family:var(--pen)}
+  h1 svg text{font-family:var(--script);font-weight:500;letter-spacing:5px}
+  canvas{touch-action:pan-y}
+  .chips{display:flex;flex-wrap:wrap;gap:8px 9px;align-items:center;margin:0 0 14px;font-family:var(--pen);font-size:1.05rem}
+  .chips>span{color:var(--muted)}
+  button{font-family:var(--pen);font-size:1.05rem;color:var(--ink);background:none;border:1.3px solid var(--line);border-radius:9px;padding:4px 14px;cursor:pointer}
+  button:hover{border-color:var(--ink)}
+  button[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,transparent)}
+  button.go{background:var(--accent);border-color:var(--accent);color:#fff}
+  button:disabled{opacity:.45;cursor:default}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .say{font-family:var(--pen);font-size:1.22rem;line-height:1.36;margin:0 0 10px}
+  .say b{font-weight:400;color:var(--accent)}
+  .side p{margin:0 0 10px}
+  .slide{display:flex;gap:12px;align-items:center;font-family:var(--pen);font-size:1.05rem;margin:10px 0}
+  .slide input{flex:1;min-width:120px;accent-color:var(--accent);height:28px}
+  .slide output{min-width:5em}
+  .small{font-size:.8rem;color:var(--muted);max-width:56em}
+  .foot{margin-top:60px;padding-top:14px;border-top:1px solid var(--line);font-size:.74rem;color:var(--muted)}.foot p{margin:0 0 8px}
+  .embed{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}.embed code{flex:1;min-width:0;font-size:.68rem;overflow-wrap:anywhere;border:1px solid var(--line);padding:5px 8px}
+  .embed button{font-size:.8rem;padding:3px 10px}
+  .refbox summary{cursor:pointer}.refs{padding-left:18px;margin:6px 0}
+  @media (max-width:860px){.two{grid-template-columns:minmax(0,1fr);gap:16px}.wrap{padding:12px 16px 30px}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">&larr; All NeuroSims</a>
+  <h1><span class="sr">Hunger and the Hypothalamus</span>
+    <svg viewBox="0 0 1200 185" aria-hidden="true"><defs><linearGradient id="titleInk" x1="0" x2="1"><stop offset="0.00" stop-color="#c98a1c"/><stop offset="0.33" stop-color="#c4533a"/><stop offset="0.67" stop-color="#b0527c"/><stop offset="1.00" stop-color="#4a6fb5"/></linearGradient>
+      <path id="titleArc" d="M40 140 C280 84 470 168 690 122 S1010 84 1160 142"><animate attributeName="d" dur="9s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1" values="M40 140 C280 84 470 168 690 122 S1010 84 1160 142;M40 134 C290 100 480 150 690 128 S1000 100 1160 150;M40 140 C280 84 470 168 690 122 S1010 84 1160 142"/></path></defs>
+      <text fill="url(#titleInk)" style="font-size:92px"><textPath href="#titleArc" startOffset="50%" text-anchor="middle">Hunger and the Hypothalamus</textPath></text></svg></h1>
+  <p class="intro">Deep in your brain, just above the roof of your mouth, sits a piece of tissue about the size of an almond. The <b>hypothalamus</b> checks your blood, your temperature, your water and your fuel all day and night. When something drifts, it changes your hormones, your organs, and what you feel like doing next.</p>
+
+  <section id="map"><h2>A very small control room</h2>
+    <p>The hypothalamus is made of clusters of cells, each with its own specialties. Choose one.</p>
+    <div class="chips" id="mpPick"></div>
+    <div class="two mid"><svg id="mpS" viewBox="0 0 820 440" role="img" aria-label="A brain with the hypothalamus marked, and an enlarged view of its clusters of cells"></svg><p class="say" id="mpSay" aria-live="polite"></p></div>
+    <p class="small">The enlarged view is a simplified side view with the front of the head on the left. Real clusters overlap, and most have more than one job.</p>
+  </section>
+
+  <section id="day"><h2>Hunger comes in waves</h2>
+    <p>An empty stomach releases a hormone called <b>ghrelin</b>. This person usually eats at 8:00, 12:30 and 6:30. Take away a meal, then drag through the day.</p>
+    <div class="chips"><button id="dyB" type="button" aria-pressed="true">Breakfast</button><button id="dyL" type="button" aria-pressed="true">Lunch</button><button id="dyD" type="button" aria-pressed="true">Dinner</button></div>
+    <div class="slide"><label for="dyT">Time</label><input type="range" id="dyT" min="360" max="1380" step="5" value="720"><output id="dyOut"></output></div>
+    <div class="two mid"><canvas id="dyC" style="aspect-ratio:16/9" aria-label="A graph of ghrelin and insulin over one day"></canvas><p class="say" id="dySay" aria-live="polite"></p></div>
+    <p class="small">Curves are drawn to show the usual pattern, not one person's data.</p>
+  </section>
+
+  <section id="cells"><h2>Two cells that can't agree</h2>
+    <p>In the <b>arcuate nucleus</b>, two groups of neurons pull in opposite directions. <b>AgRP</b> neurons say eat. <b>POMC</b> neurons say stop. Hormones from the body take sides.</p>
+    <div class="slide"><label for="arF">Body fat</label><input type="range" id="arF" min="0" max="100" value="45"><output id="arOut"></output></div>
+    <div class="chips"><button id="arG" type="button" aria-pressed="false">Empty stomach</button><button id="arD" type="button" aria-pressed="false">Take a GLP-1 drug</button></div>
+    <div class="two mid"><svg id="arS" viewBox="0 0 820 450" role="img" aria-label="Hormones acting on AgRP and POMC neurons, which act on a fullness center"></svg><p class="say" id="arSay" aria-live="polite"></p></div>
+    <p>When scientists switched on AgRP neurons in mice that had just eaten, the mice began eating again <b>within minutes</b> and kept going.</p>
+  </section>
+
+  <section id="mice"><h2>The mystery of the hungry mice</h2>
+    <p>In the 1960s and 70s, Douglas Coleman studied two strains of mice that never stopped eating. They looked the same, but were they the same inside? He joined pairs of mice by surgery so that they shared a blood supply. Before you press the button, guess what will happen.</p>
+    <div class="chips" id="miPick"></div>
+    <div class="chips"><button class="go" id="miGo" type="button">Join their blood</button></div>
+    <div class="two mid"><canvas id="miC" style="aspect-ratio:16/8" aria-label="Two mice sharing a blood supply, with a satiety signal passing between them"></canvas><p class="say" id="miSay" aria-live="polite"></p></div>
+    <p>The missing signal was found in 1994 and named <b>leptin</b>, from the Greek word for thin. Fat cells make it. A very few people are born without it, and leptin treatment changes their lives. For most people with obesity it does little, because they already have plenty and the brain has stopped responding strongly to it.</p>
+  </section>
+
+  <section id="see"><h2>Full before the first bite</h2>
+    <p>You might expect hunger neurons to quiet down slowly as food is digested. In 2015, scientists recorded AgRP neurons in hungry mice and got a surprise.</p>
+    <div class="chips"><button class="go" id="seShow" type="button">Show it food</button><button id="seTake" type="button">Take the food away</button><button id="seEat" type="button">Let it eat</button></div>
+    <div class="two mid"><canvas id="seC" style="aspect-ratio:16/8.4" aria-label="A hungry mouse above a live trace of its hunger neurons"></canvas><p class="say" id="seSay" aria-live="polite"></p></div>
+  </section>
+
+  <section id="heat"><h2>The thermostat</h2>
+    <p>Cells in the <b>preoptic area</b> compare your temperature with a target of about 37 °C. Change the weather, then give this person the flu.</p>
+    <div class="slide"><label for="heO">Outside</label><input type="range" id="heO" min="-5" max="45" value="22"><output id="heOut"></output></div>
+    <div class="chips"><button id="heF" type="button" aria-pressed="false">Catch the flu</button></div>
+    <div class="two mid"><canvas id="heC" style="aspect-ratio:16/9.4" aria-label="A person who shivers or sweats next to a thermometer"></canvas><p class="say" id="heSay" aria-live="polite"></p></div>
+  </section>
+
+  <section id="thirst"><h2>Salty chips</h2>
+    <p>Two small spots next to the hypothalamus lack the usual blood-brain barrier, so they can taste your blood directly. When it gets too salty, you feel thirsty, and the hypothalamus sends out <b>vasopressin</b>, which tells the kidneys to hold on to water.</p>
+    <div class="chips"><button id="thChip" type="button">Eat salty chips</button><button id="thRun" type="button">Go for a hot run</button><button class="go" id="thDrink" type="button">Drink water</button></div>
+    <div class="two mid"><canvas id="thC" style="aspect-ratio:16/9.4" aria-label="Three live traces of blood saltiness, thirst and vasopressin, and the color of urine"></canvas><p class="say" id="thSay" aria-live="polite"></p></div>
+  </section>
+
+  <section id="more"><h2>There's more to eating than hunger</h2>
+    <p>Researchers once offered lunch to two men with severe amnesia. Then, 10 to 30 minutes later, they offered it again. The men ate a second full lunch, and usually started on a third. Their stomachs were full, but they didn't remember eating. <b>Memory</b> is part of how you know you're done.</p>
+    <p>So are smell, habit, stress, company, and how good the food is. The hypothalamus talks constantly with the reward system, which is why there's room for dessert. Appetite isn't a simple matter of willpower, and body weight has strong genetic influences.</p>
+    <p>For the reward side of the story, visit <a href="../dopamine-pathways/">Movement vs. Motivation</a>. For the body clock, visit <a href="../sleep/">The Sleeping Brain</a>.</p>
+  </section>
+  <footer class="foot">
+    <p class="embed"><span>Embed:</span>
+      <code id="embedCode">&lt;iframe src="https://nelurad.github.io/neurosims/hunger-hypothalamus/" width="100%" height="5000" style="border:0" title="Hunger and the Hypothalamus"&gt;&lt;/iframe&gt;</code>
+      <button id="copyBtn" type="button">Copy</button></p>
+    <details class="refbox"><summary>References</summary><ul class="refs">
+<li>Andermann, M. L., &amp; Lowell, B. B. (2017). Toward a wiring diagram understanding of appetite control. <i>Neuron</i>, 95, 757–778.</li>
+<li>Aponte, Y., Atasoy, D., &amp; Sternson, S. M. (2011). AGRP neurons are sufficient to orchestrate feeding behavior rapidly and without training. <i>Nature Neuroscience</i>, 14, 351–355.</li>
+<li>Chen, Y., Lin, Y.-C., Kuo, T.-W., &amp; Knight, Z. A. (2015). Sensory detection of food rapidly modulates arcuate feeding circuits. <i>Cell</i>, 160, 829–841.</li>
+<li>Coleman, D. L. (1973). Effects of parabiosis of obese with diabetes and normal mice. <i>Diabetologia</i>, 9, 294–298.</li>
+<li>Cummings, D. E., et al. (2001). A preprandial rise in plasma ghrelin levels suggests a role in meal initiation in humans. <i>Diabetes</i>, 50, 1714–1719.</li>
+<li>Farooqi, I. S., et al. (1999). Effects of recombinant leptin therapy in a child with congenital leptin deficiency. <i>New England Journal of Medicine</i>, 341, 879–884.</li>
+<li>Morrison, S. F., &amp; Nakamura, K. (2019). Central mechanisms for thermoregulation. <i>Annual Review of Physiology</i>, 81, 285–308.</li>
+<li>Rozin, P., Dow, S., Moscovitch, M., &amp; Rajaram, S. (1998). What causes humans to begin and end a meal? A role for memory for what has been eaten, as evidenced by a study of multiple meal eating in amnesic patients. <i>Psychological Science</i>, 9, 392–396.</li>
+<li>Wilding, J. P. H., et al. (2021). Once-weekly semaglutide in adults with overweight or obesity. <i>New England Journal of Medicine</i>, 384, 989–1002.</li>
+<li>Zhang, Y., et al. (1994). Positional cloning of the mouse obese gene and its human homologue. <i>Nature</i>, 372, 425–432.</li>
+<li>Zimmerman, C. A., Leib, D. E., &amp; Knight, Z. A. (2017). Neural circuits underlying thirst and fluid homeostasis. <i>Nature Reviews Neuroscience</i>, 18, 459–469.</li>
+<li>Kandel, E. R., Koester, J. D., Mack, S. H., &amp; Siegelbaum, S. A. (2021). <i>Principles of Neural Science</i> (6th ed.). McGraw Hill.</li>
+    </ul></details>
+    <p>Part of <a href="../">NeuroSims</a>, made by <a href="https://nelurad.github.io/">Nelu Radpour</a> (Florida State University). Content licensed CC BY 4.0; code licensed MIT. Free to use and adapt with credit.</p>
+  </footer>
+</div>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg', TAU=Math.PI*2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PEN='"Patrick Hand","Segoe Print",cursive', INK='#242229', MUTED='#5d5a63', LINE='#d8d5ce', ACC='#4a5a9c';
+function el(tag,attrs,parent,text){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(text!=null) e.textContent=text; if(parent) parent.appendChild(e); return e; }
+function setup(c){ const d=Math.min(2,window.devicePixelRatio||1), w=Math.max(10,c.clientWidth), h=Math.max(10,c.clientHeight); if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){ c.width=Math.round(w*d); c.height=Math.round(h*d); } const x=c.getContext('2d'); x.setTransform(d,0,0,d,0,0); x.clearRect(0,0,w,h); x.lineJoin=x.lineCap='round'; return {x,w,h}; }
+// draw in a fixed W-wide coordinate system; phones get larger lettering
+function stage(c,W){ const {x,w,h}=setup(c), k=w/W; x.scale(k,k); return {x,W,H:h/k,fs:clamp(14.5/k,20,36)}; }
+function txt(x,s,a,b,size,col=INK,align='left'){ x.font=`${size}px ${PEN}`; x.fillStyle=col; x.textAlign=align; x.textBaseline='middle'; x.fillText(s,a,b); }
+const anims=[]; function onFrame(node,fn){ const a={fn,vis:true}; anims.push(a); new IntersectionObserver(es=>es.forEach(e=>a.vis=e.isIntersecting),{rootMargin:'80px'}).observe(node); }
+function start(){ let p=performance.now(); const loop=n=>{ const dt=Math.min(.05,(n-p)/1000); p=n; anims.forEach(a=>a.vis&&a.fn(dt,n/1000)); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+// a row of buttons where one is chosen
+function pick(id,opts,fn,first){ const box=$(id), bs=opts.map(([k,label])=>{ const b=document.createElement('button'); b.type='button'; b.textContent=label; b.onclick=()=>choose(k); b.dataset.k=k; box.appendChild(b); return b; }); function choose(k){ bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k)); fn(k); } if(first!=null) choose(first); return choose; }
+const OUT='M96,236 C88,160 150,86 252,64 C350,44 452,56 532,104 C592,142 624,204 612,264 C604,302 580,322 548,326 C520,328 498,320 476,328 C446,344 404,366 352,373 C300,379 244,376 210,358 C186,346 172,330 176,312 C178,302 186,296 198,294 C170,292 132,290 116,282 C100,272 96,256 96,236Z';
+const SULCI=[['M200,293 C260,280 330,262 410,236 C420,230 428,222 432,212',3],['M352,50 C345,100 330,140 335,180 C338,205 330,225 322,250',2.6],['M300,58 C292,110 280,150 285,195 C287,215 280,235 276,256',1.6],['M404,60 C398,110 384,150 390,190 C392,205 386,222 382,238',1.6],['M288,112 C240,104 190,112 142,140',1.6],['M284,186 C240,180 190,190 140,212',1.6],['M396,150 C450,150 500,170 546,202',1.6],['M560,178 C576,220 580,260 570,300',1.6],['M230,318 C300,305 380,290 450,266 C482,256 510,262 532,282',1.8],['M240,350 C310,345 390,330 470,312',1.4],['M470,110 C480,130 500,140 520,150',1.3],['M160,250 C180,240 200,238 230,244',1.3]];
+// left hemisphere from the side, front of the head on the left
+function sideBrain(svg,under){ const g=el('g',{},svg);
+  el('path',{d:'M402,340 C410,384 412,420 414,470 L450,470 C450,430 452,392 470,350Z',fill:'#efd9cf',stroke:'#8d6a66','stroke-width':2},g);
+  el('path',{d:'M470,322 C500,312 560,310 604,324 C628,346 626,392 596,408 C560,424 500,422 470,400 C452,386 450,346 470,322Z',fill:'#efd9cf',stroke:'#8d6a66','stroke-width':2},g);
+  for(let i=0;i<6;i++) el('path',{d:`M${472+i*3},${342+i*12} C510,${334+i*13} 560,${334+i*13} ${606-i*5},${344+i*11}`,fill:'none',stroke:'#c9a49c','stroke-width':1.3},g);
+  el('path',{d:OUT,fill:'#fae8e2',stroke:'#8d6a66','stroke-width':2.6},g); if(under) under(el('g',{},g));
+  SULCI.forEach(([d,w])=>el('path',{d,fill:'none',stroke:'#c39a94','stroke-width':w,'stroke-linecap':'round','pointer-events':'none'},g)); return g; }
+$('copyBtn').onclick=()=>navigator.clipboard.writeText($('embedCode').textContent).then(()=>{ $('copyBtn').textContent='Copied'; setTimeout(()=>$('copyBtn').textContent='Copy',1500); });
+
+const SKIN='#f3dccb', EDGE='#7a5a50', BLUE='#2f6f9f', TEAL='#2f8a8a', RED='#c4533a', PURP='#7b5aa6', GOLD='#c98a1c';
+function stage(c,W){ const {x,w,h}=setup(c), k=w/W; x.scale(k,k); return {x,W,H:h/k,fs:clamp(15/k,24,36)}; }
+const line=(x,pts,w,col,dash)=>{ x.setLineDash(dash||[]); x.strokeStyle=col; x.lineWidth=w; x.beginPath(); pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])); x.stroke(); x.setLineDash([]); };
+const limbC=(x,pts,w)=>{ line(x,pts,w+6,EDGE); line(x,pts,w,SKIN); };
+const disc=(x,a,b,r,fill,stroke,w=3)=>{ x.beginPath(); x.arc(a,b,r,0,TAU); if(fill){ x.fillStyle=fill; x.fill(); } if(stroke){ x.strokeStyle=stroke; x.lineWidth=w; x.stroke(); } };
+// a nerve's firing, drawn as ticks sliding left
+function train(){ let ph=0,t=0,s=[]; return { step(dt,rate){ t+=dt; ph+=rate*dt; while(ph>=1){ ph-=1; s.push(t); } s=s.filter(q=>t-q<4); }, draw(x,a,b,w,h,col){ line(x,[[a,b],[a+w,b]],2,LINE); x.strokeStyle=col; x.lineWidth=3; x.beginPath(); s.forEach(q=>{ const X=a+w-(t-q)/4*w; x.moveTo(X,b); x.lineTo(X,b-h); }); x.stroke(); } }; }
+const toggle=(id,on,off,fn)=>{ const b=$(id); let v=b.getAttribute('aria-pressed')==='true'; b.onclick=()=>{ v=!v; b.setAttribute('aria-pressed',v); if(off) b.textContent=v?on:off; fn(v); }; };
+const put=(id,h)=>{ const e=$(id); if(e.dataset.h!==h){ e.dataset.h=h; e.innerHTML=h; } };
+// a head from above; the nose points up when a=0, eyes can turn on their own
+function topHead(x,cx,cy,r,a,eye=0){ x.save(); x.translate(cx,cy); x.rotate(a); [-1,1].forEach(k=>{ x.fillStyle=SKIN; x.strokeStyle=EDGE; x.lineWidth=3; x.beginPath(); x.ellipse(k*r*.98,r*.08,r*.13,r*.24,0,0,TAU); x.fill(); x.stroke(); });
+  x.fillStyle=SKIN; x.beginPath(); x.moveTo(-r*.15,-r*.98); x.quadraticCurveTo(0,-r*1.36,r*.15,-r*.98); x.fill(); x.stroke(); x.beginPath(); x.ellipse(0,0,r*.92,r*1.03,0,0,TAU); x.fill(); x.stroke();
+  x.fillStyle='#6b4a3a'; x.beginPath(); x.ellipse(0,r*.2,r*.86,r*.78,0,0,TAU); x.fill();
+  [-1,1].forEach(k=>{ x.save(); x.translate(k*r*.42,-r*.76); disc(x,0,0,r*.17,'#fff',EDGE,2.5); x.rotate(eye); disc(x,0,-r*.1,r*.08,'#2d3766'); x.restore(); }); x.restore(); }
+function curl(x,cx,cy,r,dir,col,w=6){ const s=-Math.PI/2-dir*.65,e=-Math.PI/2+dir*.65; x.strokeStyle=x.fillStyle=col; x.lineWidth=w; x.beginPath(); x.arc(cx,cy,r,s,e,dir<0); x.stroke(); x.save(); x.translate(cx+Math.cos(e)*r,cy+Math.sin(e)*r); x.rotate(e+(dir>0?Math.PI/2:-Math.PI/2)); x.beginPath(); x.moveTo(20,0); x.lineTo(-6,-13); x.lineTo(-6,13); x.fill(); x.restore(); }
+function sideHead(x,cx,cy,r,closed){ limbC(x,[[cx-r*.05,cy+r*.8],[cx-r*.1,cy+r*1.35]],r*.55); x.fillStyle='#fdf3ea'; x.strokeStyle=EDGE; x.lineWidth=3; x.beginPath(); x.moveTo(cx+r*.93,cy-r*.12); x.quadraticCurveTo(cx+r*1.3,cy+r*.16,cx+r*.9,cy+r*.24); x.fill(); x.stroke(); disc(x,cx,cy,r,'#fdf3ea'); x.beginPath(); x.arc(cx,cy,r,.27,TAU-.12); x.stroke();
+  x.fillStyle='#6b4a3a'; x.beginPath(); x.arc(cx,cy,r*1.02,Math.PI*.82,Math.PI*1.75); x.quadraticCurveTo(cx+r*.1,cy-r*.45,cx-r*.35,cy-r*.4); x.quadraticCurveTo(cx-r*.5,cy+r*.1,cx-r*.85,cy+r*.55); x.fill(); x.strokeStyle=INK; x.lineWidth=Math.max(3,r*.04); if(closed){ x.beginPath(); x.arc(cx+r*.55,cy-r*.16,r*.11,.3,Math.PI-.3); x.stroke(); } else disc(x,cx+r*.55,cy-r*.12,r*.07,INK); x.beginPath(); x.arc(cx+r*.55,cy+r*.36,r*.18,.3,2.2); x.stroke(); }
+const GREEN='#4d8a5a';
+// a mouse facing right (or left when k=-1); fat runs 0..1
+function mouse(x,cx,cy,k,fat,col='#b9b2ad',s=1){ x.save(); x.translate(cx,cy); x.scale(k*s,s); const w=78+fat*52,h=48+fat*46; x.strokeStyle='#d99aa2'; x.lineWidth=8; x.beginPath(); x.moveTo(-w+8,-16); x.bezierCurveTo(-w-50,-6,-w-40,-64,-w-88,-46); x.stroke(); x.fillStyle=col; x.strokeStyle='#55504d'; x.lineWidth=3.5; x.beginPath(); x.ellipse(0,-h+4,w,h,0,0,TAU); x.fill(); x.stroke(); const hx=w*.86,hy=-h*.95-8; disc(x,hx-18,hy-34,19,'#e8b9bd','#55504d',3.5); x.fillStyle=col; x.beginPath(); x.moveTo(hx-38,hy-22); x.quadraticCurveTo(hx+18,hy-44,hx+58,hy+12); x.quadraticCurveTo(hx+22,hy+36,hx-30,hy+30); x.fill(); x.beginPath(); x.moveTo(hx-30,hy-24); x.quadraticCurveTo(hx+18,hy-42,hx+58,hy+12); x.quadraticCurveTo(hx+24,hy+36,hx-22,hy+31); x.stroke(); disc(x,hx+12,hy-10,5.5,INK); disc(x,hx+58,hy+12,6.5,'#d9737f'); line(x,[[hx+42,hy+14],[hx+72,hy+30]],2,'#55504d'); line(x,[[hx+42,hy+12],[hx+76,hy+16]],2,'#55504d'); [-.45,.45].forEach(q=>{ x.fillStyle='#e8b9bd'; x.beginPath(); x.ellipse(q*w,1,19,8,0,0,TAU); x.fill(); x.stroke(); }); x.restore(); }
+const clock=m=>{ const h=Math.floor(m/60),q=m%60; return (h%12||12)+':'+String(q).padStart(2,'0')+(h<12?' am':' pm'); };
+
+/* ---------- 1. map ---------- */
+(()=>{ const s=$('mpS'); const g=el('g',{transform:'translate(-34 60) scale(.5)'},s); sideBrain(g); el('ellipse',{cx:128,cy:204,rx:17,ry:13,fill:GOLD,stroke:'#7a5210','stroke-width':2.5,'stroke-dasharray':'5 4'},s); el('text',{x:120,y:330,'font-size':20,fill:MUTED,'text-anchor':'middle'},s,'deep inside,'); el('text',{x:120,y:354,'font-size':20,fill:MUTED,'text-anchor':'middle'},s,'near the midline');
+  ['M142,194 L366,92','M142,212 L360,246'].forEach(d=>el('path',{d,stroke:'#d9b46a','stroke-width':2,fill:'none'},s));
+  el('path',{d:'M352,150 C360,70 470,34 590,44 C700,52 776,110 778,196 C780,244 742,268 706,266 C660,272 636,290 604,306 C596,326 598,346 600,366 L560,366 C562,344 558,324 546,308 C500,296 440,290 404,262 C366,236 346,200 352,150Z',fill:'#fbeedd',stroke:'#a5743a','stroke-width':3},s); el('ellipse',{cx:580,cy:396,rx:58,ry:32,fill:'#f3c9c0',stroke:'#8d6a66','stroke-width':3},s); el('text',{x:580,y:402,'font-size':19,'text-anchor':'middle',fill:'#6d4a46'},s,'pituitary'); el('path',{d:'M372,276 C392,264 424,280 452,300 C440,318 396,312 372,296Z',fill:'#f7e6a8',stroke:'#8f7a2c','stroke-width':2.5},s); el('text',{x:376,y:338,'font-size':18,fill:'#8f7a2c'},s,'optic nerves cross');
+  const R={poa:['preoptic area',408,162,44,48,'#c4533a','<b>Temperature.</b> It senses warmth and orders sweating or shivering. It also helps start sleep.'],scn:['suprachiasmatic nucleus',446,254,24,19,'#7b5aa6','<b>The body clock.</b> It sits right on top of the crossing optic nerves, gets news about daylight from the eyes, and keeps the rest of the body on a day of about 24 hours.'],pvn:['paraventricular nucleus',528,112,46,34,'#4a6fb5','<b>The big output desk.</b> It starts the stress hormone response, releases oxytocin and vasopressin, and acts as a fullness center.'],arc:['arcuate nucleus',574,276,40,19,'#c98a1c','<b>Hunger and body weight.</b> Hormones in the blood reach it easily. The two rival cell groups below live here.'],vmh:['ventromedial nucleus',574,206,40,32,'#4d8a5a','<b>Energy use, defense and mating.</b> In 1940, damage around here made rats eat without stopping, and it became known as the "satiety center". The real story turned out to involve several neighbors.'],lh:['lateral hypothalamus',674,152,62,46,'#b0527c','<b>Wakefulness and wanting.</b> It drives animals to seek food. It also makes <b>orexin</b>, which keeps you awake. Losing the orexin cells causes narcolepsy.']},E={};
+  for(const k in R){ const [n,a,b,c,d,col]=R[k]; E[k]=el('ellipse',{cx:a,cy:b,rx:c,ry:d,fill:col,stroke:col,'stroke-width':3,'fill-opacity':.25,style:'cursor:pointer'},s); }
+  const ch=pick('mpPick',Object.entries(R).map(([k,q])=>[k,q[0]]),k=>{ for(const j in E) E[j].setAttribute('fill-opacity',j===k?.85:.2); $('mpSay').innerHTML=R[k][6]; },'arc'); for(const k in E) E[k].onclick=()=>ch(k); })();
+
+/* ---------- 2. a day ---------- */
+(()=>{ const c=$('dyC'),M=[[8,'Breakfast','dyB'],[12.5,'Lunch','dyL'],[18.5,'Dinner','dyD']],on=[true,true,true]; const last=t=>{ let m=-5; M.forEach(([h],i)=>{ if(on[i]&&h<=t) m=h; }); return m; };
+  const gh=t=>{ const s=t-last(t); let v=.2+.36*(1-Math.exp(-s/5)); M.forEach(([h],i)=>{ const e=Math.exp(-(((t-h)/.95)**2)); if(on[i]&&t>h) v+=.36*Math.exp(-(t-h)/.4); else v+=.36*e; }); if(s<5&&last(t)>0) v+=.36*(1-Math.exp(-(s+13-5)/5)-.0)*Math.exp(-s/.4)*.7; return Math.min(1,v); }, ins=t=>{ let v=.08; M.forEach(([h],i)=>{ const s=t-h; if(on[i]&&s>0) v+=.72*(s/.75)*Math.exp(1-s/.75); }); return Math.min(1,v); };
+  const show=()=>{ const m=+$('dyT').value,t=m/60; $('dyOut').textContent=clock(m); let h=''; M.forEach(([a,n],i)=>{ const d=t-a; if(h) return; if(d>-1.1&&d<0) h=`Almost ${n.toLowerCase()} time. Ghrelin is climbing <b>before</b> the meal, because the body has learned the schedule.`; else if(d>=0&&d<1.6&&on[i]) h=`${n} went down well. Ghrelin drops, and <b>insulin</b> rises to move sugar out of the blood and into cells.`; else if(d>=0&&d<2.4&&!on[i]) h=d<.8?`No ${n.toLowerCase()} today. This is the peak of the wave, and it's an unpleasant one.`:'The hunger is <b>fading by itself</b>, even though nothing was eaten. Ghrelin follows the clock as well as the stomach.'; }); $('dySay').innerHTML=h||(t<6.9?'Early morning. Not much is happening yet.':gh(t)>.52?'It\'s been a while since the last meal, so ghrelin sits higher than usual, even between waves.':'Between meals. Things are fairly calm.'); };
+  M.forEach(([, ,id],i)=>toggle(id,'','',v=>{ on[i]=v; show(); })); $('dyT').oninput=show; show();
+  onFrame(c,()=>{ const {x,H,fs}=stage(c,1000),X=t=>60+(t-6)/17*900,Y=v=>H-84-v*(H-190),T=+$('dyT').value/60; line(x,[[60,H-84],[960,H-84]],2.5,'#8a8790'); [6,9,12,15,18,21].forEach(h=>txt(x,h===12?'noon':(h%12)+(h<12?' am':' pm'),X(h),H-56,fs*.92,MUTED,h===6?'left':'center'));
+    M.forEach(([h,n],i)=>{ line(x,[[X(h),70],[X(h),H-84]],2,on[i]?GREEN:LINE,on[i]?0:[7,9]); const a=X(h),b=44; if(on[i]){ disc(x,a,b,25,'#fff',GREEN,4); disc(x,a,b,14,'#e7b96a'); } else { disc(x,a,b,25,null,'#c9c5bd',3); txt(x,'skipped',a+34,b,fs*.9,MUTED); } });
+    [[ins,BLUE],[gh,RED]].forEach(([f,col])=>{ const go=(a,b,al)=>{ x.globalAlpha=al; x.strokeStyle=col; x.lineWidth=5; x.beginPath(); for(let t=a,i=0;t<=b;t+=.04,i++) i?x.lineTo(X(t),Y(f(t))):x.moveTo(X(t),Y(f(t))); x.stroke(); x.globalAlpha=1; }; go(6,T,1); go(T,23,.16); disc(x,X(T),Y(f(T)),10,col); }); txt(x,'ghrelin (hunger)',60,H-20,fs,RED); txt(x,'insulin',420,H-20,fs,BLUE); }); })();
+
+/* ---------- 3. rival cells ---------- */
+(()=>{ const s=$('arS'); let G=false,D=false; const W=(d,col)=>el('path',{d,fill:'none',stroke:col,'stroke-width':4,'stroke-linecap':'round'},s),T=(x,y,t,col=INK,a='middle',z=22)=>el('text',{x,y,'font-size':z,fill:col,'text-anchor':a},s,t),arrow=(x,y,r,col)=>el('path',{d:'M0,0 L-16,-9 L-16,9Z',fill:col,transform:`translate(${x} ${y}) rotate(${r})`},s),bar=(x,y,r,col)=>el('path',{d:'M0,-13 V13',stroke:col,'stroke-width':6,'stroke-linecap':'round',transform:`translate(${x} ${y}) rotate(${r})`},s);
+  const gL=W('M130,84 C200,84 236,104 282,132',RED); arrow(290,137,32,RED); const lA=W('M138,226 C200,220 240,206 284,184',GREEN); bar(288,182,-28,GREEN); const lP=W('M138,236 C200,246 240,262 280,288',GREEN); arrow(290,294,32,GREEN); const dP=W('M138,384 C200,380 244,362 286,336',PURP); arrow(294,331,-32,PURP);
+  const AP=W('M352,214 L352,262','#c98a1c'); bar(352,264,90,'#c98a1c'); const Aout=W('M412,164 C480,166 520,182 566,210','#c98a1c'); bar(570,212,32,'#c98a1c'); const Pout=W('M412,314 C480,312 520,284 562,256',BLUE); arrow(570,250,-36,BLUE);
+  T(70,78,'ghrelin',RED); T(70,102,'from the stomach',MUTED,'middle',17); T(70,226,'leptin',GREEN); T(70,250,'from fat',MUTED,'middle',17); T(70,380,'GLP-1 drug',PURP); const a=el('circle',{cx:352,cy:160,r:54,fill:'#c98a1c',stroke:'#7a5210','stroke-width':3},s),p=el('circle',{cx:352,cy:318,r:54,fill:BLUE,stroke:'#1b4566','stroke-width':3},s); T(352,158,'AgRP'); T(352,182,'eat!',INK,'middle',19); T(352,316,'POMC'); T(352,340,'stop',INK,'middle',19); const f=el('circle',{cx:632,cy:230,r:62,fill:GREEN,stroke:'#2c5636','stroke-width':3},s); T(632,226,'fullness'); T(632,250,'center'); 
+  T(632,356,'appetite',INK); el('rect',{x:522,y:370,width:220,height:24,rx:12,fill:'#fff',stroke:INK,'stroke-width':2},s); const b=el('rect',{x:524,y:372,width:100,height:20,rx:10,fill:RED},s); let cur=[.4,.5,.5,.5],tg=cur.slice();
+  const show=()=>{ const F=+$('arF').value/100,L=Math.min(F,.62); $('arOut').textContent=F<.2?'very low':F<.62?'typical':'high'; const A=clamp(.4+(G?.42:0)-(L-.45)*1.1-(D?.14:0),.05,1),P=clamp(.5-(G?.26:0)+(L-.45)*.9+(D?.38:0),.05,1); tg=[A,P,clamp(.5+(P-A)*.6,.05,1),clamp(.46+(A-P)*.36-(D?.04:0),.08,1)]; gL.setAttribute('opacity',G?1:.25); dP.setAttribute('opacity',D?1:.15); [lA,lP].forEach(q=>q.setAttribute('stroke-width',1.5+L*8));
+    let h=F<.2?'Fat stores are low, so <b>leptin</b> has fallen. AgRP cells are free to shout, and POMC cells go quiet. This is a powerful state. It\'s much of the reason that weight lost by dieting tends to come back.':F>=.62?'More fat makes more leptin, but the brain\'s response <b>levels off</b>. This is called <b>leptin resistance</b>. The system defends against losing weight far better than against gaining it.':'A steady middle. Leptin tells the brain there\'s fuel in storage.'; if(G) h+=' An empty stomach adds <b>ghrelin</b>, which excites AgRP cells. Notice that AgRP cells also <b>directly quiet</b> their rivals.'; if(D) h+=' Drugs like <b>semaglutide</b> copy a gut hormone released after meals. They excite POMC cells and act on the brainstem too. In a large trial, people lost about 15% of their body weight in 68 weeks.'; $('arSay').innerHTML=h; };
+  $('arF').oninput=show; toggle('arG','Empty stomach','Empty stomach',v=>{ G=v; show(); }); toggle('arD','Take a GLP-1 drug','Take a GLP-1 drug',v=>{ D=v; show(); }); show();
+  onFrame(s,dt=>{ cur=cur.map((v,i)=>v+(tg[i]-v)*Math.min(1,Math.max(0,dt)*4)); [a,p,f].forEach((e,i)=>e.setAttribute('fill-opacity',.08+cur[i]*.8)); b.setAttribute('width',216*cur[3]); Aout.setAttribute('stroke-width',1.5+cur[0]*8); AP.setAttribute('stroke-width',1.5+cur[0]*8); Pout.setAttribute('stroke-width',1.5+cur[1]*8); }); })();
+
+/* ---------- 4. mice ---------- */
+(()=>{ const c=$('miC'); const K={wt:['ordinary',.12,'#b9b2ad'],ob:['strain A',1,'#d8c3a0'],db:['strain B',1,'#9a8f8a']}, P={a:['ob','wt','Strain A with an ordinary mouse',[.45,.12],'The strain A mouse <b>ate less and lost weight</b>. Something in its partner\'s blood told it to stop. So strain A <b>can hear</b> the signal but can\'t <b>make</b> it.'],b:['db','wt','Strain B with an ordinary mouse',[1,-.12],'The strain B mouse didn\'t change, but the <b>ordinary mouse stopped eating and starved</b>. Strain B\'s blood must be flooded with the signal. It <b>makes</b> plenty but can\'t <b>hear</b> it.'],c:['db','ob','Strain B with strain A',[1,-.02],'The strain A mouse <b>stopped eating and starved</b>, and strain B carried on. That fits perfectly. B is full of a signal it can\'t hear, and A hears it loud and clear.']};
+  let k='a',t=-1,f=[1,.12]; const reset=()=>{ t=-1; f=[K[P[k][0]][1],K[P[k][1]][1]]; $('miGo').disabled=false; $('miSay').innerHTML=k==='a'?'One mouse never stops eating and one is ordinary. Who will change?':k==='b'?'This looks like the same experiment. Is it?':'Two mice that never stop eating. What could possibly happen?'; }; pick('miPick',Object.entries(P).map(([q,v])=>[q,v[2]]),q=>{ k=q; reset(); },'a'); $('miGo').onclick=()=>{ t=0; $('miGo').disabled=true; $('miSay').innerHTML='Their blood is mixing...'; };
+  onFrame(c,(dt,now)=>{ dt=Math.max(0,dt); const {x,H,fs}=stage(c,1000),p=P[k],by=H-96; if(t>=0){ const o=t; t+=dt; const u=clamp((t-1)/3.6,0,1),e=u*u*(3-2*u); f=[0,1].map(i=>lerp(K[p[i]][1],p[3][i],e)); if(o<4.4&&t>=4.4) $('miSay').innerHTML=p[4]; }
+    line(x,[[30,by+10],[970,by+10]],3,'#bdb8ae'); if(t>=0){ x.strokeStyle='#c4533a'; x.lineWidth=34; x.beginPath(); x.moveTo(330,by-54); x.quadraticCurveTo(500,by-86,670,by-54); x.stroke(); x.strokeStyle='#f0b3a5'; x.lineWidth=26; x.stroke(); }
+    const make=q=>q==='wt'?3:q==='db'?11:0; mouse(x,250,by,1,f[0],K[p[0]][2]); mouse(x,750,by,-1,f[1],K[p[1]][2]);
+    [0,1].forEach(i=>{ const n=make(p[i]),dir=i?-1:1; for(let j=0;j<n;j++){ const a=(now*.22+j/n+i*.13)%1; const X0=i?750:250; if(t<0||j%3===2){ const q=j*2.4+now*.5; disc(x,X0+Math.cos(q)*44,by-52+Math.sin(q*1.3)*24,7,GREEN,'#fff',2); } else { const X=X0+dir*a*500,Y=by-52-Math.sin(a*Math.PI)*18; disc(x,X,Y,7,GREEN,'#fff',2); } } });
+    [0,1].forEach(i=>{ const X=i?750:250; txt(x,K[p[i]][0],X,H-56,fs*1.05,INK,'center'); const m=f[i]-K[p[i]][1]; if(t>4.4) txt(x,m<-.05?(f[i]<.05?'starving':'slimming down'):'no change',X,H-20,fs*.95,m<-.05?RED:MUTED,'center'); }); disc(x,34,26,8,GREEN,'#fff',2); txt(x,'mystery "stop eating" signal',52,27,fs,GREEN); }); })();
+
+/* ---------- 5. sight of food ---------- */
+(()=>{ const c=$('seC'); let st='hungry',a=1,h=[],acc=0,jar=0; const S={hungry:[1,'This mouse hasn\'t eaten since yesterday. Its hunger neurons are firing hard.'],food:[.28,'The neurons went quiet <b>within seconds</b>, before a single bite. The brain is <b>predicting</b> that food is coming. Now take the food away.'],gone:[1,'The food is gone, and the hunger neurons <b>come right back</b>. They were only quiet on credit.'],ate:[.12,'Now it has eaten, and the signals from the gut confirm it. The neurons <b>stay</b> quiet. Thirst neurons play the same trick, which is why a drink satisfies you long before the water reaches your blood.']};
+  const go=k=>{ st=k; $('seSay').innerHTML=S[k][1]; $('seShow').disabled=k==='food'; $('seTake').disabled=k!=='food'; $('seEat').disabled=k!=='food'; }; $('seShow').onclick=()=>go('food'); $('seTake').onclick=()=>go('gone'); $('seEat').onclick=()=>go('ate'); go('hungry');
+  onFrame(c,dt=>{ dt=Math.max(0,dt); const {x,H,fs}=stage(c,1000); a+=(S[st][0]-a)*Math.min(1,dt*2.6); acc+=dt; if(acc>.04){ acc=0; h.push(clamp(a+(Math.random()-.5)*.16*(a+.15),0,1.1)); if(h.length>260) h.shift(); } jar+=((st==='food'||st==='ate'?1:0)-jar)*Math.min(1,dt*7); const gy=236; line(x,[[60,gy+10],[940,gy+10]],3,'#bdb8ae'); mouse(x,330,gy,1,st==='ate'?.3:.12,'#b9b2ad',1.15);
+    if(jar>.02){ x.save(); x.globalAlpha=jar; x.translate(690,gy+6); x.fillStyle='#d9a45a'; x.strokeStyle='#6b4326'; x.lineWidth=3.5; x.beginPath(); x.roundRect(-52,-104,104,104,14); x.fill(); x.stroke(); x.fillStyle='#c4533a'; x.beginPath(); x.roundRect(-58,-126,116,28,8); x.fill(); x.stroke(); x.fillStyle='#fff8ea'; x.fillRect(-52,-76,104,48); x.strokeRect(-52,-76,104,48); x.restore(); x.globalAlpha=jar; txt(x,'peanut',690,gy-58,22,'#6b4326','center'); txt(x,'butter',690,gy-36,22,'#6b4326','center'); x.globalAlpha=1; }
+    const Y=v=>H-34-v*(H-330); line(x,[[270,H-26],[980,H-26]],2,LINE); x.strokeStyle=GOLD; x.lineWidth=4; x.beginPath(); h.forEach((v,i)=>{ const X=270+i/260*710; i?x.lineTo(X,Y(v)):x.moveTo(X,Y(v)); }); x.stroke(); txt(x,'hunger neurons',24,H-90,fs,'#8f6212'); }); })();
+
+/* ---------- 6. thermostat ---------- */
+(()=>{ const c=$('heC'); let flu=false,T=37,sick=false; const show=()=>{ const o=+$('heO').value; $('heOut').textContent=o+' °C'; };
+  $('heO').oninput=show; toggle('heF','Catch the flu','Catch the flu',v=>{ flu=v; $('heF').textContent=v?'Get better':'Catch the flu'; }); show();
+  onFrame(c,(dt,now)=>{ dt=Math.max(0,dt); const {x,H,fs}=stage(c,1000),o=+$('heO').value,set=flu?39:37,err=set-T,act=clamp(err*2.6,-1,1); T+=dt*.55*((o-24)/26+1.4*act); const cold=clamp(act,0,1),hot=clamp(-act,0,1); if(flu) sick=true; else if(hot<.3) sick=false;
+    put('heSay',flu?(err>.6?'The infection has moved the <b>target up</b> to 39 °C. At 37 °C the body now counts as too cold, so this person shivers and piles on blankets while their temperature climbs. That\'s why a fever starts with <b>chills</b>.':'The body has reached its new target. A moderate fever may help fight the infection. Drugs like ibuprofen bring the target back down by blocking <b>prostaglandins</b>. Now press "Get better".'):sick?'The target is back at 37 °C, but the body is still hot. Now it dumps heat, and this person <b>sweats</b>. The fever has "broken".':cold>.35?'It\'s cold. Blood vessels in the skin squeeze shut to save heat, muscles <b>shiver</b> to make more, and you want a coat. Wanting a coat is part of the system too.':hot>.35?'It\'s hot. Blood vessels in the skin open, the face flushes, and <b>sweat</b> carries heat away as it dries.':'Comfortable. Only small adjustments are needed.');
+    x.fillStyle=o<12?`rgba(120,170,215,${.12+(12-o)/60})`:o>28?`rgba(240,150,70,${.08+(o-28)/70})`:'#faf7f0'; x.beginPath(); x.roundRect(8,8,560,H-16,16); x.fill(); if(o<4) for(let i=0;i<22;i++) disc(x,20+((i*137+Math.sin(now+i)*14)%540),(i*83+now*46)%(H-30)+14,4.5,'#fff'); if(o>32){ disc(x,86,86,40,'#f2c744','#a57f1d',3); for(let i=0;i<9;i++){ const a=i/9*TAU+now*.2; line(x,[[86+Math.cos(a)*52,86+Math.sin(a)*52],[86+Math.cos(a)*68,86+Math.sin(a)*68]],5,'#e0a72e'); } }
+    x.save(); x.beginPath(); x.roundRect(8,8,560,H-16,16); x.clip(); const j=RM?0:cold*Math.sin(now*46)*4; x.translate(j,0); x.fillStyle=flu&&err>.4||(!flu&&cold>.35)?'#4a5a9c':'#8fb0c4'; x.strokeStyle=EDGE; x.lineWidth=3.5; x.beginPath(); x.moveTo(140,H+10); x.bezierCurveTo(140,390,210,356,290,356); x.bezierCurveTo(370,356,440,390,440,H+10); x.fill(); x.stroke(); sideHead(x,290,212,112); if(hot>.05){ const g=x.createRadialGradient(352,236,8,352,236,74); g.addColorStop(0,`rgba(225,70,50,${hot*.5})`); g.addColorStop(1,'rgba(225,70,50,0)'); x.save(); x.beginPath(); x.arc(290,212,110,0,TAU); x.clip(); x.fillStyle=g; x.fillRect(270,150,140,170); x.restore(); } if(hot>.2) for(let i=0;i<6;i++){ const u=(now*.5+i*.37)%1,a=[250,300,350,385,330,392][i]; x.globalAlpha=(1-u)*hot; x.fillStyle='#5aa6d6'; const yy=128+(i%3)*42+u*120; x.beginPath(); x.moveTo(a,yy-13); x.quadraticCurveTo(a+11,yy+4,a,yy+8); x.quadraticCurveTo(a-11,yy+4,a,yy-13); x.fill(); x.globalAlpha=1; } x.restore(); if(cold>.3&&!RM){ x.strokeStyle='#4a8cc8'; x.lineWidth=5; [-1,1].forEach(k=>[0,1].forEach(m=>{ x.beginPath(); const a=290+k*(168+m*24); x.moveTo(a,170); x.quadraticCurveTo(a+k*14,190,a,210); x.quadraticCurveTo(a-k*14,230,a,250); x.stroke(); })); }
+    const X=690,y0=H-92,Y=v=>y0-34-(v-35.5)/5*(H-190); x.fillStyle='#fff'; x.strokeStyle='#55504d'; x.lineWidth=4; x.beginPath(); x.roundRect(X-19,34,38,y0-34,19); x.fill(); x.stroke(); disc(x,X,y0,38,RED,'#55504d',4); x.fillStyle=RED; x.fillRect(X-10,Y(T),20,y0-Y(T)); [36,37,38,39,40].forEach(v=>{ line(x,[[X+22,Y(v)],[X+36,Y(v)]],3,'#8a8790'); }); line(x,[[X-34,Y(set)],[X+50,Y(set)]],5,PURP); txt(x,'target '+set+'°',X+60,Y(set)-2,fs,PURP); txt(x,'body '+T.toFixed(1)+'°',X+60,y0,fs*1.1,RED); }); })();
+
+/* ---------- 7. thirst ---------- */
+(()=>{ const c=$('thC'); let s=.12,gulp=0,store=0,v=.12,h=[],acc=0,last='',tl=99; const say=()=>{ const th=s-gulp; put('thSay',last==='drink'&&tl<4?'Ahh. The thirst is gone, but look at the top line. The blood is <b>still salty</b>. Your brain counted the gulps and trusted that the water was on its way.':last==='drink'&&store>.05?'Now the water is reaching the blood, and the saltiness finally comes down.':last==='chip'&&s>.3?'Salt pulls water out of cells, including the <b>sensor cells</b> beside the hypothalamus. They shrink and fire. You\'re thirsty, and vasopressin is up, so the kidneys save water and the urine turns <b>dark</b>.':last==='run'&&s>.3?'Sweat is mostly water, so what stays behind in the blood is saltier. You also lose <b>volume</b>, which is a second thirst signal that works through the kidneys and the hormone angiotensin.':s>.4?'Still salty. A drink would help.':'All in balance. Your blood\'s saltiness is held within a percent or two.'); };
+  $('thChip').onclick=()=>{ s=Math.min(1,s+.42); last='chip'; tl=0; }; $('thRun').onclick=()=>{ s=Math.min(1,s+.34); last='run'; tl=0; }; $('thDrink').onclick=()=>{ gulp=Math.max(0,s-.05); store=Math.max(0,s-.08); last='drink'; tl=0; };
+  onFrame(c,dt=>{ dt=Math.max(0,dt); const {x,H,fs}=stage(c,1000); tl+=dt; if(store>0&&tl>3){ const d=Math.min(store,dt*.2); store-=d; s-=d; gulp=Math.max(0,gulp-d); } s=Math.max(.08,s); if(store<=0) gulp=Math.max(0,gulp-dt*.2); const thr=clamp(s-gulp,.03,1); v+=(clamp(s-gulp*.45,.05,1)-v)*Math.min(1,dt*2); acc+=dt; if(acc>.05){ acc=0; h.push([s,h.length?lerp(h[h.length-1][1],thr,.3):thr,v]); if(h.length>280) h.shift(); } say();
+    const g=(H-40)/3; [['blood saltiness',RED],['thirst',BLUE],['vasopressin',PURP]].forEach(([n,col],i)=>{ const y=(i+1)*g-14; line(x,[[250,y],[790,y]],2,LINE); x.strokeStyle=col; x.lineWidth=5; x.beginPath(); h.forEach((q,k)=>{ const X=250+k/280*540,Y=y-q[i]*(g-50); k?x.lineTo(X,Y):x.moveTo(X,Y); }); x.stroke(); txt(x,n,24,y-30,fs,col); });
+    const d=clamp(v,0,1),col=`rgb(${Math.round(lerp(250,205,d))},${Math.round(lerp(243,140,d))},${Math.round(lerp(196,30,d))})`; const X=900,y0=H/2+90; x.fillStyle=col; x.beginPath(); x.moveTo(X-48,y0-110); x.lineTo(X-40,y0); x.quadraticCurveTo(X,y0+14,X+40,y0); x.lineTo(X+48,y0-110); x.fill(); x.strokeStyle='#8a8790'; x.lineWidth=4; x.beginPath(); x.moveTo(X-58,y0-170); x.lineTo(X-40,y0); x.quadraticCurveTo(X,y0+14,X+40,y0); x.lineTo(X+58,y0-170); x.stroke(); txt(x,'urine',X,y0+44,fs,'#8f7a2c','center'); }); })();
+
+start();
+})();
+</script>
+</body>
+</html>
