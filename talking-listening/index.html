@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talking and Listening</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Follow a word from idea to mouth in 600 milliseconds, hear a word being recognized before it ends, change someone&#x27;s voice in their own headphones, trip up a speaker with an echo, and find out how people answer each other so fast.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#242229;--muted:#5d5a63;--line:#d8d5ce;--accent:#4a5a9c;--soft:#f5f3ee;--pen:"Patrick Hand","Segoe Print",cursive;--script:"Caveat","Bradley Hand","Segoe Print",cursive;--read:Georgia,"Times New Roman",serif}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;font-size:clamp(17px,1.2vw,22px)}
+  body{margin:0;background:#fff;color:var(--ink);font-family:var(--read);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1240px;margin:0 auto;padding:16px 24px 40px}
+  .back{font-size:.85rem;color:var(--muted);text-decoration:none}.back:hover{text-decoration:underline}
+  a{color:var(--accent)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  h1{margin:0;line-height:0}h1 svg{display:block;width:100%;height:auto;overflow:visible}
+  .intro{font-size:1.12rem;max-width:42em;margin:10px auto 0}
+  section{padding:54px 0 10px}
+  h2{font-family:var(--pen);font-weight:400;font-size:clamp(30px,3vw,48px);line-height:1.1;margin:0 0 10px}
+  h3{font-family:var(--pen);font-weight:400;font-size:1.5rem;line-height:1.15;margin:0 0 6px}
+  section>p{max-width:44em;margin:0 0 16px}
+  .two{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);gap:34px;align-items:start}
+  .two.mid{align-items:center}
+  svg,canvas{display:block;width:100%}svg{height:auto}
+  svg text{font-family:var(--pen)}
+  h1 svg text{font-family:var(--script);font-weight:500;letter-spacing:5px}
+  canvas{touch-action:pan-y}
+  .chips{display:flex;flex-wrap:wrap;gap:8px 9px;align-items:center;margin:0 0 14px;font-family:var(--pen);font-size:1.05rem}
+  .chips>span{color:var(--muted)}
+  button{font-family:var(--pen);font-size:1.05rem;color:var(--ink);background:none;border:1.3px solid var(--line);border-radius:9px;padding:4px 14px;cursor:pointer}
+  button:hover{border-color:var(--ink)}
+  button[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,transparent)}
+  button.go{background:var(--accent);border-color:var(--accent);color:#fff}
+  button:disabled{opacity:.45;cursor:default}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .say{font-family:var(--pen);font-size:1.22rem;line-height:1.36;margin:0 0 10px}
+  .say b{font-weight:400;color:var(--accent)}
+  .side p{margin:0 0 10px}
+  .slide{display:flex;gap:12px;align-items:center;font-family:var(--pen);font-size:1.05rem;margin:10px 0}
+  .slide input{flex:1;min-width:120px;accent-color:var(--accent);height:28px}
+  .slide output{min-width:5em}
+  .small{font-size:.8rem;color:var(--muted);max-width:56em}
+  .foot{margin-top:60px;padding-top:14px;border-top:1px solid var(--line);font-size:.74rem;color:var(--muted)}.foot p{margin:0 0 8px}
+  .embed{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}.embed code{flex:1;min-width:0;font-size:.68rem;overflow-wrap:anywhere;border:1px solid var(--line);padding:5px 8px}
+  .embed button{font-size:.8rem;padding:3px 10px}
+  .refbox summary{cursor:pointer}.refs{padding-left:18px;margin:6px 0}
+  @media (max-width:860px){.two{grid-template-columns:minmax(0,1fr);gap:16px}.wrap{padding:12px 16px 30px}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">&larr; All NeuroSims</a>
+  <h1><span class="sr">Talking and Listening</span>
+    <svg viewBox="0 0 1200 185" aria-hidden="true"><defs><linearGradient id="titleInk" x1="0" x2="1"><stop offset="0.00" stop-color="#7b5aa6"/><stop offset="0.33" stop-color="#b0527c"/><stop offset="0.67" stop-color="#c4533a"/><stop offset="1.00" stop-color="#c98a1c"/></linearGradient>
+      <path id="titleArc" d="M40 140 C280 84 470 168 690 122 S1010 84 1160 142"><animate attributeName="d" dur="9s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1" values="M40 140 C280 84 470 168 690 122 S1010 84 1160 142;M40 134 C290 100 480 150 690 128 S1000 100 1160 150;M40 140 C280 84 470 168 690 122 S1010 84 1160 142"/></path></defs>
+      <text fill="url(#titleInk)" style="font-size:112px"><textPath href="#titleArc" startOffset="50%" text-anchor="middle">Talking and Listening</textPath></text></svg></h1>
+  <p class="intro">We often treat speaking and understanding as two separate skills. In practice they run as a loop. You listen to yourself while you talk, you guess what others will say while you listen, and you plan your answer before they've finished.</p>
+
+  <section id="name"><h2>Six tenths of a second</h2>
+    <p>Naming a picture takes about 600 milliseconds, and your brain does the job in steps. Drag through time or press play.</p>
+    <div class="chips" id="nmPic"><span>Show a picture of</span></div>
+    <div class="chips"><button class="go" id="nmPlay" type="button">Play</button><button id="nmTot" type="button" aria-pressed="false">Tip of the tongue</button></div>
+    <div class="slide"><label for="nmT">Time</label><input type="range" id="nmT" min="0" max="600" value="0"><output id="nmOut"></output></div>
+    <div class="two mid"><svg id="nmS" viewBox="80 26 560 450" role="img" aria-label="The left side of the brain, with the area at work highlighted"></svg>
+      <div class="side"><svg id="nmPicS" viewBox="0 0 200 130" style="max-width:190px" role="img" aria-label="The picture being named"></svg><p class="say" id="nmSay" aria-live="polite"></p></div></div>
+    <p class="small">Times are averages pooled from many studies. The steps overlap more than this picture suggests, and scientists still debate how strictly one waits for the next.</p>
+  </section>
+
+  <section id="hear"><h2>Going the other way</h2>
+    <p>Speech arrives a sliver at a time, and your brain doesn't wait for the end. Every word that fits what you've heard so far starts to wake up. Then the misfits drop out.</p>
+    <div class="chips" id="hrW"><span>Someone says</span></div>
+    <div class="slide"><label for="hrT">Heard so far</label><input type="range" id="hrT" min="0" max="100" value="30"><output id="hrOut"></output></div>
+    <div class="two mid"><canvas id="hrC" style="aspect-ratio:16/9" aria-label="A graph of how strongly four words compete while a word is being heard"></canvas><p class="say" id="hrSay" aria-live="polite"></p></div>
+    <p class="small">Curves are drawn after a study that tracked people's eyes while they looked at pictures of the competing words. Their eyes drifted to the wrong pictures for a moment, in this same pattern.</p>
+  </section>
+
+  <section id="shift"><h2>Your mouth listens to your ears</h2>
+    <p>When you say a word, your brain also predicts how it should sound. Then it checks. In this experiment, a person says "head" into a microphone, and a computer changes the vowel before it reaches their headphones, fast enough that they don't notice a delay.</p>
+    <div class="chips"><button class="go" id="shSay1" type="button">Say "head"</button><button id="shTen" type="button">Say it 10 times</button><button id="shOn" type="button" aria-pressed="false">Computer changes the vowel</button><button id="shReset" type="button">Start over</button></div>
+    <div class="two mid"><canvas id="shC" style="aspect-ratio:16/11" aria-label="A person in headphones, above a graph of the vowel they say and the vowel they hear"></canvas><p class="say" id="shSay" aria-live="polite"></p></div>
+    <p>Brain scans of people doing this show extra activity in <b>auditory cortex</b>, which flags the mismatch, and in <b>frontal areas</b> that correct the movement. A region at the back of the left Sylvian fissure, often called <b>Spt</b>, seems to help translate between sound and mouth.</p>
+  </section>
+
+  <section id="echo"><h2>Talk with an echo</h2>
+    <p>Now keep the voice normal but play it back late. A small delay is harmless. At around a fifth of a second, about the length of a syllable, most people start to stumble.</p>
+    <div class="slide"><label for="ecD">Delay</label><input type="range" id="ecD" min="0" max="600" step="10" value="0"><output id="ecOut"></output></div>
+    <div class="two mid"><canvas id="ecC" style="aspect-ratio:16/7.2" aria-label="What comes out of the mouth, and what arrives at the ears"></canvas><p class="say" id="ecSay" aria-live="polite"></p></div>
+    <p>Some people who stutter find the opposite: a delayed or shifted voice can make their speech <b>smoother</b>, though it varies a lot and doesn't help everyone.</p>
+  </section>
+
+  <section id="editor"><h2>The editor in your head</h2>
+    <p>You also check words <b>before</b> you say them. In the lab, researchers can tempt people into swapping sounds, so that "darn bore" comes out as "barn door." When the swap would produce something embarrassing, people make the slip <b>less often</b>. Their skin still sweats as if they'd nearly said it. Something caught the mistake on its way out.</p>
+    <p>You can see the inner check in everyday speech too. People sometimes stop themselves partway through the wrong word, "turn le... right," sooner than they could have heard and reacted to their own voice.</p>
+  </section>
+
+  <section id="turn"><h2>How do you answer so fast?</h2>
+    <p>Across languages, the usual gap between one person finishing and the next one starting is only about <b>200 milliseconds</b>. But getting even one word ready takes about 600. Move the moment when the listener starts planning.</p>
+    <div class="slide"><label for="tnS">Starts planning</label><input type="range" id="tnS" min="900" max="2200" step="20" value="2050"><output id="tnOut"></output></div>
+    <div class="two mid"><canvas id="tnC" style="aspect-ratio:16/7.2" aria-label="A timeline of one person asking and the other listening, planning and answering"></canvas><p class="say" id="tnSay" aria-live="polite"></p></div>
+    <p>When someone tells a story in one scanner and someone else listens in another, the listener's brain activity follows the speaker's a moment later. In some areas it even runs <b>ahead</b>, as if the listener were predicting. The better the match, the better the listener understood.</p>
+    <p>Speaking and listening share much of the same machinery, which you can explore in <a href="../language/">Language in the Brain</a>. For how sound gets there, visit <a href="../hearing/">the hearing page</a>.</p>
+  </section>
+  <footer class="foot">
+    <p class="embed"><span>Embed:</span>
+      <code id="embedCode">&lt;iframe src="https://nelurad.github.io/neurosims/talking-listening/" width="100%" height="5000" style="border:0" title="Talking and Listening"&gt;&lt;/iframe&gt;</code>
+      <button id="copyBtn" type="button">Copy</button></p>
+    <details class="refbox"><summary>References</summary><ul class="refs">
+<li>Allopenna, P. D., Magnuson, J. S., &amp; Tanenhaus, M. K. (1998). Tracking the time course of spoken word recognition using eye movements. <i>Journal of Memory and Language</i>, 38, 419–439.</li>
+<li>Hickok, G. (2012). Computational neuroanatomy of speech production. <i>Nature Reviews Neuroscience</i>, 13, 135–145.</li>
+<li>Houde, J. F., &amp; Jordan, M. I. (1998). Sensorimotor adaptation in speech production. <i>Science</i>, 279, 1213–1216.</li>
+<li>Indefrey, P., &amp; Levelt, W. J. M. (2004). The spatial and temporal signatures of word production components. <i>Cognition</i>, 92, 101–144.</li>
+<li>Levelt, W. J. M., Roelofs, A., &amp; Meyer, A. S. (1999). A theory of lexical access in speech production. <i>Behavioral and Brain Sciences</i>, 22, 1–38.</li>
+<li>Levinson, S. C. (2016). Turn-taking in human communication: Origins and implications for language processing. <i>Trends in Cognitive Sciences</i>, 20, 6–14.</li>
+<li>Motley, M. T., Camden, C. T., &amp; Baars, B. J. (1982). Covert formulation and editing of anomalies in speech production. <i>Journal of Verbal Learning and Verbal Behavior</i>, 21, 578–594.</li>
+<li>Stephens, G. J., Silbert, L. J., &amp; Hasson, U. (2010). Speaker–listener neural coupling underlies successful communication. <i>PNAS</i>, 107, 14425–14430.</li>
+<li>Stivers, T., et al. (2009). Universals and cultural variation in turn-taking in conversation. <i>PNAS</i>, 106, 10587–10592.</li>
+<li>Tourville, J. A., Reilly, K. J., &amp; Guenther, F. H. (2008). Neural mechanisms underlying auditory feedback control of speech. <i>NeuroImage</i>, 39, 1429–1443.</li>
+<li>Yates, A. J. (1963). Delayed auditory feedback. <i>Psychological Bulletin</i>, 60, 213–232.</li>
+    </ul></details>
+    <p>Part of <a href="../">NeuroSims</a>, made by <a href="https://nelurad.github.io/">Nelu Radpour</a> (Florida State University). Content licensed CC BY 4.0; code licensed MIT. Free to use and adapt with credit.</p>
+  </footer>
+</div>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg', TAU=Math.PI*2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PEN='"Patrick Hand","Segoe Print",cursive', INK='#242229', MUTED='#5d5a63', LINE='#d8d5ce', ACC='#4a5a9c';
+function el(tag,attrs,parent,text){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(text!=null) e.textContent=text; if(parent) parent.appendChild(e); return e; }
+function setup(c){ const d=Math.min(2,window.devicePixelRatio||1), w=Math.max(10,c.clientWidth), h=Math.max(10,c.clientHeight); if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){ c.width=Math.round(w*d); c.height=Math.round(h*d); } const x=c.getContext('2d'); x.setTransform(d,0,0,d,0,0); x.clearRect(0,0,w,h); x.lineJoin=x.lineCap='round'; return {x,w,h}; }
+// draw in a fixed W-wide coordinate system; phones get larger lettering
+function stage(c,W){ const {x,w,h}=setup(c), k=w/W; x.scale(k,k); return {x,W,H:h/k,fs:clamp(14.5/k,20,36)}; }
+function txt(x,s,a,b,size,col=INK,align='left'){ x.font=`${size}px ${PEN}`; x.fillStyle=col; x.textAlign=align; x.textBaseline='middle'; x.fillText(s,a,b); }
+const anims=[]; function onFrame(node,fn){ const a={fn,vis:true}; anims.push(a); new IntersectionObserver(es=>es.forEach(e=>a.vis=e.isIntersecting),{rootMargin:'80px'}).observe(node); }
+function start(){ let p=performance.now(); const loop=n=>{ const dt=Math.min(.05,(n-p)/1000); p=n; anims.forEach(a=>a.vis&&a.fn(dt,n/1000)); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+// a row of buttons where one is chosen
+function pick(id,opts,fn,first){ const box=$(id), bs=opts.map(([k,label])=>{ const b=document.createElement('button'); b.type='button'; b.textContent=label; b.onclick=()=>choose(k); b.dataset.k=k; box.appendChild(b); return b; }); function choose(k){ bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k)); fn(k); } if(first!=null) choose(first); return choose; }
+const OUT='M96,236 C88,160 150,86 252,64 C350,44 452,56 532,104 C592,142 624,204 612,264 C604,302 580,322 548,326 C520,328 498,320 476,328 C446,344 404,366 352,373 C300,379 244,376 210,358 C186,346 172,330 176,312 C178,302 186,296 198,294 C170,292 132,290 116,282 C100,272 96,256 96,236Z';
+const SULCI=[['M200,293 C260,280 330,262 410,236 C420,230 428,222 432,212',3],['M352,50 C345,100 330,140 335,180 C338,205 330,225 322,250',2.6],['M300,58 C292,110 280,150 285,195 C287,215 280,235 276,256',1.6],['M404,60 C398,110 384,150 390,190 C392,205 386,222 382,238',1.6],['M288,112 C240,104 190,112 142,140',1.6],['M284,186 C240,180 190,190 140,212',1.6],['M396,150 C450,150 500,170 546,202',1.6],['M560,178 C576,220 580,260 570,300',1.6],['M230,318 C300,305 380,290 450,266 C482,256 510,262 532,282',1.8],['M240,350 C310,345 390,330 470,312',1.4],['M470,110 C480,130 500,140 520,150',1.3],['M160,250 C180,240 200,238 230,244',1.3]];
+// left hemisphere from the side, front of the head on the left
+function sideBrain(svg,under){ const g=el('g',{},svg);
+  el('path',{d:'M402,340 C410,384 412,420 414,470 L450,470 C450,430 452,392 470,350Z',fill:'#efd9cf',stroke:'#8d6a66','stroke-width':2},g);
+  el('path',{d:'M470,322 C500,312 560,310 604,324 C628,346 626,392 596,408 C560,424 500,422 470,400 C452,386 450,346 470,322Z',fill:'#efd9cf',stroke:'#8d6a66','stroke-width':2},g);
+  for(let i=0;i<6;i++) el('path',{d:`M${472+i*3},${342+i*12} C510,${334+i*13} 560,${334+i*13} ${606-i*5},${344+i*11}`,fill:'none',stroke:'#c9a49c','stroke-width':1.3},g);
+  el('path',{d:OUT,fill:'#fae8e2',stroke:'#8d6a66','stroke-width':2.6},g); if(under) under(el('g',{},g));
+  SULCI.forEach(([d,w])=>el('path',{d,fill:'none',stroke:'#c39a94','stroke-width':w,'stroke-linecap':'round','pointer-events':'none'},g)); return g; }
+$('copyBtn').onclick=()=>navigator.clipboard.writeText($('embedCode').textContent).then(()=>{ $('copyBtn').textContent='Copied'; setTimeout(()=>$('copyBtn').textContent='Copy',1500); });
+
+const SKIN='#f3dccb', EDGE='#7a5a50', BLUE='#2f6f9f', TEAL='#2f8a8a', RED='#c4533a', PURP='#7b5aa6', GOLD='#c98a1c';
+function stage(c,W){ const {x,w,h}=setup(c), k=w/W; x.scale(k,k); return {x,W,H:h/k,fs:clamp(15/k,24,36)}; }
+const line=(x,pts,w,col,dash)=>{ x.setLineDash(dash||[]); x.strokeStyle=col; x.lineWidth=w; x.beginPath(); pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])); x.stroke(); x.setLineDash([]); };
+const limbC=(x,pts,w)=>{ line(x,pts,w+6,EDGE); line(x,pts,w,SKIN); };
+const disc=(x,a,b,r,fill,stroke,w=3)=>{ x.beginPath(); x.arc(a,b,r,0,TAU); if(fill){ x.fillStyle=fill; x.fill(); } if(stroke){ x.strokeStyle=stroke; x.lineWidth=w; x.stroke(); } };
+// a nerve's firing, drawn as ticks sliding left
+function train(){ let ph=0,t=0,s=[]; return { step(dt,rate){ t+=dt; ph+=rate*dt; while(ph>=1){ ph-=1; s.push(t); } s=s.filter(q=>t-q<4); }, draw(x,a,b,w,h,col){ line(x,[[a,b],[a+w,b]],2,LINE); x.strokeStyle=col; x.lineWidth=3; x.beginPath(); s.forEach(q=>{ const X=a+w-(t-q)/4*w; x.moveTo(X,b); x.lineTo(X,b-h); }); x.stroke(); } }; }
+const toggle=(id,on,off,fn)=>{ const b=$(id); let v=b.getAttribute('aria-pressed')==='true'; b.onclick=()=>{ v=!v; b.setAttribute('aria-pressed',v); if(off) b.textContent=v?on:off; fn(v); }; };
+const put=(id,h)=>{ const e=$(id); if(e.dataset.h!==h){ e.dataset.h=h; e.innerHTML=h; } };
+// a head from above; the nose points up when a=0, eyes can turn on their own
+function topHead(x,cx,cy,r,a,eye=0){ x.save(); x.translate(cx,cy); x.rotate(a); [-1,1].forEach(k=>{ x.fillStyle=SKIN; x.strokeStyle=EDGE; x.lineWidth=3; x.beginPath(); x.ellipse(k*r*.98,r*.08,r*.13,r*.24,0,0,TAU); x.fill(); x.stroke(); });
+  x.fillStyle=SKIN; x.beginPath(); x.moveTo(-r*.15,-r*.98); x.quadraticCurveTo(0,-r*1.36,r*.15,-r*.98); x.fill(); x.stroke(); x.beginPath(); x.ellipse(0,0,r*.92,r*1.03,0,0,TAU); x.fill(); x.stroke();
+  x.fillStyle='#6b4a3a'; x.beginPath(); x.ellipse(0,r*.2,r*.86,r*.78,0,0,TAU); x.fill();
+  [-1,1].forEach(k=>{ x.save(); x.translate(k*r*.42,-r*.76); disc(x,0,0,r*.17,'#fff',EDGE,2.5); x.rotate(eye); disc(x,0,-r*.1,r*.08,'#2d3766'); x.restore(); }); x.restore(); }
+function curl(x,cx,cy,r,dir,col,w=6){ const s=-Math.PI/2-dir*.65,e=-Math.PI/2+dir*.65; x.strokeStyle=x.fillStyle=col; x.lineWidth=w; x.beginPath(); x.arc(cx,cy,r,s,e,dir<0); x.stroke(); x.save(); x.translate(cx+Math.cos(e)*r,cy+Math.sin(e)*r); x.rotate(e+(dir>0?Math.PI/2:-Math.PI/2)); x.beginPath(); x.moveTo(20,0); x.lineTo(-6,-13); x.lineTo(-6,13); x.fill(); x.restore(); }
+function sideHead(x,cx,cy,r,closed){ limbC(x,[[cx-r*.05,cy+r*.8],[cx-r*.1,cy+r*1.35]],r*.55); x.fillStyle='#fdf3ea'; x.strokeStyle=EDGE; x.lineWidth=3; x.beginPath(); x.moveTo(cx+r*.93,cy-r*.12); x.quadraticCurveTo(cx+r*1.3,cy+r*.16,cx+r*.9,cy+r*.24); x.fill(); x.stroke(); disc(x,cx,cy,r,'#fdf3ea'); x.beginPath(); x.arc(cx,cy,r,.27,TAU-.12); x.stroke();
+  x.fillStyle='#6b4a3a'; x.beginPath(); x.arc(cx,cy,r*1.02,Math.PI*.82,Math.PI*1.75); x.quadraticCurveTo(cx+r*.1,cy-r*.45,cx-r*.35,cy-r*.4); x.quadraticCurveTo(cx-r*.5,cy+r*.1,cx-r*.85,cy+r*.55); x.fill(); x.strokeStyle=INK; x.lineWidth=Math.max(3,r*.04); if(closed){ x.beginPath(); x.arc(cx+r*.55,cy-r*.16,r*.11,.3,Math.PI-.3); x.stroke(); } else disc(x,cx+r*.55,cy-r*.12,r*.07,INK); x.beginPath(); x.arc(cx+r*.55,cy+r*.36,r*.18,.3,2.2); x.stroke(); }
+function bubble(x,s,cx,cy,size,col,tail){ x.font=`${size}px ${PEN}`; const w=x.measureText(s).width+size*1.1,h=size*1.75; x.fillStyle='#fff'; x.strokeStyle=col; x.lineWidth=3; x.beginPath(); x.roundRect(cx-w/2,cy-h/2,w,h,h*.4); x.fill(); x.stroke(); if(tail){ x.beginPath(); x.moveTo(cx+tail*w*.22,cy+h/2-2); x.lineTo(cx+tail*w*.4,cy+h/2+size*.55); x.lineTo(cx+tail*w*.05,cy+h/2-2); x.fill(); x.beginPath(); x.moveTo(cx+tail*w*.22,cy+h/2); x.lineTo(cx+tail*w*.4,cy+h/2+size*.55); x.lineTo(cx+tail*w*.05,cy+h/2); x.stroke(); } txt(x,s,cx,cy,size,INK,'center'); return w; }
+
+/* ---------- 1. naming ---------- */
+(()=>{ const s=$('nmS'), R={see:[574,214,34,50,'#4a6fb5'],word:[322,338,74,20,'#4d8a5a'],snd:[440,256,48,27,'#c98a1c'],syl:[222,236,36,30,'#c4533a'],mov:[304,204,19,46,'#7b5aa6']}, B={};
+  sideBrain(s,g=>{ for(const k in R){ const [a,b,c,d,col]=R[k]; B[k]=el('ellipse',{cx:a,cy:b,rx:c,ry:d,fill:col,opacity:0,transform:k==='word'?`rotate(-8 ${a} ${b})`:k==='mov'?`rotate(6 ${a} ${b})`:''},g); } });
+  const W={cat:{art:'a cat',idea:'furry, four legs, meows',snd:'k, a, t',syl:'cat'},banana:{art:'a banana',idea:'yellow, curved, sweet',snd:'b, a, n, a, n, a',syl:'ba · na · na'},umbrella:{art:'an umbrella',idea:'keeps you dry, folds up',snd:'u, m, b, r, e, l, a',syl:'um · bre · lla'}};
+  const P={cat:'<g fill="#e0a05a" stroke="#6b4326" stroke-width="3" stroke-linejoin="round"><path d="M62,52 L58,12 L88,30 Q100,27 112,30 L142,12 L138,52 Q146,112 100,114 Q54,112 62,52Z"/></g><circle cx="83" cy="62" r="5" fill="#242229"/><circle cx="117" cy="62" r="5" fill="#242229"/><path d="M95,76 h10 l-5,6Z M100,82 q-6,10 -13,4 M100,82 q6,10 13,4 M74,80 l-28,-5 M74,86 l-28,5 M126,80 l28,-5 M126,86 l28,5" fill="none" stroke="#6b4326" stroke-width="2.5" stroke-linecap="round"/>',
+    banana:'<path d="M40,26 Q54,96 132,98 Q160,98 170,80 Q164,74 150,76 Q88,78 62,20 L58,12 L44,14Z" fill="#f4cf4a" stroke="#7d6112" stroke-width="3" stroke-linejoin="round"/><path d="M52,28 Q74,86 146,88" fill="none" stroke="#c9a02c" stroke-width="2.5"/><path d="M44,14 L58,12 L56,4 L46,5Z" fill="#7d6112"/>',
+    umbrella:'<path d="M100,62 V108 Q100,122 114,120 Q124,117 122,107" fill="none" stroke="#6b4326" stroke-width="5" stroke-linecap="round"/><path d="M30,66 Q36,14 100,12 Q164,14 170,66 Q158,54 146,66 Q134,54 123,66 Q112,54 100,66 Q88,54 77,66 Q66,54 54,66 Q42,54 30,66Z" fill="#c4533a" stroke="#6d2618" stroke-width="3" stroke-linejoin="round"/><path d="M100,12 Q74,34 77,66 M100,12 Q126,34 123,66" fill="none" stroke="#6d2618" stroke-width="2.5"/>'};
+  let w='cat',tot=false,play=false; const T=$('nmT');
+  function show(){ const t=+T.value,q=W[w]; $('nmOut').textContent=t+' ms'; const st=t<8?null:t<175?'see':t<250?'word':tot?'word':t<330?'snd':t<455?'syl':'mov'; for(const k in B) B[k].setAttribute('opacity',k===st?.82:0);
+    let h=!st?'A picture appears. Go.':st==='see'?`<b>See it and know it.</b> Visual areas work out what this is: ${q.idea}. There's no word yet.`:st==='word'&&!(tot&&t>=250)?`<b>Pick the word.</b> Out of tens of thousands, "${w}" wins. Related words wake up too, which is why people sometimes say the wrong animal or the wrong fruit.`:st==='word'?`<b>Stuck.</b> The idea and the word are there, but the sounds won't come. You might know its first letter or how long it is. That's a tip-of-the-tongue state, and it shows that a word's meaning and its sounds are stored separately.`:st==='snd'?`<b>Find the sounds:</b> ${q.snd}. They come out of storage in the back of the temporal lobe.`:st==='syl'?`<b>Line them up into syllables:</b> ${q.syl}. The left frontal lobe, around Broca's area, is busiest here.`:t<600?`<b>Plan the movement.</b> Motor areas get about a hundred muscles ready, from your chest to your lips.`:`<b>"${w[0].toUpperCase()+w.slice(1)}!"</b>`; put('nmSay',h); }
+  T.oninput=()=>{ play=false; show(); }; $('nmPlay').onclick=()=>{ play=true; T.value=0; show(); }; toggle('nmTot','Tip of the tongue','Tip of the tongue',v=>{ tot=v; show(); }); pick('nmPic',Object.keys(W).map(k=>[k,W[k].art]),k=>{ w=k; $('nmPicS').innerHTML=P[k]; show(); },'cat');
+  let f=0; onFrame(s,dt=>{ if(!play) return; f+=Math.max(0,dt)*62; const n=Math.floor(f); f-=n; T.value=+T.value+n; show(); if(+T.value>=(tot?420:600)) play=false; }); })();
+
+/* ---------- 2. recognizing ---------- */
+(()=>{ const c=$('hrC'); let w='beaker'; const D={beaker:{p:['','b…','bea…','beak…','beaker'],o:['beaker','beetle','speaker','carriage']},candle:{p:['','c…','can…','cand…','candle'],o:['candle','candy','handle','button']}}, COL=[BLUE,RED,GOLD,'#8a8790'];
+  const pk=()=>w==='candle'?.46:.36, F=[u=>{ const p=pk(); if(u<=p) return F[1](u)+.012; const v=Math.min(1,(u-p)/(.97-p)); return .472+.49*v*v*(3-2*v); },u=>.04+.42*Math.exp(-(((u-(w==='candle'?.46:.36))/.17)**2)),u=>.04+.23*Math.exp(-(((u-.72)/.16)**2)),u=>.04];
+  const show=()=>{ const u=+$('hrT').value/100,d=D[w],i=u<.04?0:u<.2?1:u<.44?2:u<.72?3:4; $('hrOut').textContent=d.p[i]?`"${d.p[i]}"`:'silence'; $('hrSay').innerHTML=i===0?'Nothing yet. All four words are asleep.':i<=2?`So far this could be <b>${d.o[0]}</b> or <b>${d.o[1]}</b>, and both are waking up. You aren't aware of it.`:i===3?`<b>${d.o[0][0].toUpperCase()+d.o[0].slice(1)}</b> is pulling ahead. You often know a word before it's over.`+(w==='beaker'?' "Beetle" stopped fitting and is fading.':' "Candy" still fits up to here, so it hangs on longer.'):`<b>${d.o[0][0].toUpperCase()+d.o[0].slice(1)}</b> wins. Notice that <b>${d.o[2]}</b> stirred too, just because it rhymes. "${d.o[3][0].toUpperCase()+d.o[3].slice(1)}" never had a chance.`; };
+  $('hrT').oninput=show; pick('hrW',[['beaker','"beaker"'],['candle','"candle"']],k=>{ w=k; show(); },'beaker');
+  onFrame(c,(dt,now)=>{ const {x,H,fs}=stage(c,1000),u=+$('hrT').value/100,X=q=>90+q*650,Y=v=>H-84-v*(H-190); x.strokeStyle='#8a8790'; x.lineWidth=2.5; x.beginPath(); x.moveTo(90,40); x.lineTo(90,H-84); x.lineTo(760,H-84); x.stroke(); txt(x,'how awake each word is',104,34,fs,MUTED); txt(x,'sound arriving',90,H-52,fs,MUTED);
+    x.strokeStyle=PURP; x.lineWidth=3; x.beginPath(); for(let i=0;i<=u*220;i++){ const q=i/220,y=H-20+Math.sin(i*1.9)*12*(.35+.65*Math.abs(Math.sin(q*9.5))); i?x.lineTo(X(q),y):x.moveTo(X(q),y); } x.stroke(); line(x,[[X(u),58],[X(u),H-84]],2,'#cfc6e2',[8,8]);
+    const e=D[w].o.map((n,i)=>({n,i,y:Y(F[i](u))})); e.forEach(q=>{ x.strokeStyle=COL[q.i]; x.lineWidth=5; x.beginPath(); for(let i=0;i<=60;i++){ const p=i/60*u; i?x.lineTo(X(p),Y(F[q.i](p))):x.moveTo(X(p),Y(F[q.i](p))); } x.stroke(); disc(x,X(u),q.y,8,COL[q.i]); });
+    const L=e.slice().sort((a,b)=>a.y-b.y||a.i-b.i); const g=fs*1.25; L.forEach((q,i)=>q.l=i?Math.max(q.y,L[i-1].l+g):Math.max(60,q.y)); const over=L[3].l-(H-96); if(over>0) for(let i=3;i>=0;i--) L[i].l=Math.min(L[i].l,(i===3?H-96:L[i+1].l-g)); L.forEach(q=>txt(x,q.n,X(u)+22,q.l,fs*1.1,COL[q.i])); }); })();
+
+/* ---------- 3. altered voice ---------- */
+(()=>{ const c=$('shC'); let on=false,p=0,h=[],talk=0,q=0,after=false; const word=v=>v>.45?'had':v<-.45?'hid':'head';
+  const say=()=>{ const n=h.length,sh=h.filter(r=>r[2]).length,L=h[n-1]; $('shSay').innerHTML=!n?'Press the button to hear from our speaker. The blue dots will show the vowel they say, and the red dots the vowel they hear.':!on&&!sh?'They say "head" and hear "head". Prediction and sound match, so nothing changes.':on&&sh<4?'They said "head" but heard something closer to <b>"had"</b>. The brain notices the mismatch, even though most people don\'t.':on?(L[0]<-.3?'Look at the blue dots. Their mouth has drifted toward <b>"hid"</b>, which pushes the sound in the headphones back toward "head". Most people have no idea they\'re doing it. Now turn the computer off.':'The mouth is starting to correct. Keep going.'):Math.abs(L[0])>.18?'The computer is off, but the correction is still there. They now say something closer to <b>"hid"</b>. The brain had rewritten its instructions for this vowel.':'Back to normal. The brain has learned the ordinary mapping again.'; };
+  const once=()=>{ const n=(Math.random()-.5)*.14, out=p+n, hear=out+(on?.95:0); h.push([out,hear,on]); if(h.length>60) h.shift(); p-=.12*hear+.1*out; talk=1; say(); };
+  $('shSay1').onclick=once; $('shTen').onclick=()=>q=10; $('shReset').onclick=()=>{ p=0; h=[]; q=0; say(); }; toggle('shOn','Computer changes the vowel','Computer changes the vowel',v=>{ on=v; say(); }); say(); let w=0;
+  onFrame(c,dt=>{ dt=Math.max(0,dt); const {x,H,fs}=stage(c,1000); talk=Math.max(0,talk-dt*1.4); if(q>0){ w+=dt; if(w>.16){ w=0; q--; once(); } }
+    sideHead(x,150,150,92); x.strokeStyle='#3b3a44'; x.lineWidth=13; x.beginPath(); x.arc(150,150,104,Math.PI*1.02,Math.PI*1.86); x.stroke(); x.fillStyle='#c4533a'; x.strokeStyle='#6d2618'; x.lineWidth=3; x.beginPath(); x.roundRect(108,120,52,78,22); x.fill(); x.stroke();
+    x.fillStyle=on?'#4a5a9c':'#e9e7e1'; x.strokeStyle=on?'#2d3766':'#8a8790'; x.beginPath(); x.roundRect(600,96,230,96,12); x.fill(); x.stroke(); txt(x,on?'computer on':'computer off',715,144,fs,on?'#fff':MUTED,'center');
+    const L=h[h.length-1]; x.strokeStyle=BLUE; x.lineWidth=5; x.beginPath(); x.moveTo(270,182); x.lineTo(590,152); x.stroke(); x.strokeStyle=RED; x.beginPath(); x.moveTo(715,92); x.bezierCurveTo(690,4,320,-16,214,66); x.stroke(); x.fillStyle=RED; x.beginPath(); x.moveTo(200,80); x.lineTo(226,72); x.lineTo(210,52); x.fill(); x.fillStyle=BLUE; x.beginPath(); x.moveTo(598,151); x.lineTo(576,140); x.lineTo(578,165); x.fill();
+    if(L){ bubble(x,L[0]<-.25?'says almost "hid"':'says "'+word(L[0])+'"',430,206,fs,BLUE); bubble(x,L[1]<-.25?'hears almost "hid"':'hears "'+word(L[1])+'"',450,44,fs,RED); }
+    const y0=H-150,Y=v=>y0-v*102; [[1,'had'],[0,'head'],[-1,'hid']].forEach(([v,n])=>{ line(x,[[110,Y(v)],[980,Y(v)]],2,v?LINE:'#a9a59d',v?[8,9]:0); txt(x,'"'+n+'"',20,Y(v),fs,MUTED); }); const X=i=>130+i*14.2; h.forEach((r,i)=>{ if(r[2]){ x.fillStyle='rgba(74,90,156,.08)'; x.fillRect(X(i)-7.1,Y(1.25),14.3,Y(-1.25)-Y(1.25)); } }); h.forEach((r,i)=>{ if(r[2]) disc(x,X(i),Y(r[1]),6.5,RED); disc(x,X(i),Y(r[0]),6.5,BLUE); }); txt(x,'what they say',980,Y(-1.32),fs,BLUE,'right'); txt(x,'what they hear',980,Y(1.32),fs,RED,'right'); }); })();
+
+/* ---------- 4. echo ---------- */
+(()=>{ const c=$('ecC'); let t=0; const S=[['I'],['am'],['hav','ha'],['ing'],['my'],['din','di'],['ner']], COL=['#4a6fb5','#2f8a8a','#c98a1c','#c4533a','#7b5aa6','#4d8a5a','#b0527c']; const sev=d=>d<40?0:Math.exp(-(((d-200)/(d<200?85:170))**2));
+  function plan(d){ const s=sev(d),o=[]; let a=0; S.forEach((q,i)=>{ if(s>.45&&(i===2||i===5)||s>.85&&i===4){ o.push([a,170*(1+s*.5),i]); a+=200*(1+s*.5); } const L=170*(1+s*(i%2?.5:1.1)); o.push([a,L,i]); a+=L+30+s*40; }); return {o,end:a}; }
+  const TXT=s=>s<.15?'I am having my dinner.':s<.45?'I am haaving my dinner.':s<.85?'I aam ha-haaving my di-dinner.':'I aam ha-haaaving m-my di-diinner.';
+  const show=()=>{ const d=+$('ecD').value,s=sev(d); $('ecOut').textContent=d+' ms'; $('ecSay').innerHTML=d<40?'Your voice reaches your ears almost at once, and speech flows.':s<.45&&d<200?'You can hear that something is off, and you start to slow down.':s>=.45?'You begin each syllable while the <b>last one</b> is still coming back at you. The check keeps reporting an error that isn\'t there, so people <b>stretch vowels, repeat syllables and slow down</b>. Listeners often say the result sounds drunk.':'With a long delay, the echo stops matching the rhythm of speech. It\'s annoying, but easier to ignore.'; t=0; };
+  $('ecD').oninput=show; show();
+  onFrame(c,dt=>{ const {x,H,fs}=stage(c,1000),d=+$('ecD').value,{o,end}=plan(d); t+=Math.max(0,dt)*1000*(RM?0:.7); const tot=end+d+500; if(t>tot) t=0; const k=780/Math.max(2100,end+d),now=RM?1e9:t; txt(x,TXT(sev(d)),500,56,Math.max(44,fs*1.25),INK,'center');
+    [['mouth',0,170,BLUE],['ears',d,320,RED]].forEach(([n,off,y,col])=>{ txt(x,n,24,y+32,fs,col); line(x,[[170,y+72],[980,y+72]],2,LINE); o.forEach(([a,L,i])=>{ const X=180+(a+off)*k,W=L*k,on=now>a+off; x.fillStyle=COL[i]; x.globalAlpha=on?(now<a+off+L?1:.55):.13; x.beginPath(); x.roundRect(X,y+4,W,60,10); x.fill(); x.globalAlpha=1; }); });
+    if(!RM&&t<end+d+100) line(x,[[180+t*k,146],[180+t*k,410]],3,INK); if(d>=40){ x.strokeStyle=MUTED; x.lineWidth=2.5; const a=180,b=180+d*k; x.beginPath(); x.moveTo(a,262); x.lineTo(a,280); x.lineTo(b,280); x.lineTo(b,300); x.stroke(); txt(x,d+' ms late',b+14,281,fs,MUTED); } }); })();
+
+/* ---------- 5. taking turns ---------- */
+(()=>{ const c=$('tnC'),END=2000; const calc=()=>{ const s=+$('tnS').value,ready=s+600,go=Math.max(ready,END+200); return {s,ready,go,gap:go-END}; };
+  const show=()=>{ const q=calc(); $('tnOut').textContent=q.s<END?(END-q.s)+' ms early':q.s===END?'at the end':(q.s-END)+' ms late'; $('tnSay').innerHTML=q.gap>560?`Waiting for the end leaves a gap of <b>${q.gap} ms</b>. That's long enough to sound like a hesitation. The asker may wonder if the answer is no.`:q.gap>230?`The gap is <b>${q.gap} ms</b>. Better, but still slower than most real conversation.`:q.s<1150?`The answer is ready early and waits its turn, so the gap is still a smooth <b>200 ms</b>. The risk is that this person is guessing. They started planning before hearing <b>"on Saturday"</b>.`:`A natural <b>200 ms</b> gap. To manage it, this person had to plan their answer <b>while still listening</b>, predicting how the question would end.`; }; $('tnS').oninput=show; show();
+  onFrame(c,()=>{ const {x,H,fs}=stage(c,1000),q=calc(),k=.27,X=t=>150+t*k; const ya=64,yb=250,yc=340; sideHead(x,62,ya+16,36); x.save(); x.translate(62,yb+50); x.scale(-1,1); sideHead(x,0,0,36); x.restore();
+    const bar=(a,b,y,col,s,tc='#fff',h=62)=>{ x.fillStyle=col; x.beginPath(); x.roundRect(X(a),y,(b-a)*k,h,10); x.fill(); if(s) txt(x,s,(X(a)+X(b))/2,y+h/2,fs,tc,'center'); }; bar(0,END,ya,BLUE,'What are you doing on Saturday?'); bar(0,END,yb,'#dbe6ef','listening',BLUE); bar(q.s,q.ready,yc,GOLD,'planning'); if(q.go>q.ready+30) line(x,[[X(q.ready),yc+31],[X(q.go),yc+31]],3,GOLD,[7,8]); bar(q.go,q.go+480,yb,RED,'Hiking!');
+    line(x,[[X(END),ya+70],[X(END),H-20]],2,'#8a8790',[8,8]); line(x,[[X(q.go),ya+118],[X(q.go),yb-6]],2,'#8a8790',[8,8]); const gy=ya+128; line(x,[[X(END),gy],[X(q.go),gy]],4,INK); txt(x,q.gap+' ms gap',X(q.go)+12,gy,fs,INK); }); })();
+
+start();
+})();
+</script>
+</body>
+</html>
