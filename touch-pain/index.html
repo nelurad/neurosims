@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Touch and Pain</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Press, buzz and stretch a fingertip, test how fine your skin&#x27;s map is, race fast and slow pain up a leg, close the pain gate, cut half a spinal cord, and find out why chili feels hot and mint feels cold.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#242229;--muted:#5d5a63;--line:#d8d5ce;--accent:#4a5a9c;--soft:#f5f3ee;--pen:"Patrick Hand","Segoe Print",cursive;--script:"Caveat","Bradley Hand","Segoe Print",cursive;--read:Georgia,"Times New Roman",serif}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;font-size:clamp(17px,1.2vw,22px)}
+  body{margin:0;background:#fff;color:var(--ink);font-family:var(--read);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1240px;margin:0 auto;padding:16px 24px 40px}
+  .back{font-size:.85rem;color:var(--muted);text-decoration:none}.back:hover{text-decoration:underline}
+  a{color:var(--accent)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  h1{margin:0;line-height:0}h1 svg{display:block;width:100%;height:auto;overflow:visible}
+  .intro{font-size:1.12rem;max-width:42em;margin:10px auto 0}
+  section{padding:54px 0 10px}
+  h2{font-family:var(--pen);font-weight:400;font-size:clamp(30px,3vw,48px);line-height:1.1;margin:0 0 10px}
+  h3{font-family:var(--pen);font-weight:400;font-size:1.5rem;line-height:1.15;margin:0 0 6px}
+  section>p{max-width:44em;margin:0 0 16px}
+  .two{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);gap:34px;align-items:start}
+  .two.mid{align-items:center}
+  svg,canvas{display:block;width:100%}svg{height:auto}
+  svg text{font-family:var(--pen)}
+  h1 svg text{font-family:var(--script);font-weight:500;letter-spacing:5px}
+  canvas{touch-action:pan-y}
+  .chips{display:flex;flex-wrap:wrap;gap:8px 9px;align-items:center;margin:0 0 14px;font-family:var(--pen);font-size:1.05rem}
+  .chips>span{color:var(--muted)}
+  button{font-family:var(--pen);font-size:1.05rem;color:var(--ink);background:none;border:1.3px solid var(--line);border-radius:9px;padding:4px 14px;cursor:pointer}
+  button:hover{border-color:var(--ink)}
+  button[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,transparent)}
+  button.go{background:var(--accent);border-color:var(--accent);color:#fff}
+  button:disabled{opacity:.45;cursor:default}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .say{font-family:var(--pen);font-size:1.22rem;line-height:1.36;margin:0 0 10px}
+  .say b{font-weight:400;color:var(--accent)}
+  .side p{margin:0 0 10px}
+  .slide{display:flex;gap:12px;align-items:center;font-family:var(--pen);font-size:1.05rem;margin:10px 0}
+  .slide input{flex:1;min-width:120px;accent-color:var(--accent);height:28px}
+  .slide output{min-width:5em}
+  .small{font-size:.8rem;color:var(--muted);max-width:56em}
+  .foot{margin-top:60px;padding-top:14px;border-top:1px solid var(--line);font-size:.74rem;color:var(--muted)}.foot p{margin:0 0 8px}
+  .embed{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}.embed code{flex:1;min-width:0;font-size:.68rem;overflow-wrap:anywhere;border:1px solid var(--line);padding:5px 8px}
+  .embed button{font-size:.8rem;padding:3px 10px}
+  .refbox summary{cursor:pointer}.refs{padding-left:18px;margin:6px 0}
+  @media (max-width:860px){.two{grid-template-columns:minmax(0,1fr);gap:16px}.wrap{padding:12px 16px 30px}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">&larr; All NeuroSims</a>
+  <h1><span class="sr">Touch and Pain</span>
+    <svg viewBox="0 0 1200 185" aria-hidden="true"><defs><linearGradient id="titleInk" x1="0" x2="1"><stop offset="0.00" stop-color="#4a6fb5"/><stop offset="0.33" stop-color="#7b5aa6"/><stop offset="0.67" stop-color="#b0527c"/><stop offset="1.00" stop-color="#c4533a"/></linearGradient>
+      <path id="titleArc" d="M40 140 C280 84 470 168 690 122 S1010 84 1160 142"><animate attributeName="d" dur="9s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1" values="M40 140 C280 84 470 168 690 122 S1010 84 1160 142;M40 134 C290 100 480 150 690 128 S1000 100 1160 150;M40 140 C280 84 470 168 690 122 S1010 84 1160 142"/></path></defs>
+      <text fill="url(#titleInk)" style="font-size:124px"><textPath href="#titleArc" startOffset="50%" text-anchor="middle">Touch and Pain</textPath></text></svg></h1>
+  <p class="intro">Your skin is your largest sense organ. It can feel a bump smaller than you can see, tell silk from sandpaper in a fraction of a second, and warn you about a hot pan before you've had time to think. Each of those jobs has its own sensors and its own wiring.</p>
+
+  <section id="skin"><h2>Four sensors in a fingertip</h2>
+    <p>Smooth skin has four main kinds of touch sensor. Each one answers a different question. Try different kinds of touch and see who speaks up.</p>
+    <div class="chips" id="skDo"></div>
+    <div class="two mid"><canvas id="skC" style="aspect-ratio:16/10.6" aria-label="A slice of fingertip skin with four kinds of touch sensor, and the firing of each one"></canvas><p class="say" id="skSay" aria-live="polite"></p></div>
+  </section>
+
+  <section id="points"><h2>One point or two?</h2>
+    <p>Touch someone's skin with two pencil tips. If the tips are too close together, they feel like one. Choose a body part and move the tips apart.</p>
+    <div class="chips" id="ptPart"></div>
+    <div class="slide"><label for="ptD">Distance</label><input type="range" id="ptD" min="1" max="60" value="6"><output id="ptOut"></output></div>
+    <div class="two mid"><canvas id="ptC" style="aspect-ratio:16/8.4" aria-label="Two points on a patch of skin covered by the areas that single nerve fibers listen to"></canvas><p class="say" id="ptSay" aria-live="polite"></p></div>
+    <p>To see how much cortex each body part gets, visit <a href="../sensation-in-the-brain/">Sensation in the Brain</a>.</p>
+    <p class="small">Distances are rounded from classic measurements. They vary from person to person and with how the test is done.</p>
+  </section>
+
+  <section id="toe"><h2>Stub your toe</h2>
+    <p>First you feel the bump. Then a sharp sting. Then, about a second later, the deep ache arrives. The messages all left at the same moment, on nerve fibers with very different speeds.</p>
+    <div class="chips"><button class="go" id="toGo" type="button">Stub it</button><button id="toNumb" type="button" aria-pressed="false">Numb the toe first</button></div>
+    <div class="two mid"><canvas id="toC" style="aspect-ratio:16/8.6" aria-label="Three signals racing along nerve fibers from the toe to the spinal cord"></canvas><p class="say" id="toSay" aria-live="polite"></p></div>
+    <p class="small">Shown at half speed, for about one meter of nerve. Real fibers vary: touch fibers run at roughly 35 to 75 meters per second, fast pain at 5 to 30, and slow pain at 0.5 to 2.</p>
+  </section>
+
+  <section id="gate"><h2>Why rubbing it helps</h2>
+    <p>In 1965, Ronald Melzack and Patrick Wall proposed that the spinal cord has a <b>gate</b>. Pain signals have to get through it to reach the brain, and other signals can push it closed.</p>
+    <div class="chips"><button id="gaRub" type="button" aria-pressed="false">Rub the toe</button><button id="gaTop" type="button" aria-pressed="false">Take a pill you believe in</button><button id="gaNal" type="button" aria-pressed="false">Block opioid receptors</button></div>
+    <div class="two mid"><svg id="gaS" viewBox="0 0 820 470" role="img" aria-label="A circuit in the spinal cord where touch and signals from the brain hold back pain"></svg><p class="say" id="gaSay" aria-live="polite"></p></div>
+    <p class="small">The gate idea has held up well, but the real circuit has many more cell types than this, and some details of the 1965 version turned out to be wrong.</p>
+  </section>
+
+  <section id="up"><h2>Two roads up</h2>
+    <p>You're looking at this person <b>from behind</b>. Touch and pain both end up in the opposite half of the brain, but they cross over in different places. That produces one of the strangest patterns in neurology.</p>
+    <div class="chips" id="upPart"><span>Touch and pinch the</span></div>
+    <div class="chips" id="upDam"><span>Damage:</span></div>
+    <div class="two"><svg id="up1" viewBox="60 0 660 640" role="img" aria-label="A person seen from behind with one path for touch and one for pain"></svg>
+      <div class="side"><p class="say" id="upSay" aria-live="polite"></p>
+        <p><span style="color:#2f6f9f">Touch</span> climbs the back of the cord on the <b>same side</b> and crosses in the medulla.</p>
+        <p><span style="color:#c4533a">Pain and temperature</span> cross <b>almost right away</b>, near where they enter, and climb the other side in the <b>spinothalamic tract</b>.</p></div></div>
+    <p class="small">Simplified to one path each. Pain also goes to areas involved in emotion and body state, such as the insula and the anterior cingulate cortex.</p>
+  </section>
+
+  <section id="chili"><h2>Hot chili, cool mint</h2>
+    <p>Nerve endings sense temperature with proteins that open like tiny doors. Some plants make chemicals that open the same doors. Set the temperature, then add something from the kitchen.</p>
+    <div class="slide"><label for="chT">Skin temperature</label><input type="range" id="chT" min="5" max="55" value="34"><output id="chOut"></output></div>
+    <div class="chips"><button id="chCap" type="button" aria-pressed="false">Add chili</button><button id="chMen" type="button" aria-pressed="false">Add mint</button></div>
+    <div class="two mid"><canvas id="chCv" style="aspect-ratio:16/8.2" aria-label="Two channels in a nerve membrane, one for heat and one for cold"></canvas><p class="say" id="chSay" aria-live="polite"></p></div>
+    <p>David Julius found the heat channel, <b>TRPV1</b>, by using chili as bait. Ardem Patapoutian found <b>PIEZO</b> channels, which open when a cell is poked. They shared the 2021 Nobel Prize.</p>
+  </section>
+
+  <section id="without"><h2>A life without pain</h2>
+    <p>A few people are born unable to feel pain at all. In several families the cause is damage to both copies of one gene, <b>SCN9A</b>, which makes a sodium channel that pain fibers need in order to fire. It sounds like a gift, but it isn't. Children with the condition bite their tongues, walk on broken bones, and don't notice burns.</p>
+    <p>Pain isn't the same thing as the signal from an injury. Soldiers and athletes sometimes feel nothing until later. Other people hurt for years after a wound has healed, or feel pain in a limb that is gone. Pain is what the brain makes of the signal, and it is always real to the person who has it.</p>
+    <p>For the sense of where your body is, visit <a href="../proprioception/">Proprioception</a>.</p>
+  </section>
+  <footer class="foot">
+    <p class="embed"><span>Embed:</span>
+      <code id="embedCode">&lt;iframe src="https://nelurad.github.io/neurosims/touch-pain/" width="100%" height="5000" style="border:0" title="Touch and Pain"&gt;&lt;/iframe&gt;</code>
+      <button id="copyBtn" type="button">Copy</button></p>
+    <details class="refbox"><summary>References</summary><ul class="refs">
+<li>Abraira, V. E., &amp; Ginty, D. D. (2013). The sensory neurons of touch. <i>Neuron</i>, 79, 618–639.</li>
+<li>Basbaum, A. I., Bautista, D. M., Scherrer, G., &amp; Julius, D. (2009). Cellular and molecular mechanisms of pain. <i>Cell</i>, 139, 267–284.</li>
+<li>Caterina, M. J., et al. (1997). The capsaicin receptor: A heat-activated ion channel in the pain pathway. <i>Nature</i>, 389, 816–824.</li>
+<li>Cox, J. J., et al. (2006). An SCN9A channelopathy causes congenital inability to experience pain. <i>Nature</i>, 444, 894–898.</li>
+<li>Johansson, R. S., &amp; Flanagan, J. R. (2009). Coding and use of tactile signals from the fingertips in object manipulation tasks. <i>Nature Reviews Neuroscience</i>, 10, 345–359.</li>
+<li>Levine, J. D., Gordon, N. C., &amp; Fields, H. L. (1978). The mechanism of placebo analgesia. <i>The Lancet</i>, 312, 654–657.</li>
+<li>Mancini, F., et al. (2014). Whole-body mapping of spatial acuity for pain and touch. <i>Annals of Neurology</i>, 75, 917–924.</li>
+<li>McKemy, D. D., Neuhausser, W. M., &amp; Julius, D. (2002). Identification of a cold receptor reveals a general role for TRP channels in thermosensation. <i>Nature</i>, 416, 52–58.</li>
+<li>Melzack, R., &amp; Wall, P. D. (1965). Pain mechanisms: A new theory. <i>Science</i>, 150, 971–979.</li>
+<li>Raja, S. N., et al. (2020). The revised International Association for the Study of Pain definition of pain. <i>Pain</i>, 161, 1976–1982.</li>
+<li>Weinstein, S. (1968). Intensive and extensive aspects of tactile sensitivity as a function of body part, sex, and laterality. In D. R. Kenshalo (Ed.), <i>The Skin Senses</i>. Thomas.</li>
+<li>Kandel, E. R., Koester, J. D., Mack, S. H., &amp; Siegelbaum, S. A. (2021). <i>Principles of Neural Science</i> (6th ed.). McGraw Hill.</li>
+    </ul></details>
+    <p>Part of <a href="../">NeuroSims</a>, made by <a href="https://nelurad.github.io/">Nelu Radpour</a> (Florida State University). Content licensed CC BY 4.0; code licensed MIT. Free to use and adapt with credit.</p>
+  </footer>
+</div>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg', TAU=Math.PI*2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PEN='"Patrick Hand","Segoe Print",cursive', INK='#242229', MUTED='#5d5a63', LINE='#d8d5ce', ACC='#4a5a9c';
+function el(tag,attrs,parent,text){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(text!=null) e.textContent=text; if(parent) parent.appendChild(e); return e; }
+function setup(c){ const d=Math.min(2,window.devicePixelRatio||1), w=Math.max(10,c.clientWidth), h=Math.max(10,c.clientHeight); if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){ c.width=Math.round(w*d); c.height=Math.round(h*d); } const x=c.getContext('2d'); x.setTransform(d,0,0,d,0,0); x.clearRect(0,0,w,h); x.lineJoin=x.lineCap='round'; return {x,w,h}; }
+// draw in a fixed W-wide coordinate system; phones get larger lettering
+function stage(c,W){ const {x,w,h}=setup(c), k=w/W; x.scale(k,k); return {x,W,H:h/k,fs:clamp(14.5/k,20,36)}; }
+function txt(x,s,a,b,size,col=INK,align='left'){ x.font=`${size}px ${PEN}`; x.fillStyle=col; x.textAlign=align; x.textBaseline='middle'; x.fillText(s,a,b); }
+const anims=[]; function onFrame(node,fn){ const a={fn,vis:true}; anims.push(a); new IntersectionObserver(es=>es.forEach(e=>a.vis=e.isIntersecting),{rootMargin:'80px'}).observe(node); }
+function start(){ let p=performance.now(); const loop=n=>{ const dt=Math.min(.05,(n-p)/1000); p=n; anims.forEach(a=>a.vis&&a.fn(dt,n/1000)); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+// a row of buttons where one is chosen
+function pick(id,opts,fn,first){ const box=$(id), bs=opts.map(([k,label])=>{ const b=document.createElement('button'); b.type='button'; b.textContent=label; b.onclick=()=>choose(k); b.dataset.k=k; box.appendChild(b); return b; }); function choose(k){ bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k)); fn(k); } if(first!=null) choose(first); return choose; }
+const OUT='M96,236 C88,160 150,86 252,64 C350,44 452,56 532,104 C592,142 624,204 612,264 C604,302 580,322 548,326 C520,328 498,320 476,328 C446,344 404,366 352,373 C300,379 244,376 210,358 C186,346 172,330 176,312 C178,302 186,296 198,294 C170,292 132,290 116,282 C100,272 96,256 96,236Z';
+const SULCI=[['M200,293 C260,280 330,262 410,236 C420,230 428,222 432,212',3],['M352,50 C345,100 330,140 335,180 C338,205 330,225 322,250',2.6],['M300,58 C292,110 280,150 285,195 C287,215 280,235 276,256',1.6],['M404,60 C398,110 384,150 390,190 C392,205 386,222 382,238',1.6],['M288,112 C240,104 190,112 142,140',1.6],['M284,186 C240,180 190,190 140,212',1.6],['M396,150 C450,150 500,170 546,202',1.6],['M560,178 C576,220 580,260 570,300',1.6],['M230,318 C300,305 380,290 450,266 C482,256 510,262 532,282',1.8],['M240,350 C310,345 390,330 470,312',1.4],['M470,110 C480,130 500,140 520,150',1.3],['M160,250 C180,240 200,238 230,244',1.3]];
+// left hemisphere from the side, front of the head on the left
+function sideBrain(svg,under){ const g=el('g',{},svg);
+  el('path',{d:'M402,340 C410,384 412,420 414,470 L450,470 C450,430 452,392 470,350Z',fill:'#efd9cf',stroke:'#8d6a66','stroke-width':2},g);
+  el('path',{d:'M470,322 C500,312 560,310 604,324 C628,346 626,392 596,408 C560,424 500,422 470,400 C452,386 450,346 470,322Z',fill:'#efd9cf',stroke:'#8d6a66','stroke-width':2},g);
+  for(let i=0;i<6;i++) el('path',{d:`M${472+i*3},${342+i*12} C510,${334+i*13} 560,${334+i*13} ${606-i*5},${344+i*11}`,fill:'none',stroke:'#c9a49c','stroke-width':1.3},g);
+  el('path',{d:OUT,fill:'#fae8e2',stroke:'#8d6a66','stroke-width':2.6},g); if(under) under(el('g',{},g));
+  SULCI.forEach(([d,w])=>el('path',{d,fill:'none',stroke:'#c39a94','stroke-width':w,'stroke-linecap':'round','pointer-events':'none'},g)); return g; }
+$('copyBtn').onclick=()=>navigator.clipboard.writeText($('embedCode').textContent).then(()=>{ $('copyBtn').textContent='Copied'; setTimeout(()=>$('copyBtn').textContent='Copy',1500); });
+
+const SKIN='#f3dccb', EDGE='#7a5a50', BLUE='#2f6f9f', TEAL='#2f8a8a', RED='#c4533a', PURP='#7b5aa6', GOLD='#c98a1c';
+function stage(c,W){ const {x,w,h}=setup(c), k=w/W; x.scale(k,k); return {x,W,H:h/k,fs:clamp(15/k,24,36)}; }
+const line=(x,pts,w,col,dash)=>{ x.setLineDash(dash||[]); x.strokeStyle=col; x.lineWidth=w; x.beginPath(); pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])); x.stroke(); x.setLineDash([]); };
+const limbC=(x,pts,w)=>{ line(x,pts,w+6,EDGE); line(x,pts,w,SKIN); };
+const disc=(x,a,b,r,fill,stroke,w=3)=>{ x.beginPath(); x.arc(a,b,r,0,TAU); if(fill){ x.fillStyle=fill; x.fill(); } if(stroke){ x.strokeStyle=stroke; x.lineWidth=w; x.stroke(); } };
+// a nerve's firing, drawn as ticks sliding left
+function train(){ let ph=0,t=0,s=[]; return { step(dt,rate){ t+=dt; ph+=rate*dt; while(ph>=1){ ph-=1; s.push(t); } s=s.filter(q=>t-q<4); }, draw(x,a,b,w,h,col){ line(x,[[a,b],[a+w,b]],2,LINE); x.strokeStyle=col; x.lineWidth=3; x.beginPath(); s.forEach(q=>{ const X=a+w-(t-q)/4*w; x.moveTo(X,b); x.lineTo(X,b-h); }); x.stroke(); } }; }
+const toggle=(id,on,off,fn)=>{ const b=$(id); let v=b.getAttribute('aria-pressed')==='true'; b.onclick=()=>{ v=!v; b.setAttribute('aria-pressed',v); if(off) b.textContent=v?on:off; fn(v); }; };
+const put=(id,h)=>{ const e=$(id); if(e.dataset.h!==h){ e.dataset.h=h; e.innerHTML=h; } };
+// a head from above; the nose points up when a=0, eyes can turn on their own
+function topHead(x,cx,cy,r,a,eye=0){ x.save(); x.translate(cx,cy); x.rotate(a); [-1,1].forEach(k=>{ x.fillStyle=SKIN; x.strokeStyle=EDGE; x.lineWidth=3; x.beginPath(); x.ellipse(k*r*.98,r*.08,r*.13,r*.24,0,0,TAU); x.fill(); x.stroke(); });
+  x.fillStyle=SKIN; x.beginPath(); x.moveTo(-r*.15,-r*.98); x.quadraticCurveTo(0,-r*1.36,r*.15,-r*.98); x.fill(); x.stroke(); x.beginPath(); x.ellipse(0,0,r*.92,r*1.03,0,0,TAU); x.fill(); x.stroke();
+  x.fillStyle='#6b4a3a'; x.beginPath(); x.ellipse(0,r*.2,r*.86,r*.78,0,0,TAU); x.fill();
+  [-1,1].forEach(k=>{ x.save(); x.translate(k*r*.42,-r*.76); disc(x,0,0,r*.17,'#fff',EDGE,2.5); x.rotate(eye); disc(x,0,-r*.1,r*.08,'#2d3766'); x.restore(); }); x.restore(); }
+function curl(x,cx,cy,r,dir,col,w=6){ const s=-Math.PI/2-dir*.65,e=-Math.PI/2+dir*.65; x.strokeStyle=x.fillStyle=col; x.lineWidth=w; x.beginPath(); x.arc(cx,cy,r,s,e,dir<0); x.stroke(); x.save(); x.translate(cx+Math.cos(e)*r,cy+Math.sin(e)*r); x.rotate(e+(dir>0?Math.PI/2:-Math.PI/2)); x.beginPath(); x.moveTo(20,0); x.lineTo(-6,-13); x.lineTo(-6,13); x.fill(); x.restore(); }
+function sideHead(x,cx,cy,r,closed){ limbC(x,[[cx-r*.05,cy+r*.8],[cx-r*.1,cy+r*1.35]],r*.55); x.fillStyle='#fdf3ea'; x.strokeStyle=EDGE; x.lineWidth=3; x.beginPath(); x.moveTo(cx+r*.93,cy-r*.12); x.quadraticCurveTo(cx+r*1.3,cy+r*.16,cx+r*.9,cy+r*.24); x.fill(); x.stroke(); disc(x,cx,cy,r,'#fdf3ea'); x.beginPath(); x.arc(cx,cy,r,.27,TAU-.12); x.stroke();
+  x.fillStyle='#6b4a3a'; x.beginPath(); x.arc(cx,cy,r*1.02,Math.PI*.82,Math.PI*1.75); x.quadraticCurveTo(cx+r*.1,cy-r*.45,cx-r*.35,cy-r*.4); x.quadraticCurveTo(cx-r*.5,cy+r*.1,cx-r*.85,cy+r*.55); x.fill(); x.strokeStyle=INK; x.lineWidth=Math.max(3,r*.04); if(closed){ x.beginPath(); x.arc(cx+r*.55,cy-r*.16,r*.11,.3,Math.PI-.3); x.stroke(); } else disc(x,cx+r*.55,cy-r*.12,r*.07,INK); x.beginPath(); x.arc(cx+r*.55,cy+r*.36,r*.18,.3,2.2); x.stroke(); }
+
+/* ---------- 1. skin ---------- */
+(()=>{ const c=$('skC'); let st='press',t=0,d=0,sh=0; const T=[train(),train(),train(),train()], N=['Merkel','Meissner','Pacinian','Ruffini'], COL=['#4a6fb5','#4d8a5a','#7b5aa6','#c98a1c'];
+  const O={press:['press and hold','<b>Merkel cells</b> keep firing for as long as you press. They tell you about edges and shape. <b>Meissner</b> and <b>Pacinian</b> sensors fire when the touch starts and stops, then go quiet. That\'s why you stop feeling your socks.'],slide:['slide a ridged cap across','<b>Meissner corpuscles</b> love small slips and flutter. When a glass starts to slide, they report it, and your grip tightens before you know it.'],buzz:['hold a buzzing phone','<b>Pacinian corpuscles</b> sit deep and answer to fast vibration, best at around 200 to 300 buzzes a second. They\'re so sensitive that they feel vibrations through a tool in your hand.'],stretch:['stretch the skin','<b>Ruffini endings</b> respond as the skin is pulled. They help report the shape of your hand and how your fingers are bent. How much they matter in human fingertips is still debated.']};
+  pick('skDo',Object.entries(O).map(([k,q])=>[k,q[0]]),k=>{ st=k; t=0; $('skSay').innerHTML=O[k][1]; },'press');
+  onFrame(c,(dt,now)=>{ dt=Math.max(0,dt); const {x,H,fs}=stage(c,1000); t=(t+dt)%4.4; const on=t>.6&&t<3.2, e1=Math.exp(-Math.max(0,t-.6)*7)*(t>.6),e2=Math.exp(-Math.max(0,t-3.2)*7)*(t>3.2),edge=Math.max(e1,e2); d+=((on?(st==='stretch'?.35:st==='buzz'?.55:1):0)-d)*Math.min(1,dt*14); sh+=((on&&st==='stretch'?1:0)-sh)*Math.min(1,dt*9);
+    const R=st==='press'?[on?11+e1*12:0,edge*26,edge*13,on?2:0]:st==='slide'?[on?8:0,on?18:0,on?5:0,on?2:0]:st==='buzz'?[on?2:0,on?6:0,on?30:edge*6,0]:[on?3:0,edge*12,edge*5,on?14:0]; T.forEach((q,i)=>q.step(dt,R[i]));
+    const vib=st==='buzz'&&on&&!RM?Math.sin(now*120)*4:0, dep=d*34+vib, y0=108, sx=X=>X+sh*34*Math.sin((X-500)/500*Math.PI/2)*1.2, dip=X=>dep*Math.exp(-(((X-500)/210)**4)), sf=X=>y0+dip(X), ep=X=>y0+56+dip(X)*.8+Math.cos(X/22)*13, de=X=>y0+190+dip(X)*.45, bot=H-262;
+    const band=(f,g,col)=>{ x.fillStyle=col; x.beginPath(); for(let X=20;X<=980;X+=8) x.lineTo(X,f(X)); for(let X=980;X>=20;X-=8) x.lineTo(X,g(X)); x.fill(); }; band(de,()=>bot,'#fbe9b7'); band(ep,de,'#f6cfc2'); band(sf,ep,'#eeb49c'); x.strokeStyle=EDGE; x.lineWidth=3.5; x.beginPath(); for(let X=20;X<=980;X+=8) X>20?x.lineTo(X,sf(X)):x.moveTo(X,sf(X)); x.stroke();
+    const lift=(1-Math.min(1,d*3))*44; x.save(); x.translate(500,y0+dep-lift); if(st==='press'){ x.fillStyle='#8a8f9c'; x.strokeStyle='#4a4e5a'; x.lineWidth=3.5; x.beginPath(); x.roundRect(-190,-52,380,50,14); x.fill(); x.stroke(); x.beginPath(); x.roundRect(-34,-120,68,68,6); x.fill(); x.stroke(); } if(st==='slide'){ const m=on&&!RM?Math.sin(now*4)*70:0; x.translate(m,0); x.fillStyle='#4a6fb5'; x.strokeStyle='#2d3766'; x.lineWidth=3.5; x.beginPath(); x.roundRect(-170,-80,340,70,12); x.fill(); x.stroke(); for(let i=-4;i<=4;i++){ x.beginPath(); x.roundRect(i*36-9,-16,18,16,5); x.fill(); x.stroke(); } } if(st==='buzz'){ x.fillStyle='#3b3a44'; x.strokeStyle='#1d1b22'; x.lineWidth=3.5; x.beginPath(); x.roundRect(-200,-46,400,44,14); x.fill(); x.stroke(); x.fillStyle='#8fc4d8'; x.fillRect(-170,-52,300,7); } x.restore(); if(st==='stretch'&&sh>.05){ x.globalAlpha=sh; [-1,1].forEach(k=>{ line(x,[[500+k*150,66],[500+k*300,66]],8,INK); x.fillStyle=INK; x.beginPath(); x.moveTo(500+k*332,66); x.lineTo(500+k*296,46); x.lineTo(500+k*296,86); x.fill(); }); x.globalAlpha=1; }
+    const act=R.map(r=>clamp(r/11,0,1)), glow=(X,Y,r,i)=>{ if(act[i]>.05){ x.globalAlpha=act[i]*.35; disc(x,X,Y,r,COL[i]); x.globalAlpha=1; } }, wire=(X,Y,i)=>{ x.strokeStyle=COL[i]; x.lineWidth=4; x.beginPath(); x.moveTo(X,Y); x.bezierCurveTo(X+8,Y+40,X+26,bot-50,X+30,bot); x.stroke(); };
+    { const X=sx(345),Y=ep(345)-8; glow(X,Y,52,0); wire(X,Y+10,0); [-26,-9,9,26].forEach(k=>{ x.fillStyle=COL[0]; x.beginPath(); x.ellipse(X+k,Y+Math.abs(k)*.15,7,12,0,0,TAU); x.fill(); line(x,[[X+k,Y+10],[X,Y+26]],3,COL[0]); }); }
+    { const X=sx(484),Y=ep(484)+12; glow(X,Y,50,1); wire(X,Y+24,1); x.fillStyle='#fff'; x.strokeStyle=COL[1]; x.lineWidth=3.5; x.beginPath(); x.ellipse(X,Y,17,28,0,0,TAU); x.fill(); x.stroke(); [-14,-4,6,16].forEach(k=>line(x,[[X-12,Y+k],[X+12,Y+k-5]],3,COL[1])); }
+    { const X=820,Y=bot-62; glow(X,Y,66,2); x.strokeStyle=COL[2]; x.fillStyle='#fff'; x.lineWidth=2.5; [48,38,28,18].forEach((r,j)=>{ x.beginPath(); x.ellipse(X,Y+vib*(j/4),r,r*.68,0,0,TAU); x.fill(); x.stroke(); }); line(x,[[X-10,Y],[X+92,Y+10],[X+110,bot]],4,COL[2]); }
+    { const X=sx(646),Y=de(646)-62; glow(X,Y,62,3); const w=52+sh*26; x.fillStyle='#fff'; x.strokeStyle=COL[3]; x.lineWidth=3.5; x.beginPath(); x.ellipse(X,Y,w,15-sh*3,0,0,TAU); x.fill(); x.stroke(); [-.6,-.2,.2,.6].forEach(k=>line(x,[[X+k*w-6,Y-7],[X+k*w+6,Y+7]],3,COL[3])); wire(X,Y+14,3); }
+    N.forEach((n,i)=>{ const y=H-204+i*62; txt(x,n,24,y-18,fs,COL[i]); T[i].draw(x,230,y,750,36,COL[i]); }); }); })();
+
+/* ---------- 2. two points ---------- */
+(()=>{ const c=$('ptC'),P={finger:['fingertip',2],lip:['lips',5],palm:['palm',10],arm:['forearm',38],back:['back',42]}; let p='finger'; const show=()=>{ const d=+$('ptD').value,q=P[p]; $('ptOut').textContent=d+' mm'; const two=d>=q[1]; $('ptSay').innerHTML=(two?'Feels like <b>two</b> points. ':'Feels like <b>one</b> point. ')+(two?`On the ${q[0]}, the tips now land in areas watched by different nerve fibers, with a quiet one in between.`:`On the ${q[0]}, both tips fall within the area that the same few fibers listen to, so the brain can't separate them.`)+` People need about <b>${q[1]} mm</b> here.`+(p==='back'?' That\'s longer than a paper clip.':p==='finger'?' Braille dots are spaced just wide enough to read.':''); };
+  $('ptD').oninput=show; pick('ptPart',Object.entries(P).map(([k,q])=>[k,q[0]]),k=>{ p=k; show(); },'finger');
+  onFrame(c,()=>{ const {x,H,fs}=stage(c,1000),d=+$('ptD').value,th=P[p][1],k=11,cx=370,cy=H/2+10; x.fillStyle=SKIN; x.strokeStyle=EDGE; x.lineWidth=3; x.beginPath(); x.roundRect(10,24,720,H-40,30); x.fill(); x.stroke(); x.save(); x.beginPath(); x.roundRect(10,24,720,H-40,30); x.clip();
+    const r=th*k*.5,g=Math.max(th*k*.62,14),A=[cx-d*k/2,cy],B=[cx+d*k/2,cy]; const hit=(X,Y,q)=>Math.hypot(X-q[0],Y-q[1])<r; const nx=Math.ceil(420/g),ny=Math.ceil(280/g); for(let i=-nx;i<=nx;i++) for(let j=-ny;j<=ny;j++){ const X=cx+(i+(j&1)*.5)*g,Y=cy+j*g*.87,a=hit(X,Y,A),b=hit(X,Y,B); if(X<-r||X>740+r||Y<-r||Y>H+r) continue; x.beginPath(); x.arc(X,Y,r,0,TAU); if(a||b){ x.fillStyle=a&&b?'rgba(123,90,166,.24)':a?'rgba(47,111,159,.2)':'rgba(196,83,58,.2)'; x.fill(); } x.strokeStyle='rgba(122,90,80,.35)'; x.lineWidth=1.6; x.stroke(); }
+    [A,B].forEach(([X,Y],i)=>{ x.fillStyle='#f2c744'; x.strokeStyle='#6b4326'; x.lineWidth=3; const s=i?1:-1; x.save(); x.translate(X,Y); x.rotate(s*.32); x.beginPath(); x.rect(-14,-190,28,142); x.fill(); x.stroke(); x.fillStyle='#ecd0a4'; x.beginPath(); x.moveTo(-14,-48); x.lineTo(0,0); x.lineTo(14,-48); x.fill(); x.stroke(); disc(x,0,-2,5,'#1d1b22'); x.restore(); }); x.restore();
+    const two=d>=th; txt(x,'feels like',870,H/2-78,fs,MUTED,'center'); if(two){ disc(x,832,H/2,17,BLUE); disc(x,908,H/2,17,RED); } else { x.beginPath(); x.ellipse(870,H/2,30,20,0,0,TAU); x.fillStyle=PURP; x.fill(); } txt(x,two?'two':'one',870,H/2+66,fs*1.3,INK,'center'); }); })();
+
+/* ---------- 3. stub ---------- */
+(()=>{ const c=$('toC'); let t=99,numb=false,run=false; const F=[['touch',55,BLUE,13],['fast pain',15,GOLD,9],['slow pain',1,RED,4]]; const say=()=>{ $('toSay').innerHTML=!run?'Ready when you are.':numb?'The anesthetic blocks <b>sodium channels</b>, so the nerve can\'t fire. The injury is real, but no message leaves the toe.':t<.07?'Bump! Thick, insulated <b>touch fibers</b> get there first.':t<1?'The <b>sharp</b> pain comes in on thin, lightly insulated fibers. It tells you where, and makes you pull back. The ache is still on its way.':'Here comes the <b>dull, throbbing</b> pain, on the thinnest fibers. They have no myelin at all, so they\'re about as slow as a walk. This is the pain that makes you sit down and leave the toe alone.'; };
+  $('toGo').onclick=()=>{ t=0; run=true; }; toggle('toNumb','Numb the toe first','Numb the toe first',v=>{ numb=v; run=false; t=99; say(); }); say(); let last='';
+  onFrame(c,dt=>{ const {x,H,fs}=stage(c,1000); if(run) t+=Math.max(0,dt)*.5; const key=run+''+numb+(t<.07)+(t<1); if(key!==last){ last=key; say(); }
+    const x0=200,x1=800; x.fillStyle=SKIN; x.strokeStyle=EDGE; x.lineWidth=3.5; x.beginPath(); x.moveTo(30,H*.62); x.bezierCurveTo(4,H*.3,60,H*.2,116,H*.22); x.lineTo(700,H*.16); x.lineTo(700,H*.84); x.lineTo(116,H*.8); x.bezierCurveTo(70,H*.82,40,H*.78,30,H*.62); x.fill(); x.stroke(); x.fillStyle='#fdf3ea'; x.beginPath(); x.roundRect(30,H*.34,46,H*.2,16); x.fill(); x.stroke();
+    x.fillStyle='#fbf6e3'; x.strokeStyle='#8f7a2c'; x.beginPath(); x.ellipse(850,H/2,86,H*.36,0,0,TAU); x.fill(); x.stroke(); txt(x,'spinal cord',850,24,fs,'#8f7a2c','center'); txt(x,'toe',90,24,fs,MUTED,'center');
+    F.forEach(([n,v,col,w],i)=>{ const y=H*(.33+i*.17); line(x,[[x0-40,y],[x1,y]],w,'#fff'); if(i<2) for(let X=x0-28;X<x1-40;X+=i?46:78) line(x,[[X,y],[X+(i?28:46),y]],w+(i?5:10),i?'#eadfae':'#e4d28c'); line(x,[[x0-40,y],[x1,y]],i?i===1?3:3:4,col); txt(x,n,x0-20,y-(i?i===1?24:20:26),fs*.95,col); const s=v*t; if(run&&!numb){ if(s<1) disc(x,lerp(x0-40,x1,s),y,14,'#fff',col,6); else { const a=clamp(1-(s-1)/v/(i===2?2.4:i?1.1:.5),0,1); x.globalAlpha=.15+.85*a; disc(x,x1+42,y,18+6*a,col); x.globalAlpha=1; } } });
+    if(run&&t<.25){ x.strokeStyle=RED; x.lineWidth=6; for(let i=0;i<7;i++){ const a=Math.PI*(.62+i*.13); x.beginPath(); x.moveTo(44+Math.cos(a)*34,H*.46+Math.sin(a)*60); x.lineTo(44+Math.cos(a)*50,H*.46+Math.sin(a)*92); x.stroke(); } } if(numb){ x.fillStyle='rgba(143,196,216,.55)'; x.beginPath(); x.ellipse(110,H*.5,90,H*.28,0,0,TAU); x.fill(); txt(x,'numb',110,H*.9,fs,BLUE,'center'); }
+    if(run) txt(x,Math.min(t,2.5).toFixed(2)+' s',560,H-20,fs*1.15,INK,'center'); if(t>3.4) run&&(t=3.4); }); })();
+
+/* ---------- 4. gate ---------- */
+(()=>{ const s=$('gaS'); let rub=false,top=false,nal=false; const W=(d,col,w=5)=>el('path',{d,fill:'none',stroke:col,'stroke-width':w,'stroke-linecap':'round'},s), T=(x,y,t,col=INK,a='start')=>el('text',{x,y,'font-size':22,fill:col,'text-anchor':a},s,t), C=(x,y,r,f,st)=>el('circle',{cx:x,cy:y,r,fill:f,stroke:st,'stroke-width':3},s);
+  el('ellipse',{cx:430,cy:255,rx:250,ry:178,fill:'#fbf6e3',stroke:'#8f7a2c','stroke-width':3},s); T(430,462,'in the spinal cord','#8f7a2c','middle');
+  const ab=W('M20,130 C160,130 230,150 330,190',BLUE), cf=W('M20,340 C180,340 330,330 476,290',RED), cg=W('M250,338 C290,320 310,290 336,250',RED,3), ih=W('M382,222 C430,226 450,236 474,250',PURP), out=W('M548,268 C640,262 700,190 800,150',RED,8), dn=W('M610,20 C590,90 480,120 392,184','#2f8a5b');
+  el('path',{d:'M476,234 L466,264',stroke:PURP,'stroke-width':7,'stroke-linecap':'round'},s); el('path',{d:'M328,240 L346,258',stroke:RED,'stroke-width':6,'stroke-linecap':'round'},s); const gi=C(356,214,29,'#fff',PURP), pj=C(512,272,38,'#fff',RED);
+  T(20,112,'touch fibers',BLUE); T(20,372,'pain fibers',RED); T(356,162,'gate cell',PURP,'middle'); T(512,344,'messenger cell',RED,'middle'); T(690,118,'to the brain',RED,'middle'); T(630,40,'from the brain','#2f8a5b'); T(24,424,'how much it hurts'); el('rect',{x:20,y:436,width:220,height:22,rx:11,fill:'#fff',stroke:INK,'stroke-width':2},s); const bar=el('rect',{x:22,y:438,width:180,height:18,rx:9,fill:RED},s);
+  const dots=[...Array(18)].map(()=>el('circle',{r:6,opacity:0},s)); let pain=1,tgt=1,ph=0; const show=()=>{ const tp=top&&!nal; tgt=.92-(rub?.36:0)-(tp?.32:0); ab.setAttribute('stroke-width',rub?9:3); ab.setAttribute('opacity',rub?1:.35); dn.setAttribute('stroke-width',tp?8:3); dn.setAttribute('opacity',tp?1:.35); const g=(rub?.5:0)+(tp?.45:0); gi.setAttribute('fill',g?`rgba(123,90,166,${.2+g*.7})`:'#fff'); ih.setAttribute('stroke-width',3+g*9);
+    $('gaSay').innerHTML=(!rub&&!top?'The pain fibers excite the messenger cell and also hold down the <b>gate cell</b> that would calm it. The gate is open, and it hurts.':rub&&!tp?'Rubbing wakes up the big <b>touch fibers</b>. They excite the gate cell, which quiets the messenger cell. Less pain gets through.':rub?'Both at once. Touch pushes the gate closed from one side, and the brain pushes from the other.':tp?'The pill is only sugar, but expecting relief makes the <b>brain</b> send signals down to the cord. Part of the job is done by <b>endorphins</b>, the body\'s own opioids. This is the <b>placebo effect</b>.':'')+(top&&nal?(rub?' Meanwhile, the':'The')+' placebo has <b>stopped working</b>. Naloxone blocks opioid receptors, and in 1978 it wiped out placebo pain relief after dental surgery. The relief had been real chemistry.':nal&&!top?' Blocking opioid receptors changes little here, because the brain isn\'t sending its calming signal yet.':''); };
+  toggle('gaRub','Rub the toe','Rub the toe',v=>{ rub=v; show(); }); toggle('gaTop','Take a pill you believe in','Take a pill you believe in',v=>{ top=v; show(); }); toggle('gaNal','Block opioid receptors','Block opioid receptors',v=>{ nal=v; show(); }); show();
+  onFrame(s,dt=>{ dt=Math.max(0,dt); pain+=(tgt-pain)*Math.min(1,dt*3); ph+=dt*.5; bar.setAttribute('width',216*pain); out.setAttribute('stroke-width',2+pain*9); const tp=top&&!nal; [[ab,rub?1:0,BLUE],[cf,1,RED],[out,pain,RED],[dn,tp?1:0,'#2f8a5b'],[ih,(rub?.5:0)+(tp?.5:0),PURP]].forEach(([p,a,col],k)=>{ const L=p.getTotalLength(); for(let i=0;i<3;i++){ const d=dots[k*3+i],q=p.getPointAtLength(L*((ph+i/3)%1)); d.setAttribute('cx',q.x); d.setAttribute('cy',q.y); d.setAttribute('fill','#fff'); d.setAttribute('stroke',col); d.setAttribute('stroke-width',3); d.setAttribute('opacity',a>i/3+.05?1:0); } }); }); })();
+
+/* ---------- 5. two roads ---------- */
+(()=>{ const s=$('up1'), X=(S,x)=>S==='L'?380-x:380+x; const limb=(d,w)=>[[EDGE,w+5],[SKIN,w]].forEach(([k,q])=>el('path',{d,fill:'none',stroke:k,'stroke-width':q,'stroke-linecap':'round','stroke-linejoin':'round'},s));
+  ['L','R'].forEach(S=>{ const k=S==='L'?-1:1, d=`M${X(S,166)},388 q${k*8},22 ${k*4},40 M${X(S,160)},392 q0,26 ${-k*6},42 M${X(S,170)},386 q${k*18},14 ${k*20},32`; limb(d,8.5); el('ellipse',{cx:X(S,60),cy:614,rx:27,ry:13,fill:SKIN,stroke:EDGE,'stroke-width':2.5},s); });
+  ['L','R'].forEach(S=>{ limb(`M${X(S,80)},232 L${X(S,128)},310 L${X(S,164)},386`,30); limb(`M${X(S,36)},420 L${X(S,44)},510 L${X(S,48)},598`,40); });
+  el('path',{d:'M292,228 C300,204 340,204 352,196 L408,196 C420,204 460,204 468,228 C462,290 444,330 446,372 L450,436 L310,436 L314,372 C316,330 298,290 292,228Z',fill:'#dfe8ee',stroke:EDGE,'stroke-width':2.5},s); el('path',{d:'M358,176 L358,204 L402,204 L402,176Z',fill:SKIN},s);
+  el('ellipse',{cx:380,cy:98,rx:92,ry:90,fill:'#fdf3ea',stroke:EDGE,'stroke-width':2.5},s);
+  [-1,1].forEach(k=>el('path',{d:`M${380+k*4},28 C${380+k*50},14 ${380+k*88},56 ${380+k*80},98 C${380+k*74},128 ${380+k*34},130 ${380+k*4},118Z`,fill:'#f8cfd0',stroke:'#a96a72','stroke-width':2},s));
+  [-1,1].forEach(k=>el('ellipse',{cx:380+k*15,cy:86,rx:12,ry:9,fill:'#e9a9ae',stroke:'#a96a72','stroke-width':1.5},s));
+  [-1,1].forEach(k=>{ el('ellipse',{cx:380+k*31,cy:139,rx:29,ry:17,fill:'#f6d9b0',stroke:'#a5743a','stroke-width':2},s); [-6,1,8].forEach(o=>el('path',{d:`M${380+k*12},${139+o} Q${380+k*34},${134+o} ${380+k*54},${139+o*.7}`,fill:'none',stroke:'#d1a368','stroke-width':1.2},s)); });
+  el('path',{d:'M371,120 C369,146 373,162 373,180 L373,366 L380,376 L387,366 L387,180 C387,162 391,146 389,120Z',fill:'#f3e2a9',stroke:'#a08a3c','stroke-width':1.6},s);
+  const lab=(x,y,t,to,a='start')=>{ el('text',{x,y,'font-size':19,fill:MUTED,'text-anchor':a},s,t); if(to) el('path',{d:to,stroke:'#bdb8ae','stroke-width':1.4,fill:'none'},s); }; lab(500,44,'somatosensory cortex','M495,40 L446,52'); lab(500,92,'thalamus','M495,88 L408,86'); lab(500,180,'touch crosses here','M495,175 L392,168'); lab(150,330,'left',null,'end'); lab(612,330,'right');
+  const wires=el('g',{},s),marks=el('g',{},s),D=[BLUE,RED].map(c=>el('circle',{r:8,fill:'#fff',stroke:c,'stroke-width':4,opacity:0},s));
+  const P=(S,h)=>{ const o=S==='L'?'R':'L',lv=h==='hand'?218:350, up=(e,m)=>h==='hand'?`M${X(S,162+e)},380 L${X(S,128+e)},310 L${X(S,82+e)},${238-e} C${X(S,60)},${214-e} ${X(S,30)},${218-e} ${X(S,m)},${218-e}`:`M${X(S,48+e)},596 L${X(S,44+e)},510 L${X(S,35+e)},424 C${X(S,28+e)},384 ${X(S,14+e)},${362-e} ${X(S,m)},${350-e}`;
+    return [`${up(-4,2)} L${X(S,2)},178 C${X(S,2)},168 ${X(o,2)},166 ${X(o,2)},152 C${X(o,3)},120 ${X(o,6)},104 ${X(o,13)},86 C${X(o,16)},66 `+(h==='hand'?`${X(o,38)},58 ${X(o,58)},44`:`${X(o,12)},50 ${X(o,12)},34`), `${up(4,3)} L${X(o,6)},${lv-18} L${X(o,6)},152 C${X(o,8)},124 ${X(o,12)},108 ${X(o,20)},88 C${X(o,24)},72 `+(h==='hand'?`${X(o,44)},70 ${X(o,66)},56`:`${X(o,19)},54 ${X(o,19)},38`)]; };
+  let part='Lfoot',dam='none',A=[],T=0; const stopAt=(a,f)=>{ for(let u=0;u<=1;u+=.003) if(f(a.p.getPointAtLength(a.L*u))){ a.stop=u; return; } };
+  function go(){ const S=part[0],h=part.slice(1),side=S==='L'?'left':'right',opp=S==='L'?'right':'left'; wires.innerHTML=marks.innerHTML=''; T=0; A=P(S,h).map((d,i)=>{ const p=el('path',{d,fill:'none',stroke:i?RED:BLUE,'stroke-width':3.4,'stroke-linecap':'round','stroke-linejoin':'round'},wires); return {p,L:p.getTotalLength(),stop:null}; }); let t;
+    if(dam==='half'){ el('rect',{x:371,y:276,width:9,height:28,fill:'#1d1b22',rx:2},marks); el('path',{d:'M350,290 L368,290',stroke:'#1d1b22','stroke-width':4,'stroke-linecap':'round'},marks); if(part==='Lfoot') stopAt(A[0],q=>q.y<306&&q.x<381); if(part==='Rfoot') stopAt(A[1],q=>q.y<306&&q.x<381); }
+    if(dam==='mid'){ el('ellipse',{cx:380,cy:212,rx:6.5,ry:26,fill:'#1d1b22',opacity:.8},marks); if(h==='hand') stopAt(A[1],q=>Math.abs(q.x-380)<5); }
+    t=dam==='none'?`Both messages from the <b>${side} ${h}</b> reach the <b>${opp}</b> side of the brain. Touch crossed high, and pain crossed low.`:dam==='half'?(part==='Lfoot'?'Touch climbs the left side, so it\'s <b>blocked</b>. Pain has already crossed to the right side, so it gets through. The left foot can feel a pinch but not a light touch.':part==='Rfoot'?'The reverse. Touch is fine, but pain crossed <b>into the damaged side</b>. The right foot feels a light touch but not a pinch. Together, this odd split is called <b>Brown-Séquard syndrome</b>.':`Arm nerves join the cord above the damage, so the ${side} hand is fine. Try the feet.`):h==='hand'?`The cavity sits right where pain fibers cross, so <b>pain and temperature are lost</b> in the ${side} hand while touch is spared. People can burn their hands without noticing. The condition is called <b>syringomyelia</b>.`:`The ${side} foot's pain fibers crossed far below, so they pass by the cavity on the outside. Try the hands.`; $('upSay').innerHTML=t; }
+  onFrame(s,dt=>{ T+=Math.max(0,dt); if(T>4.6) T=0; D.forEach((d,i)=>{ const a=A[i]; if(!a) return; const u=clamp(T/2.8,0,1),st=a.stop!=null&&u>=a.stop,q=a.p.getPointAtLength(a.L*(st?a.stop:u)); d.setAttribute('cx',q.x); d.setAttribute('cy',q.y); d.setAttribute('opacity',st?.35:1); }); });
+  pick('upPart',[['Lfoot','left foot'],['Rfoot','right foot'],['Lhand','left hand'],['Rhand','right hand']],k=>{ part=k; go(); },'Lfoot'); pick('upDam',[['none','none'],['half','left half of the cord, at the chest'],['mid','a cavity in the middle, at the neck']],k=>{ dam=k; go(); },'none'); })();
+
+/* ---------- 6. chili and mint ---------- */
+(()=>{ const c=$('chCv'); let cap=false,men=false,v=0,m=0,ions=[]; const V=()=>{ const T=+$('chT').value; return 1/(1+Math.exp(-(T-(cap?31:43))*.9)); }, M=()=>{ const T=+$('chT').value; return 1/(1+Math.exp((T-(men?35:25))*.7)); };
+  const show=()=>{ const T=+$('chT').value,a=V()>.5,b=M()>.5; $('chOut').textContent=T+' °C'; const ck=cap&&T<43,mk=men&&T>=25; $('chSay').innerHTML=a&&b?'Both doors are open at once, so the brain gets <b>hot and cold together</b>. No single temperature would do that.':a?(ck?'It\'s nowhere near burning, but chili\'s <b>capsaicin</b> has propped the heat door open. The brain gets the same message a burn would send, so your mouth is "on fire" without any heat.':'Above about 43 °C, the heat door <b>TRPV1</b> opens. This is where warm turns into <b>painfully hot</b>.'):b?(mk?'The skin isn\'t cold, but mint\'s <b>menthol</b> has opened the cold door. It <b>feels cool</b> at a temperature that usually wouldn\'t.':'Below about 25 °C, the cold door <b>TRPM8</b> opens, and it feels <b>cool</b>. When it gets much colder, other sensors add pain.'):'Comfortable skin. Both doors are nearly always shut.'+(cap||men?' Even with the extra chemical, it\'s '+(cap?'too cool here for the heat door.':'too warm here for the cold door.'):' Try heating, cooling, or raiding the kitchen.'); };
+  $('chT').oninput=show; toggle('chCap','Add chili','Add chili',q=>{ cap=q; show(); }); toggle('chMen','Add mint','Add mint',q=>{ men=q; show(); }); show();
+  onFrame(c,(dt,now)=>{ dt=Math.max(0,dt); const {x,H,fs}=stage(c,1000),T=+$('chT').value; v+=(V()-v)*Math.min(1,dt*7); m+=(M()-m)*Math.min(1,dt*7); const y=H*.5,hot=clamp((T-34)/21,0,1),cold=clamp((34-T)/29,0,1); x.fillStyle=`rgba(${hot?'217,83,58':'74,140,200'},${.04+.24*Math.max(hot,cold)})`; x.fillRect(0,0,1000,y); x.fillStyle='#fbf6e3'; x.fillRect(0,y,1000,H-y); txt(x,'outside',24,30,fs,MUTED); txt(x,'inside the nerve ending',24,H-26,fs,MUTED);
+    for(let X=10;X<1000;X+=25){ if(Math.abs(X-300)<74||Math.abs(X-700)<74) continue; [[-30,1],[30,-1]].forEach(([o,s])=>{ disc(x,X,y+o,10,'#e8c987','#a08a3c',2); line(x,[[X-4,y+o+s*10],[X-5,y+s*3]],2.5,'#a08a3c'); line(x,[[X+4,y+o+s*10],[X+5,y+s*3]],2.5,'#a08a3c'); }); }
+    [[300,v,RED,'#7c2f22','heat door',cap,'chili'],[700,m,'#4a8cc8','#24517c','cold door',men,'mint']].forEach(([X,o,col,ed,n,has,w])=>{ const g=4+o*22; x.fillStyle=col; x.strokeStyle=ed; x.lineWidth=3.5; [-1,1].forEach(k=>{ x.beginPath(); x.moveTo(X+k*g*.5,y-52); x.quadraticCurveTo(X+k*(g+2),y,X+k*g*.5,y+52); x.lineTo(X+k*66,y+44); x.quadraticCurveTo(X+k*76,y,X+k*66,y-44); x.closePath(); x.fill(); x.stroke(); }); if(has){ [[-1],[1]].forEach(([k])=>{ x.save(); x.translate(X+k*50,y+(w==='chili'?6:-6)); x.fillStyle=w==='chili'?'#ffd34d':'#a8e0b8'; x.strokeStyle=INK; x.lineWidth=2.5; x.beginPath(); x.moveTo(-13,0); x.lineTo(-6,-11); x.lineTo(6,-11); x.lineTo(13,0); x.lineTo(6,11); x.lineTo(-6,11); x.closePath(); x.fill(); x.stroke(); x.restore(); }); } txt(x,n,X-26,y-88,fs*1.1,ed,'right'); if(o>.3&&Math.random()<dt*14*o) ions.push({x:X+(Math.random()-.5)*g,y:y-150,k:X}); });
+    ions.forEach(i=>{ i.y+=dt*210; i.x+=(i.k-i.x)*dt*3; }); ions=ions.filter(i=>i.y<H-60); ions.forEach(i=>{ disc(x,i.x,i.y,9,GOLD,'#fff',2); }); }); })();
+
+start();
+})();
+</script>
+</body>
+</html>
