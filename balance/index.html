@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balance</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Spin a chair and feel the fluid in your inner ear lag behind, tilt the crystals that sense gravity, keep your eyes steady while your head shakes, stay standing on foam, and cure a case of loose crystals.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#242229;--muted:#5d5a63;--line:#d8d5ce;--accent:#4a5a9c;--soft:#f5f3ee;--pen:"Patrick Hand","Segoe Print",cursive;--script:"Caveat","Bradley Hand","Segoe Print",cursive;--read:Georgia,"Times New Roman",serif}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;font-size:clamp(17px,1.2vw,22px)}
+  body{margin:0;background:#fff;color:var(--ink);font-family:var(--read);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1240px;margin:0 auto;padding:16px 24px 40px}
+  .back{font-size:.85rem;color:var(--muted);text-decoration:none}.back:hover{text-decoration:underline}
+  a{color:var(--accent)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  h1{margin:0;line-height:0}h1 svg{display:block;width:100%;height:auto;overflow:visible}
+  .intro{font-size:1.12rem;max-width:42em;margin:10px auto 0}
+  section{padding:54px 0 10px}
+  h2{font-family:var(--pen);font-weight:400;font-size:clamp(30px,3vw,48px);line-height:1.1;margin:0 0 10px}
+  h3{font-family:var(--pen);font-weight:400;font-size:1.5rem;line-height:1.15;margin:0 0 6px}
+  section>p{max-width:44em;margin:0 0 16px}
+  .two{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);gap:34px;align-items:start}
+  .two.mid{align-items:center}
+  svg,canvas{display:block;width:100%}svg{height:auto}
+  svg text{font-family:var(--pen)}
+  h1 svg text{font-family:var(--script);font-weight:500;letter-spacing:5px}
+  canvas{touch-action:pan-y}
+  .chips{display:flex;flex-wrap:wrap;gap:8px 9px;align-items:center;margin:0 0 14px;font-family:var(--pen);font-size:1.05rem}
+  .chips>span{color:var(--muted)}
+  button{font-family:var(--pen);font-size:1.05rem;color:var(--ink);background:none;border:1.3px solid var(--line);border-radius:9px;padding:4px 14px;cursor:pointer}
+  button:hover{border-color:var(--ink)}
+  button[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,transparent)}
+  button.go{background:var(--accent);border-color:var(--accent);color:#fff}
+  button:disabled{opacity:.45;cursor:default}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .say{font-family:var(--pen);font-size:1.22rem;line-height:1.36;margin:0 0 10px}
+  .say b{font-weight:400;color:var(--accent)}
+  .side p{margin:0 0 10px}
+  .slide{display:flex;gap:12px;align-items:center;font-family:var(--pen);font-size:1.05rem;margin:10px 0}
+  .slide input{flex:1;min-width:120px;accent-color:var(--accent);height:28px}
+  .slide output{min-width:5em}
+  .small{font-size:.8rem;color:var(--muted);max-width:56em}
+  .foot{margin-top:60px;padding-top:14px;border-top:1px solid var(--line);font-size:.74rem;color:var(--muted)}.foot p{margin:0 0 8px}
+  .embed{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}.embed code{flex:1;min-width:0;font-size:.68rem;overflow-wrap:anywhere;border:1px solid var(--line);padding:5px 8px}
+  .embed button{font-size:.8rem;padding:3px 10px}
+  .refbox summary{cursor:pointer}.refs{padding-left:18px;margin:6px 0}
+  @media (max-width:860px){.two{grid-template-columns:minmax(0,1fr);gap:16px}.wrap{padding:12px 16px 30px}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">&larr; All NeuroSims</a>
+  <h1><span class="sr">Balance</span>
+    <svg viewBox="0 0 1200 185" aria-hidden="true"><defs><linearGradient id="titleInk" x1="0" x2="1"><stop offset="0.00" stop-color="#2f6f9f"/><stop offset="0.33" stop-color="#2f8a8a"/><stop offset="0.67" stop-color="#4d8a5a"/><stop offset="1.00" stop-color="#c4533a"/></linearGradient>
+      <path id="titleArc" d="M40 140 C280 84 470 168 690 122 S1010 84 1160 142"><animate attributeName="d" dur="9s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1" values="M40 140 C280 84 470 168 690 122 S1010 84 1160 142;M40 134 C290 100 480 150 690 128 S1000 100 1160 150;M40 140 C280 84 470 168 690 122 S1010 84 1160 142"/></path></defs>
+      <text fill="url(#titleInk)" style="font-size:134px"><textPath href="#titleArc" startOffset="50%" text-anchor="middle">Balance</textPath></text></svg></h1>
+  <p class="intro">Deep in each inner ear, right beside the part that hears, sits a set of tiny motion sensors called the <b>vestibular system</b>. They tell your brain when your head turns, tilts or speeds up. You rarely notice them until they get something wrong.</p>
+
+  <section id="spin"><h2>Go for a spin</h2>
+    <p>Each ear has three <b>semicircular canals</b>, loops filled with fluid. When your head starts turning, the fluid lags behind and pushes on a soft flap called the <b>cupula</b>. Spin the chair, wait until the feeling fades, then stop it.</p>
+    <div class="chips"><button class="go" id="chGo" type="button">Spin the chair</button></div>
+    <div class="two mid"><canvas id="chC" style="aspect-ratio:16/11" aria-label="A person in a spinning chair seen from above, a close-up of one canal, and graphs of real and felt spinning"></canvas>
+      <div class="side"><p class="say" id="chSay" aria-live="polite"></p><p>The canals notice <b>changes</b> in turning, not turning itself. The three loops sit at different angles, so together they cover nodding, shaking and tipping your head to the side.</p></div></div>
+    <p class="small">Time is squeezed here. In a real chair, in the dark, the feeling takes more like half a minute or longer to fade.</p>
+  </section>
+
+  <section id="ears"><h2>Two ears, one answer</h2>
+    <p>The nerve from each ear fires steadily even when you're still. Turning speeds up the ear on the side you turn toward and slows down the other. The brain reads the <b>difference</b>.</p>
+    <div class="chips" id="eaTurn"><span>The head:</span></div>
+    <div class="chips"><button id="eaCut" type="button" aria-pressed="false">Right ear stops working</button></div>
+    <div class="two mid"><canvas id="eaC" style="aspect-ratio:16/10.6" aria-label="A head seen from above with firing from the left and right vestibular nerves"></canvas><p class="say" id="eaSay" aria-live="polite"></p></div>
+  </section>
+
+  <section id="gravity"><h2>Rocks in your ears</h2>
+    <p>Two more sensors in each ear, the <b>utricle</b> and the <b>saccule</b>, detect gravity and straight-line motion. Their hair cells poke up into a layer of gel with tiny calcium carbonate crystals on top. The crystals are heavy, so they slide when you tilt.</p>
+    <div class="chips" id="otDo"></div>
+    <div class="two mid"><canvas id="otC" style="aspect-ratio:16/9.6" aria-label="A person's head from the side, and a close-up of hair cells under a gel layer topped with crystals"></canvas><p class="say" id="otSay" aria-live="polite"></p></div>
+  </section>
+
+  <section id="eyes"><h2>A steady view from a shaky head</h2>
+    <p>Hold up a finger and shake your head "no" while looking at it. It stays sharp. Now keep your head still and shake the finger that fast. It blurs. When your head moves, the inner ear tells your eyes to turn the other way by the same amount. This is the <b>vestibulo-ocular reflex</b>.</p>
+    <div class="chips"><button id="vrOn" type="button" aria-pressed="true">Reflex working</button></div>
+    <div class="slide"><label for="vrS">Head shaking</label><input type="range" id="vrS" min="0" max="100" value="45"><output id="vrOut"></output></div>
+    <div class="two mid"><canvas id="vrC" style="aspect-ratio:16/8.6" aria-label="A shaking head seen from above, next to what the person sees"></canvas><p class="say" id="vrSay" aria-live="polite"></p></div>
+    <p>In 1952 a doctor who lost this sense to the antibiotic streptomycin described what it was like. Reading in bed, he had to brace his head, because even his own heartbeat made the words jump.</p>
+  </section>
+
+  <section id="stand"><h2>Staying on your feet</h2>
+    <p>Standing still is really a slow wobble that you keep correcting. Three senses help: your <b>eyes</b>, your <b>inner ears</b>, and <b>proprioception</b> from your feet and legs. Take them away one at a time. Foam under the feet makes the ankle signals unreliable.</p>
+    <div class="chips"><button id="stE" type="button" aria-pressed="true">Eyes open</button><button id="stV" type="button" aria-pressed="true">Inner ears working</button><button id="stF" type="button" aria-pressed="true">Firm floor</button></div>
+    <div class="two mid"><canvas id="stC" style="aspect-ratio:16/10.6" aria-label="A standing person swaying, above a graph of the sway"></canvas><p class="say" id="stSay" aria-live="polite"></p></div>
+    <p>For more on the sense from your muscles, visit <a href="../proprioception/">Proprioception</a>.</p>
+  </section>
+
+  <section id="loose"><h2>Loose crystals</h2>
+    <p>The most common cause of spinning dizziness is almost comically mechanical. Crystals break off and drift into a canal, where they don't belong. Rolling over in bed makes them tumble and drag the fluid along. It's called <b>benign paroxysmal positional vertigo</b>, or BPPV, and the treatment is to tip the head through a series of positions until the crystals roll back out.</p>
+    <div class="chips"><button class="go" id="bpNext" type="button">Lie back</button><button id="bpReset" type="button">Start over</button></div>
+    <div class="two mid"><canvas id="bpC" style="aspect-ratio:16/9.4" aria-label="A canal with loose crystals that roll as the head changes position"></canvas><p class="say" id="bpSay" aria-live="polite"></p></div>
+    <p class="small">Simplified to one flat loop, so this head does a slow backward somersault. The real treatment, the <b>Epley maneuver</b>, gets the same result lying down, by turning the head and then rolling onto one side. This page is for learning, not for diagnosing dizziness.</p>
+  </section>
+
+  <section id="brain"><h2>Where the signals go</h2>
+    <p>The vestibular nerve runs to the <b>vestibular nuclei</b> in the brainstem and straight to the <b>cerebellum</b>. From there, signals go to the eye muscles to steady your view, down the spinal cord to steady your body, and up through the thalamus to the cortex. There is no single "balance cortex". Several areas mix these signals with vision and touch.</p>
+    <p>When the senses disagree, you can feel awful. Below deck on a ship, your ears say you're moving and your eyes say you aren't. That mismatch is the leading explanation for <b>motion sickness</b>.</p>
+    <p>The inner ear's other job is covered in <a href="../hearing/">the hearing page</a>.</p>
+  </section>
+  <footer class="foot">
+    <p class="embed"><span>Embed:</span>
+      <code id="embedCode">&lt;iframe src="https://nelurad.github.io/neurosims/balance/" width="100%" height="5000" style="border:0" title="Balance"&gt;&lt;/iframe&gt;</code>
+      <button id="copyBtn" type="button">Copy</button></p>
+    <details class="refbox"><summary>References</summary><ul class="refs">
+<li>Angelaki, D. E., &amp; Cullen, K. E. (2008). Vestibular system: The many facets of a multimodal sense. <i>Annual Review of Neuroscience</i>, 31, 125–150.</li>
+<li>Goldberg, J. M., et al. (2012). <i>The Vestibular System: A Sixth Sense</i>. Oxford University Press.</li>
+<li>J. C. (1952). Living without a balancing mechanism. <i>New England Journal of Medicine</i>, 246, 458–460.</li>
+<li>Kim, J.-S., &amp; Zee, D. S. (2014). Benign paroxysmal positional vertigo. <i>New England Journal of Medicine</i>, 370, 1138–1147.</li>
+<li>Merfeld, D. M., Zupan, L., &amp; Peterka, R. J. (1999). Humans use internal models to estimate gravity and linear acceleration. <i>Nature</i>, 398, 615–618.</li>
+<li>Peterka, R. J. (2002). Sensorimotor integration in human postural control. <i>Journal of Neurophysiology</i>, 88, 1097–1118.</li>
+<li>Kandel, E. R., Koester, J. D., Mack, S. H., &amp; Siegelbaum, S. A. (2021). <i>Principles of Neural Science</i> (6th ed.). McGraw Hill.</li>
+    </ul></details>
+    <p>Part of <a href="../">NeuroSims</a>, made by <a href="https://nelurad.github.io/">Nelu Radpour</a> (Florida State University). Content licensed CC BY 4.0; code licensed MIT. Free to use and adapt with credit.</p>
+  </footer>
+</div>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg', TAU=Math.PI*2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PEN='"Patrick Hand","Segoe Print",cursive', INK='#242229', MUTED='#5d5a63', LINE='#d8d5ce', ACC='#4a5a9c';
+function el(tag,attrs,parent,text){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(text!=null) e.textContent=text; if(parent) parent.appendChild(e); return e; }
+function setup(c){ const d=Math.min(2,window.devicePixelRatio||1), w=Math.max(10,c.clientWidth), h=Math.max(10,c.clientHeight); if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){ c.width=Math.round(w*d); c.height=Math.round(h*d); } const x=c.getContext('2d'); x.setTransform(d,0,0,d,0,0); x.clearRect(0,0,w,h); x.lineJoin=x.lineCap='round'; return {x,w,h}; }
+// draw in a fixed W-wide coordinate system; phones get larger lettering
+function stage(c,W){ const {x,w,h}=setup(c), k=w/W; x.scale(k,k); return {x,W,H:h/k,fs:clamp(14.5/k,20,36)}; }
+function txt(x,s,a,b,size,col=INK,align='left'){ x.font=`${size}px ${PEN}`; x.fillStyle=col; x.textAlign=align; x.textBaseline='middle'; x.fillText(s,a,b); }
+const anims=[]; function onFrame(node,fn){ const a={fn,vis:true}; anims.push(a); new IntersectionObserver(es=>es.forEach(e=>a.vis=e.isIntersecting),{rootMargin:'80px'}).observe(node); }
+function start(){ let p=performance.now(); const loop=n=>{ const dt=Math.min(.05,(n-p)/1000); p=n; anims.forEach(a=>a.vis&&a.fn(dt,n/1000)); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+// a row of buttons where one is chosen
+function pick(id,opts,fn,first){ const box=$(id), bs=opts.map(([k,label])=>{ const b=document.createElement('button'); b.type='button'; b.textContent=label; b.onclick=()=>choose(k); b.dataset.k=k; box.appendChild(b); return b; }); function choose(k){ bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k)); fn(k); } if(first!=null) choose(first); return choose; }
+const OUT='M96,236 C88,160 150,86 252,64 C350,44 452,56 532,104 C592,142 624,204 612,264 C604,302 580,322 548,326 C520,328 498,320 476,328 C446,344 404,366 352,373 C300,379 244,376 210,358 C186,346 172,330 176,312 C178,302 186,296 198,294 C170,292 132,290 116,282 C100,272 96,256 96,236Z';
+const SULCI=[['M200,293 C260,280 330,262 410,236 C420,230 428,222 432,212',3],['M352,50 C345,100 330,140 335,180 C338,205 330,225 322,250',2.6],['M300,58 C292,110 280,150 285,195 C287,215 280,235 276,256',1.6],['M404,60 C398,110 384,150 390,190 C392,205 386,222 382,238',1.6],['M288,112 C240,104 190,112 142,140',1.6],['M284,186 C240,180 190,190 140,212',1.6],['M396,150 C450,150 500,170 546,202',1.6],['M560,178 C576,220 580,260 570,300',1.6],['M230,318 C300,305 380,290 450,266 C482,256 510,262 532,282',1.8],['M240,350 C310,345 390,330 470,312',1.4],['M470,110 C480,130 500,140 520,150',1.3],['M160,250 C180,240 200,238 230,244',1.3]];
+// left hemisphere from the side, front of the head on the left
+function sideBrain(svg,under){ const g=el('g',{},svg);
+  el('path',{d:'M402,340 C410,384 412,420 414,470 L450,470 C450,430 452,392 470,350Z',fill:'#efd9cf',stroke:'#8d6a66','stroke-width':2},g);
+  el('path',{d:'M470,322 C500,312 560,310 604,324 C628,346 626,392 596,408 C560,424 500,422 470,400 C452,386 450,346 470,322Z',fill:'#efd9cf',stroke:'#8d6a66','stroke-width':2},g);
+  for(let i=0;i<6;i++) el('path',{d:`M${472+i*3},${342+i*12} C510,${334+i*13} 560,${334+i*13} ${606-i*5},${344+i*11}`,fill:'none',stroke:'#c9a49c','stroke-width':1.3},g);
+  el('path',{d:OUT,fill:'#fae8e2',stroke:'#8d6a66','stroke-width':2.6},g); if(under) under(el('g',{},g));
+  SULCI.forEach(([d,w])=>el('path',{d,fill:'none',stroke:'#c39a94','stroke-width':w,'stroke-linecap':'round','pointer-events':'none'},g)); return g; }
+$('copyBtn').onclick=()=>navigator.clipboard.writeText($('embedCode').textContent).then(()=>{ $('copyBtn').textContent='Copied'; setTimeout(()=>$('copyBtn').textContent='Copy',1500); });
+
+const SKIN='#f3dccb', EDGE='#7a5a50', BLUE='#2f6f9f', TEAL='#2f8a8a', RED='#c4533a', PURP='#7b5aa6', GOLD='#c98a1c';
+function stage(c,W){ const {x,w,h}=setup(c), k=w/W; x.scale(k,k); return {x,W,H:h/k,fs:clamp(15/k,24,36)}; }
+const line=(x,pts,w,col,dash)=>{ x.setLineDash(dash||[]); x.strokeStyle=col; x.lineWidth=w; x.beginPath(); pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])); x.stroke(); x.setLineDash([]); };
+const limbC=(x,pts,w)=>{ line(x,pts,w+6,EDGE); line(x,pts,w,SKIN); };
+const disc=(x,a,b,r,fill,stroke,w=3)=>{ x.beginPath(); x.arc(a,b,r,0,TAU); if(fill){ x.fillStyle=fill; x.fill(); } if(stroke){ x.strokeStyle=stroke; x.lineWidth=w; x.stroke(); } };
+// a nerve's firing, drawn as ticks sliding left
+function train(){ let ph=0,t=0,s=[]; return { step(dt,rate){ t+=dt; ph+=rate*dt; while(ph>=1){ ph-=1; s.push(t); } s=s.filter(q=>t-q<4); }, draw(x,a,b,w,h,col){ line(x,[[a,b],[a+w,b]],2,LINE); x.strokeStyle=col; x.lineWidth=3; x.beginPath(); s.forEach(q=>{ const X=a+w-(t-q)/4*w; x.moveTo(X,b); x.lineTo(X,b-h); }); x.stroke(); } }; }
+const toggle=(id,on,off,fn)=>{ const b=$(id); let v=b.getAttribute('aria-pressed')==='true'; b.onclick=()=>{ v=!v; b.setAttribute('aria-pressed',v); if(off) b.textContent=v?on:off; fn(v); }; };
+const put=(id,h)=>{ const e=$(id); if(e.dataset.h!==h){ e.dataset.h=h; e.innerHTML=h; } };
+// a head from above; the nose points up when a=0, eyes can turn on their own
+function topHead(x,cx,cy,r,a,eye=0){ x.save(); x.translate(cx,cy); x.rotate(a); [-1,1].forEach(k=>{ x.fillStyle=SKIN; x.strokeStyle=EDGE; x.lineWidth=3; x.beginPath(); x.ellipse(k*r*.98,r*.08,r*.13,r*.24,0,0,TAU); x.fill(); x.stroke(); });
+  x.fillStyle=SKIN; x.beginPath(); x.moveTo(-r*.15,-r*.98); x.quadraticCurveTo(0,-r*1.36,r*.15,-r*.98); x.fill(); x.stroke(); x.beginPath(); x.ellipse(0,0,r*.92,r*1.03,0,0,TAU); x.fill(); x.stroke();
+  x.fillStyle='#6b4a3a'; x.beginPath(); x.ellipse(0,r*.2,r*.86,r*.78,0,0,TAU); x.fill();
+  [-1,1].forEach(k=>{ x.save(); x.translate(k*r*.42,-r*.76); disc(x,0,0,r*.17,'#fff',EDGE,2.5); x.rotate(eye); disc(x,0,-r*.1,r*.08,'#2d3766'); x.restore(); }); x.restore(); }
+function curl(x,cx,cy,r,dir,col,w=6){ const s=-Math.PI/2-dir*.65,e=-Math.PI/2+dir*.65; x.strokeStyle=x.fillStyle=col; x.lineWidth=w; x.beginPath(); x.arc(cx,cy,r,s,e,dir<0); x.stroke(); x.save(); x.translate(cx+Math.cos(e)*r,cy+Math.sin(e)*r); x.rotate(e+(dir>0?Math.PI/2:-Math.PI/2)); x.beginPath(); x.moveTo(20,0); x.lineTo(-6,-13); x.lineTo(-6,13); x.fill(); x.restore(); }
+function sideHead(x,cx,cy,r,closed){ limbC(x,[[cx-r*.05,cy+r*.8],[cx-r*.1,cy+r*1.35]],r*.55); x.fillStyle='#fdf3ea'; x.strokeStyle=EDGE; x.lineWidth=3; x.beginPath(); x.moveTo(cx+r*.93,cy-r*.12); x.quadraticCurveTo(cx+r*1.3,cy+r*.16,cx+r*.9,cy+r*.24); x.fill(); x.stroke(); disc(x,cx,cy,r,'#fdf3ea'); x.beginPath(); x.arc(cx,cy,r,.27,TAU-.12); x.stroke();
+  x.fillStyle='#6b4a3a'; x.beginPath(); x.arc(cx,cy,r*1.02,Math.PI*.82,Math.PI*1.75); x.quadraticCurveTo(cx+r*.1,cy-r*.45,cx-r*.35,cy-r*.4); x.quadraticCurveTo(cx-r*.5,cy+r*.1,cx-r*.85,cy+r*.55); x.fill(); x.strokeStyle=INK; x.lineWidth=Math.max(3,r*.04); if(closed){ x.beginPath(); x.arc(cx+r*.55,cy-r*.16,r*.11,.3,Math.PI-.3); x.stroke(); } else disc(x,cx+r*.55,cy-r*.12,r*.07,INK); x.beginPath(); x.arc(cx+r*.55,cy+r*.36,r*.18,.3,2.2); x.stroke(); }
+
+/* ---------- 1. spinning chair ---------- */
+(()=>{ const c=$('chC'); let on=false,w=0,cup=0,ang=0,t=99,hist=[],acc=0,been=false;
+  $('chGo').onclick=()=>{ on=!on; t=0; been=true; $('chGo').textContent=on?'Stop the chair':'Spin the chair'; };
+  const say=()=>on?(t<3.5?'The chair starts turning left. The fluid lags behind, pushes the cupula over, and you feel yourself <b>spinning left</b>.':cup>.18?'The chair turns at a steady speed now. The fluid is catching up, the cupula is springing back, and the feeling is <b>fading</b>.':'You\'re still spinning, but with your eyes shut you\'d swear you had <b>stopped</b>. The fluid is moving along with your head. Now stop the chair.'):!been?'Sitting still. The cupula stands up straight.':cup<-.12?'The chair has stopped, but the fluid keeps going and pushes the cupula the <b>other way</b>. You feel yourself <b>spinning right</b>, even though you\'re sitting still.':t<2?'Stopped before the fluid could catch up, so there\'s little after-spin. Try a longer ride.':'The fluid has settled, and so have you.';
+  onFrame(c,dt=>{ dt=Math.max(0,dt); const {x,H,fs}=stage(c,1000); t+=dt; const o=w; w+=clamp((on?1:0)-w,-dt*1.6,dt*1.6); cup+=(w-o)-cup*dt/4; ang-=w*dt*2.6; acc+=dt; if(acc>.06){ acc=0; hist.push([w,cup]); if(hist.length>260) hist.shift(); } put('chSay',say());
+    const cy=236; disc(x,220,cy,168,'#f5f3ee',LINE); x.save(); x.translate(220,cy); x.rotate(RM?0:ang); x.fillStyle='#8fb0c4'; x.strokeStyle=EDGE; x.lineWidth=3; x.beginPath(); x.ellipse(0,18,142,54,0,0,TAU); x.fill(); x.stroke(); x.restore(); topHead(x,220,cy,76,RM?0:ang); if(w>.1) curl(x,220,cy,190,-1,RED);
+    const X=700,R=140; x.strokeStyle='#8f7a2c'; x.lineWidth=74; x.beginPath(); x.arc(X,cy,R,0,TAU); x.stroke(); x.strokeStyle='#dcecf3'; x.lineWidth=67; x.beginPath(); x.arc(X,cy,R,0,TAU); x.stroke();
+    for(let i=0;i<34;i++){ const r=R+((i*37)%5-2)*11, a=i/34*TAU+cup*.55; if(Math.abs(Math.atan2(Math.sin(a-Math.PI/2),Math.cos(a-Math.PI/2)))<.2) continue; x.strokeStyle='#5f9dbb'; x.lineWidth=4; x.beginPath(); x.arc(X,cy,r,a-.03,a+.03); x.stroke(); }
+    x.fillStyle='#e9d6a2'; x.strokeStyle='#8f7a2c'; x.lineWidth=3; x.beginPath(); x.ellipse(X,cy+R+36,58,15,0,0,TAU); x.fill(); x.stroke(); const b=-cup*62; x.fillStyle='rgba(224,150,170,.85)'; x.strokeStyle='#a9506c'; x.beginPath(); x.moveTo(X-24,cy+R+27); x.quadraticCurveTo(X-20+b*1.3,cy+R,X-8+b*.35,cy+R-33); x.lineTo(X+8+b*.35,cy+R-33); x.quadraticCurveTo(X+20+b*1.3,cy+R,X+24,cy+R+27); x.fill(); x.stroke(); x.strokeStyle='#5c2c3c'; x.lineWidth=2.5; [-9,0,9].forEach(k=>{ x.beginPath(); x.moveTo(X+k,cy+R+25); x.quadraticCurveTo(X+k+b*.8,cy+R+4,X+k*.6+b*.7,cy+R-12); x.stroke(); });
+    txt(x,'one canal,',X,cy-14,fs,MUTED,'center'); txt(x,'up close',X,cy+18,fs,MUTED,'center'); line(x,[[X+34,cy+R+8],[X+150,cy+R+22]],2,'#bdb8ae'); txt(x,'cupula',X+158,cy+R+24,fs,'#a9506c');
+    const g=(i,col,n,y)=>{ line(x,[[200,y],[976,y]],2,LINE); x.strokeStyle=col; x.lineWidth=4; x.beginPath(); hist.forEach((q,k)=>{ const a=200+k/260*776,b=y-q[i]*48; k?x.lineTo(a,b):x.moveTo(a,b); }); x.stroke(); txt(x,n,24,y,fs,col); }; g(0,RED,'real spin',H-166); g(1,PURP,'felt spin',H-58); }); })();
+
+/* ---------- 2. two ears ---------- */
+(()=>{ const c=$('eaC'); let turn='still',cut=false,a=0,T=0; const tl=train(),tr=train(), D={left:-1,still:0,right:1};
+  const say=()=>{ $('eaSay').innerHTML=!cut?(turn==='still'?'Both sides hum along at the same rate. No difference, no turning.':`The <b>${turn}</b> ear speeds up and the <b>${turn==='left'?'right':'left'}</b> ear slows down. The brain reads that as a turn to the <b>${turn}</b>.`):turn==='still'?'The head is still, but one side is humming and the other is silent. That\'s the same pattern as a turn to the <b>left</b>, so the room seems to spin. An infection of the nerve can do this suddenly. Over days to weeks, the brain rebalances the two sides.':turn==='left'?'The left ear speeds up as usual. The difference is large, and the turn feels bigger than it is.':'The left ear slows down, but the right ear can\'t speed up. The signal for this turn is <b>weak and wrong</b>, so quick turns toward the damaged side are the ones that blur your vision.'; };
+  pick('eaTurn',[['left','turns left'],['still','stays still'],['right','turns right']],k=>{ turn=k; T=0; say(); },'still'); toggle('eaCut','Right ear stops working','Right ear stops working',v=>{ cut=v; say(); });
+  onFrame(c,dt=>{ dt=Math.max(0,dt); const {x,H,fs}=stage(c,1000); T+=dt; const d=D[turn],u=T%2.4; a=RM?d*.4:d*(u<1.7?lerp(-.55,.55,u/1.7):lerp(.55,-.55,(u-1.7)/.7)); const rl=9-d*7,rr=cut?0:9+d*7; tl.step(dt,rl); tr.step(dt,rr); const cy=232; topHead(x,500,cy,112,a);
+    [[-1,BLUE,rl],[1,RED,rr]].forEach(([k,col,r])=>{ x.save(); x.translate(500,cy); x.rotate(a); x.translate(k*76,12); x.strokeStyle=r?col:'#b9b5ad'; x.lineWidth=6; [[0,-13,17,9],[-9,10,10,17],[11,10,10,17]].forEach(q=>{ x.beginPath(); x.ellipse(q[0],q[1],q[2],q[3],0,0,TAU); x.stroke(); }); x.restore(); }); if(d) curl(x,500,cy,178,d,INK,5);
+    const diff=rl-rr; if(Math.abs(diff)>1){ const s=diff>0?-1:1; curl(x,500,cy,215,s,PURP,4+Math.abs(diff)*.45); txt(x,'feels like',500+s*225,50,fs,PURP,s<0?'right':'left'); }
+    txt(x,'left ear',170,cy,fs,BLUE,'center'); txt(x,'right ear',830,cy,fs,cut?MUTED:RED,'center'); tl.draw(x,220,H-104,756,44,BLUE); tr.draw(x,220,H-24,756,44,RED); txt(x,'left nerve',24,H-124,fs,BLUE); txt(x,'right nerve',24,H-44,fs,RED); }); })();
+
+/* ---------- 3. otoliths ---------- */
+(()=>{ const c=$('otC'); let st='up',tilt=0,s=0,road=0,v=0,carA=0; const tr=train();
+  const O={up:['sit upright',0,0,'Level head, steady speed. The crystals rest straight on top, and the hair cells fire at a middling rate.'],back:['tilt back',-.5,-1,'Gravity pulls the crystals toward the back of the head. They drag the gel, the hairs bend, and this cell fires <b>faster</b>.'],fwd:['tilt forward',.5,1,'The crystals slide toward the face and the hairs bend the other way. This cell goes <b>quiet</b>. Other cells point the opposite way and do the reverse.'],go:['car speeds up',0,-1,'The head is level, but the crystals lag behind as the car surges forward. The hairs bend exactly as they do when you <b>tilt back</b>. The sensor can\'t tell the two apart. Your brain uses the canals and your eyes to work out which it was.'],stop:['car brakes',0,1,'Now the crystals keep going as the car slows. To this sensor it\'s the same as <b>tilting forward</b>.']};
+  pick('otDo',Object.entries(O).map(([k,q])=>[k,q[0]]),k=>{ st=k; if(k==='go') v=60; if(k==='stop') v=620; $('otSay').innerHTML=O[k][3]; },'up');
+  onFrame(c,dt=>{ dt=Math.max(0,dt); const {x,H,fs}=stage(c,1000), car=st==='go'||st==='stop'; tilt+=(O[st][1]-tilt)*Math.min(1,dt*5); s+=(O[st][2]-s)*Math.min(1,dt*5); carA+=((car?1:0)-carA)*Math.min(1,dt*6); if(st==='go'){ v+=dt*220; if(v>760) v=60; } else if(st==='stop'){ v-=dt*220; if(v<20) v=620; } road=(road+v*dt)%140; tr.step(dt,Math.max(.4,7-s*7));
+    x.save(); x.beginPath(); x.rect(0,0,450,H); x.clip(); x.save(); x.translate(210,300); x.rotate(tilt); x.translate(-210,-300); sideHead(x,210,170,92); x.save(); x.translate(205,178); x.fillStyle='#fff'; disc(x,0,0,19,'#fff',PURP,4); line(x,[[-11,4],[11,4]],5,PURP); x.restore(); x.restore();
+    if(carA>.02){ x.globalAlpha=carA; x.fillStyle='#d9533a'; x.strokeStyle='#7d2a1a'; x.lineWidth=4; x.beginPath(); x.moveTo(30,410); x.lineTo(34,310); x.quadraticCurveTo(110,290,130,322); x.lineTo(300,322); x.lineTo(322,320); x.quadraticCurveTo(430,328,434,410); x.closePath(); x.fill(); x.stroke(); line(x,[[318,320],[282,238]],6,'#7d2a1a'); [120,350].forEach(q=>{ disc(x,q,414,36,'#3b3a44','#1d1b22',4); disc(x,q,414,14,'#d9dce2'); }); for(let i=-1;i<4;i++) line(x,[[i*140+140-road,470],[i*140+200-road,470]],6,'#bdb8ae'); x.globalAlpha=1; }
+    else if(carA<=.02){ x.fillStyle='#8fb0c4'; x.strokeStyle=EDGE; x.lineWidth=3; x.beginPath(); x.moveTo(90,H+8); x.bezierCurveTo(90,330,140,292,204,290); x.bezierCurveTo(270,292,320,330,320,H+8); x.fill(); x.stroke(); } x.restore();
+    const ex=210-5*Math.cos(tilt)+122*Math.sin(tilt), ey=300-122*Math.cos(tilt)-5*Math.sin(tilt); line(x,[[ex+12,ey-17],[480,60]],2,'#b9add6'); line(x,[[ex+12,ey+17],[480,400]],2,'#b9add6');
+    const y0=330,sx=s*42; x.save(); x.translate(720,250); x.rotate(tilt*.55); x.translate(-720,-250); x.fillStyle='#f0d9c6'; x.strokeStyle=EDGE; x.lineWidth=3; for(let i=0;i<6;i++){ const X=530+i*70; x.beginPath(); x.roundRect(X-26,y0-50,52,86,16); x.fillStyle=i===2?'#c9b8e6':'#f0d9c6'; x.fill(); x.stroke(); disc(x,X,y0+4,10,'#fff',EDGE,2); }
+    x.fillStyle='rgba(143,196,190,.45)'; x.strokeStyle='#4d8a8a'; x.beginPath(); x.moveTo(492,y0-54); x.lineTo(918,y0-54); x.lineTo(918+sx,y0-150); x.lineTo(492+sx,y0-150); x.closePath(); x.fill(); x.stroke();
+    for(let i=0;i<6;i++) [-13,-4,5,14].forEach((k,j)=>{ const X=530+i*70+k; x.strokeStyle='#5c2c3c'; x.lineWidth=j===3?5:3.4; x.beginPath(); x.moveTo(X,y0-50); x.quadraticCurveTo(X+sx*.12,y0-72,X+sx*.5,y0-88-j*7); x.stroke(); });
+    for(let i=0;i<30;i++){ const X=502+i*14+sx+(i%3)*3,Y=y0-156-(i*7%4)*7; x.save(); x.translate(X,Y); x.rotate(i*1.3); x.fillStyle=i%2?'#f4efe2':'#ddd3bb'; x.strokeStyle='#8f8562'; x.lineWidth=2; x.beginPath(); x.moveTo(-11,0); x.lineTo(-4,-8); x.lineTo(7,-7); x.lineTo(12,1); x.lineTo(3,9); x.lineTo(-7,7); x.closePath(); x.fill(); x.stroke(); x.restore(); } x.restore();
+    txt(x,'crystals',720,60,fs,MUTED,'center'); txt(x,'hair cells',720,H-150,fs,MUTED,'center'); tr.draw(x,650,H-28,326,48,PURP); txt(x,'purple cell',496,H-52,fs*.94,PURP); }); })();
+
+/* ---------- 4. steady eyes ---------- */
+(()=>{ const c=$('vrC'); let on=true,ph=0; const say=()=>{ const v=+$('vrS').value; $('vrOut').textContent=v<4?'still':v<35?'gentle':v<70?'brisk':'fast'; $('vrSay').innerHTML=v<4?'The head is still, so there\'s nothing to correct.':on?'The eyes swing <b>opposite</b> to the head and stay locked on the page. It takes only about a hundredth of a second and doesn\'t need vision, so it works in the dark.':'The eyes are stuck to the head. Every movement drags the view along, and the page <b>jumps and smears</b>. Vision alone is too slow to keep up.'; };
+  $('vrS').oninput=say; toggle('vrOn','Reflex working','Reflex lost',v=>{ on=v; say(); }); say();
+  onFrame(c,dt=>{ dt=Math.max(0,dt); const {x,H,fs}=stage(c,1000), v=+$('vrS').value/100; ph+=dt*(2+v*9); const a=(RM?.6:Math.sin(ph))*.36*Math.min(1,v*2.4), e=on?-a:0, gz=a+e, hx=230,hy=350;
+    x.fillStyle='#fff'; x.strokeStyle='#8a8790'; x.lineWidth=3; x.beginPath(); x.roundRect(80,26,300,30,5); x.fill(); x.stroke(); topHead(x,hx,hy,112,a,e); [-1,1].forEach(k=>{ const p=[hx+Math.cos(a)*k*47+Math.sin(a)*85,hy+Math.sin(a)*k*47-Math.cos(a)*85], q=gz+(on?-k*.12:0); line(x,[p,[p[0]+Math.sin(q)*215,p[1]-Math.cos(q)*215]],3,PURP,[9,9]); }); txt(x,'the page',396,42,fs,MUTED);
+    x.save(); x.beginPath(); x.arc(730,H/2,200,0,TAU); x.fillStyle='#fffdf7'; x.fill(); x.clip(); const n=on||v<.04?1:9; for(let i=0;i<n;i++){ const g=on?a*.03:Math.sin(ph-i*.09)*.36*Math.min(1,v*2.4); x.globalAlpha=n>1?.2:1; const X=730-g*220; ['The quick','brown fox','jumps over','the lazy dog'].forEach((q,j)=>txt(x,q,X,H/2-96+j*64,46,INK,'center')); } x.restore(); x.beginPath(); x.arc(730,H/2,200,0,TAU); x.strokeStyle=PURP; x.lineWidth=5; x.stroke(); }); })();
+
+/* ---------- 5. standing ---------- */
+(()=>{ const c=$('stC'); let E=true,V=true,F=true,a=0,fall=0,dir=1,hist=[],acc=0; const K=()=>(E?1.3:0)+(V?1:0)+(F?2:.25);
+  const say=()=>{ const n=(E?0:1)+(V?0:1)+(F?0:1); $('stSay').innerHTML=n===0?'All three senses agree. You sway by a couple of centimeters and never notice.':n===3?'Eyes shut, no inner ear, and foam underfoot. There\'s <b>nothing reliable left</b>, and this person falls. This is a real clinic test, done with someone there to catch you.':n===2?(V?'Eyes shut on foam. Now the <b>inner ears</b> are doing nearly all the work. Most healthy people can manage it, with a lot of wobbling.':F?'No inner ears and eyes shut, but the floor is firm, so the <b>feet and legs</b> can carry it. This is why someone who has lost their inner ears can seem fine until they walk on sand at night.':'No inner ears and a squishy floor. <b>Vision</b> is holding this person up. Close their eyes and see.'):!E?'With eyes shut you sway more, but your feet and inner ears cover for it.':!V?'Without the inner ears, <b>vision</b> and a firm floor are enough for standing still.':'Foam makes the ankles unreliable, so the brain leans more on the eyes and inner ears.'; };
+  toggle('stE','Eyes open','Eyes shut',v=>{ E=v; say(); }); toggle('stV','Inner ears working','Inner ears lost',v=>{ V=v; say(); }); toggle('stF','Firm floor','Standing on foam',v=>{ F=v; say(); }); say();
+  onFrame(c,dt=>{ dt=Math.max(0,dt); const {x,H,fs}=stage(c,1000),k=K(),gy=H-190; if(fall){ fall+=dt; a+=dir*dt*70*Math.min(1,fall); if(Math.abs(a)>82) a=dir*82; if(fall>3.2){ fall=0; a=0; hist=[]; } } else { const bad=k<.5; a+=-k*a*dt+(Math.random()-.5)*Math.sqrt(dt)*(4.5+(4.6-k)*2.4)+(bad?dir*4*dt:0); if(bad&&Math.abs(a)>10){ dir=Math.sign(a); fall=.01; } if(!bad) dir=Math.random()<.5?1:-1; }
+    acc+=dt; if(acc>.05){ acc=0; hist.push(clamp(a,-14,14)); if(hist.length>300) hist.shift(); }
+    line(x,[[60,gy],[940,gy]],4,'#8a8790'); let y=gy; if(!F){ y=gy-34; x.fillStyle='#f2d98a'; x.strokeStyle='#a57f1d'; x.lineWidth=3; x.beginPath(); x.moveTo(385,gy-2); x.lineTo(390,y+4+clamp(a,-10,10)*.5); x.quadraticCurveTo(500,y+16,610,y+4-clamp(a,-10,10)*.5); x.lineTo(615,gy-2); x.closePath(); x.fill(); x.stroke(); y+=9; }
+    x.setLineDash([9,11]); x.strokeStyle='#d8d5ce'; x.lineWidth=3; x.beginPath(); x.moveTo(500,y-8); x.lineTo(500,14); x.stroke(); x.setLineDash([]);
+    x.save(); x.translate(500,y); x.rotate(a*Math.PI/180); limbC(x,[[-16,-14],[-14,-150]],30); limbC(x,[[16,-14],[12,-150]],30); [-12,20].forEach(q=>{ x.fillStyle='#4a5a9c'; x.strokeStyle='#2d3766'; x.lineWidth=3; x.beginPath(); x.roundRect(q-20,-20,56,20,8); x.fill(); x.stroke(); }); x.fillStyle='#8fb0c4'; x.strokeStyle=EDGE; x.beginPath(); x.roundRect(-42,-268,84,136,26); x.fill(); x.stroke(); limbC(x,[[0,-240],[-8,-184],[fall?60:10,fall?-210:-138]],20); sideHead(x,2,-330,46,!E); if(!V) line(x,[[-13,-344],[7,-322]],5,RED),line(x,[[7,-344],[-13,-322]],5,RED); else disc(x,-3,-333,8,'#fff',PURP,4); x.restore();
+    const my=H-88; line(x,[[170,my],[980,my]],2,PURP,[9,9]); x.strokeStyle=RED; x.lineWidth=4; x.beginPath(); hist.forEach((q,i)=>{ const X=170+i/300*810,Y=my-q*5; i?x.lineTo(X,Y):x.moveTo(X,Y); }); x.stroke(); txt(x,'sway',24,my,fs,RED); }); })();
+
+/* ---------- 6. loose crystals ---------- */
+(()=>{ const c=$('bpC'), ANG=[0,90,180,250,360]; let step=0,th=0,cr=[],out=0,dizzy=0;
+  const N=['Lie back','Tip further back','Keep going around','Sit up'], SAY=['Sitting up. The crystals have settled at the bottom of the canal. Nothing moves, so there\'s no dizziness.','Down you go. The crystals tumble along the canal and drag the fluid with them. The room <b>spins</b>, even though your head is now still. It fades within a minute as the crystals settle.','Tipping further rolls them on around the loop. There may be another short spell of spinning.','Now the canal\'s opening points down, and the crystals drop out into the <b>utricle</b>, where they came from.','Sitting up again, with a clear canal. This works for most people in one or two visits.'];
+  const reset=()=>{ step=0; th=0; out=0; cr=[...Array(9)].map((_,i)=>({a:90+(i-4)*5,r:(i%3-1)*13,o:0})); $('bpSay').innerHTML=SAY[0]; $('bpNext').textContent=N[0]; $('bpNext').disabled=false; };
+  $('bpReset').onclick=reset; $('bpNext').onclick=()=>{ if(step===4) return; step++; $('bpSay').innerHTML=SAY[step]; $('bpNext').textContent=N[Math.min(step,3)]; $('bpNext').disabled=step===4; }; reset();
+  onFrame(c,(dt,now)=>{ dt=Math.max(0,dt); const {x,H,fs}=stage(c,1000); th+=clamp(ANG[step]-th,-dt*110,dt*110); const cx=610,cy=H/2-6,R=150; let mv=0;
+    cr.forEach((q,i)=>{ if(q.o){ q.o=Math.min(1,q.o+dt*1.1); return; } const tgt=90-th+(step>=3?-8:(i-4)*5); let d=tgt-q.a; const s=clamp(d*1.1,-62,62)*(1-i*.03)*dt; q.a+=s; mv=Math.max(mv,Math.abs(s/Math.max(dt,.001))); if(step>=3&&q.a<-151) q.o=.01; }); dizzy=lerp(dizzy,clamp(mv/45,0,1),Math.min(1,dt*3));
+    x.save(); x.translate(200,cy-4); x.rotate(-th*Math.PI/180); sideHead(x,0,-10,88); x.restore(); if(step===1){ line(x,[[50,cy+118],[350,cy+118]],16,'#dfe8ee'); }
+    if(dizzy>.12){ x.globalAlpha=clamp(dizzy*1.5,0,1); for(let k=0;k<3;k++){ x.strokeStyle=PURP; x.lineWidth=5; x.beginPath(); x.ellipse(200,50,70+k*22,15+k*7,0,now*5+k,now*5+k+4); x.stroke(); } txt(x,'dizzy!',200,50,fs,PURP,'center'); x.globalAlpha=1; } else txt(x,'not dizzy',200,40,fs,MUTED,'center');
+    x.save(); x.translate(cx,cy); x.scale(-1,1); x.rotate(th*Math.PI/180); const A=-160*Math.PI/180, ux=Math.cos(A)*(R+74),uy=Math.sin(A)*(R+74); [['#8f7a2c',0],['#dcecf3',1]].forEach(([col,f])=>{ x.strokeStyle=x.fillStyle=col; x.lineWidth=f?64:71; x.beginPath(); x.arc(0,0,R,0,TAU); x.stroke(); x.beginPath(); x.ellipse(ux,uy,f?58:61.5,f?46:49.5,A+Math.PI/2,0,TAU); x.fill(); }); 
+    const cp=150*Math.PI/180; x.save(); x.rotate(cp); x.fillStyle='rgba(224,150,170,.9)'; x.strokeStyle='#a9506c'; x.lineWidth=3; const b=dizzy*20; x.beginPath(); x.moveTo(R+32,-20); x.quadraticCurveTo(R,-14-b,R-31,-7-b*.4); x.lineTo(R-31,7-b*.4); x.quadraticCurveTo(R,14-b,R+32,20); x.fill(); x.stroke(); x.restore();
+    cr.forEach((q,i)=>{ const t=q.a*Math.PI/180; let X=Math.cos(t)*(R+q.r),Y=Math.sin(t)*(R+q.r); if(q.o){ X=lerp(X,ux+(i%3-1)*18,q.o); Y=lerp(Y,uy+(i%4-1.5)*13,q.o); } x.save(); x.translate(X,Y); x.rotate(i+q.a*.06); x.fillStyle='#f4efe2'; x.strokeStyle='#7d734e'; x.lineWidth=2.5; x.beginPath(); x.moveTo(-10,0); x.lineTo(-3,-8); x.lineTo(8,-6); x.lineTo(10,3); x.lineTo(1,9); x.lineTo(-7,6); x.closePath(); x.fill(); x.stroke(); x.restore(); }); x.restore();
+    txt(x,'canal',cx,cy,fs,MUTED,'center'); const w=(r,d)=>{ const t=(d+th)*Math.PI/180; return [cx-Math.cos(t)*r,cy+Math.sin(t)*r]; }; const u=w(R+74,-160); txt(x,'utricle',u[0]+(cr.some(q=>q.o)?66:0),u[1]+(cr.some(q=>q.o)?14:0),fs,'#55706e',cr.some(q=>q.o)?'left':'center'); }); })();
+
+start();
+})();
+</script>
+</body>
+</html>
