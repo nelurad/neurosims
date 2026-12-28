@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Bilingual Brain</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Watch a second language leak into the first, pay the price of switching, see where two languages live in the brain, test a baby&#x27;s ear for foreign sounds, and find out what happened to the bilingual advantage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#242229;--muted:#5d5a63;--line:#d8d5ce;--accent:#4a5a9c;--soft:#f5f3ee;--pen:"Patrick Hand","Segoe Print",cursive;--script:"Caveat","Bradley Hand","Segoe Print",cursive;--read:Georgia,"Times New Roman",serif}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;font-size:clamp(17px,1.2vw,22px)}
+  body{margin:0;background:#fff;color:var(--ink);font-family:var(--read);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1240px;margin:0 auto;padding:16px 24px 40px}
+  .back{font-size:.85rem;color:var(--muted);text-decoration:none}.back:hover{text-decoration:underline}
+  a{color:var(--accent)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  h1{margin:0;line-height:0}h1 svg{display:block;width:100%;height:auto;overflow:visible}
+  .intro{font-size:1.12rem;max-width:42em;margin:10px auto 0}
+  section{padding:54px 0 10px}
+  h2{font-family:var(--pen);font-weight:400;font-size:clamp(30px,3vw,48px);line-height:1.1;margin:0 0 10px}
+  h3{font-family:var(--pen);font-weight:400;font-size:1.5rem;line-height:1.15;margin:0 0 6px}
+  section>p{max-width:44em;margin:0 0 16px}
+  .two{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);gap:34px;align-items:start}
+  .two.mid{align-items:center}
+  svg,canvas{display:block;width:100%}svg{height:auto}
+  svg text{font-family:var(--pen)}
+  h1 svg text{font-family:var(--script);font-weight:500;letter-spacing:5px}
+  canvas{touch-action:pan-y}
+  .chips{display:flex;flex-wrap:wrap;gap:8px 9px;align-items:center;margin:0 0 14px;font-family:var(--pen);font-size:1.05rem}
+  .chips>span{color:var(--muted)}
+  button{font-family:var(--pen);font-size:1.05rem;color:var(--ink);background:none;border:1.3px solid var(--line);border-radius:9px;padding:4px 14px;cursor:pointer}
+  button:hover{border-color:var(--ink)}
+  button[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,transparent)}
+  button.go{background:var(--accent);border-color:var(--accent);color:#fff}
+  button:disabled{opacity:.45;cursor:default}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .say{font-family:var(--pen);font-size:1.22rem;line-height:1.36;margin:0 0 10px}
+  .say b{font-weight:400;color:var(--accent)}
+  .side p{margin:0 0 10px}
+  .slide{display:flex;gap:12px;align-items:center;font-family:var(--pen);font-size:1.05rem;margin:10px 0}
+  .slide input{flex:1;min-width:120px;accent-color:var(--accent);height:28px}
+  .slide output{min-width:5em}
+  .small{font-size:.8rem;color:var(--muted);max-width:56em}
+  .foot{margin-top:60px;padding-top:14px;border-top:1px solid var(--line);font-size:.74rem;color:var(--muted)}.foot p{margin:0 0 8px}
+  .embed{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}.embed code{flex:1;min-width:0;font-size:.68rem;overflow-wrap:anywhere;border:1px solid var(--line);padding:5px 8px}
+  .embed button{font-size:.8rem;padding:3px 10px}
+  .refbox summary{cursor:pointer}.refs{padding-left:18px;margin:6px 0}
+  @media (max-width:860px){.two{grid-template-columns:minmax(0,1fr);gap:16px}.wrap{padding:12px 16px 30px}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">&larr; All NeuroSims</a>
+  <h1><span class="sr">The Bilingual Brain</span>
+    <svg viewBox="0 0 1200 185" aria-hidden="true"><defs><linearGradient id="titleInk" x1="0" x2="1"><stop offset="0.00" stop-color="#2f6f9f"/><stop offset="0.33" stop-color="#2f8a8a"/><stop offset="0.67" stop-color="#c98a1c"/><stop offset="1.00" stop-color="#c4533a"/></linearGradient>
+      <path id="titleArc" d="M40 140 C280 84 470 168 690 122 S1010 84 1160 142"><animate attributeName="d" dur="9s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1" values="M40 140 C280 84 470 168 690 122 S1010 84 1160 142;M40 134 C290 100 480 150 690 128 S1000 100 1160 150;M40 140 C280 84 470 168 690 122 S1010 84 1160 142"/></path></defs>
+      <text fill="url(#titleInk)" style="font-size:116px"><textPath href="#titleArc" startOffset="50%" text-anchor="middle">The Bilingual Brain</textPath></text></svg></h1>
+  <p class="intro">By many estimates, about half the people in the world use more than one language. They don't have two brains, or a switch that turns one language off. Both languages share the same tissue, compete all day long, and somehow almost never get mixed up by accident.</p>
+
+  <section id="both"><h2>Both languages are always on</h2>
+    <p>Four things sit on a table, and someone says in English, "Pick up the <b>marker</b>." In Russian, a stamp is a <b>marka</b>. Watch where the listener's eyes go.</p>
+    <div class="chips" id="boWho"><span>The listener speaks</span></div>
+    <div class="chips"><button class="go" id="boGo" type="button">Say it</button><button id="boTen" type="button">Say it 20 times</button></div>
+    <div class="two mid"><canvas id="boC" style="aspect-ratio:16/8.6" aria-label="A table with a marker, a stamp, a key and an apple, and a dot showing where the listener looks"></canvas><p class="say" id="boSay" aria-live="polite"></p></div>
+    <p class="small">Simulated, using rates close to the first study of this kind. The effect shows up in many language pairs, and it's usually stronger from a person's more dominant language into the weaker one.</p>
+  </section>
+
+  <section id="switch"><h2>Switching has a price</h2>
+    <p>Name each number out loud. A <span style="color:#2f6f9f">blue card</span> means English, and a <span style="color:#c4533a">red card</span> means Spanish. This person grew up with English. Compare how long they take when the language stays the same and when it changes.</p>
+    <div class="chips"><button class="go" id="swGo" type="button">Next card</button><button id="swMany" type="button">Deal 40 cards</button><button id="swReset" type="button">Start over</button></div>
+    <div class="slide"><label for="swB">Their Spanish</label><input type="range" id="swB" min="0" max="100" value="15"><output id="swOut"></output></div>
+    <div class="two mid"><canvas id="swC" style="aspect-ratio:16/10" aria-label="Number cards in two colors, above a chart of naming times"></canvas><p class="say" id="swSay" aria-live="polite"></p></div>
+    <p class="small">Simulated naming times, modeled on published results. Not every study finds the lopsided cost, and it gets smaller when people choose for themselves when to switch, as they do in real conversation.</p>
+  </section>
+
+  <section id="where"><h2>Where do two languages live?</h2>
+    <p>Mostly in the same place. Pick what the person is doing.</p>
+    <div class="chips" id="whPick"></div>
+    <div class="two mid"><svg id="whS" viewBox="80 26 560 450" role="img" aria-label="The left side of the brain with active areas highlighted"></svg><p class="say" id="whSay" aria-live="polite"></p></div>
+    <p>After a stroke, bilingual people most often lose and recover <b>both languages together</b>, which fits with shared tissue. But sometimes one comes back sooner or better than the other, and it isn't always the first one learned. That suggests the trouble can lie in <b>reaching</b> a language, and not only in storing it.</p>
+    <p class="small">Colored areas are a simplified summary of many brain-imaging studies. The control areas marked with dashed lines sit deep inside the brain or on its inner surface.</p>
+  </section>
+
+  <section id="baby"><h2>Born ready for any language</h2>
+    <p>Young babies can tell apart speech sounds from languages they've never heard. By their first birthday, that skill has narrowed to the languages around them. In a well-known study, American babies got 12 play sessions in Mandarin at nine months old.</p>
+    <div class="chips" id="baEx"><span>This American baby gets</span></div>
+    <div class="slide"><label for="baA">Age</label><input type="range" id="baA" min="60" max="120" value="75"><output id="baOut"></output></div>
+    <div class="two mid"><canvas id="baC" style="aspect-ratio:16/9" aria-label="A graph of how well a baby tells apart English and Mandarin sounds between six and twelve months"></canvas><p class="say" id="baSay" aria-live="polite"></p></div>
+    <p>Older learners aren't out of luck. In a study of about two-thirds of a million people, the ability to pick up grammar stayed strong until around age 17 before it declined. How sharp that drop is, and why it happens, is still argued about. Adults start fast. Children tend to end up further along, especially with accent.</p>
+    <p class="small">The curves are drawn to show the pattern of results, not exact scores.</p>
+  </section>
+
+  <section id="adv"><h2>Does it make you smarter?</h2>
+    <p>You may have read that bilinguals have better focus and self-control. Early studies found an advantage. Many later ones didn't. Here's one reason a small or missing effect can look real for years. Each dot is a study comparing bilinguals with monolinguals.</p>
+    <div class="chips" id="adT"><span>True advantage:</span></div>
+    <div class="chips"><button class="go" id="adGo" type="button">Run 60 studies</button><button id="adPub" type="button" aria-pressed="false">Mostly publish exciting results</button></div>
+    <div class="two mid"><canvas id="adC" style="aspect-ratio:16/9.6" aria-label="A scatter of study results by size of study, with the average marked"></canvas><p class="say" id="adSay" aria-live="polite"></p></div>
+    <p>In 2018, a review pooled 152 studies of adults. It found a very small advantage that <b>disappeared</b> after correcting for this kind of bias. Some researchers still think there are real benefits for certain people or tasks.</p>
+    <p>The same goes for dementia. In one clinic, bilingual patients had developed symptoms about <b>four years later</b> than monolingual ones. Studies that follow healthy people over time mostly haven't found lower risk. None of this counts against learning a language. You get to talk to more people, which is the point.</p>
+    <p>To see the language network itself, visit <a href="../language/">Language in the Brain</a>. For how words compete while you listen, visit <a href="../talking-listening/">Talking and Listening</a>.</p>
+  </section>
+  <footer class="foot">
+    <p class="embed"><span>Embed:</span>
+      <code id="embedCode">&lt;iframe src="https://nelurad.github.io/neurosims/bilingual-brain/" width="100%" height="5000" style="border:0" title="The Bilingual Brain"&gt;&lt;/iframe&gt;</code>
+      <button id="copyBtn" type="button">Copy</button></p>
+    <details class="refbox"><summary>References</summary><ul class="refs">
+<li>Abutalebi, J., &amp; Green, D. W. (2016). Neuroimaging of language control in bilinguals: Neural adaptation and reserve. <i>Bilingualism: Language and Cognition</i>, 19, 689–698.</li>
+<li>Bialystok, E., Craik, F. I. M., &amp; Freedman, M. (2007). Bilingualism as a protection against the onset of symptoms of dementia. <i>Neuropsychologia</i>, 45, 459–464.</li>
+<li>Hartshorne, J. K., Tenenbaum, J. B., &amp; Pinker, S. (2018). A critical period for second language acquisition: Evidence from 2/3 million English speakers. <i>Cognition</i>, 177, 263–277.</li>
+<li>Kroll, J. F., Bobb, S. C., &amp; Hoshino, N. (2014). Two languages in mind: Bilingualism as a tool to investigate language, cognition, and the brain. <i>Current Directions in Psychological Science</i>, 23, 159–163.</li>
+<li>Kuhl, P. K., Tsao, F.-M., &amp; Liu, H.-M. (2003). Foreign-language experience in infancy: Effects of short-term exposure and social interaction on phonetic learning. <i>PNAS</i>, 100, 9096–9101.</li>
+<li>Lehtonen, M., et al. (2018). Is bilingualism associated with enhanced executive functioning in adults? A meta-analytic review. <i>Psychological Bulletin</i>, 144, 394–425.</li>
+<li>Malik-Moraleda, S., et al. (2024). Functional characterization of the language network of polyglots and hyperpolyglots with precision fMRI. <i>Cerebral Cortex</i>, 34, bhae049.</li>
+<li>Marian, V., &amp; Spivey, M. (2003). Competing activation in bilingual language processing: Within- and between-language competition. <i>Bilingualism: Language and Cognition</i>, 6, 97–115.</li>
+<li>Meuter, R. F. I., &amp; Allport, A. (1999). Bilingual language switching in naming: Asymmetrical costs of language selection. <i>Journal of Memory and Language</i>, 40, 25–40.</li>
+<li>Mukadam, N., Sommerlad, A., &amp; Livingston, G. (2017). The relationship of bilingualism compared to monolingualism to the risk of cognitive decline or dementia: A systematic review and meta-analysis. <i>Journal of Alzheimer's Disease</i>, 58, 45–54.</li>
+<li>Paap, K. R., Johnson, H. A., &amp; Sawi, O. (2015). Bilingual advantages in executive functioning either do not exist or are restricted to very specific and undetermined circumstances. <i>Cortex</i>, 69, 265–278.</li>
+<li>Paradis, M. (2004). <i>A Neurolinguistic Theory of Bilingualism</i>. John Benjamins.</li>
+<li>Perani, D., &amp; Abutalebi, J. (2005). The neural basis of first and second language processing. <i>Current Opinion in Neurobiology</i>, 15, 202–206.</li>
+<li>Spivey, M. J., &amp; Marian, V. (1999). Cross talk between native and second languages: Partial activation of an irrelevant lexicon. <i>Psychological Science</i>, 10, 281–284.</li>
+    </ul></details>
+    <p>Part of <a href="../">NeuroSims</a>, made by <a href="https://nelurad.github.io/">Nelu Radpour</a> (Florida State University). Content licensed CC BY 4.0; code licensed MIT. Free to use and adapt with credit.</p>
+  </footer>
+</div>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg', TAU=Math.PI*2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PEN='"Patrick Hand","Segoe Print",cursive', INK='#242229', MUTED='#5d5a63', LINE='#d8d5ce', ACC='#4a5a9c';
+function el(tag,attrs,parent,text){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(text!=null) e.textContent=text; if(parent) parent.appendChild(e); return e; }
+function setup(c){ const d=Math.min(2,window.devicePixelRatio||1), w=Math.max(10,c.clientWidth), h=Math.max(10,c.clientHeight); if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){ c.width=Math.round(w*d); c.height=Math.round(h*d); } const x=c.getContext('2d'); x.setTransform(d,0,0,d,0,0); x.clearRect(0,0,w,h); x.lineJoin=x.lineCap='round'; return {x,w,h}; }
+// draw in a fixed W-wide coordinate system; phones get larger lettering
+function stage(c,W){ const {x,w,h}=setup(c), k=w/W; x.scale(k,k); return {x,W,H:h/k,fs:clamp(14.5/k,20,36)}; }
+function txt(x,s,a,b,size,col=INK,align='left'){ x.font=`${size}px ${PEN}`; x.fillStyle=col; x.textAlign=align; x.textBaseline='middle'; x.fillText(s,a,b); }
+const anims=[]; function onFrame(node,fn){ const a={fn,vis:true}; anims.push(a); new IntersectionObserver(es=>es.forEach(e=>a.vis=e.isIntersecting),{rootMargin:'80px'}).observe(node); }
+function start(){ let p=performance.now(); const loop=n=>{ const dt=Math.min(.05,(n-p)/1000); p=n; anims.forEach(a=>a.vis&&a.fn(dt,n/1000)); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+// a row of buttons where one is chosen
+function pick(id,opts,fn,first){ const box=$(id), bs=opts.map(([k,label])=>{ const b=document.createElement('button'); b.type='button'; b.textContent=label; b.onclick=()=>choose(k); b.dataset.k=k; box.appendChild(b); return b; }); function choose(k){ bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k)); fn(k); } if(first!=null) choose(first); return choose; }
+const OUT='M96,236 C88,160 150,86 252,64 C350,44 452,56 532,104 C592,142 624,204 612,264 C604,302 580,322 548,326 C520,328 498,320 476,328 C446,344 404,366 352,373 C300,379 244,376 210,358 C186,346 172,330 176,312 C178,302 186,296 198,294 C170,292 132,290 116,282 C100,272 96,256 96,236Z';
+const SULCI=[['M200,293 C260,280 330,262 410,236 C420,230 428,222 432,212',3],['M352,50 C345,100 330,140 335,180 C338,205 330,225 322,250',2.6],['M300,58 C292,110 280,150 285,195 C287,215 280,235 276,256',1.6],['M404,60 C398,110 384,150 390,190 C392,205 386,222 382,238',1.6],['M288,112 C240,104 190,112 142,140',1.6],['M284,186 C240,180 190,190 140,212',1.6],['M396,150 C450,150 500,170 546,202',1.6],['M560,178 C576,220 580,260 570,300',1.6],['M230,318 C300,305 380,290 450,266 C482,256 510,262 532,282',1.8],['M240,350 C310,345 390,330 470,312',1.4],['M470,110 C480,130 500,140 520,150',1.3],['M160,250 C180,240 200,238 230,244',1.3]];
+// left hemisphere from the side, front of the head on the left
+function sideBrain(svg,under){ const g=el('g',{},svg);
+  el('path',{d:'M402,340 C410,384 412,420 414,470 L450,470 C450,430 452,392 470,350Z',fill:'#efd9cf',stroke:'#8d6a66','stroke-width':2},g);
+  el('path',{d:'M470,322 C500,312 560,310 604,324 C628,346 626,392 596,408 C560,424 500,422 470,400 C452,386 450,346 470,322Z',fill:'#efd9cf',stroke:'#8d6a66','stroke-width':2},g);
+  for(let i=0;i<6;i++) el('path',{d:`M${472+i*3},${342+i*12} C510,${334+i*13} 560,${334+i*13} ${606-i*5},${344+i*11}`,fill:'none',stroke:'#c9a49c','stroke-width':1.3},g);
+  el('path',{d:OUT,fill:'#fae8e2',stroke:'#8d6a66','stroke-width':2.6},g); if(under) under(el('g',{},g));
+  SULCI.forEach(([d,w])=>el('path',{d,fill:'none',stroke:'#c39a94','stroke-width':w,'stroke-linecap':'round','pointer-events':'none'},g)); return g; }
+$('copyBtn').onclick=()=>navigator.clipboard.writeText($('embedCode').textContent).then(()=>{ $('copyBtn').textContent='Copied'; setTimeout(()=>$('copyBtn').textContent='Copy',1500); });
+
+const SKIN='#f3dccb', EDGE='#7a5a50', BLUE='#2f6f9f', TEAL='#2f8a8a', RED='#c4533a', PURP='#7b5aa6', GOLD='#c98a1c';
+function stage(c,W){ const {x,w,h}=setup(c), k=w/W; x.scale(k,k); return {x,W,H:h/k,fs:clamp(15/k,24,36)}; }
+const line=(x,pts,w,col,dash)=>{ x.setLineDash(dash||[]); x.strokeStyle=col; x.lineWidth=w; x.beginPath(); pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])); x.stroke(); x.setLineDash([]); };
+const limbC=(x,pts,w)=>{ line(x,pts,w+6,EDGE); line(x,pts,w,SKIN); };
+const disc=(x,a,b,r,fill,stroke,w=3)=>{ x.beginPath(); x.arc(a,b,r,0,TAU); if(fill){ x.fillStyle=fill; x.fill(); } if(stroke){ x.strokeStyle=stroke; x.lineWidth=w; x.stroke(); } };
+// a nerve's firing, drawn as ticks sliding left
+function train(){ let ph=0,t=0,s=[]; return { step(dt,rate){ t+=dt; ph+=rate*dt; while(ph>=1){ ph-=1; s.push(t); } s=s.filter(q=>t-q<4); }, draw(x,a,b,w,h,col){ line(x,[[a,b],[a+w,b]],2,LINE); x.strokeStyle=col; x.lineWidth=3; x.beginPath(); s.forEach(q=>{ const X=a+w-(t-q)/4*w; x.moveTo(X,b); x.lineTo(X,b-h); }); x.stroke(); } }; }
+const toggle=(id,on,off,fn)=>{ const b=$(id); let v=b.getAttribute('aria-pressed')==='true'; b.onclick=()=>{ v=!v; b.setAttribute('aria-pressed',v); if(off) b.textContent=v?on:off; fn(v); }; };
+const put=(id,h)=>{ const e=$(id); if(e.dataset.h!==h){ e.dataset.h=h; e.innerHTML=h; } };
+// a head from above; the nose points up when a=0, eyes can turn on their own
+function topHead(x,cx,cy,r,a,eye=0){ x.save(); x.translate(cx,cy); x.rotate(a); [-1,1].forEach(k=>{ x.fillStyle=SKIN; x.strokeStyle=EDGE; x.lineWidth=3; x.beginPath(); x.ellipse(k*r*.98,r*.08,r*.13,r*.24,0,0,TAU); x.fill(); x.stroke(); });
+  x.fillStyle=SKIN; x.beginPath(); x.moveTo(-r*.15,-r*.98); x.quadraticCurveTo(0,-r*1.36,r*.15,-r*.98); x.fill(); x.stroke(); x.beginPath(); x.ellipse(0,0,r*.92,r*1.03,0,0,TAU); x.fill(); x.stroke();
+  x.fillStyle='#6b4a3a'; x.beginPath(); x.ellipse(0,r*.2,r*.86,r*.78,0,0,TAU); x.fill();
+  [-1,1].forEach(k=>{ x.save(); x.translate(k*r*.42,-r*.76); disc(x,0,0,r*.17,'#fff',EDGE,2.5); x.rotate(eye); disc(x,0,-r*.1,r*.08,'#2d3766'); x.restore(); }); x.restore(); }
+function curl(x,cx,cy,r,dir,col,w=6){ const s=-Math.PI/2-dir*.65,e=-Math.PI/2+dir*.65; x.strokeStyle=x.fillStyle=col; x.lineWidth=w; x.beginPath(); x.arc(cx,cy,r,s,e,dir<0); x.stroke(); x.save(); x.translate(cx+Math.cos(e)*r,cy+Math.sin(e)*r); x.rotate(e+(dir>0?Math.PI/2:-Math.PI/2)); x.beginPath(); x.moveTo(20,0); x.lineTo(-6,-13); x.lineTo(-6,13); x.fill(); x.restore(); }
+function sideHead(x,cx,cy,r,closed){ limbC(x,[[cx-r*.05,cy+r*.8],[cx-r*.1,cy+r*1.35]],r*.55); x.fillStyle='#fdf3ea'; x.strokeStyle=EDGE; x.lineWidth=3; x.beginPath(); x.moveTo(cx+r*.93,cy-r*.12); x.quadraticCurveTo(cx+r*1.3,cy+r*.16,cx+r*.9,cy+r*.24); x.fill(); x.stroke(); disc(x,cx,cy,r,'#fdf3ea'); x.beginPath(); x.arc(cx,cy,r,.27,TAU-.12); x.stroke();
+  x.fillStyle='#6b4a3a'; x.beginPath(); x.arc(cx,cy,r*1.02,Math.PI*.82,Math.PI*1.75); x.quadraticCurveTo(cx+r*.1,cy-r*.45,cx-r*.35,cy-r*.4); x.quadraticCurveTo(cx-r*.5,cy+r*.1,cx-r*.85,cy+r*.55); x.fill(); x.strokeStyle=INK; x.lineWidth=Math.max(3,r*.04); if(closed){ x.beginPath(); x.arc(cx+r*.55,cy-r*.16,r*.11,.3,Math.PI-.3); x.stroke(); } else disc(x,cx+r*.55,cy-r*.12,r*.07,INK); x.beginPath(); x.arc(cx+r*.55,cy+r*.36,r*.18,.3,2.2); x.stroke(); }
+const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(TAU*Math.random());
+
+/* ---------- 1. both on ---------- */
+(()=>{ const c=$('boC'); let who='en',t=9,look=false,q=0,g=[330,235],tal={en:[0,0],ru:[0,0]}; const P={en:.08,ru:.32}, POS={marker:[165,120],apple:[495,120],key:[165,350],stamp:[495,350]};
+  const say=()=>{ const [n,k]=tal[who]; $('boSay').innerHTML=!n?(who==='en'?'This person knows only English. Press the button.':'This person speaks Russian and English. They were asked in <b>English</b>, and nobody has said a word of Russian.'):who==='en'?`Their eyes go to the marker. They glanced at the stamp on <b>${k} of ${n}</b> tries, about as often as at anything else.`:`They end up at the marker, but on <b>${k} of ${n}</b> tries their eyes flicked to the <b>stamp</b> first. For a moment, "mark..." was the start of a Russian word too.`; };
+  const trial=()=>{ look=Math.random()<P[who]; tal[who][0]++; if(look) tal[who][1]++; t=0; if(q<1) say(); }; $('boGo').onclick=()=>{ q=0; trial(); say(); }; $('boTen').onclick=()=>{ q=19; trial(); }; pick('boWho',[['en','only English'],['ru','Russian and English']],k=>{ who=k; t=9; q=0; g=[330,235]; say(); },'en');
+  function obj(x,n,[a,b]){ x.save(); x.translate(a,b); x.lineWidth=4; x.strokeStyle='#3b3a44'; if(n==='marker'){ x.rotate(-.5); x.fillStyle='#4a6fb5'; x.beginPath(); x.roundRect(-78,-17,104,34,7); x.fill(); x.stroke(); x.fillStyle='#2d3766'; x.beginPath(); x.roundRect(26,-20,50,40,8); x.fill(); x.stroke(); } if(n==='apple'){ x.fillStyle='#d9533a'; x.beginPath(); x.moveTo(0,-34); x.bezierCurveTo(60,-66,82,20,22,56); x.quadraticCurveTo(0,46,-22,56); x.bezierCurveTo(-82,20,-60,-66,0,-34); x.fill(); x.stroke(); line(x,[[0,-32],[8,-62]],6,'#6b4326'); x.fillStyle='#4d8a5a'; x.beginPath(); x.ellipse(28,-58,20,9,-.4,0,TAU); x.fill(); } if(n==='key'){ x.strokeStyle='#8f7a2c'; x.lineWidth=11; x.beginPath(); x.arc(-44,0,26,0,TAU); x.moveTo(-18,0); x.lineTo(72,0); x.moveTo(70,0); x.lineTo(70,26); x.moveTo(44,0); x.lineTo(44,20); x.stroke(); }
+    if(n==='stamp'){ x.fillStyle='#fff'; x.beginPath(); const W=50,h=60; for(let i=0;i<=8;i++) x.lineTo(-W+i*W/4,-h+(i%2)*6); for(let i=0;i<=10;i++) x.lineTo(W-(i%2)*6,-h+i*h/5); for(let i=0;i<=8;i++) x.lineTo(W-i*W/4,h-(i%2)*6); for(let i=0;i<=10;i++) x.lineTo(-W+(i%2)*6,h-i*h/5); x.closePath(); x.fill(); x.lineWidth=3; x.stroke(); x.fillStyle='#9ccfd8'; x.fillRect(-34,-42,68,84); x.fillStyle='#4d8a5a'; x.beginPath(); x.moveTo(-34,42); x.lineTo(-8,-6); x.lineTo(10,20); x.lineTo(20,4); x.lineTo(34,42); x.fill(); disc(x,17,-24,9,'#f2c744'); } x.restore(); }
+  onFrame(c,dt=>{ dt=Math.max(0,dt); const {x,H,fs}=stage(c,1000); t+=dt*(q>0?7:1); if(q>0&&t>1.5){ q--; trial(); if(!q) say(); }
+    x.fillStyle='#f3e8d8'; x.strokeStyle='#c9b48f'; x.lineWidth=3; x.beginPath(); x.roundRect(16,14,628,H-28,22); x.fill(); x.stroke(); for(const k in POS) obj(x,k,POS[k]); const lab=(s,a,b)=>txt(x,s,a,b,fs,MUTED,'center'); lab('marker',165,204); lab(who==='ru'?'stamp (marka)':'stamp',495,H-36);
+    const to=t>8?[330,235]:t<.35?[330,235]:look&&t<.85?POS.stamp:POS.marker; g=g.map((v,i)=>v+(to[i]-v)*Math.min(1,dt*(q>0?60:16))); disc(x,g[0],g[1],24,'rgba(123,90,166,.25)',PURP,5); disc(x,g[0],g[1],5,PURP);
+    x.save(); x.translate(850,300); x.scale(-1,1); sideHead(x,0,0,78); x.restore(); if(t<1.6||t>8){ x.fillStyle='#fff'; x.strokeStyle=INK; x.lineWidth=3; x.beginPath(); x.roundRect(668,36,320,fs*3.1,18); x.fill(); x.stroke(); txt(x,'"Pick up the',828,36+fs*.95,fs,INK,'center'); txt(x,t<.3?'mar…"':'marker."',828,36+fs*2.15,fs,INK,'center'); } }); })();
+
+/* ---------- 2. switching ---------- */
+(()=>{ const c=$('swC'); const EN=['one','two','three','four','five','six','seven','eight','nine'],ES=['uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve']; let cards=[],d=[[],[],[],[]],q=0,w=0;
+  const B=()=>+$('swB').value/100, mean=a=>a.length?a.reduce((p,r)=>p+r,0)/a.length:0; const model=(l,s)=>l?lerp(790,665,B())+(s?lerp(68,72,B()):0):lerp(640,655,B())+(s?lerp(150,74,B()):0);
+  const say=()=>{ $('swOut').textContent=B()<.35?'beginner':B()<.75?'pretty good':'as good as English'; const n=d.reduce((p,a)=>p+a.length,0); if(n<12){ $('swSay').innerHTML=n?'Keep going. The pattern shows up once there are enough cards.':'Deal some cards to see how long each one takes.'; return; } const a=mean(d[1])-mean(d[0]),b=mean(d[3])-mean(d[2]); if(!d.every(r=>r.length>2)){ $('swSay').innerHTML='Keep going. Some rows still need more cards.'; return; }
+    $('swSay').innerHTML=`Switching into English costs about <b>${Math.max(0,Math.round(a))} ms</b>, and into Spanish about <b>${Math.max(0,Math.round(b))} ms</b>. `+(B()<.5?'Oddly, the <b>stronger</b> language is often the harder one to come back to. One explanation is that you have to push English down hard to speak weak Spanish, and it takes time to let it up again.':'When both languages are strong, the two costs even out.'); };
+  const deal=()=>{ const l=Math.random()<.5?1:0,p=cards[cards.length-1],s=p&&p.l!==l,n=Math.floor(Math.random()*9),rt=model(l,s)+gauss()*42; cards.push({l,n,rt}); if(cards.length>7) cards.shift(); if(p) d[l*2+(s?1:0)].push(rt); };
+  $('swGo').onclick=()=>{ deal(); say(); }; $('swMany').onclick=()=>q=40; const reset=()=>{ cards=[]; d=[[],[],[],[]]; q=0; say(); }; $('swReset').onclick=reset; $('swB').oninput=reset; say();
+  onFrame(c,dt=>{ const {x,H,fs}=stage(c,1000); if(q>0){ w+=Math.max(0,dt); if(w>.07){ w=0; q--; deal(); if(!q||q%5===0) say(); } } if(!cards.length) txt(x,'no cards yet',500,95,fs,MUTED,'center');
+    cards.forEach((k,i)=>{ const last=i===cards.length-1,X=850-(cards.length-1-i)*128,W=last?120:92,h=last?150:112,col=k.l?RED:BLUE; x.globalAlpha=last?1:.55; x.fillStyle=k.l?'#fbeae5':'#e6eff6'; x.strokeStyle=col; x.lineWidth=last?7:4; x.beginPath(); x.roundRect(X-W/2,88-h/2,W,h,14); x.fill(); x.stroke(); txt(x,k.n+1+'',X,88,last?86:60,col,'center'); if(last) txt(x,'"'+(k.l?ES:EN)[k.n]+'"',X,190,fs*1.1,col,'center'); x.globalAlpha=1; });
+    const X=v=>330+(v-500)/500*640,y0=256; [['English again',0,BLUE],['switch to English',1,BLUE],['Spanish again',2,RED],['switch to Spanish',3,RED]].forEach(([n,i,col],j)=>{ const y=y0+j*72; txt(x,n,24,y,fs,col); line(x,[[330,y],[970,y]],2,LINE); d[i].slice(-45).forEach((v,k)=>{ x.globalAlpha=.4; disc(x,clamp(X(v),330,970),y+((k*7)%5-2)*5,6,col); x.globalAlpha=1; }); if(d[i].length>2){ const m=X(mean(d[i])); line(x,[[m,y-26],[m,y+26]],6,INK); } }); [600,800,1000].forEach(v=>txt(x,v+' ms',X(v)-(v===1000?34:0),H-20,fs*.9,MUTED,'center')); }); })();
+
+/* ---------- 3. where ---------- */
+(()=>{ const s=$('whS'),E={}; const L=[['ifg',222,236,42,32],['mfg',206,176,44,24],['temp',330,322,104,24],['pt',452,268,46,30]], C=[['ifg',222,236,42,32],['dl',170,190,40,34],['ipl',470,190,46,34]];
+  sideBrain(s,g=>{ E.lang=el('g',{},g); L.forEach(([,a,b,c,d])=>el('ellipse',{cx:a,cy:b,rx:c,ry:d,fill:BLUE,transform:`rotate(-10 ${a} ${b})`},E.lang)); E.extra=el('g',{},g); [[168,196,48,40],[222,236,54,40]].forEach(([a,b,c,d])=>el('ellipse',{cx:a,cy:b,rx:c,ry:d,fill:GOLD},E.extra)); E.ctl=el('g',{},g); C.forEach(([,a,b,c,d])=>el('ellipse',{cx:a,cy:b,rx:c,ry:d,fill:RED},E.ctl)); });
+  E.deep=el('g',{},s); [[262,128,62,22,'anterior cingulate'],[318,214,44,24,'caudate']].forEach(([a,b,c,d,n])=>{ el('ellipse',{cx:a,cy:b,rx:c,ry:d,fill:'rgba(196,83,58,.18)',stroke:RED,'stroke-width':3,'stroke-dasharray':'8 7'},E.deep); el('text',{x:a,y:b+6,'font-size':18,'text-anchor':'middle',fill:'#7c2f22'},E.deep,n); });
+  const O={l1:['listening to a first language',.62,0,0,'The usual language network: left frontal and temporal areas.'],l2:['listening to a fluent second language',.62,0,0,'<b>The same areas.</b> When someone is very good at a second language, scans show heavy overlap, especially if they learned it early.'],low:['working hard at a new language',.6,.6,0,'The same network again, plus <b>extra effort</b> from the front of the brain. The extra activity tends to shrink as people get better.'],sw:['switching between two',.3,0,.62,'Now <b>control areas</b> join in. They keep the unwanted language quiet and manage the change. They aren\'t special to language. You use them whenever you juggle two competing tasks.'],poly:['a polyglot hearing their first language',.26,0,0,'In people who speak five or more languages, the first language lights up the network <b>less</b> than other languages they know well. It may simply take less work.']};
+  pick('whPick',Object.entries(O).map(([k,q])=>[k,q[0]]),k=>{ const q=O[k]; E.lang.setAttribute('opacity',q[1]); E.extra.setAttribute('opacity',q[2]); E.ctl.setAttribute('opacity',q[3]); E.deep.setAttribute('opacity',q[3]?1:0); $('whSay').innerHTML=q[4]; },'l1'); })();
+
+/* ---------- 4. baby ---------- */
+(()=>{ const c=$('baC'); let ex='none'; const sm=(a,b,v)=>{ const t=clamp((v-a)/(b-a),0,1); return t*t*(3-2*t); }; const en=a=>66+13*sm(6.5,12,a), no=a=>66-10*sm(7.5,11.5,a), live=a=>a<9?no(a):lerp(no(9),66,sm(9,10.4,a));
+  const f=a=>ex==='live'?live(a):no(a); const show=()=>{ const a=+$('baA').value/10; $('baOut').textContent=a.toFixed(1)+' months'; $('baSay').innerHTML=a<8?'At this age, the baby hears the difference between two similar Mandarin sounds about as well as a baby in Taiwan does.':a<9.3?'English sounds are getting easier. Mandarin ones are starting to blur together.':ex==='none'?'With only English around, the Mandarin sounds have started to <b>blend into one</b>. The baby hasn\'t lost hearing. The brain has tuned itself to the sounds that matter at home.':ex==='live'?(a<10.3?'A Mandarin speaker reads and plays with the baby, in the same room.':'After 12 sessions with a <b>real person</b>, the baby does about as well as babies raised with Mandarin.'):'The same speaker and the same books, but on a <b>screen</b>. The baby learned <b>nothing measurable</b>. At this age, language seems to need a live partner.'; };
+  $('baA').oninput=show; pick('baEx',[['none','only English'],['live','Mandarin playtime with a person'],['tv','the same playtime on TV']],k=>{ ex=k; show(); },'none');
+  onFrame(c,()=>{ const {x,H,fs}=stage(c,1000),A=+$('baA').value/10,X=a=>110+(a-6)/6*600,Y=v=>H-80-(v-48)/36*(H-150); if(ex!=='none'){ x.fillStyle='rgba(201,138,28,.13)'; x.fillRect(X(9),40,X(10.2)-X(9),H-120); txt(x,'sessions',X(9.6),58,fs*.9,'#8f6212','center'); }
+    x.strokeStyle='#8a8790'; x.lineWidth=2.5; x.beginPath(); x.moveTo(110,40); x.lineTo(110,H-80); x.lineTo(730,H-80); x.stroke(); line(x,[[110,Y(50)],[730,Y(50)]],2,'#bdb8ae',[8,8]); txt(x,'just guessing',742,Y(50),fs*.9,MUTED); txt(x,'tells sounds apart',18,18,fs,MUTED); [6,8,10,12].forEach(m=>txt(x,m+'',X(m),H-54,fs,MUTED,'center')); txt(x,'age in months',410,H-20,fs,MUTED,'center');
+    const cv=(g,col,n)=>{ x.strokeStyle=col; x.lineWidth=6; x.beginPath(); for(let i=0;i<=80;i++){ const a=6+(A-6)*i/80; i?x.lineTo(X(a),Y(g(a))):x.moveTo(X(a),Y(g(a))); } x.stroke(); disc(x,X(A),Y(g(A)),10,col); return Y(g(A)); }; const y1=cv(en,BLUE),y2=cv(f,RED); const m=Math.max(0,(fs*1.2-(y2-y1))/2); txt(x,'English sounds',X(A)+22,y1-m,fs,BLUE); txt(x,'Mandarin sounds',X(A)+22,y2+m,fs,RED); }); })();
+
+/* ---------- 5. advantage ---------- */
+(()=>{ const c=$('adC'); let S=[],bias=false,tr=0,grow=0; const run=()=>{ S=[...Array(60)].map(()=>{ const n=20+Math.pow(Math.random(),1.8)*220,se=2/Math.sqrt(n),z=gauss(),u=Math.random(); return {n,se,z,u}; }); grow=0; say(); };
+  const eff=s=>tr+s.z*s.se, pub=s=>{ const z=eff(s)/s.se; return !bias||(z>1.6?true:z>0?s.u<.28:s.u<.12); }; const avg=a=>{ let p=0,q=0; a.forEach(s=>{ const w=1/(s.se*s.se); p+=w*eff(s); q+=w; }); return q?p/q:0; };
+  const say=()=>{ if(!S.length) return; const a=avg(S.filter(pub)); $('adSay').innerHTML=bias?(tr===0?`There's <b>no real advantage</b> here. But studies with disappointing results stayed in a drawer (gray), so the published ones average out to a benefit of <b>${a.toFixed(2)}</b>. The clue is the shape: small studies on the left side are missing.`:`The real advantage is small. With the disappointing studies in a drawer (gray), the published average climbs to <b>${a.toFixed(2)}</b>, bigger than the truth.`):`Every study gets published. Small studies at the bottom scatter widely by luck, big ones at the top agree more, and the average lands at <b>${a.toFixed(2)}</b>, close to the truth of ${tr.toFixed(2)}.`; };
+  pick('adT',[['0','none'],['0.2','small']],k=>{ tr=+k; say(); },'0'); toggle('adPub','Mostly publish exciting results','Mostly publish exciting results',v=>{ bias=v; say(); }); $('adGo').onclick=run; run();
+  onFrame(c,dt=>{ const {x,H,fs}=stage(c,1000); grow+=Math.max(0,dt)*50; const X=d=>500+d*330,Y=n=>H-104-(n-20)/220*(H-190); line(x,[[60,H-80],[960,H-80]],2.5,'#8a8790'); line(x,[[X(0),60],[X(0),H-80]],2.5,'#8a8790',[8,8]); txt(x,'no difference',X(0),H-54,fs,MUTED,'center'); txt(x,'monolinguals better',60,H-20,fs,MUTED); txt(x,'bilinguals better',960,H-20,fs,MUTED,'right'); txt(x,'big studies',30,76,fs*.95,MUTED); txt(x,'small studies',30,H-108,fs*.95,MUTED);
+    S.forEach((s,i)=>{ if(i>grow&&!RM) return; const a=clamp(X(eff(s)),40,980); pub(s)?disc(x,a,Y(s.n),9,'rgba(47,111,159,.75)','#fff',2):disc(x,a,Y(s.n),8,null,'#c9c5bd',3); }); if(S.length&&(grow>60||RM)){ const m=X(avg(S.filter(pub))); line(x,[[m,56],[m,H-80]],5,RED); txt(x,bias?'published average':'average',m+(m<500?-12:12),30,fs,RED,m<500?'right':'left'); } }); })();
+
+start();
+})();
+</script>
+</body>
+</html>
