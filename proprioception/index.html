@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proprioception</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="Bend an elbow and watch its position sensors fire, look inside a muscle spindle, grow a Pinocchio nose, trace the two routes to the brain, and see what happens when the sense of body position disappears.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#242229;--muted:#5d5a63;--line:#d8d5ce;--accent:#4a5a9c;--soft:#f5f3ee;--pen:"Patrick Hand","Segoe Print",cursive;--script:"Caveat","Bradley Hand","Segoe Print",cursive;--read:Georgia,"Times New Roman",serif}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;font-size:clamp(17px,1.2vw,22px)}
+  body{margin:0;background:#fff;color:var(--ink);font-family:var(--read);line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1240px;margin:0 auto;padding:16px 24px 40px}
+  .back{font-size:.85rem;color:var(--muted);text-decoration:none}.back:hover{text-decoration:underline}
+  a{color:var(--accent)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  h1{margin:0;line-height:0}h1 svg{display:block;width:100%;height:auto;overflow:visible}
+  .intro{font-size:1.12rem;max-width:42em;margin:10px auto 0}
+  section{padding:54px 0 10px}
+  h2{font-family:var(--pen);font-weight:400;font-size:clamp(30px,3vw,48px);line-height:1.1;margin:0 0 10px}
+  h3{font-family:var(--pen);font-weight:400;font-size:1.5rem;line-height:1.15;margin:0 0 6px}
+  section>p{max-width:44em;margin:0 0 16px}
+  .two{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,1fr);gap:34px;align-items:start}
+  .two.mid{align-items:center}
+  svg,canvas{display:block;width:100%}svg{height:auto}
+  svg text{font-family:var(--pen)}
+  h1 svg text{font-family:var(--script);font-weight:500;letter-spacing:5px}
+  canvas{touch-action:pan-y}
+  .chips{display:flex;flex-wrap:wrap;gap:8px 9px;align-items:center;margin:0 0 14px;font-family:var(--pen);font-size:1.05rem}
+  .chips>span{color:var(--muted)}
+  button{font-family:var(--pen);font-size:1.05rem;color:var(--ink);background:none;border:1.3px solid var(--line);border-radius:9px;padding:4px 14px;cursor:pointer}
+  button:hover{border-color:var(--ink)}
+  button[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,transparent)}
+  button.go{background:var(--accent);border-color:var(--accent);color:#fff}
+  button:disabled{opacity:.45;cursor:default}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .say{font-family:var(--pen);font-size:1.22rem;line-height:1.36;margin:0 0 10px}
+  .say b{font-weight:400;color:var(--accent)}
+  .side p{margin:0 0 10px}
+  .slide{display:flex;gap:12px;align-items:center;font-family:var(--pen);font-size:1.05rem;margin:10px 0}
+  .slide input{flex:1;min-width:120px;accent-color:var(--accent);height:28px}
+  .slide output{min-width:5em}
+  .small{font-size:.8rem;color:var(--muted);max-width:56em}
+  .foot{margin-top:60px;padding-top:14px;border-top:1px solid var(--line);font-size:.74rem;color:var(--muted)}.foot p{margin:0 0 8px}
+  .embed{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}.embed code{flex:1;min-width:0;font-size:.68rem;overflow-wrap:anywhere;border:1px solid var(--line);padding:5px 8px}
+  .embed button{font-size:.8rem;padding:3px 10px}
+  .refbox summary{cursor:pointer}.refs{padding-left:18px;margin:6px 0}
+  @media (max-width:860px){.two{grid-template-columns:minmax(0,1fr);gap:16px}.wrap{padding:12px 16px 30px}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">&larr; All NeuroSims</a>
+  <h1><span class="sr">Proprioception</span>
+    <svg viewBox="0 0 1200 185" aria-hidden="true"><defs><linearGradient id="titleInk" x1="0" x2="1"><stop offset="0.00" stop-color="#7b5aa6"/><stop offset="0.33" stop-color="#4a6fb5"/><stop offset="0.67" stop-color="#2f8a8a"/><stop offset="1.00" stop-color="#c98a1c"/></linearGradient>
+      <path id="titleArc" d="M40 140 C280 84 470 168 690 122 S1010 84 1160 142"><animate attributeName="d" dur="9s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1" values="M40 140 C280 84 470 168 690 122 S1010 84 1160 142;M40 134 C290 100 480 150 690 128 S1000 100 1160 150;M40 140 C280 84 470 168 690 122 S1010 84 1160 142"/></path></defs>
+      <text fill="url(#titleInk)" style="font-size:134px"><textPath href="#titleArc" startOffset="50%" text-anchor="middle">Proprioception</textPath></text></svg></h1>
+  <p class="intro">Close your eyes and touch your nose. You didn't see your hand, and you didn't need to feel around for your face. Sensors in your muscles, tendons and joints told your brain where everything was. That sense is called <b>proprioception</b>, and you use it all day without noticing.</p>
+
+  <section id="elbow"><h2>Bend the elbow</h2>
+    <p>Drag the hand, or use the slider. Every muscle has stretch sensors, so bending a joint one way always sets off the sensors on the other side.</p>
+    <div class="chips" id="elLoad"><span>In the hand:</span></div>
+    <div class="slide"><label for="elA">Bend</label><input type="range" id="elA" min="0" max="130" value="55"><output id="elOut"></output></div>
+    <div class="two mid"><canvas id="elC" style="aspect-ratio:16/10.4" aria-label="An arm bending at the elbow, with firing from sensors in the biceps, the triceps and the biceps tendon"></canvas>
+      <div class="side"><p class="say" id="elSay" aria-live="polite"></p>
+        <p><b>Muscle spindles</b> sit inside the muscle and report how long it is and how fast it's stretching. <b>Golgi tendon organs</b> sit where muscle meets tendon and report how hard the muscle is pulling.</p>
+        <p>Your brain compares the muscles on both sides of the joint to work out its angle. Sensors in the skin and joints help too, especially in the fingers.</p></div></div>
+  </section>
+
+  <section id="spindle"><h2>Inside a muscle spindle</h2>
+    <p>A spindle is a tiny capsule of special muscle fibers with a sensory nerve coiled around the middle. Stretch the coil and the nerve fires. But what happens when the muscle gets shorter?</p>
+    <div class="chips" id="spDo"><span>The muscle:</span></div>
+    <div class="chips"><button id="spG" type="button" aria-pressed="true">Gamma motor neurons working</button></div>
+    <div class="two mid"><canvas id="spC" style="aspect-ratio:16/9.4" aria-label="A muscle with a spindle inside it, and the firing of its sensory nerve"></canvas><p class="say" id="spSay" aria-live="polite"></p></div>
+  </section>
+
+  <section id="pinocchio"><h2>Give yourself a Pinocchio nose</h2>
+    <p>Buzzing a muscle's tendon makes its spindles fire as if the muscle were being stretched. The arm doesn't move, but the brain believes the spindles. Now hold on to your nose while it happens.</p>
+    <div class="chips" id="piVib"><span>Buzz:</span></div>
+    <div class="chips"><button id="piNose" type="button" aria-pressed="true">Hold your nose</button><button id="piEyes" type="button" aria-pressed="false">Eyes open</button></div>
+    <div class="two mid"><canvas id="piC" style="aspect-ratio:16/10.4" aria-label="A person holding their nose. A dashed purple outline shows where the arm feels like it is"></canvas><p class="say" id="piSay" aria-live="polite"></p></div>
+    <p class="small">Not everyone feels this illusion, and its strength varies from person to person.</p>
+  </section>
+
+  <section id="route"><h2>Two routes to the brain</h2>
+    <p>You're looking at this person <b>from behind</b>. The same news about body position goes to two places. One copy reaches the <b>cortex</b>, where you can become aware of it. The other goes to the <b>cerebellum</b>, which uses it to smooth your movements without telling you.</p>
+    <div class="chips" id="roPart"><span>News from the</span></div>
+    <div class="chips" id="roDam"><span>Damage:</span></div>
+    <div class="two"><svg id="ro" viewBox="60 0 660 640" role="img" aria-label="A person seen from behind, with one path from the limb to the opposite cortex and another to the cerebellum on the same side"></svg>
+      <div class="side"><p class="say" id="roSay" aria-live="polite"></p>
+        <p><span style="color:#2f6f9f">The blue route</span> climbs the back of the spinal cord in the <b>dorsal columns</b>, crosses in the medulla, and stops in the <b>thalamus</b> on its way to <b>somatosensory cortex</b>.</p>
+        <p><span style="color:#b0621a">The orange route</span> ends in the cerebellum on the <b>same side</b>. That's why cerebellar damage makes you clumsy on the side of the damage, not the opposite one.</p></div></div>
+    <p class="small">Simplified. Position information from the legs reaches the brainstem partly through other tracts, and the exact route to the cerebellum differs for the arms and the legs.</p>
+  </section>
+
+  <section id="without"><h2>Life without it</h2>
+    <p>In 1971, at 19, <b>Ian Waterman</b> had an illness that destroyed the large sensory nerve fibers below his neck. His muscles still worked, but he had no idea where his body was unless he looked at it. He taught himself to move again by watching every movement. When the lights went out, he fell to the floor.</p>
+    <p>This person is trying to hold their arm level. Try taking away the light, the proprioception, and then both.</p>
+    <div class="chips"><button id="hoLight" type="button" aria-pressed="true">Light on</button><button id="hoProp" type="button" aria-pressed="true">Proprioception working</button><button id="hoReset" type="button">Start over</button></div>
+    <div class="two mid"><canvas id="hoC" style="aspect-ratio:16/10.4" aria-label="A person holding out an arm, above a graph of how far the arm has drifted"></canvas><p class="say" id="hoSay" aria-live="polite"></p></div>
+    <p>A few people are born without a working copy of <b>PIEZO2</b>, the gene for a channel that opens when a sensory nerve ending is stretched. They can learn to walk, but blindfolded they stagger and miss when they reach.</p>
+  </section>
+
+  <section id="rubber"><h2>When your eyes win</h2>
+    <p>Hide someone's real hand behind a screen and put a rubber hand where they can see it. Then stroke both with a brush. Leave it running for a few seconds.</p>
+    <div class="chips" id="rhPick"><span>Stroke the two hands</span></div>
+    <div class="two mid"><canvas id="rhC" style="aspect-ratio:16/10.4" aria-label="A hidden real hand and a visible rubber hand being stroked by brushes, with a mark showing where the real hand feels like it is"></canvas><p class="say" id="rhSay" aria-live="polite"></p></div>
+    <p>Your sense of your body isn't a direct readout from your muscles. It's the brain's best guess from everything it has: muscles, skin, eyes, and the balance organs in your inner ear.</p>
+    <p>For how the spinal cord uses a stretch signal in a reflex, visit <a href="../movement/#reflex">How the Brain Moves You</a>. For the cortex that receives it, visit <a href="../sensation-in-the-brain/">Sensation in the Brain</a>.</p>
+  </section>
+  <footer class="foot">
+    <p class="embed"><span>Embed:</span>
+      <code id="embedCode">&lt;iframe src="https://nelurad.github.io/neurosims/proprioception/" width="100%" height="5000" style="border:0" title="Proprioception"&gt;&lt;/iframe&gt;</code>
+      <button id="copyBtn" type="button">Copy</button></p>
+    <details class="refbox"><summary>References</summary><ul class="refs">
+<li>Botvinick, M., &amp; Cohen, J. (1998). Rubber hands "feel" touch that eyes see. <i>Nature</i>, 391, 756.</li>
+<li>Chesler, A. T., et al. (2016). The role of PIEZO2 in human mechanosensation. <i>New England Journal of Medicine</i>, 375, 1355–1364.</li>
+<li>Cole, J. (1995). <i>Pride and a Daily Marathon</i>. MIT Press.</li>
+<li>Goodwin, G. M., McCloskey, D. I., &amp; Matthews, P. B. C. (1972). Proprioceptive illusions induced by muscle vibration: Contribution by muscle spindles to perception? <i>Science</i>, 175, 1382–1384.</li>
+<li>Lackner, J. R. (1988). Some proprioceptive influences on the perceptual representation of body shape and orientation. <i>Brain</i>, 111, 281–297.</li>
+<li>Proske, U., &amp; Gandevia, S. C. (2012). The proprioceptive senses: Their roles in signaling body shape, body position and movement, and muscle force. <i>Physiological Reviews</i>, 92, 1651–1697.</li>
+<li>Rothwell, J. C., et al. (1982). Manual motor performance in a deafferented man. <i>Brain</i>, 105, 515–542.</li>
+<li>Kandel, E. R., Koester, J. D., Mack, S. H., &amp; Siegelbaum, S. A. (2021). <i>Principles of Neural Science</i> (6th ed.). McGraw Hill.</li>
+    </ul></details>
+    <p>Part of <a href="../">NeuroSims</a>, made by <a href="https://nelurad.github.io/">Nelu Radpour</a> (Florida State University). Content licensed CC BY 4.0; code licensed MIT. Free to use and adapt with credit.</p>
+  </footer>
+</div>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg', TAU=Math.PI*2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), lerp=(a,b,t)=>a+(b-a)*t;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PEN='"Patrick Hand","Segoe Print",cursive', INK='#242229', MUTED='#5d5a63', LINE='#d8d5ce', ACC='#4a5a9c';
+function el(tag,attrs,parent,text){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(text!=null) e.textContent=text; if(parent) parent.appendChild(e); return e; }
+function setup(c){ const d=Math.min(2,window.devicePixelRatio||1), w=Math.max(10,c.clientWidth), h=Math.max(10,c.clientHeight); if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){ c.width=Math.round(w*d); c.height=Math.round(h*d); } const x=c.getContext('2d'); x.setTransform(d,0,0,d,0,0); x.clearRect(0,0,w,h); x.lineJoin=x.lineCap='round'; return {x,w,h}; }
+// draw in a fixed W-wide coordinate system; phones get larger lettering
+function stage(c,W){ const {x,w,h}=setup(c), k=w/W; x.scale(k,k); return {x,W,H:h/k,fs:clamp(14.5/k,20,36)}; }
+function txt(x,s,a,b,size,col=INK,align='left'){ x.font=`${size}px ${PEN}`; x.fillStyle=col; x.textAlign=align; x.textBaseline='middle'; x.fillText(s,a,b); }
+const anims=[]; function onFrame(node,fn){ const a={fn,vis:true}; anims.push(a); new IntersectionObserver(es=>es.forEach(e=>a.vis=e.isIntersecting),{rootMargin:'80px'}).observe(node); }
+function start(){ let p=performance.now(); const loop=n=>{ const dt=Math.min(.05,(n-p)/1000); p=n; anims.forEach(a=>a.vis&&a.fn(dt,n/1000)); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+// a row of buttons where one is chosen
+function pick(id,opts,fn,first){ const box=$(id), bs=opts.map(([k,label])=>{ const b=document.createElement('button'); b.type='button'; b.textContent=label; b.onclick=()=>choose(k); b.dataset.k=k; box.appendChild(b); return b; }); function choose(k){ bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k)); fn(k); } if(first!=null) choose(first); return choose; }
+const OUT='M96,236 C88,160 150,86 252,64 C350,44 452,56 532,104 C592,142 624,204 612,264 C604,302 580,322 548,326 C520,328 498,320 476,328 C446,344 404,366 352,373 C300,379 244,376 210,358 C186,346 172,330 176,312 C178,302 186,296 198,294 C170,292 132,290 116,282 C100,272 96,256 96,236Z';
+const SULCI=[['M200,293 C260,280 330,262 410,236 C420,230 428,222 432,212',3],['M352,50 C345,100 330,140 335,180 C338,205 330,225 322,250',2.6],['M300,58 C292,110 280,150 285,195 C287,215 280,235 276,256',1.6],['M404,60 C398,110 384,150 390,190 C392,205 386,222 382,238',1.6],['M288,112 C240,104 190,112 142,140',1.6],['M284,186 C240,180 190,190 140,212',1.6],['M396,150 C450,150 500,170 546,202',1.6],['M560,178 C576,220 580,260 570,300',1.6],['M230,318 C300,305 380,290 450,266 C482,256 510,262 532,282',1.8],['M240,350 C310,345 390,330 470,312',1.4],['M470,110 C480,130 500,140 520,150',1.3],['M160,250 C180,240 200,238 230,244',1.3]];
+// left hemisphere from the side, front of the head on the left
+function sideBrain(svg,under){ const g=el('g',{},svg);
+  el('path',{d:'M402,340 C410,384 412,420 414,470 L450,470 C450,430 452,392 470,350Z',fill:'#efd9cf',stroke:'#8d6a66','stroke-width':2},g);
+  el('path',{d:'M470,322 C500,312 560,310 604,324 C628,346 626,392 596,408 C560,424 500,422 470,400 C452,386 450,346 470,322Z',fill:'#efd9cf',stroke:'#8d6a66','stroke-width':2},g);
+  for(let i=0;i<6;i++) el('path',{d:`M${472+i*3},${342+i*12} C510,${334+i*13} 560,${334+i*13} ${606-i*5},${344+i*11}`,fill:'none',stroke:'#c9a49c','stroke-width':1.3},g);
+  el('path',{d:OUT,fill:'#fae8e2',stroke:'#8d6a66','stroke-width':2.6},g); if(under) under(el('g',{},g));
+  SULCI.forEach(([d,w])=>el('path',{d,fill:'none',stroke:'#c39a94','stroke-width':w,'stroke-linecap':'round','pointer-events':'none'},g)); return g; }
+$('copyBtn').onclick=()=>navigator.clipboard.writeText($('embedCode').textContent).then(()=>{ $('copyBtn').textContent='Copied'; setTimeout(()=>$('copyBtn').textContent='Copy',1500); });
+
+const SKIN='#f3dccb', EDGE='#7a5a50', BLUE='#2f6f9f', TEAL='#2f8a8a', RED='#c4533a', PURP='#7b5aa6', GOLD='#c98a1c';
+function stage(c,W){ const {x,w,h}=setup(c), k=w/W; x.scale(k,k); return {x,W,H:h/k,fs:clamp(15/k,24,36)}; }
+const line=(x,pts,w,col,dash)=>{ x.setLineDash(dash||[]); x.strokeStyle=col; x.lineWidth=w; x.beginPath(); pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])); x.stroke(); x.setLineDash([]); };
+const limbC=(x,pts,w)=>{ line(x,pts,w+6,EDGE); line(x,pts,w,SKIN); };
+const disc=(x,a,b,r,fill,stroke,w=3)=>{ x.beginPath(); x.arc(a,b,r,0,TAU); if(fill){ x.fillStyle=fill; x.fill(); } if(stroke){ x.strokeStyle=stroke; x.lineWidth=w; x.stroke(); } };
+// a nerve's firing, drawn as ticks sliding left
+function train(){ let ph=0,t=0,s=[]; return { step(dt,rate){ t+=dt; ph+=rate*dt; while(ph>=1){ ph-=1; s.push(t); } s=s.filter(q=>t-q<4); }, draw(x,a,b,w,h,col){ line(x,[[a,b],[a+w,b]],2,LINE); x.strokeStyle=col; x.lineWidth=3; x.beginPath(); s.forEach(q=>{ const X=a+w-(t-q)/4*w; x.moveTo(X,b); x.lineTo(X,b-h); }); x.stroke(); } }; }
+const toggle=(id,on,off,fn)=>{ const b=$(id); let v=b.getAttribute('aria-pressed')==='true'; b.onclick=()=>{ v=!v; b.setAttribute('aria-pressed',v); if(off) b.textContent=v?on:off; fn(v); }; };
+
+/* ---------- 1. elbow ---------- */
+(()=>{ const c=$('elC'), sl=$('elA'), E=[450,300]; let load='none',cur=55,held=0,vel=0; const tb=train(),tt=train(),tg=train();
+  const LOAD={none:['nothing',2],mug:['a mug',9],bell:['a heavy weight',22]};
+  function geo(deg){ const a=deg*Math.PI/180, d=[Math.cos(a),-Math.sin(a)], n=[-Math.sin(a),-Math.cos(a)], at=(p,q)=>[E[0]+d[0]*p+n[0]*q,E[1]+d[1]*p+n[1]*q]; return {hand:at(265,0),bi:at(74,18),tri:at(-26,-34),at}; }
+  const BO=[165,268],TO=[165,334], len=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);
+  const b0=len(BO,geo(130).bi),b1=len(BO,geo(0).bi),t0=len(TO,geo(0).tri),t1=len(TO,geo(130).tri);
+  const say=()=>{ const v=+sl.value; $('elOut').textContent=v<8?'straight':v+'°'; let s=v<35?'The arm is nearly straight, so the <b>biceps</b> is long and its spindles are busy.':v>85?'The arm is bent, so the <b>triceps</b> is stretched around the elbow and its spindles are busy.':'Halfway. Both muscles are partly stretched, so both report in at a middling rate.'; s+=load==='none'?' Move quickly and you\'ll see an extra burst while the muscle is stretching.':load==='mug'?' The biceps has to pull to hold the mug, so its <b>tendon organ</b> speaks up.':' The biceps is pulling hard, and its <b>tendon organ</b> is firing fast. That signal is part of how you judge weight.'; $('elSay').innerHTML=s; };
+  sl.oninput=say; pick('elLoad',Object.entries(LOAD).map(([k,v])=>[k,v[0]]),k=>{ load=k; say(); },'none');
+  const move=e=>{ const r=c.getBoundingClientRect(),k=1000/r.width; const a=Math.atan2(E[1]-(e.clientY-r.top)*k,(e.clientX-r.left)*k-E[0])*180/Math.PI; sl.value=a<-90?130:clamp(a,0,130); say(); };
+  c.style.cursor='grab'; c.addEventListener('pointerdown',e=>{ const r=c.getBoundingClientRect(),k=1000/r.width; if((e.clientY-r.top)*k>440) return; held=1; c.setPointerCapture(e.pointerId); move(e); }); c.addEventListener('pointermove',e=>held&&move(e)); ['pointerup','pointercancel'].forEach(n=>c.addEventListener(n,()=>held=0));
+  const muscle=(x,p,q,rest,col)=>{ const L=len(p,q),w=40*rest/L, ux=(q[0]-p[0])/L,uy=(q[1]-p[1])/L; const P=(s,o)=>[p[0]+ux*L*s-uy*o,p[1]+uy*L*s+ux*o]; line(x,[p,q],9,'#efe6d2'); line(x,[P(.85,0),q],8,'#d9cba6'); x.beginPath(); x.moveTo(...P(.04,0)); x.bezierCurveTo(...P(.25,-w),...P(.65,-w),...P(.86,0)); x.bezierCurveTo(...P(.65,w),...P(.25,w),...P(.04,0)); x.fillStyle='#e39a8a'; x.fill(); x.strokeStyle='#9c4d3e'; x.lineWidth=3; x.stroke();
+    x.strokeStyle=col; x.lineWidth=4; x.beginPath(); const n=26, half=.11*(L/rest); for(let i=0;i<=n;i++){ const s=.45-half+2*half*i/n, o=Math.sin(i*1.5)*9; const z=P(s,o); i?x.lineTo(...z):x.moveTo(...z); } x.stroke(); return P; };
+  onFrame(c,dt=>{ const {x,H,fs}=stage(c,1000); const old=cur; cur+=(+sl.value-cur)*Math.min(1,dt*9); vel=lerp(vel,(cur-old)/Math.max(dt,.001),.4); const g=geo(cur);
+    const nb=(len(BO,g.bi)-b0)/(b1-b0), nt=(len(TO,g.tri)-t0)/(t1-t0); tb.step(dt,Math.max(0,2+13*nb-vel*.12)); tt.step(dt,Math.max(0,2+13*nt+vel*.12)); tg.step(dt,LOAD[load][1]);
+    [[6,EDGE],[0,SKIN]].forEach(([o,k])=>{ line(x,[[120,300],E,g.at(150,0)],112+o,k); line(x,[E,g.at(200,0)],84+o,k); line(x,[E,g.hand],58+o,k); }); 
+    if(load==='mug'){ const [a,b]=g.hand; x.strokeStyle='#2d3766'; x.lineWidth=4; x.fillStyle='#4a6fb5'; x.beginPath(); x.arc(a+42,b-6,19,-1.5,1.5); x.stroke(); x.beginPath(); x.rect(a-36,b-44,76,82); x.fill(); x.stroke(); }
+    if(load==='bell'){ const [a,b]=g.hand; x.strokeStyle='#3b3a44'; x.lineWidth=13; x.beginPath(); x.arc(a,b+24,30,Math.PI,TAU); x.stroke(); x.fillStyle='#5b5a66'; x.beginPath(); x.roundRect(a-48,b+20,96,80,26); x.fill(); x.lineWidth=3; x.stroke(); }
+    [[-18,-24],[4,-30],[24,-24]].forEach(([p,q])=>line(x,[g.at(258+p*.4,-q*.7),g.at(306,-q*.55)],19,EDGE)); [[-18,-24],[4,-30],[24,-24]].forEach(([p,q])=>line(x,[g.at(258+p*.4,-q*.7),g.at(306,-q*.55)],14,SKIN)); disc(x,g.hand[0],g.hand[1],30,SKIN,EDGE); 
+    const P=muscle(x,BO,g.bi,250,BLUE); muscle(x,TO,g.tri,250,TEAL); const gt=P(.88,0); disc(x,gt[0],gt[1],9,GOLD,'#fff',3);
+    txt(x,'biceps',200,208,fs,'#9c4d3e'); txt(x,'triceps',200,392,fs,'#9c4d3e');
+    const top=H-190; [[tb,'biceps spindle',BLUE],[tt,'triceps spindle',TEAL],[tg,'biceps tendon',GOLD]].forEach(([t,n,col],i)=>{ const y=top+48+i*62; t.draw(x,340,y,630,36,col); txt(x,n,24,y-16,fs,col); }); }); })();
+
+/* ---------- 2. spindle ---------- */
+(()=>{ const c=$('spC'); let st='rest',gam=true,L=720,slack=0,kick=0,run=0; const tr=train(), LEN={rest:720,stretch:850,short:560};
+  const say=()=>{ $('spSay').innerHTML= st==='rest'?'At its resting length the sensory nerve ticks over slowly. A steady trickle means "nothing has changed".':st==='stretch'?'The coil is pulled open and the nerve fires faster. There\'s a <b>burst</b> during the stretch, then a steady higher rate that says how long the muscle is now.'+(gam?'':' This works even without gamma neurons.'):gam?'The muscle shortened, but <b>gamma motor neurons</b> tightened the ends of the spindle at the same moment. The coil stays taut, so the spindle can still notice a surprise.':'The muscle shortened and the spindle went <b>slack</b>, like a loose rubber band. The nerve is silent. Until the muscle lengthens again, the brain gets no news from this spindle.'; };
+  pick('spDo',[['rest','at rest'],['stretch','gets stretched'],['short','contracts']],k=>{ if(k==='stretch'&&st!=='stretch') kick=1; st=k; say(); },'rest'); toggle('spG','Gamma motor neurons working','Gamma motor neurons blocked',v=>{ gam=v; say(); });
+  onFrame(c,(dt,now)=>{ const {x,H,fs}=stage(c,1000); L+=(LEN[st]-L)*Math.min(1,dt*5); const wantS=st==='short'&&!gam?1:0; slack+=(wantS-slack)*Math.min(1,dt*6); kick=Math.max(0,kick-dt*1.6); tr.step(dt,st==='stretch'?11+kick*16:st==='short'&&!gam?0:5);
+    const cx=500,a=cx-L/2,b=cx+L/2,cy=230,h=118*720/L*.92; line(x,[[12,cy],[a+30,cy]],26,'#d9cba6'); line(x,[[b-30,cy],[988,cy]],26,'#d9cba6');
+    x.fillStyle='#f0b3a5'; x.strokeStyle='#9c4d3e'; x.lineWidth=3.5; x.beginPath(); x.moveTo(a,cy); x.bezierCurveTo(a+80,cy-h*1.3,b-80,cy-h*1.3,b,cy); x.bezierCurveTo(b-80,cy+h*1.3,a+80,cy+h*1.3,a,cy); x.fill(); x.stroke();
+    x.strokeStyle='#d98f80'; x.lineWidth=2; [-.74,-.6,.6,.74].forEach(k=>{ x.beginPath(); x.moveTo(a+L*.17,cy+k*h*.72); x.quadraticCurveTo(cx,cy+k*h*1.3,b-L*.17,cy+k*h*.72); x.stroke(); });
+    const s=L*.36; x.fillStyle='#fdf6ea'; x.strokeStyle='#8f7a2c'; x.lineWidth=3; x.beginPath(); x.moveTo(cx-s,cy); x.bezierCurveTo(cx-s*.5,cy-56,cx+s*.5,cy-56,cx+s,cy); x.bezierCurveTo(cx+s*.5,cy+56,cx-s*.5,cy+56,cx-s,cy); x.fill(); x.stroke();
+    const wav=(u,o)=>[cx+u*s,cy+o*(1-u*u)+Math.sin(u*17+o)*slack*8*(1-u*u)]; x.strokeStyle='#c4533a'; x.lineWidth=5; [-13,13].forEach(o=>{ x.beginPath(); for(let i=0;i<=60;i++){ const p=wav(-1+i/30,o); i?x.lineTo(...p):x.moveTo(...p); } x.stroke(); });
+    const open=clamp((L-560)/290,0,1), gap=(gam&&st==='short')?15:lerp(9,19,open); x.strokeStyle=BLUE; x.lineWidth=5; for(let i=-3;i<=3;i++){ x.beginPath(); x.ellipse(cx+i*gap,cy,6,25,.2,0,TAU); x.stroke(); }
+    const nerve=[[cx,cy-24],[cx+20,cy-90],[cx+70,40],[cx+190,12]]; x.beginPath(); x.moveTo(...nerve[0]); x.bezierCurveTo(...nerve[1],...nerve[2],...nerve[3]); x.stroke();
+    const gc=gam?RED:'#c9c5bd'; [-1,1].forEach(k=>{ x.strokeStyle=gc; x.lineWidth=4; x.beginPath(); x.moveTo(cx+k*20,H-160); x.bezierCurveTo(cx+k*60,cy+140,cx+k*s*.62,cy+110,cx+k*s*.66,cy+16); x.stroke(); disc(x,cx+k*s*.66,cy+14,7,gc); if(gam&&st==='short'&&!RM){ const u=(now*1.4)%1, X=lerp(cx+k*20,cx+k*s*.66,u*u*(3-2*u)), Y=lerp(H-160,cy+16,u); disc(x,X,Y,6,'#fff',RED,3); } });
+    txt(x,'sensory nerve',cx+205,24,fs,BLUE); txt(x,'muscle',a+L*.2,cy-h*.88,fs,'#9c4d3e','right'); txt(x,'gamma neurons',cx+40,H-150,fs,gam?RED:MUTED); 
+    tr.draw(x,250,H-24,725,52,BLUE); txt(x,'nerve firing',24,H-46,fs,BLUE); }); })();
+
+/* ---------- 3. Pinocchio ---------- */
+(()=>{ const c=$('piC'); let vib='none',nose=true,open=false,f=0; const E=[650,520], S=[330,560], FL=292;
+  const say=()=>{ let t; if(vib==='none') t='No buzzing. The arm feels like it is exactly where it is.'; else if(open) t='With your eyes open, you can <b>see</b> that the arm hasn\'t moved. Vision usually wins, and the illusion fades or never starts.';
+    else if(vib==='bi') t=nose?'The biceps seems to be getting longer, so the arm must be straightening. But your fingers are still on your nose. The brain settles the argument with the only answer that fits: <b>your nose is growing</b>.':'The biceps spindles say the biceps is getting longer. That only happens when the arm <b>straightens</b>, so that\'s what you feel, even though nothing moved.';
+    else t=nose?'Now the arm seems to be bending toward you while your fingers stay on your nose. People can feel their nose being <b>pushed into their face</b>.':'The triceps spindles say the triceps is getting longer. That happens when the arm <b>bends</b>, so you feel it folding toward you.'; $('piSay').innerHTML=t+(vib!=='none'&&!open?' The purple outline is where the arm feels like it is.':''); };
+  pick('piVib',[['none','nothing'],['bi','the biceps'],['tri','the triceps']],k=>{ vib=k; say(); },'none'); toggle('piNose','Hold your nose','Hold your nose',v=>{ nose=v; say(); }); toggle('piEyes','Eyes open','Eyes open',v=>{ open=v; say(); });
+  onFrame(c,(dt,now)=>{ const {x,H,fs}=stage(c,1000); const want=open||vib==='none'?0:vib==='bi'?-36:15; f+=(want-f)*Math.min(1,dt*(RM?20:1.3)); const base=nose?116:92, at=d=>[E[0]+Math.cos(d*Math.PI/180)*FL,E[1]-Math.sin(d*Math.PI/180)*FL], h=at(base), g=at(base+f), hx=330,hy=250;
+    limbC(x,[[hx,350],[hx,420]],70); x.fillStyle='#dfe8ee'; x.strokeStyle=EDGE; x.lineWidth=3; x.beginPath(); x.moveTo(170,H+10); x.bezierCurveTo(170,430,250,410,330,410); x.bezierCurveTo(400,410,450,450,455,H+10); x.fill(); x.stroke();
+    disc(x,hx,hy,142,'#fdf3ea',EDGE); x.fillStyle='#6b4a3a'; x.beginPath(); x.arc(hx,hy,144,Math.PI*.86,Math.PI*1.72); x.quadraticCurveTo(hx+20,hy-70,hx-60,hy-55); x.quadraticCurveTo(hx-90,hy,hx-128,hy+64); x.fill();
+    x.strokeStyle=INK; x.lineWidth=5; if(open) disc(x,hx+72,hy-22,9,INK); else { x.beginPath(); x.arc(hx+72,hy-26,14,.3,Math.PI-.3); x.stroke(); } x.fillStyle='rgba(245,143,160,.45)'; x.beginPath(); x.ellipse(hx+42,hy+42,22,14,0,0,TAU); x.fill(); x.beginPath(); x.arc(hx+80,hy+58,24,.2,2.2); x.stroke();
+    const nb=[hx+136,hy-12],nt=[hx+194,hy+8]; x.fillStyle='#fdf3ea'; x.strokeStyle=EDGE; x.lineWidth=3.5; x.beginPath(); x.moveTo(nb[0]-1,nb[1]-6); x.quadraticCurveTo(nt[0]+6,nt[1]-16,nt[0],nt[1]+6); x.quadraticCurveTo(nt[0]-20,nt[1]+20,nb[0]-2,nb[1]+38); x.fill(); x.stroke();
+    limbC(x,[S,E,h],50); disc(x,h[0],h[1],28,SKIN,EDGE); if(nose){ line(x,[[h[0]-8,h[1]-12],[h[0]-34,h[1]-4]],20,EDGE); line(x,[[h[0]-8,h[1]-12],[h[0]-34,h[1]-4]],14,SKIN); }
+    const j=RM?0:Math.sin(now*90)*2.5; if(vib!=='none'){ const bx=540+j, by=vib==='bi'?498:566; x.fillStyle='#4a5a9c'; x.strokeStyle='#2d3766'; x.lineWidth=3; x.beginPath(); x.roundRect(bx-34,by+(vib==='bi'?-34:0),68,34,10); x.fill(); x.stroke(); x.strokeStyle=GOLD; x.lineWidth=3; [-1,1].forEach(k=>[0,1].forEach(m=>{ x.beginPath(); x.arc(bx,by+(vib==='bi'?-17:17),50+m*13,k<0?Math.PI-.35:-.35,k<0?Math.PI+.35:.35); x.stroke(); })); txt(x,vib==='bi'?'biceps':'triceps',540,vib==='bi'?442:Math.min(H-14,624),fs,'#4a5a9c','center'); }
+    if(Math.abs(f)>1){ x.globalAlpha=clamp(Math.abs(f)/8,0,1); line(x,[E,g],54,'rgba(123,90,166,.13)'); line(x,[E,g],5,PURP,[13,12]); disc(x,g[0],g[1],28,'rgba(123,90,166,.18)',PURP,4); if(nose){ x.setLineDash([13,12]); x.strokeStyle=PURP; x.lineWidth=5; x.beginPath(); if(f<0){ x.moveTo(nb[0],nb[1]-6); x.lineTo(g[0]-24,g[1]-10); x.moveTo(nb[0],nb[1]+36); x.lineTo(g[0]-24,g[1]+14); } else { x.moveTo(nb[0],nb[1]-6); x.quadraticCurveTo(nb[0]-60,nb[1]+20,nb[0],nb[1]+42); } x.stroke(); x.setLineDash([]); } if(f<0) txt(x,'feels like',g[0]+48,g[1]-8,fs,PURP); else txt(x,'feels like',h[0]+52,h[1]-50,fs,PURP); x.globalAlpha=1; } }); })();
+
+/* ---------- 4. two routes ---------- */
+(()=>{ const s=$('ro'), X=(S,x)=>S==='L'?380-x:380+x; const limb=(d,w)=>[[EDGE,w+5],[SKIN,w]].forEach(([k,q])=>el('path',{d,fill:'none',stroke:k,'stroke-width':q,'stroke-linecap':'round','stroke-linejoin':'round'},s));
+  ['L','R'].forEach(S=>{ const k=S==='L'?-1:1, d=`M${X(S,166)},388 q${k*8},22 ${k*4},40 M${X(S,160)},392 q0,26 ${-k*6},42 M${X(S,170)},386 q${k*18},14 ${k*20},32`; limb(d,8.5); el('ellipse',{cx:X(S,60),cy:614,rx:27,ry:13,fill:SKIN,stroke:EDGE,'stroke-width':2.5},s); });
+  ['L','R'].forEach(S=>{ limb(`M${X(S,80)},232 L${X(S,128)},310 L${X(S,164)},386`,30); limb(`M${X(S,36)},420 L${X(S,44)},510 L${X(S,48)},598`,40); });
+  el('path',{d:'M292,228 C300,204 340,204 352,196 L408,196 C420,204 460,204 468,228 C462,290 444,330 446,372 L450,436 L310,436 L314,372 C316,330 298,290 292,228Z',fill:'#dfe8ee',stroke:EDGE,'stroke-width':2.5},s); el('path',{d:'M358,176 L358,204 L402,204 L402,176Z',fill:SKIN},s);
+  el('ellipse',{cx:380,cy:98,rx:92,ry:90,fill:'#fdf3ea',stroke:EDGE,'stroke-width':2.5},s);
+  [-1,1].forEach(k=>el('path',{d:`M${380+k*4},28 C${380+k*50},14 ${380+k*88},56 ${380+k*80},98 C${380+k*74},128 ${380+k*34},130 ${380+k*4},118Z`,fill:'#f8cfd0',stroke:'#a96a72','stroke-width':2},s));
+  [-1,1].forEach(k=>el('ellipse',{cx:380+k*15,cy:86,rx:12,ry:9,fill:'#e9a9ae',stroke:'#a96a72','stroke-width':1.5},s));
+  [-1,1].forEach(k=>{ el('ellipse',{cx:380+k*31,cy:139,rx:29,ry:17,fill:'#f6d9b0',stroke:'#a5743a','stroke-width':2},s); [-6,1,8].forEach(o=>el('path',{d:`M${380+k*12},${139+o} Q${380+k*34},${134+o} ${380+k*54},${139+o*.7}`,fill:'none',stroke:'#d1a368','stroke-width':1.2},s)); });
+  el('path',{d:'M371,120 C369,146 373,162 373,180 L373,366 L380,376 L387,366 L387,180 C387,162 391,146 389,120Z',fill:'#f3e2a9',stroke:'#a08a3c','stroke-width':1.6},s);
+  const lab=(x,y,t,to,a='start')=>{ el('text',{x,y,'font-size':19,fill:MUTED,'text-anchor':a},s,t); if(to) el('path',{d:to,stroke:'#bdb8ae','stroke-width':1.4,fill:'none'},s); };
+  lab(500,44,'somatosensory cortex','M495,40 L446,52'); lab(500,92,'thalamus','M495,88 L408,86'); lab(500,142,'cerebellum','M495,138 L442,139'); lab(500,180,'crossing in the medulla','M495,175 L392,168'); lab(150,330,'left',null,'end'); lab(612,330,'right');
+  const wires=el('g',{},s),marks=el('g',{},s), D1=el('circle',{r:8,fill:'#fff',stroke:BLUE,'stroke-width':4,opacity:0},s), D2=el('circle',{r:8,fill:'#fff',stroke:'#c9742a','stroke-width':4,opacity:0},s);
+  const P=(S,h)=>{ const o=S==='L'?'R':'L', up=(e,m)=>h==='hand'?`M${X(S,162+e)},380 L${X(S,128+e)},310 L${X(S,82+e)},${238-e} C${X(S,60)},${214-e} ${X(S,30)},${218-e} ${X(S,m)},${218-e}`:`M${X(S,48+e)},596 L${X(S,44+e)},510 L${X(S,35+e)},424 C${X(S,28+e)},384 ${X(S,14+e)},${362-e} ${X(S,m)},${350-e}`;
+    return [`${up(-4,1.5)} L${X(S,1.5)},178 C${X(S,1.5)},168 ${X(o,5)},166 ${X(o,5)},152 C${X(o,5)},120 ${X(o,8)},104 ${X(o,15)},86 C${X(o,18)},66 `+(h==='hand'?`${X(o,40)},60 ${X(o,60)},46`:`${X(o,14)},50 ${X(o,14)},34`), `${up(4,6)} L${X(S,6)},176 C${X(S,6)},154 ${X(S,14)},146 ${X(S,34)},140`]; };
+  let part='Lhand',dam='none',A=[],T=0; const DAM={none:'none',cord:'dorsal columns at the chest',ctx:'right somatosensory cortex',cb:'left cerebellum'};
+  function go(){ const S=part[0],h=part.slice(1),side=S==='L'?'left':'right',opp=S==='L'?'right':'left'; wires.innerHTML=marks.innerHTML=''; T=0;
+    A=P(S,h).map((d,i)=>{ const p=el('path',{d,fill:'none',stroke:i?'#c9742a':BLUE,'stroke-width':3.4,'stroke-linecap':'round','stroke-linejoin':'round'},wires); return {p,L:p.getTotalLength(),stop:null}; });
+    const stopAt=(a,test)=>{ for(let u=0;u<=1;u+=.004){ const q=a.p.getPointAtLength(a.L*u); if(test(q)) { a.stop=u; return; } } };
+    if(dam==='cord'){ el('path',{d:'M366,276 L394,304 M394,276 L366,304',stroke:'#1d1b22','stroke-width':5,'stroke-linecap':'round'},marks); if(h==='foot') stopAt(A[0],q=>q.y<306); }
+    if(dam==='ctx'){ el('path',{d:'M388,26 C430,18 460,48 456,74 C430,82 396,66 388,26Z',fill:'#6d5560',opacity:.72},marks); if(S==='L') A[0].stop=.93; }
+    if(dam==='cb'){ el('ellipse',{cx:349,cy:139,rx:28,ry:16,fill:'#6d5560',opacity:.72},marks); if(S==='L') A[1].stop=.96; }
+    let t; const ok=` The ${side} ${h} isn't affected.`;
+    if(dam==='none') t=`News from the <b>${side} ${h}</b> reaches the <b>${opp}</b> cortex and the <b>${side}</b> cerebellum.`;
+    else if(dam==='cord') t=h==='foot'?`The blue route is cut, so this person can't tell where the <b>${side} foot</b> is without looking. They stamp, watch their feet, and sway when they close their eyes. The orange route runs along the side of the cord and is spared.`:`Arm fibers join the cord above the damage, so they get through.`+ok;
+    else if(dam==='ctx') t=S==='L'?`The news gets all the way to the thalamus, but the cortex can't use it. With eyes closed, this person can't say how the <b>left ${h}</b> is positioned.`:`This route ends in the left cortex, which is healthy.`+ok;
+    else t=S==='L'?`This person <b>can</b> say where the left ${h} is, because the blue route works. But the left cerebellum can't use the signal, so movements of the <b>left ${h}</b> overshoot and wobble.`:`The right side reports to the right cerebellum, which is healthy.`+ok;
+    $('roSay').innerHTML=t; }
+  onFrame(s,dt=>{ T+=dt; if(T>4.6) T=0; [D1,D2].forEach((d,i)=>{ const a=A[i]; if(!a) return; const u=clamp(T/2.8,0,1),st=a.stop!=null&&u>=a.stop,q=a.p.getPointAtLength(a.L*(st?a.stop:u)); d.setAttribute('cx',q.x); d.setAttribute('cy',q.y); d.setAttribute('opacity',st?.35:1); }); });
+  pick('roPart',[['Lhand','left hand'],['Rhand','right hand'],['Lfoot','left foot'],['Rfoot','right foot']],k=>{ part=k; go(); },'Lhand'); pick('roDam',Object.entries(DAM),k=>{ dam=k; go(); },'none'); })();
+
+/* ---------- 5. hold still ---------- */
+(()=>{ const c=$('hoC'); let light=true,prop=true,a=0,v=0,hist=[],t=0,acc=0,dir=1;
+  const say=()=>{ $('hoSay').innerHTML=light&&prop?'Two sources agree about where the arm is, so small slips are fixed right away.':prop?'In the dark, proprioception takes over. The arm wobbles a little more, but it stays about where it should be.':light?'With proprioception gone, <b>vision</b> has to do all the work. It can, as long as this person keeps looking and keeps paying attention.':'No light and no proprioception. The arm <b>wanders off</b>, and this person has no idea. They would tell you it hasn\'t moved from the dashed line.'; };
+  toggle('hoLight','Light on','Light off',x=>{ light=x; say(); }); toggle('hoProp','Proprioception working','Proprioception lost',x=>{ prop=x; dir=Math.random()<.65?1:-1; say(); }); $('hoReset').onclick=()=>{ a=0; hist=[]; t=0; dir=-dir; }; say();
+  onFrame(c,dt=>{ dt=Math.max(0,dt); const {x,H,fs}=stage(c,1000); t+=dt; const k=(light?2.6:0)+(prop?1.7:0), blind=!light&&!prop; a+=-k*a*dt+(Math.random()-.5)*Math.sqrt(dt)*(light&&prop?5:light?8:prop?9:9)+(blind?dir*3.4*dt:0); if(Math.abs(a)>42){ a=clamp(a,-42,42); dir=-Math.sign(a); }
+    acc+=dt; if(acc>.05){ acc=0; hist.push(a); if(hist.length>300) hist.shift(); }
+    const floor=H-190; x.fillStyle=light?'#fffaf0':'#34384f'; x.beginPath(); x.roundRect(4,4,992,floor-4,14); x.fill(); const fg=light?INK:'#d9dcec';
+    line(x,[[800,4],[800,44]],4,fg); x.fillStyle=light?'#f2c744':'#5a5f7a'; x.strokeStyle=light?'#a57f1d':'#8c91ad'; x.lineWidth=3; x.beginPath(); x.moveTo(770,44); x.lineTo(830,44); x.lineTo(862,88); x.lineTo(738,88); x.closePath(); x.fill(); x.stroke(); if(light){ x.fillStyle='rgba(242,199,68,.16)'; x.beginPath(); x.moveTo(738,90); x.lineTo(862,90); x.lineTo(985,floor); x.lineTo(600,floor); x.fill(); }
+    x.fillStyle='#8fb0c4'; x.strokeStyle=EDGE; x.lineWidth=3; x.beginPath(); x.moveTo(150,floor); x.bezierCurveTo(148,270,170,226,222,222); x.bezierCurveTo(276,226,296,270,296,floor); x.fill(); x.stroke(); limbC(x,[[222,200],[222,216]],38); disc(x,222,128,74,'#fdf3ea',EDGE); x.fillStyle='#4b3a33'; x.beginPath(); x.arc(222,128,76,Math.PI*.85,Math.PI*1.75); x.quadraticCurveTo(210,84,172,104); x.fill(); disc(x,262,120,5.5,INK); x.strokeStyle=INK; x.lineWidth=4; x.beginPath(); x.arc(262,150,13,.3,2.2); x.stroke();
+    const S=[250,268],R=330,an=a*Math.PI/180,hd=[S[0]+Math.cos(an)*R,S[1]+Math.sin(an)*R]; line(x,[S,[S[0]+R+110,S[1]]],4,light?PURP:'#cdb4ef',[13,12]); limbC(x,[S,hd],38); disc(x,hd[0],hd[1],25,SKIN,EDGE); [-12,0,12].forEach(o=>{ const b=an+o*.025; line(x,[[hd[0]+Math.cos(b)*14,hd[1]+Math.sin(b)*14+o*.6],[hd[0]+Math.cos(b)*50,hd[1]+Math.sin(b)*50+o*.5]],11,EDGE); line(x,[[hd[0]+Math.cos(b)*14,hd[1]+Math.sin(b)*14+o*.6],[hd[0]+Math.cos(b)*50,hd[1]+Math.sin(b)*50+o*.5]],7,SKIN); }); txt(x,'meant to be here',S[0]+R+122,S[1],Math.min(fs,30),light?PURP:'#cdb4ef');
+    const my=H-88; line(x,[[190,my],[980,my]],2,PURP,[9,9]); x.strokeStyle=RED; x.lineWidth=4; x.beginPath(); hist.forEach((q,i)=>{ const X=190+i/300*790,Y=my+q*1.75; i?x.lineTo(X,Y):x.moveTo(X,Y); }); x.stroke(); txt(x,'arm drift',24,my,fs,RED); }); })();
+
+/* ---------- 6. rubber hand ---------- */
+(()=>{ const c=$('rhC'); let sync=true,d=0,T=0,on=0; const stat=()=>{ $('rhSay').innerHTML=sync?(on?'Now ask where the real hand is. Many people point <b>toward the rubber hand</b>, and say the rubber one feels like their own. The brain saw a touch and felt a touch at the same moment, and decided they were the same event.':'You see the brush touch the rubber hand and feel a brush at the very same moment. Give it a few seconds...'):'What you see and what you feel don\'t line up in time, so the brain keeps the two hands apart. The illusion is <b>much weaker</b>, and the felt position hardly moves.'; };
+  pick('rhPick',[['sync','at the same time'],['async','out of step']],k=>{ sync=k==='sync'; on=0; T=0; stat(); },'sync');
+  const hand=(x,cx,cy,fill,edge)=>{ const F=[[-46,-34,-66,-104],[-20,-52,-28,-146],[6,-54,8,-156],[32,-46,42,-138],[50,8,98,-40]]; [[edge,31],[fill,25]].forEach(([col,w])=>{ F.forEach(q=>line(x,[[cx+q[0],cy+q[1]],[cx+q[2],cy+q[3]]],w,col)); line(x,[[cx,cy+60],[cx,cy+260]],w+53,col); x.fillStyle=col; x.beginPath(); x.ellipse(cx,cy+8,w===31?69:66,w===31?79:76,0,0,TAU); x.fill(); }); };
+  onFrame(c,(dt,now)=>{ const {x,H,fs}=stage(c,1000); T+=dt; d+=((sync?1:.12)-d)*dt*.35; if(sync&&!on&&d>.6&&T>4){ on=1; stat(); }
+    x.fillStyle='#f3e8d8'; x.beginPath(); x.roundRect(4,4,992,H-8,14); x.fill(); x.save(); x.beginPath(); x.roundRect(4,4,992,H-8,14); x.clip(); hand(x,240,300,SKIN,EDGE); hand(x,700,300,'#f2c9a4','#a06a3c'); x.restore();
+    x.fillStyle='rgba(74,90,156,.17)'; x.beginPath(); x.roundRect(60,60,380,H-120,10); x.fill(); x.fillStyle='#4a5a9c'; x.fillRect(440,40,14,H-80);
+    const s=k=>RM?.5:(Math.sin(now*2.6+k)+1)/2, br=(cx,u)=>{ const y=170+u*110; line(x,[[cx+8,y],[cx+100,y-110]],15,'#8a5a34'); line(x,[[cx+8,y],[cx+24,y-20]],22,'#c9ced6'); line(x,[[cx,y+12],[cx+8,y]],20,'#4b3a33'); }; br(247,s(0)); br(707,s(sync?0:Math.PI));
+    const px=lerp(240,700,d*.24); line(x,[[px,H-140],[px,H-92]],5,PURP); x.fillStyle=PURP; x.beginPath(); x.moveTo(px-15,H-136); x.lineTo(px+15,H-136); x.lineTo(px,H-164); x.fill(); 
+    txt(x,'your hand, hidden',250,32,fs,'#4a5a9c','center'); txt(x,'rubber hand, in view',715,32,fs,'#8a5a34','center'); x.fillStyle='rgba(255,255,255,.85)'; x.beginPath(); x.roundRect(px-fs*3.7,H-90,fs*7.4,fs*1.6,8); x.fill(); txt(x,'feels like it\'s here',px,H-90+fs*.8,fs,PURP,'center'); }); })();
+
+start();
+})();
+</script>
+</body>
+</html>
